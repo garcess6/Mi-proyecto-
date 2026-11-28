@@ -254,6 +254,50 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
 .to-top:hover{transform:translateY(-4px)}
 .scroll-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--aqua),var(--mint));z-index:60;width:0}
 
+@media (max-width:1180px) and (min-width:981px){.menu a{padding:8px 7px;font-size:.82rem}.logo small{display:none}.nav .btn{padding:9px 14px;font-size:.85rem}}
+/* crisis */
+.crisis-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hl{color:#e2574c}
+.diseases{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.diseases span{padding:7px 14px;border-radius:999px;background:#fdecea;color:#b3352b;font-size:.85rem;font-weight:600}
+.quote{font-family:Sora;font-size:1.3rem;margin:10px 0 30px;padding-left:18px;border-left:4px solid var(--aqua)}
+.btn-outline{border:1.5px solid var(--deep-2);color:var(--deep-2);background:none}
+.btn-outline:hover{background:var(--deep-2);color:#fff}
+.crisis-cards{display:grid;gap:16px}
+.cc{background:var(--card);border-radius:20px;padding:26px;box-shadow:var(--shadow);border-left:5px solid var(--aqua)}
+.cc-num{font-family:Sora;font-weight:800;font-size:2.2rem;color:var(--deep-2)}
+.cc p{color:var(--ink-2);font-size:.95rem}
+.cc-red{border-color:#e2574c}.cc-red .cc-num{color:#e2574c}
+.cc-mint{border-color:var(--mint)}
+.ticker{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.ticker b{color:#e2574c;font-family:Sora}
+.sources{font-size:.8rem;color:var(--muted)}
+.sources a{color:var(--aqua);text-decoration:underline}
+/* compare */
+.compare{margin-top:30px}
+.compare h3{font-size:1.4rem;margin-bottom:6px}
+.cmp-row{display:grid;grid-template-columns:170px 1fr 90px;gap:16px;align-items:center;margin-top:18px}
+.cmp-row span{font-weight:600;font-size:.92rem}
+.cmp-bar{height:16px;border-radius:10px;background:var(--line);overflow:hidden}
+.cmp-bar i{display:block;height:100%;border-radius:10px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.cmp-row b{font-family:Sora;text-align:right}
+.cmp-save{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cmp-save div{flex:1;min-width:150px;padding:16px;border-radius:14px;background:var(--bg)}
+.cmp-save b{display:block;font-family:Sora;font-size:1.4rem;color:var(--aqua)}
+.cmp-save span{font-size:.82rem;color:var(--muted)}
+/* faq cats */
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cats button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.85rem;font-weight:500;transition:all .2s}
+.cats button.active{background:var(--deep-2);color:#fff;border-color:var(--deep-2)}
+.faq-search{width:100%;font:inherit;padding:13px 18px;border-radius:12px;border:1px solid var(--line);margin:24px 0 14px;background:var(--card)}
+.faq-search:focus{outline:0;border-color:var(--aqua)}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{cursor:pointer;position:relative;overflow:hidden}
+.radios input{position:absolute;opacity:0;pointer-events:none}
+.radios span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;background:var(--bg);transition:all .2s}
+.radios input:checked+span{background:var(--aqua);border-color:var(--aqua);color:#fff}
+.radios input:focus-visible+span{box-shadow:0 0 0 3px rgba(10,165,216,.3)}
+
 /* responsive */
 @media (max-width:980px){
   .menu{position:fixed;inset:64px 16px auto;flex-direction:column;background:var(--deep);padding:14px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.3);transform:translateY(-20px);opacity:0;pointer-events:none;transition:all .3s}
@@ -261,7 +305,8 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
   .menu a{display:block;padding:12px 16px}
   .burger{display:block}
   .nav .btn{display:none}
-  .hero .wrap,.tab-panel,.video-card,.calc,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .hero .wrap,.tab-panel,.video-card,.calc,.faq-grid,.contact-grid,.crisis-grid{grid-template-columns:1fr}
+  .cmp-row{grid-template-columns:1fr 70px}.cmp-bar{grid-column:1/-1;grid-row:2}
   .hero .wrap{gap:80px}
   .vessel-tag.t1{left:-6%}.vessel-tag.t2{right:-6%}
   .stats-grid{grid-template-columns:1fr 1fr}
@@ -294,6 +339,7 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
       <span>AquaCore<small>Global Technologies</small></span>
     </a>
     <ul class="menu" id="menu">
+      <li><a href="#crisis">The Crisis</a></li>
       <li><a href="#sectors">Solutions</a></li>
       <li><a href="#technology">Technology</a></li>
       <li><a href="#impact">Cost &amp; Impact</a></li>
@@ -346,7 +392,30 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
       <div class="stat"><div class="num"><span data-count="25">0</span> L</div><p>treated by a single tablet</p></div>
       <div class="stat"><div class="num"><span data-count="30">0</span> min</div><p>from dosage to drinkable</p></div>
       <div class="stat"><div class="num">€<span data-count="6" data-dec="2">0</span></div><p>per person, per year</p></div>
-      <div class="stat"><div class="num"><span data-count="5">0</span>+</div><p>pathogen classes neutralized</p></div>
+      <div class="stat"><div class="num"><span data-count="25">0</span>×</div><p>more water than traditional tablets</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRISIS -->
+<section id="crisis" class="crisis">
+  <div class="wrap crisis-grid">
+    <div class="reveal">
+      <span class="eyebrow">A solvable crisis</span>
+      <h2 class="h2">Every day, thousands die from unsafe water. <span class="hl">And it's preventable.</span></h2>
+      <p class="lead">Families across Africa still rely on contaminated sources that carry cholera, typhoid, dysentery and severe diarrheal disease. Children are the most vulnerable.</p>
+      <div class="diseases"><span>Cholera</span><span>Typhoid</span><span>Dysentery</span><span>Diarrheal disease</span></div>
+      <p class="quote">This is no longer a technology problem.<br><b>It's a distribution problem.</b></p>
+      <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#contact" class="btn btn-primary">Help provide safe water <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#technology" class="btn btn-outline">See how it works</a>
+      </div>
+    </div>
+    <div class="crisis-cards">
+      <div class="cc cc-red reveal d1"><div class="cc-num"><span data-count="1400">0</span>+</div><p>people die every day in Africa from unsafe water, poor sanitation and waterborne disease</p><div class="ticker">That's one life every <b>~62 seconds</b><div class="cmp-bar" style="height:6px;margin-top:8px"><i id="lifeBar" style="width:0;background:#e2574c;transition:none"></i></div></div></div>
+      <div class="cc reveal d2"><div class="cc-num">1 → 25 L</div><p>Clean water doesn't require billion-dollar infrastructure everywhere. One tablet treats up to 25 liters.</p></div>
+      <div class="cc cc-mint reveal d3"><div class="cc-num">☕ €0.50</div><p>per month — less than the price of a coffee. Just €6 per year for safe drinking water.</p></div>
+      <p class="sources reveal">Sources: <a href="https://www.who.int/data/gho/data/themes/water-sanitation-and-hygiene" target="_blank" rel="noopener">WHO WASH data</a> · <a href="https://www.unicef.org/wash" target="_blank" rel="noopener">UNICEF WASH</a> · <a href="https://www.unwater.org" target="_blank" rel="noopener">UN Water</a></p>
     </div>
   </div>
 </section>
@@ -426,6 +495,7 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
       <div class="reveal">
         <h3 style="font-size:1.8rem">See AquaCore in action</h3>
         <div class="feats">
+          <div class="feat"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg></div><div><b>Chlorine dioxide (ClO₂)</b><span>The disinfectant used in municipal plants and hospitals — works in turbid water, no chlorine taste, fewer byproducts</span></div></div>
           <div class="feat"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><b>Broad-spectrum disinfection</b><span>Bacteria, viruses, fungi, spores and algae</span></div></div>
           <div class="feat"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div><div><b>Stable across water conditions</b><span>Performance holds across varying composition, pH 3–11</span></div></div>
           <div class="feat"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div><div><b>Operational simplicity</b><span>Minimal equipment, portable, ideal for remote areas</span></div></div>
@@ -474,6 +544,17 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
           <div><b id="perK">€6,000</b><span>per 1,000 people / year</span></div>
         </div>
         <p class="note">Indicative estimate based on 1 tablet per 25 L at ≈ €0.10 per tablet. Final costs depend on water quality, logistics and implementation.</p>
+      </div>
+    </div>
+    <div class="panel compare reveal">
+      <h3>AquaCore vs. traditional purification tablets</h3>
+      <p class="note" style="margin-top:0">Traditional chlorine tablets typically treat 1 liter each. For the program above:</p>
+      <div class="cmp-row"><span>AquaCore (ClO₂)</span><div class="cmp-bar"><i id="cmpA" style="background:linear-gradient(90deg,var(--aqua),var(--mint))"></i></div><b id="cmpAv">—</b></div>
+      <div class="cmp-row"><span>Traditional tablets</span><div class="cmp-bar"><i id="cmpB" style="width:100%;background:#c9d4de"></i></div><b id="cmpBv">—</b></div>
+      <div class="cmp-save">
+        <div><b>25× fewer</b><span>tablets to ship and store</span></div>
+        <div><b>Up to 90–99%</b><span>cost savings per liter, depending on brand</span></div>
+        <div><b>2–5 years</b><span>shelf life when stored cool &amp; dry</span></div>
       </div>
     </div>
   </div>
@@ -538,12 +619,10 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
       <p class="lead">Can't find what you need? Our technical team will answer directly.</p>
       <a href="#contact" class="btn btn-primary" style="margin-top:24px">Contact technical team</a>
     </div>
-    <div class="reveal d1" id="faqList">
-      <div class="qa open"><button>How much water does one tablet treat?<i></i></button><div class="ans"><div><p>One tablet treats up to 25 liters of water in about 30 minutes. At 100–150 L per person per month, that is roughly 4–6 tablets per person monthly.</p></div></div></div>
-      <div class="qa"><button>What does it cost per person?<i></i></button><div class="ans"><div><p>Approximately €0.50 per person per month, or €6.00 per person per year — about €6,000 per year per 1,000 people. Final costs depend on water quality, logistics and implementation.</p></div></div></div>
-      <div class="qa"><button>Which pathogens does it neutralize?<i></i></button><div class="ans"><div><p>The treatment is broad-spectrum, effective against bacteria, viruses, fungi, spores and algae.</p></div></div></div>
-      <div class="qa"><button>Does it require infrastructure or equipment?<i></i></button><div class="ans"><div><p>No complex infrastructure is needed. It works with minimal equipment and portable distribution models, making it suitable for remote and emergency settings.</p></div></div></div>
-      <div class="qa"><button>How does a partnership start?<i></i></button><div class="ans"><div><p>Through four stages: technical review, feasibility assessment, pilot deployment and regional scaling. Contact us to schedule a technical discussion.</p></div></div></div>
+    <div class="reveal d1">
+      <div class="cats" id="cats"></div>
+      <input class="faq-search" id="faqSearch" type="search" placeholder="Search questions… (e.g. taste, children, shelf life)" aria-label="Search questions">
+      <div id="faqList"></div>
     </div>
   </div>
 </section>
@@ -562,16 +641,22 @@ footer{background:#021526;color:rgba(255,255,255,.6);padding:50px 0 30px;font-si
       </div>
     </div>
     <form class="reveal d2" id="form">
+      <h3 style="font-size:1.3rem">Start a partnership conversation</h3>
       <div class="row2">
-        <div class="field"><label for="fn">Full name</label><input id="fn" name="name" required></div>
-        <div class="field"><label for="fo">Organization</label><input id="fo" name="org" required></div>
+        <div class="field"><label for="fn">Full name *</label><input id="fn" name="name" required></div>
+        <div class="field"><label for="fe">Email *</label><input id="fe" type="email" name="email" required></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="fe">Email</label><input id="fe" type="email" name="email" required></div>
-        <div class="field"><label for="ft">I represent</label>
-          <select id="ft" name="type"><option>NGO / Humanitarian</option><option>Government agency</option><option>Development bank / agency</option><option>Distribution partner</option><option>Private investor</option></select></div>
+        <div class="field"><label for="fp">Phone number *</label><input id="fp" type="tel" name="phone" required></div>
+        <div class="field"><label for="fc">Country / Region *</label><input id="fc" name="country" required></div>
       </div>
-      <div class="field"><label for="fm">Tell us about your program</label><textarea id="fm" name="message" rows="4" placeholder="Region, population, timeline…"></textarea></div>
+      <div class="field"><label for="ft">Organization / Institution *</label>
+        <select id="ft" name="type" required><option>Government Institution</option><option>Ministry of Water</option><option>Public Health Agency</option><option>International NGO</option><option>Development Bank</option><option>Regional Water Authority</option><option>Private Investor</option><option>Other</option></select></div>
+      <div class="field"><label>Area of interest *</label>
+        <div class="radios"><label><input type="radio" name="area" value="National Water Programs" checked><span>National Water Programs</span></label><label><input type="radio" name="area" value="Distribution Program"><span>Distribution Program</span></label><label><input type="radio" name="area" value="Other"><span>Other</span></label></div></div>
+      <div class="field"><label>Program scale *</label>
+        <div class="radios"><label><input type="radio" name="scale" value="Regional Deployment" checked><span>Regional</span></label><label><input type="radio" name="scale" value="National Deployment"><span>National</span></label><label><input type="radio" name="scale" value="International Deployment"><span>International</span></label><label><input type="radio" name="scale" value="Investment Opportunity"><span>Investment</span></label><label><input type="radio" name="scale" value="Other"><span>Other</span></label></div></div>
+      <div class="field"><label for="fm">Message *</label><textarea id="fm" name="message" rows="4" required placeholder="Region, population, timeline…"></textarea></div>
       <button class="btn btn-primary" type="submit" style="justify-self:start">Send inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="form-ok" id="formOk">✓ Your email app is opening with the inquiry ready to send.</div>
     </form>
@@ -674,7 +759,7 @@ $$('.reveal').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return; cio.unobserve(e.target);
   const el=e.target,end=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();
-  (function f(n){const p=Math.min((n-t0)/1600,1),v=end*(1-Math.pow(1-p,3)); el.textContent=v.toFixed(dec); if(p<1)requestAnimationFrame(f)})(t0);
+  (function f(n){const p=Math.min((n-t0)/1600,1),v=end*(1-Math.pow(1-p,3)); el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'); if(p<1)requestAnimationFrame(f)})(t0);
 }),{threshold:.6});
 $$('[data-count]').forEach(el=>cio.observe(el));
 
@@ -708,6 +793,7 @@ function calc(){
   const tabsN=Math.ceil(p*l/25)*m, cost=tabsN*TABLET_EUR, perPM=l/25*TABLET_EUR;
   $('#tabs').textContent=short(tabsN); $('#liters').textContent=short(p*l*m);
   $('#perMonth').textContent=eur(cost/m); $('#perK').textContent=eur(perPM*12*1000);
+  const trad=p*l*m; $('#cmpAv').textContent=short(tabsN); $('#cmpBv').textContent=short(trad); $('#cmpA').style.width=Math.max(tabsN/trad*100,1.5)+'%';
   $('#perHead').textContent='≈ €'+perPM.toFixed(2)+' per person / month';
   const from=shown,to=cost,t0=performance.now(); shown=to;
   (function f(n){const k=Math.min((n-t0)/500,1); $('#total').textContent=eur(from+(to-from)*k); if(k<1)requestAnimationFrame(f)})(t0);
@@ -736,14 +822,49 @@ showPath('ngo');
 const who=['Development Banks','Public Health Agencies','International NGOs','Government Agencies','Private Investors','Regional Water Authorities','Commercial Partners','WASH Programs'];
 $('#marquee').innerHTML=[...who,...who].map(w=>`<span class="chip">${w}</span>`).join('');
 
-/* FAQ */
-$$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.contains('open');$$('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')});
+/* FAQ (from aquacoreglobal.com/q-and-a) */
+const FAQ=[
+ ['Product & technology 🧪','What is AquaCore?','A high-efficiency water purification tablet that uses chlorine dioxide (ClO₂) to disinfect water at scale. Each tablet treats up to 25 liters.'],
+ ['Product & technology 🧪','How is AquaCore different from traditional purification tablets?','Traditional chlorine tablets typically treat 1 liter per tablet. AquaCore treats 25 liters per tablet, uses chlorine dioxide, is more effective across water conditions and leaves no strong chlorine taste.'],
+ ['Product & technology 🧪','What is chlorine dioxide and why is it better?','ClO₂ is an advanced disinfectant used in municipal water treatment, hospitals and emergency response. It kills bacteria, viruses and parasites, works in dirty or turbid water, produces fewer harmful byproducts and tastes better than chlorine.'],
+ ['Effectiveness 🦠','What does AquaCore kill?','It is effective against bacteria (E. coli), viruses (Rotavirus) and parasites (Giardia, Cryptosporidium) — a key advantage over many chlorine-based tablets.'],
+ ['Effectiveness 🦠','Does it work in dirty or cloudy water?','Yes. It remains effective in turbid water. For heavily contaminated sources, pre-filtration is recommended.'],
+ ['Effectiveness 🦠','How long does it take to purify water?','Typically 30 minutes. For maximum protection, including against parasites, allow up to 4 hours.'],
+ ['Usage 💧','How do I use AquaCore?','1) Add 1 tablet to 25 liters of water. 2) Let it dissolve. 3) Wait the recommended contact time. 4) The water is ready to drink.'],
+ ['Usage 💧','Does the water taste like chlorine?','No. AquaCore produces minimal taste and odor.'],
+ ['Usage 💧','Is it safe for daily use?','Yes. Chlorine dioxide is widely used in regulated water systems and is considered safe when used as directed.'],
+ ['Cost & efficiency 💰','Why is AquaCore more cost-effective?','It treats 25× more water per tablet: lower cost per liter, fewer tablets and reduced logistics costs.'],
+ ['Cost & efficiency 💰','How much can I save compared to traditional tablets?','Depending on the brand, up to 90–99% cost savings per liter.'],
+ ['Cost & efficiency 💰','Why does this matter for NGOs and large deployments?','It improves budget efficiency, transport volume, storage requirements and speed of deployment — more water treated with the same resources.'],
+ ['Logistics 🚚','Is AquaCore suitable for emergency response?','Yes. It is designed for disaster relief, humanitarian missions, remote communities, and military and government use.'],
+ ['Logistics 🚚','Why is AquaCore better for logistics?','25× fewer tablets required, less weight and volume, easier storage and lower shipping costs.'],
+ ['Storage 📦','What is the shelf life?','Typically 2–5 years, depending on storage conditions.'],
+ ['Storage 📦','How should AquaCore be stored?','In a cool, dry place, away from direct sunlight, and kept sealed until use.'],
+ ['Safety ⚠️','Is AquaCore safe for children?','Yes, when used according to instructions.'],
+ ['Safety ⚠️','Does it leave harmful chemicals in the water?','No. It produces minimal harmful byproducts compared with chlorine-based solutions.'],
+ ['Why AquaCore ❓','Why choose AquaCore over other solutions?','AquaCore is not just a tablet — it is a scalable water solution: it treats more water, reduces costs dramatically, simplifies operations and delivers reliable performance.']
+];
+let faqCat='All';
+const catList=['All',...new Set(FAQ.map(f=>f[0]))];
+$('#cats').innerHTML=catList.map(c=>`<button data-c="${c}" class="${c==='All'?'active':''}">${c}</button>`).join('');
+function renderFaq(){
+  const q=$('#faqSearch').value.trim().toLowerCase();
+  const items=FAQ.filter(f=>(faqCat==='All'||f[0]===faqCat)&&(!q||(f[1]+f[2]).toLowerCase().includes(q)));
+  $('#faqList').innerHTML=items.length?items.map((f,i)=>`<div class="qa${i===0?' open':''}"><button>${f[1]}<i></i></button><div class="ans"><div><p>${f[2]}</p></div></div></div>`).join(''):'<p class="note">No questions match — ask our team directly below.</p>';
+  $$('.qa button').forEach(b=>b.onclick=()=>{const qa=b.parentElement,o=qa.classList.contains('open');$$('.qa').forEach(x=>x.classList.remove('open'));if(!o)qa.classList.add('open')});
+}
+$$('#cats button').forEach(b=>b.onclick=()=>{faqCat=b.dataset.c;$$('#cats button').forEach(x=>x.classList.toggle('active',x===b));renderFaq()});
+$('#faqSearch').oninput=renderFaq; renderFaq();
+
+/* crisis: one life every ~62s bar */
+const t0life=Date.now();
+setInterval(()=>{$('#lifeBar').style.width=(((Date.now()-t0life)/61714)%1*100)+'%'},250);
 
 /* forms -> mailto (no backend needed) */
 $('#form').onsubmit=e=>{
   e.preventDefault(); const d=new FormData(e.target);
-  const body=`Name: ${d.get('name')}\nOrganization: ${d.get('org')}\nEmail: ${d.get('email')}\nType: ${d.get('type')}\n\n${d.get('message')}`;
-  location.href=`mailto:info@aquacoreglobal.com?subject=${encodeURIComponent('Partnership inquiry — '+d.get('org'))}&body=${encodeURIComponent(body)}`;
+  const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')}\nCountry/Region: ${d.get('country')}\nOrganization: ${d.get('type')}\nArea of interest: ${d.get('area')}\nProgram scale: ${d.get('scale')}\n\n${d.get('message')}`;
+  location.href=`mailto:info@aquacoreglobal.com?subject=${encodeURIComponent('Partnership inquiry — '+d.get('country'))}&body=${encodeURIComponent(body)}`;
   $('#formOk').style.display='block';
 };
 $('#news').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');location.href=`mailto:info@aquacoreglobal.com?subject=Newsletter%20subscription&body=${encodeURIComponent('Please subscribe: '+i.value)}`;i.value='Thanks!'};
