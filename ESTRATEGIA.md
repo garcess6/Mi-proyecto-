@@ -32,3 +32,12 @@ Comunidades de las regiones con menos acceso a agua potable, sobre todo zonas ru
 - No se hacen afirmaciones médicas sin respaldo, y en la fase 1 no se vende el producto.
 - Formatos con buen rendimiento: reels de 15 a 30 s con un gancho en los primeros 2 s y subtítulos grandes (el público suele verlos sin sonido y con datos móviles).
 - Publicación: Instagram y TikTok (@aquacoreglobal) a través de Metricool. Al principio, aprobación manual de cada video.
+
+## Aprendizajes (análisis del 30-11-2026, Metricool + vidIQ)
+- **Idiomas:** inglés y francés (confirmado). La zona horaria se cambia a hora de África.
+- **El "Reality check" funciona:** el reel que desmiente a un influencer de salud tuvo 1.270 vistas, entre 6 y 10 veces más que el resto (107–218). Lo vio más de 3 s el 72,7 % y la media de visionado fue de 18 s.
+- **La serie "Water: What We Don't See" pierde fuerza:** las vistas bajan en cada episodio (218 → 169 → 155 → 123 → 122). Los títulos son genéricos y no hay gancho emocional ni de novedad.
+- **Vender en la fase 1 penaliza:** el reel de Nigeria ("Amina", con llamada a ONG e inversores) es el peor. El 67 % lo saltó en los primeros 3 s y la media de visionado fue de 5 s.
+- **Casi nada se comparte ni se guarda:** hay que diseñar cada video para que se comparta.
+- **Tendencias detectadas (vidIQ, últimos 3 meses):** lo que más rinde es el contraste o yuxtaposición, del tipo "¿Odias la lluvia?…" (98 veces su media) o "Hoy el mundo hace cola por ofertas; en Dodoma, por esto" (89 veces). También funcionan el contraste lujo/realidad en pantalla partida y el comentario sobre un tema viral frente a una crisis olvidada.
+- **Cuidado:** no usar a famosos de forma que parezca que respaldan la marca ni hacer afirmaciones sobre terceros sin fuente. Mostrar a las comunidades con dignidad: a las ONG les preocupa mucho la "pornografía de la pobreza".
