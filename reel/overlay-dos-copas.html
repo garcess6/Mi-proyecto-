@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Two Pours Overlay</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:transparent;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  #s{position:relative;width:540px;height:960px}
+  #line{position:absolute;left:0;right:0;top:479px;height:3px;background:#fff}
+  .tag{position:absolute;left:18px;font-size:12px;font-weight:800;letter-spacing:1.6px;color:#fff;
+    background:rgba(0,0,0,.55);padding:5px 9px;border-radius:4px;text-transform:uppercase}
+  #cap{position:absolute;left:22px;right:22px;top:480px;transform:translateY(-50%);text-align:center}
+  #cap div{display:inline;font-size:33px;font-weight:900;letter-spacing:-.8px;line-height:1.32;color:#111;
+    background:#fff;padding:3px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  #cap b{color:#0a6fd6}
+  #end{position:absolute;inset:0;background:rgba(8,12,18,.62);opacity:0;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;padding:0 34px;color:#fff}
+  #end h1{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1.02}
+  #end h1 em{font-style:normal;color:#5cc8ff}
+  .cta{margin-top:26px;background:#0a6fd6;color:#fff;font-weight:900;font-size:22px;padding:13px 20px;border-radius:12px;
+    box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .cta2{margin-top:12px;font-size:17px;font-weight:700;opacity:.92}
+  #brand{position:absolute;top:22px;right:18px;font-size:12px;font-weight:800;color:#fff;display:flex;gap:6px;align-items:center;
+    background:rgba(0,0,0,.45);padding:5px 9px;border-radius:4px}
+  #brand i{width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#12b5c9,#0a6fd6)}
+  #src{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:10px;color:rgba(255,255,255,.85);
+    text-shadow:0 1px 3px rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+<div id="s">
+  <div id="line"></div>
+  <div class="tag" id="t1" style="top:22px"></div>
+  <div class="tag" id="t2" style="top:906px"></div>
+  <div id="cap"></div>
+  <div id="end"><h1 id="eh"></h1><div class="cta" id="c1"></div><div class="cta2" id="c2"></div></div>
+  <div id="brand"><i></i>@aquacoreglobal</div>
+  <div id="src"></div>
+</div>
+<script>
+const LANG=(new URLSearchParams(location.search).get("lang")||"en");
+const T={
+ en:{t1:"Christmas dinner",t2:"Tanzania",
+   caps:[[0.2,3.9,"Same night.<br>Two pours."],
+         [3.9,7.2,"<b>1 in 4</b> people on Earth still don't have safe water at home."],
+         [7.2,10.2,"<b>106 million</b> drink straight from rivers, lakes and ponds."]],
+   eh:"Before you toast,<br>remember <em>who can't.</em>",
+   c1:"🔁 Share this with your Christmas table",c2:"Follow for the reality behind your glass 💧",
+   src:"Data: WHO/UNICEF JMP 2025 · Footage: Pexels (Thirty Story, cottonbro, Melike B, Pavel Danilyuk)"},
+ fr:{t1:"Dîner de Noël",t2:"Tanzanie",
+   caps:[[0.2,3.9,"Même soir.<br>Deux verres."],
+         [3.9,7.2,"<b>1 personne sur 4</b> n'a toujours pas d'eau potable sûre chez elle."],
+         [7.2,10.2,"<b>106 millions</b> boivent l'eau des rivières, lacs et mares."]],
+   eh:"Avant de trinquer,<br>pensez à <em>ceux qui ne peuvent pas.</em>",
+   c1:"🔁 Partagez avec votre table de Noël",c2:"Abonnez-vous pour la réalité derrière votre verre 💧",
+   src:"Données : OMS/UNICEF JMP 2025 · Images : Pexels (Thirty Story, cottonbro, Melike B, Pavel Danilyuk)"}
+}[LANG];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-clamp(x),3),pr=(t,a,b)=>clamp((t-a)/(b-a));
+const $=id=>document.getElementById(id);
+$("t1").textContent=T.t1;$("t2").textContent=T.t2;$("eh").innerHTML=T.eh;$("c1").textContent=T.c1;$("c2").textContent=T.c2;
+$("src").textContent=T.src;
+const SPLIT_END=10.2,DURATION=15;
+window.render=t=>{
+  const split=t<SPLIT_END;
+  ["line","t1"].forEach(i=>$(i).style.opacity=split?1:0);
+  $("t2").style.opacity=split?1:0;
+  const c=T.caps.find(c=>t>=c[0]&&t<c[1]);const cap=$("cap");
+  if(c){if(cap.dataset.k!=c[0]){cap.dataset.k=c[0];cap.innerHTML=`<div>${c[2]}</div>`}
+    const p=ease(pr(t,c[0],c[0]+.25)),q=1-ease(pr(t,c[1]-.15,c[1]));
+    cap.style.opacity=Math.min(p,q);cap.style.transform=`translateY(-50%) scale(${.92+.08*p})`}
+  else cap.style.opacity=0;
+  const e=ease(pr(t,SPLIT_END+.6,SPLIT_END+1.2));$("end").style.opacity=e;
+  $("c1").style.transform=`scale(${.85+.15*ease(pr(t,SPLIT_END+1.2,SPLIT_END+1.6))})`;
+  $("c1").style.opacity=ease(pr(t,SPLIT_END+1.2,SPLIT_END+1.6));
+  $("c2").style.opacity=ease(pr(t,SPLIT_END+1.6,SPLIT_END+2));
+  $("src").style.opacity=t>SPLIT_END+.6?1:0;
+};
+window.DURATION=DURATION;
+</script>
+</body>
+</html>
