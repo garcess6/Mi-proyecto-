@@ -85,3 +85,32 @@
 - WHO/UNICEF JMP 2025 — 2.100 millones sin agua segura: https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef
 - Financiamiento WASH: https://reliefweb.int/report/world/global-wash-cluster-humanitarian-needs-and-response-plans-dashboard-2024 · https://www.nrc.no/perspectives/2025/somalias-growing-water-crisis-the-steep-cost-of-funding-cuts · https://alnap.org/help-library/resources/sohs-2026/chapter-2-what-works-and-at-what-cost/2-1-protection-and-wellbeing/
 - Camiones cisterna: https://odihpn.org/en/publication/rethinking-emergency-water-provision-can-we-stop-direct-water-trucking-in-the-same-places-every-year/
+
+---
+
+## 6. Lo que dicen TUS pruebas (Google Drive › AQUA CORE GLOBAL)
+
+**Producto probado:** pastillas efervescentes de dióxido de cloro registradas como **GLOBAL-TABS**.
+
+| Laboratorio | Año | Resultado |
+|---|---|---|
+| Centre Pasteur du Cameroun (a pedido del Ministerio de Salud) | 2012 | Agua real de río, lago y fuente, muy contaminada (con Salmonella): **sin crecimiento bacteriano tras el tratamiento**. Vibrio cholerae añadido al agua de pozo: **no recuperado**. Observación: el empaque de la muestra no tenía etiqueta. |
+| LANSPEX, laboratorio nacional de salud pública de Níger | jul. 2017 | Contenido activo verificado: **10,9% de dióxido de cloro**. Destruye todos los gérmenes de un pozo contaminado (bacterias, levaduras y mohos) **desde 0,75 mg/L**, con 20 min de contacto, a 20–40 °C y pH 5–10. |
+| LANSPEX, Níger | sep. 2017 | **99,9%** contra Vibrio cholerae, Salmonella typhi, Shigella, E. coli y Staphylococcus aureus a 7,5 y 75 ppm, con pH 5–9 y 20 min. También reduce cianuros en un 92%. |
+| LANSPEX, Níger | dic. 2017 | Salmonella, coliformes, flora total, levaduras y mohos: ausencia tras 20 min. |
+| LABOCEL, laboratorio central veterinario de Níger | 2017 | Desinfección de superficies, aire y equipos: sin contaminación bacteriana, fúngica ni viral en cultivos celulares. |
+| LNSP, laboratorio nacional de salud pública de Burkina Faso | 2015 | Control de calidad del contenido activo. |
+
+**En terreno:** Islamic Relief, respuesta a inundaciones en Níger (2018), 291 hogares, con supervisión de la Dirección de Hidráulica. Helvetas y la Cooperación Suiza, 10.000 pastillas en Dosso, Níger (2019). Programas comunitarios en Senegal.
+
+**Aprobaciones:** Níger (2018 y 2020), Senegal (2014 y 2015), Burkina Faso para la zona UEMOA (2015) y Ghana.
+
+### Vacíos importantes (no publicar como hechos probados hasta tener datos)
+1. **Cryptosporidium y Giardia:** ningún informe los prueba. La página dice "Yes†", apoyándose en la eficacia reconocida del dióxido de cloro según la EPA (40 CFR 141.720), y aclara que tus informes cubren bacterias, levaduras y mohos. **Recomendación:** encargar una prueba de protozoos a la dosis real (1 pastilla en 25 L).
+2. **Virus:** solo hay evidencia indirecta (LABOCEL). El dossier dice "elimina el 100% de los virus": conviene suavizarlo.
+3. **Turbidez:** no se midió. Lo más cercano es la prueba de Camerún con agua de río y lago.
+4. **La dosis de 25 L por pastilla no aparece en los informes**, que usan diluciones en ppm. Conviene un informe que pruebe la dosis de uso real.
+5. **pH:** tus pruebas cubren pH 5–10, no 3–11 como dice el sitio actual.
+6. **"Universidad Católica de Valencia"** aparece en el dossier, pero el informe no está en la carpeta TEST.
+7. Los informes son de 2012 a 2017; un ensayo reciente reforzaría la credibilidad.
+8. "test pastille concurente.pdf" es un trabajo escolar suizo (2011) sobre Micropur. No usarlo como evidencia.
