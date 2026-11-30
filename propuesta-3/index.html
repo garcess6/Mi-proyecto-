@@ -70,10 +70,10 @@ sup.src a{text-decoration:underline;text-underline-offset:2px}
 /* HERO */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 0;overflow:hidden}
 .hero .ph{position:absolute;inset:0}
-.hero .ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(11,14,15,.96) 0%,rgba(11,14,15,.8) 45%,rgba(11,14,15,.25) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 40%)}
+.hero .ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(11,14,15,.96) 0%,rgba(11,14,15,.85) 40%,rgba(11,14,15,.35) 68%,rgba(11,14,15,.05) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 40%)}
 .hero .ph .slot{left:auto;right:16px;top:90px}
 .hero .wrap{position:relative;z-index:3;padding-bottom:40px}
-.hero h1{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,11vw,10.5rem);line-height:.82;letter-spacing:-.015em}
+.hero h1{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,10vw,9rem);line-height:.82;letter-spacing:-.015em}
 .hero h1 .c{color:var(--cyan)}
 .hero h1 .strike{position:relative;color:#6e7779}
 .hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:48%;height:.09em;background:var(--red);transform:scaleX(0);transform-origin:left;animation:strike .7s 1.2s cubic-bezier(.7,0,.2,1) forwards}
@@ -308,6 +308,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
 }
 @media (max-width:620px){
   .hero .ph .slot{top:auto;bottom:40px;right:auto;left:16px}
+  .hero .ph img{object-position:74% center}
   .crypto svg{width:90px;height:90px;right:-18px;top:-18px}
   .crypto b{padding-right:50px;font-size:1.9rem}
   .mx-row>*{overflow-wrap:normal;hyphens:auto;-webkit-hyphens:auto}
