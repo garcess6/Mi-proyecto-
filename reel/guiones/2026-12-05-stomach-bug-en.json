@@ -1,0 +1,12 @@
+{"out":"videos/2026-12-05-stomach-bug-en.mp4","lang":"en","duration":15,"tag":"Reality check",
+ "scenes":[{"clip":"tz_dirty_drinking","ss":0,"dur":3.5,"x":0.6,"sat":0.85},{"clip":"microbes","ss":4,"dur":3.0},
+           {"clip":"tz_dirty_source","ss":10,"dur":3.0,"x":0.5,"sat":0.85},{"clip":"tz_child_clean","ss":1,"dur":2.3,"x":0.3,"sat":0.85},
+           {"clip":"river_woman","ss":8,"dur":3.5,"sat":0.8}],
+ "captions":[[0.2,3.3,"\"It's just a stomach bug.\"","mid","big"],
+             [5.1,8.6,"Contaminated water causes about <b>505,000</b> diarrhoeal deaths every year.","low"],
+             [8.7,11.4,"That's over <b>1,380</b> people. Every single day.","low"]],
+ "stamp":[3.4,5.0,"REALITY CHECK","#ffb300",48],
+ "end":{"at":11.5,"title":"Unsafe water is <em>never</em> “just” a stomach bug.","cta":"🔁 Share to break the myth","cta2":"Follow for the reality behind your glass 💧"},
+ "source":"Data: WHO drinking-water fact sheet · Footage: Pexels (Thirty Story, Nicola Narracci, Jenum)",
+ "voice":[[0.3,3.2,"It's just a stomach bug."],[3.4,5.0,"Reality check."],[5.1,8.6,"Contaminated water causes around half a million diarrhoeal deaths a year."],
+          [8.7,11.4,"That's over thirteen hundred people, every day."],[11.8,14.8,"It's never just a stomach bug. Share this."]]}

@@ -1,0 +1,13 @@
+{"out":"videos/2026-12-03-200m-horas-en.mp4","lang":"en","duration":15,"tag":"Reality check",
+ "scenes":[{"clip":"espresso","ss":4,"dur":3.5},{"clip":"tz_women_jerrycans","ss":0,"dur":3.1,"x":0.35,"sat":0.85},
+           {"clip":"river_woman","ss":0.5,"dur":2.5},{"clip":"tz_women_jerrycans","ss":5,"dur":2.4,"x":0.6,"sat":0.85},
+           {"clip":"african_road","ss":3,"dur":3.5,"sat":0.8}],
+ "captions":[[0.2,3.4,"Your coffee takes <b>30 seconds.</b>","mid","big"],
+             [3.6,6.5,"Women and girls spend <b>200 million hours</b> a day collecting water.","low"],
+             [6.6,9.0,"That's over <b>22,800 years.</b> Every single day.","low"],
+             [9.1,11.4,"Time stolen from school, work and rest.","low"]],
+ "end":{"at":11.5,"title":"Time is the <em>hidden cost</em> of unsafe water.","cta":"🔁 Share if this surprised you","cta2":"Follow for the reality behind your glass 💧"},
+ "source":"Data: UNICEF (2016) · Footage: Pexels (Diana, Thirty Story, Jenum, Qarim Zam)",
+ "voice":[[0.3,3.3,"Your coffee takes thirty seconds."],[3.6,6.5,"Women and girls spend two hundred million hours a day collecting water."],
+          [6.6,9.0,"That's over twenty-two thousand years. Every day."],[9.1,11.4,"Time stolen from school, work and rest."],
+          [11.8,14.8,"Share this if it surprised you."]]}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Reel Overlay</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:transparent;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  #s{position:relative;width:540px;height:960px}
+  .cap{position:absolute;left:24px;right:24px;text-align:center;opacity:0}
+  .cap div{display:inline;font-size:34px;font-weight:900;letter-spacing:-.8px;line-height:1.32;color:#111;
+    background:#fff;padding:3px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .cap.big div{font-size:46px;letter-spacing:-1.4px}
+  .cap b{color:#0a6fd6}
+  .cap.dark div{background:#111;color:#fff}
+  .cap.dark b{color:#5cc8ff}
+  #stamp{position:absolute;left:50%;top:40%;padding:10px 26px;border:7px solid;border-radius:14px;font-size:76px;
+    font-weight:900;letter-spacing:4px;opacity:0;background:rgba(255,255,255,.12);text-shadow:0 3px 14px rgba(0,0,0,.45);
+    box-shadow:0 0 0 3px rgba(0,0,0,.15)}
+  #end{position:absolute;inset:0;background:rgba(8,12,18,.66);opacity:0;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;padding:0 34px;color:#fff}
+  #end h1{font-size:44px;font-weight:900;letter-spacing:-1.5px;line-height:1.04}
+  #end h1 em{font-style:normal;color:#5cc8ff}
+  .cta{margin-top:26px;background:#0a6fd6;color:#fff;font-weight:900;font-size:22px;padding:13px 20px;border-radius:12px;
+    box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .cta2{margin-top:12px;font-size:17px;font-weight:700;opacity:.92}
+  #brand{position:absolute;top:22px;right:18px;font-size:12px;font-weight:800;color:#fff;display:flex;gap:6px;align-items:center;
+    background:rgba(0,0,0,.45);padding:5px 9px;border-radius:4px}
+  #brand i{width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#12b5c9,#0a6fd6)}
+  #tag{position:absolute;top:22px;left:18px;font-size:12px;font-weight:800;letter-spacing:1.6px;color:#fff;
+    background:rgba(0,0,0,.55);padding:5px 9px;border-radius:4px;text-transform:uppercase}
+  #src{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:10px;color:rgba(255,255,255,.88);
+    text-shadow:0 1px 3px rgba(0,0,0,.9);padding:0 20px}
+</style>
+</head>
+<body>
+<div id="s">
+  <div id="caps"></div>
+  <div id="stamp"></div>
+  <div id="end"><h1 id="eh"></h1><div class="cta" id="c1"></div><div class="cta2" id="c2"></div></div>
+  <div id="tag"></div>
+  <div id="brand"><i></i>@aquacoreglobal</div>
+  <div id="src"></div>
+</div>
+<script>
+// window.CFG is injected before load: {duration, tag, captions:[[a,b,html,pos,cls]], stamp:[a,b,text,color],
+//   end:{at,title,cta,cta2}, source}
+const C=window.CFG;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-clamp(x),3),pr=(t,a,b)=>clamp((t-a)/(b-a));
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const POS={top:150,mid:480,low:700};
+const caps=(C.captions||[]).map(([a,b,html,pos,cls])=>{const d=document.createElement("div");
+  d.className="cap "+(cls||"");d.innerHTML=`<div>${html}</div>`;d.style.top=(POS[pos||"low"])+"px";
+  $("caps").appendChild(d);return {a,b,d}});
+$("tag").textContent=C.tag||"";$("tag").style.display=C.tag?"block":"none";
+if(C.end){$("eh").innerHTML=C.end.title;$("c1").textContent=C.end.cta;$("c2").textContent=C.end.cta2||""}
+$("src").textContent=C.source||"";
+if(C.stamp){$("stamp").textContent=C.stamp[2];$("stamp").style.color=C.stamp[3];$("stamp").style.borderColor=C.stamp[3];$("stamp").style.fontSize=(C.stamp[4]||76)+"px";$("stamp").style.whiteSpace="nowrap"}
+window.render=t=>{
+  caps.forEach(({a,b,d})=>{const p=ease(pr(t,a,a+.25)),q=1-ease(pr(t,b-.15,b));const v=t>=a&&t<b?Math.min(p,q):0;
+    d.style.opacity=v;d.style.transform=`translateY(-50%) scale(${.92+.08*p})`});
+  if(C.stamp){const [a,b]=C.stamp;const p=back(pr(t,a,a+.35));const on=t>=a&&t<b;
+    $("stamp").style.opacity=on?clamp(p*1.5):0;$("stamp").style.transform=`translate(-50%,-50%) rotate(-8deg) scale(${on?2.2-1.2*p:1})`}
+  const E=C.end;if(E){const e=ease(pr(t,E.at,E.at+.6));$("end").style.opacity=e;
+    $("c1").style.opacity=ease(pr(t,E.at+.6,E.at+1));$("c1").style.transform=`scale(${.85+.15*ease(pr(t,E.at+.6,E.at+1))})`;
+    $("c2").style.opacity=ease(pr(t,E.at+1,E.at+1.4));$("tag").style.opacity=1-e}
+  $("src").style.opacity=E&&t>E.at?1:0;
+};
+</script>
+</body>
+</html>

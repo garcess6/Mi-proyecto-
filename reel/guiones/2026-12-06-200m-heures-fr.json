@@ -1,0 +1,13 @@
+{"out":"videos/2026-12-06-200m-heures-fr.mp4","lang":"fr","duration":15,"tag":"Réalité",
+ "scenes":[{"clip":"espresso","ss":4,"dur":3.5},{"clip":"tz_women_jerrycans","ss":0,"dur":3.1,"x":0.35,"sat":0.85},
+           {"clip":"river_woman","ss":0.5,"dur":2.5},{"clip":"tz_women_jerrycans","ss":5,"dur":2.4,"x":0.6,"sat":0.85},
+           {"clip":"african_road","ss":3,"dur":3.5,"sat":0.8}],
+ "captions":[[0.2,3.4,"Votre café prend <b>30 secondes.</b>","mid","big"],
+             [3.6,6.5,"Les femmes et les filles passent <b>200 millions d'heures</b> par jour à chercher de l'eau.","low"],
+             [6.6,9.0,"Plus de <b>22 800 ans.</b> Chaque jour.","low"],
+             [9.1,11.4,"Du temps volé à l'école, au travail et au repos.","low"]],
+ "end":{"at":11.5,"title":"Le temps, <em>coût caché</em> de l'eau insalubre.","cta":"🔁 Partagez si ça vous surprend","cta2":"Abonnez-vous pour la réalité derrière votre verre 💧"},
+ "source":"Données : UNICEF (2016) · Images : Pexels (Diana, Thirty Story, Jenum, Qarim Zam)",
+ "voice":[[0.3,3.3,"Votre café prend trente secondes."],[3.6,6.5,"Les femmes et les filles passent deux cents millions d'heures par jour à chercher de l'eau."],
+          [6.6,9.0,"Plus de vingt-deux mille ans. Chaque jour."],[9.1,11.4,"Du temps volé à l'école, au travail et au repos."],
+          [11.8,14.8,"Partagez si ça vous surprend."]]}

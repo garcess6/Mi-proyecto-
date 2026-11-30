@@ -1,0 +1,11 @@
+{"out":"videos/2026-12-07-mito-hervir-en.mp4","lang":"en","duration":15,"tag":"Myth or fact?",
+ "scenes":[{"clip":"teapot_flame","ss":0.5,"dur":3.3},{"clip":"boiling_fire","ss":1,"dur":4.5},
+           {"clip":"tz_dirty_drinking","ss":3.5,"dur":3.2,"x":0.6,"sat":0.85},{"clip":"boiling_fire","ss":5,"dur":4.0,"sat":0.8}],
+ "captions":[[0.2,3.2,"Boiling makes water <b>safe?</b>","mid","big"],
+             [5.1,8.0,"A rolling boil kills the germs that cause disease.","low"],
+             [8.1,11.0,"But it <b>doesn't</b> remove mud or chemicals.","low"]],
+ "stamp":[3.3,5.0,"FACT*","#34c759"],
+ "end":{"at":11.0,"title":"Safe water starts with <em>knowing the facts.</em>","cta":"📌 Save this for later","cta2":"Follow for more water myths 💧"},
+ "source":"Data: WHO guidance on household water treatment · Footage: Pexels (Vanessa Garcia, PresetsPix, Thirty Story)",
+ "voice":[[0.3,3.0,"Boiling makes water safe?"],[3.4,5.0,"Fact. Mostly."],[5.1,8.0,"A rolling boil kills the germs that cause disease."],
+          [8.1,11.0,"But it doesn't remove mud or chemicals."],[11.3,14.8,"Save this, and follow for more water myths."]]}
