@@ -1,0 +1,44 @@
+{
+ "voice": "fr-FR-HenriNeural",
+ "rate": "-4%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Ce puits a l'air parfait.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "day1",
+   "text": "L'eau est cristalline. Tout le village en boit.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "day3",
+   "text": "Puis, les enfants tombent malades.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "micro",
+   "text": "Au microscope, la vérité apparaît.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "seep",
+   "text": "Des germes d'une latrine voisine avaient atteint l'eau. Invisibles à l'œil nu.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "stat",
+   "text": "Un virgule sept milliard de personnes boivent à une source contaminée par des matières fécales.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Claire ne veut pas dire sûre. Partagez, et abonnez-vous pour les histoires derrière l'eau.",
+   "pause_after": 0.3
+  }
+ ]
+}

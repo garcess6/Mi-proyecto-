@@ -1,0 +1,64 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "This well looks perfect."
+   },
+   "day1": {
+    "cap": "The water is crystal clear. The whole village drinks from it.",
+    "stamp": "Day 1"
+   },
+   "day3": {
+    "cap": "Then the children start getting sick.",
+    "stamp": "Day 3"
+   },
+   "micro": {
+    "cap": "Under a microscope, the truth appears."
+   },
+   "seep": {
+    "cap": "Germs from a nearby latrine had reached the water. Invisible to the eye."
+   },
+   "stat": {
+    "big": "1.7 billion people drink from a source contaminated with faeces.",
+    "bigTop": 250
+   }
+  },
+  "end": {
+   "h": "Clear ≠ safe.",
+   "s": "Share this story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO (2022 data) · Illustrative story"
+ },
+ "fr": {
+  "text": {
+   "hook": {
+    "big": "Ce puits a l'air parfait."
+   },
+   "day1": {
+    "cap": "L'eau est cristalline. Tout le village en boit.",
+    "stamp": "Jour 1"
+   },
+   "day3": {
+    "cap": "Puis les enfants tombent malades.",
+    "stamp": "Jour 3"
+   },
+   "micro": {
+    "cap": "Au microscope, la vérité apparaît."
+   },
+   "seep": {
+    "cap": "Des germes d'une latrine voisine avaient atteint l'eau. Invisibles à l'œil nu."
+   },
+   "stat": {
+    "big": "1,7 milliard de personnes boivent à une source contaminée par des matières fécales.",
+    "bigTop": 250
+   }
+  },
+  "end": {
+   "h": "Claire ≠ sûre.",
+   "s": "Partagez cette histoire.",
+   "cta": "Abonnez-vous pour les histoires derrière l'eau"
+  },
+  "source": "Données : OMS (données 2022) · Histoire illustrative"
+ }
+}

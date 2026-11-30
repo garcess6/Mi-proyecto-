@@ -1,0 +1,86 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Same night. Two Christmas dinners.",
+    "bigTop": 402
+   },
+   "lyon": {
+    "cap": "In Lyon, the Martins argue about one thing: red or white?",
+    "stamp": "20:00",
+    "tag": [
+     "Lyon, France",
+     300,
+     330
+    ]
+   },
+   "tap": {
+    "cap": "Water? Nobody thinks about it. It just comes from the tap."
+   },
+   "chad": {
+    "cap": "In a village in Chad, the Mahamats ask something else.",
+    "stamp": "20:00",
+    "tag": [
+     "Chad",
+     380,
+     560
+    ]
+   },
+   "question": {
+    "cap": "Will today's water make the children sick?"
+   },
+   "stat": {
+    "big": "1 in 4 people on Earth still don't have safe water at home.",
+    "bigTop": 250
+   }
+  },
+  "end": {
+   "h": "Same night.<br>Two tables.",
+   "s": "Share this story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2025 · Illustrative story"
+ },
+ "fr": {
+  "text": {
+   "hook": {
+    "big": "Même soir. Deux dîners de Noël.",
+    "bigTop": 402
+   },
+   "lyon": {
+    "cap": "À Lyon, les Martin hésitent sur une seule chose : rouge ou blanc ?",
+    "stamp": "20:00",
+    "tag": [
+     "Lyon, France",
+     300,
+     330
+    ]
+   },
+   "tap": {
+    "cap": "L'eau ? Personne n'y pense. Elle sort du robinet."
+   },
+   "chad": {
+    "cap": "Dans un village du Tchad, les Mahamat se posent une autre question.",
+    "stamp": "20:00",
+    "tag": [
+     "Tchad",
+     380,
+     560
+    ]
+   },
+   "question": {
+    "cap": "L'eau d'aujourd'hui va-t-elle rendre les enfants malades ?"
+   },
+   "stat": {
+    "big": "1 personne sur 4 dans le monde n'a toujours pas d'eau potable sûre chez elle.",
+    "bigTop": 250
+   }
+  },
+  "end": {
+   "h": "Même soir.<br>Deux tables.",
+   "s": "Partagez cette histoire.",
+   "cta": "Abonnez-vous pour les histoires derrière l'eau"
+  },
+  "source": "Données : OMS/UNICEF JMP 2025 · Histoire illustrative"
+ }
+}

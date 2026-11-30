@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Tonight, two families sit down for Christmas dinner.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "lyon",
+   "text": "In Lyon, the Martins argue about one thing. Red, or white?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "tap",
+   "text": "Water? Nobody thinks about it. It just comes from the tap.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "chad",
+   "text": "In a village in Chad, the Mahamats ask something else.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "question",
+   "text": "Will today's water make the children sick?",
+   "pause_after": 0.7
+  },
+  {
+   "id": "stat",
+   "text": "One in four people on Earth still don't have safe water at home.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "This Christmas, share this story. And follow for the stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

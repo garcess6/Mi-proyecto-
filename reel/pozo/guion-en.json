@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "This well looks perfect.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "day1",
+   "text": "The water is crystal clear. The whole village drinks from it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "day3",
+   "text": "Then, the children start getting sick.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "micro",
+   "text": "Under a microscope, the truth appears.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "seep",
+   "text": "Germs from a nearby latrine had reached the water. Invisible to the eye.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "stat",
+   "text": "One point seven billion people drink from a source contaminated with faeces.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Clear doesn't mean safe. Share this, and follow for the stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

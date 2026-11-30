@@ -1,0 +1,44 @@
+{
+ "voice": "fr-FR-HenriNeural",
+ "rate": "-4%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Ce soir, deux familles se mettent à table pour Noël.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "lyon",
+   "text": "À Lyon, les Martin hésitent sur une seule chose. Rouge, ou blanc ?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "tap",
+   "text": "L'eau ? Personne n'y pense. Elle sort du robinet.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "chad",
+   "text": "Dans un village du Tchad, les Mahamat se posent une autre question.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "question",
+   "text": "L'eau d'aujourd'hui va-t-elle rendre les enfants malades ?",
+   "pause_after": 0.7
+  },
+  {
+   "id": "stat",
+   "text": "Une personne sur quatre dans le monde n'a toujours pas d'eau potable sûre chez elle.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Ce Noël, partagez cette histoire. Et abonnez-vous pour les histoires derrière l'eau.",
+   "pause_after": 0.3
+  }
+ ]
+}

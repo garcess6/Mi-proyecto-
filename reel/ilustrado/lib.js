@@ -1,0 +1,146 @@
+// Librería de ilustración plana — estilo 'Días Pasados'
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),pr=(t,a,b)=>clamp((t-a)/(b-a)),ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+var O='#2b2118',SW=2.6; // outline
+var P={ // palettes
+ day:{sky1:'#7cc7ee',sky2:'#bfe6f7',ground:'#e3a86b',ground2:'#d18f52',hill:'#c98b55',tree:'#5f9a3c',tree2:'#4a8030',hut:'#c9874f',roof:'#a8783c',path:'#efc38e',water:'#5bb6d8',star:0},
+ dawn:{sky1:'#1d2d55',sky2:'#5a5f8f',ground:'#7a5b4a',ground2:'#6a4c3e',hill:'#5d4a4f',tree:'#2f4b3c',tree2:'#263f32',hut:'#6e5048',roof:'#5b4238',path:'#8f6f5c',water:'#3f6f8f',star:1},
+ sunset:{sky1:'#f08a4b',sky2:'#f7c873',ground:'#c9814f',ground2:'#b46e40',hill:'#a4643f',tree:'#4a6b33',tree2:'#3d5a2a',hut:'#a96c42',roof:'#8f5a33',path:'#e0a873',water:'#6aa7c0',star:0}};
+
+
+// ---------- drawing helpers ----------
+const g=(c,a='')=>`<g ${a}>${c}</g>`;
+function sky(p,sun){let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky1}"/><stop offset="1" stop-color="${p.sky2}"/></linearGradient></defs>
+ <rect width="540" height="960" fill="url(#sk)"/>`;
+ if(p.star){for(let i=0;i<40;i++){const x=(i*137)%540,y=(i*71)%420;s+=`<circle cx="${x}" cy="${y}" r="${i%5?1.2:2}" fill="#fff" opacity=".85"/>`}
+   s+=`<circle cx="430" cy="140" r="34" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><circle cx="444" cy="130" r="30" fill="${p.sky1}"/>`}
+ if(sun) s+=`<circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]}" fill="#ffd76a" stroke="${O}" stroke-width="${SW}"/>`;
+ return s}
+const cloud=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 30 Q0 10 20 12 Q28 -6 50 4 Q66 -4 76 14 Q96 14 94 32 Z" fill="#fff" stroke="${O}" stroke-width="${SW}"/></g>`;
+const acacia=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-3 0 L-2 -40 L-14 -62 M-2 -40 L10 -64" stroke="${O}" stroke-width="5" fill="none"/>
+ <path d="M-4 0 L-3 -40 L-15 -62 M-3 -40 L9 -64" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+ <ellipse cx="-2" cy="-70" rx="44" ry="13" fill="${p.tree}" stroke="${O}" stroke-width="${SW}"/><ellipse cx="-8" cy="-78" rx="26" ry="8" fill="${p.tree2}" opacity=".6"/></g>`;
+const bush=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="16" ry="10" fill="${p.tree}" stroke="${O}" stroke-width="${SW}"/></g>`;
+const hut=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-34" y="-46" width="68" height="46" fill="${p.hut}" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="-10" y="-30" width="20" height="30" fill="#3a2a1e" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-44 -42 L0 -92 L44 -42 Z" fill="${p.roof}" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <path d="M-30 -52 L0 -86 M-14 -46 L0 -88 M14 -46 L0 -88 M30 -52 L0 -86" stroke="${O}" stroke-width="1.2" opacity=".45"/></g>`;
+const jerry=(x,y,s,fill='#f2c230',water=0)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-16" y="-36" width="32" height="36" rx="5" fill="${fill}" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="-4" y="-44" width="9" height="9" rx="2" fill="#d6463a" stroke="${O}" stroke-width="2"/><path d="M-10 -30 h14" stroke="${O}" stroke-width="2"/>
+ ${water?`<rect x="-14" y="${-34+34*(1-water)}" width="28" height="${34*water}" rx="3" fill="#9fd3e8" opacity=".55"/>`:''}</g>`;
+// Amina, side view walking (facing right). t drives legs. load: 'empty' (hand) | 'head' | 'none'
+function aminaSide(x,y,s,t,load='empty',walk=1){const a=Math.sin(t*7)*22*walk,b=-a;
+ const leg=(ang,c)=>`<g transform="rotate(${ang} 0 -60)"><path d="M0 -60 L0 -6" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M0 -60 L0 -6" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-2 -4 h12" stroke="${O}" stroke-width="5" stroke-linecap="round"/></g>`;
+ const armA=load==='head'?-150:Math.sin(t*7+Math.PI)*20*walk;
+ return `<g transform="translate(${x},${y}) scale(${s})">
+ ${leg(b,'#5a3420')}
+ <path d="M-20 -58 Q-18 -108 0 -112 Q18 -108 20 -58 Z" fill="#1f8a8a" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <path d="M-14 -96 h28" stroke="#f2c230" stroke-width="4" opacity=".9"/>
+ ${leg(a,'#6b3e26')}
+ <g transform="rotate(${armA} 2 -104)"><path d="M2 -104 L4 -70" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M2 -104 L4 -70" stroke="#6b3e26" stroke-width="6" stroke-linecap="round"/>
+   ${load==='empty'?`<g transform="translate(4,-52) rotate(${-armA})">${jerry(0,16,.55)}</g>`:''}</g>
+ <circle cx="2" cy="-128" r="17" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-16 -134 Q-14 -156 4 -154 Q20 -152 18 -136 Q4 -146 -16 -134 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+ <circle cx="11" cy="-128" r="2" fill="${O}"/><path d="M12 -119 q4 2 6 -1" stroke="${O}" stroke-width="1.8" fill="none"/>
+ ${load==='head'?jerry(2,-150,.85,'#f2c230',1):''}
+ </g>`}
+// Amina front view (portrait)
+function aminaFront(x,y,s,t){const blink=(t%3.2)<.12?.15:1;return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-14 0 L-12 -60 M14 0 L12 -60" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M-14 0 L-12 -60 M14 0 L12 -60" stroke="#6b3e26" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-30 -58 Q-28 -120 0 -124 Q28 -120 30 -58 Z" fill="#1f8a8a" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-22 -100 h44" stroke="#f2c230" stroke-width="5"/>
+ <path d="M-26 -112 L-38 -64 M26 -112 L38 -64" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M-26 -112 L-38 -64 M26 -112 L38 -64" stroke="#6b3e26" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="0" cy="-146" r="24" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-24 -152 Q-22 -184 0 -182 Q24 -184 24 -152 Q0 -166 -24 -152 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+ <ellipse cx="-8" cy="-146" rx="2.6" ry="${3*blink}" fill="${O}"/><ellipse cx="8" cy="-146" rx="2.6" ry="${3*blink}" fill="${O}"/>
+ <path d="M-6 -134 q6 4 12 0" stroke="${O}" stroke-width="2" fill="none"/></g>`}
+function aminaKneel(x,y,s,t){const dip=Math.sin(t*2)*3;return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-30 -4 L0 -4 L4 -30" stroke="${O}" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M-30 -4 L0 -4 L4 -30" stroke="#6b3e26" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <path d="M-24 -26 Q-20 -84 2 -90 Q22 -80 22 -26 Z" fill="#1f8a8a" stroke="${O}" stroke-width="${SW}" transform="rotate(18 0 -26)"/>
+ <path d="M16 -70 L46 ${-30+dip}" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M16 -70 L46 ${-30+dip}" stroke="#6b3e26" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="26" cy="-104" r="17" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M10 -110 Q12 -132 30 -130 Q46 -128 44 -112 Q30 -122 10 -110 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+ <circle cx="35" cy="-102" r="2" fill="${O}"/></g>`}
+const person=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-6 0 Q-6 -24 0 -26 Q6 -24 6 0 Z" fill="${c}" stroke="${O}" stroke-width="1.6"/><circle cx="0" cy="-31" r="5" fill="#5a3420" stroke="${O}" stroke-width="1.6"/>${jerry(0,-36,.3)}</g>`;
+
+
+// ---------- elementos añadidos (Navidad, pozo) ----------
+const skins=['#6b3e26','#8a5636','#5a3420','#f0c8a0','#e2b38c','#c98f65'];
+function headBody(x,y,s,skin,shirt,hair,opts={}){ // persona de busto (detrás de una mesa)
+ const blink=opts.t!==undefined&&((opts.t+x/100)%3.4)<.12?.2:1;
+ return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-30 0 Q-30 -46 0 -50 Q30 -46 30 0 Z" fill="${shirt}" stroke="${O}" stroke-width="${SW}"/>
+ <circle cx="0" cy="-72" r="20" fill="${skin}" stroke="${O}" stroke-width="${SW}"/>
+ ${hair?`<path d="M-20 -76 Q-20 -98 0 -96 Q20 -98 20 -76 Q8 -88 -20 -76 Z" fill="${hair}" stroke="${O}" stroke-width="${SW}"/>`:''}
+ <ellipse cx="-7" cy="-72" rx="2.2" ry="${2.6*blink}" fill="${O}"/><ellipse cx="7" cy="-72" rx="2.2" ry="${2.6*blink}" fill="${O}"/>
+ <path d="M-5 -62 q5 ${opts.sad?-3:3} 10 0" stroke="${O}" stroke-width="1.8" fill="none"/></g>`}
+function room(){return `<rect width="540" height="960" fill="#e9d3b0"/><rect y="0" width="540" height="300" fill="#d9bd92"/>
+ <path d="M0 300 H540" stroke="${O}" stroke-width="${SW}"/><rect y="760" width="540" height="200" fill="#9b6a43" stroke="${O}" stroke-width="${SW}"/>
+ ${[0,1,2,3,4,5].map(i=>`<path d="M${i*100} 760 V960" stroke="${O}" stroke-width="1.2" opacity=".35"/>`).join('')}`}
+function winSnow(x,y,w,h,t){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#25365f" stroke="${O}" stroke-width="${SW}"/>`;
+ for(let i=0;i<18;i++){const fx=x+8+((i*53)%(w-16)),fy=y+((i*37+t*40)%h);s+=`<circle cx="${fx}" cy="${fy}" r="2.2" fill="#fff"/>`}
+ return s+`<path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="${O}" stroke-width="5"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="#f4ead6" stroke-width="2.5"/>`}
+function xmasTree(x,y,s,t){let o=`<g transform="translate(${x},${y}) scale(${s})"><rect x="-8" y="-20" width="16" height="22" fill="#7a4a2c" stroke="${O}" stroke-width="${SW}"/>`;
+ [[0,-20,70],[0,-70,56],[0,-115,42]].forEach(([cx,cy,w])=>o+=`<path d="M${cx-w} ${cy} L${cx} ${cy-70} L${cx+w} ${cy} Z" fill="#3f8a4a" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>`);
+ const cols=['#f6c344','#e5484d','#7fd3ff','#fff'];for(let i=0;i<14;i++){const a=(i*0.9),xx=Math.sin(a*3)*(18+i*3),yy=-30-i*11;
+  o+=`<circle cx="${xx}" cy="${yy}" r="4" fill="${cols[i%4]}" stroke="${O}" stroke-width="1.4" opacity="${.6+.4*Math.abs(Math.sin(t*3+i))}"/>`}
+ return o+`<path d="M0 -205 l6 14 l15 1 l-12 9 l5 15 l-14 -9 l-14 9 l5 -15 l-12 -9 l15 -1 Z" fill="#f6c344" stroke="${O}" stroke-width="2"/></g>`}
+const bottle=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-9 0 V-44 Q-9 -54 -4 -58 V-74 H4 V-58 Q9 -54 9 -44 V0 Z" fill="${c}" stroke="${O}" stroke-width="${SW}"/><rect x="-8" y="-38" width="16" height="16" fill="#f4ead6" stroke="${O}" stroke-width="1.5"/></g>`;
+const wineGlass=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-10 -40 Q-10 -18 0 -16 Q10 -18 10 -40 Z" fill="${c||'#e9f6fb'}" stroke="${O}" stroke-width="2"/><path d="M0 -16 V0 M-8 0 H8" stroke="${O}" stroke-width="2.2"/></g>`;
+function dinnerTable(t){let s=`<rect x="20" y="640" width="500" height="34" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M20 674 L40 760 M520 674 L500 760" stroke="${O}" stroke-width="8"/>
+ <rect x="20" y="640" width="500" height="10" fill="#c4363a"/>`;
+ s+=`<ellipse cx="270" cy="634" rx="70" ry="18" fill="#fff" stroke="${O}" stroke-width="2"/><ellipse cx="270" cy="622" rx="42" ry="22" fill="#c9874f" stroke="${O}" stroke-width="2"/>`;
+ s+=bottle(150,640,1,'#7a1f2b')+bottle(390,640,1,'#d8e6a0')+wineGlass(110,640,1,'#b0303e')+wineGlass(430,640,1,'#f1e9b0')+wineGlass(200,640,1)+wineGlass(340,640,1);
+ // candles
+ [[230,610],[310,610]].forEach(([x,y],i)=>s+=`<rect x="${x-4}" y="${y}" width="8" height="26" fill="#fff" stroke="${O}" stroke-width="1.5"/><ellipse cx="${x}" cy="${y-6+Math.sin(t*9+i)*1.2}" rx="4" ry="8" fill="#ffb03a" stroke="${O}" stroke-width="1.2"/>`);
+ return s}
+function tapScene(t){let s=`<rect width="540" height="960" fill="#cfe2ea"/><rect y="0" width="540" height="420" fill="#e3eef2"/>
+ ${[0,1,2,3,4,5,6].map(i=>`<path d="M0 ${60*i} H540" stroke="#b9cfd8" stroke-width="2"/>`).join('')}
+ <rect x="0" y="560" width="540" height="40" fill="#b0b7bd" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M170 230 H300 Q330 230 330 260 V300" fill="none" stroke="${O}" stroke-width="30" stroke-linecap="round"/><path d="M170 230 H300 Q330 230 330 260 V300" fill="none" stroke="#c9d3da" stroke-width="22" stroke-linecap="round"/>
+ <rect x="150" y="200" width="40" height="60" rx="8" fill="#c9d3da" stroke="${O}" stroke-width="${SW}"/><rect x="140" y="180" width="60" height="16" rx="6" fill="#e5484d" stroke="${O}" stroke-width="${SW}"/>`;
+ const lvl=clamp(t/2.6);
+ s+=`<rect x="324" y="306" width="12" height="${230}" fill="#9fd8ef" opacity=".9"/>`;
+ s+=`<path d="M270 400 L290 560 H370 L390 400 Z" fill="#eef8fc" stroke="${O}" stroke-width="${SW}" opacity=".9"/>
+ <clipPath id="gl"><path d="M270 400 L290 560 H370 L390 400 Z"/></clipPath><rect clip-path="url(#gl)" x="260" y="${560-160*lvl}" width="140" height="${160*lvl}" fill="#7fd3ff" opacity=".6"/>`;
+ return s}
+const fire=(x,y,s,t)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 6 L30 -6 M-30 -6 L30 6" stroke="${O}" stroke-width="9"/><path d="M-30 6 L30 -6 M-30 -6 L30 6" stroke="#7a4a2c" stroke-width="5"/>
+ <path d="M-22 0 Q-24 ${-40-6*Math.sin(t*8)} 0 ${-70-8*Math.sin(t*6)} Q24 ${-40-6*Math.cos(t*7)} 22 0 Z" fill="#f08a3b" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-10 0 Q-10 -24 0 ${-40-5*Math.sin(t*9)} Q10 -24 10 0 Z" fill="#ffd76a"/></g>`;
+const clayJar=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-14 -60 H14 L12 -50 Q34 -40 32 -16 Q30 0 0 0 Q-30 0 -32 -16 Q-34 -40 -12 -50 Z" fill="#b5653a" stroke="${O}" stroke-width="${SW}"/><path d="M-26 -28 H26" stroke="${O}" stroke-width="1.5" opacity=".5"/></g>`;
+function cupMurky(t){let s=`<rect width="540" height="960" fill="#2a2440"/>`+fire(90,900,1.2,t);
+ s+=`<path d="M170 560 L195 800 H345 L370 560 Z" fill="#c9874f" stroke="${O}" stroke-width="4"/><ellipse cx="270" cy="560" rx="100" ry="22" fill="#8a6a3a" stroke="${O}" stroke-width="4"/>`;
+ return s+magnifier(270,400,140,t)}
+function magnifier(cx,cy,r,t,n=14){let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e7f0d8" stroke="${O}" stroke-width="6"/><path d="M${cx+r*.68} ${cy+r*.72} L${cx+r*1.25} ${cy+r*1.4}" stroke="${O}" stroke-width="22" stroke-linecap="round"/><path d="M${cx+r*.68} ${cy+r*.72} L${cx+r*1.25} ${cy+r*1.4}" stroke="#8a5a34" stroke-width="14" stroke-linecap="round"/>`;
+ const k=Math.floor(clamp(t/1.2)*n);
+ for(let i=0;i<k;i++){const a=i*2.4+t*.6,rr=20+((i*37)%(r-40)),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.9;
+  s+=`<g transform="translate(${x},${y}) rotate(${(i*40+t*60)%360})"><ellipse rx="11" ry="6" fill="#7bbf5a" stroke="${O}" stroke-width="2"/><path d="M11 0 q8 -4 12 2" stroke="${O}" stroke-width="1.8" fill="none"/></g>`}
+ return s}
+function peopleGrid(t,hl,col='#e5484d'){let s=`<rect width="540" height="960" fill="#f4ead6"/>`;
+ for(let r=0;r<5;r++)for(let c=0;c<4;c++){const i=r*4+c,x=105+c*110,y=575+r*80;const on=hl.includes(i)&&t>0.6;
+  const a=clamp((t-.05*i)/.3);
+  s+=`<g transform="translate(${x},${y}) scale(${(on?1.08:1)*a})" opacity="${a}"><circle cx="0" cy="-30" r="13" fill="${on?col:'#d9c7a5'}" stroke="${O}" stroke-width="2.4"/><path d="M-22 14 Q-22 -12 0 -14 Q22 -12 22 14 Z" fill="${on?col:'#d9c7a5'}" stroke="${O}" stroke-width="2.4"/></g>`}
+ return s}
+function well(x,y,s,p,water='#7fd3ff'){return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-60 -10 V-70 M60 -10 V-70" stroke="${O}" stroke-width="10"/><path d="M-60 -10 V-70 M60 -10 V-70" stroke="#8a5a34" stroke-width="6"/>
+ <path d="M-78 -66 L0 -112 L78 -66 Z" fill="#c4563a" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <path d="M-56 -60 H56" stroke="${O}" stroke-width="6"/><path d="M0 -60 V-34" stroke="${O}" stroke-width="2"/>
+ <path d="M-12 -34 H12 L9 -16 H-9 Z" fill="#a8783c" stroke="${O}" stroke-width="2"/>
+ <ellipse cx="0" cy="-6" rx="70" ry="16" fill="${water}" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-70 -6 V40 Q0 58 70 40 V-6" fill="#b9a68a" stroke="${O}" stroke-width="${SW}"/>
+ ${[[-50,10],[-15,18],[20,18],[52,10],[-35,34],[0,40],[36,34]].map(([a,b])=>`<rect x="${a-14}" y="${b-8}" width="28" height="14" rx="3" fill="#cdbb9c" stroke="${O}" stroke-width="1.6"/>`).join('')}</g>`}
+function walker(x,y,s,t,dress,headwrap,load){ // otra persona caminando (reusa a la niña)
+ return aminaSide(x,y,s,t,load).replace(/#1f8a8a/g,dress).replace(/#e86a33/g,headwrap)}
+
+function village(p,t,opts={}){let s=sky(p,opts.sun);s+=cloud(40+t*4,120,.9)+cloud(330+t*3,70,.7);
+ s+=`<path d="M0 520 Q140 470 270 500 Q400 530 540 480 L540 960 L0 960 Z" fill="${p.hill}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M0 560 Q270 540 540 560 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M250 960 Q300 760 330 640 Q350 580 420 560" stroke="${p.path}" stroke-width="44" fill="none" stroke-linecap="round"/>`;
+ [[70,640,1.1],[180,610,.9],[440,620,1],[120,760,1.4],[480,780,1.3]].forEach(([x,y,k])=>s+=hut(x,y,k,p));
+ [[20,600,1],[300,585,.8],[520,600,.9],[60,900,1.6]].forEach(([x,y,k])=>s+=acacia(x,y,k,p));
+ [[230,700,1],[400,880,1.3],[10,700,1]].forEach(([x,y,k])=>s+=bush(x,y,k,p));
+ if(opts.walkers){for(let i=0;i<9;i++){const u=((t*.06+i/9)%1);const x=330+90*u-((i%3)*40)+u*(-80);const y=640+300*(1-u);
+   s+=person(260+ (i*37)%160 - u*60, 600+u*330, .7+u*.9, ['#1f8a8a','#d6463a','#e86a33','#7a4aa0'][i%4])}}
+ return s}

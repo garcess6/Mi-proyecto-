@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Illustrated Reel</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  #stage{position:relative;width:540px;height:960px;overflow:hidden}
+  #cam{position:absolute;inset:0;transform-origin:50% 55%}
+  svg{position:absolute;inset:0;width:540px;height:960px}
+  #cap{position:absolute;top:92px;left:50%;transform:translateX(-50%);max-width:470px;background:#fff;border:2px solid #2b2118;
+    border-radius:6px;padding:7px 13px;font-size:21px;font-weight:600;color:#1d1a16;line-height:1.28;text-align:center;
+    box-shadow:0 3px 0 rgba(0,0,0,.18);opacity:0}
+  #cap span{opacity:0}
+  #cap{width:max-content}
+  #stamp{position:absolute;left:34px;top:178px;background:#f4ead6;border:3px solid #2b2118;border-radius:4px;padding:2px 16px 4px;
+    font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:54px;color:#1d1a16;letter-spacing:1px;
+    box-shadow:4px 5px 0 rgba(0,0,0,.22);opacity:0}
+  #tag{position:absolute;background:#f4ead6;border:2.5px solid #2b2118;border-radius:4px;padding:3px 12px;
+    font-family:Georgia,serif;font-weight:800;font-size:24px;color:#1d1a16;box-shadow:3px 4px 0 rgba(0,0,0,.2);opacity:0}
+  #big{position:absolute;left:24px;right:24px;top:300px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:900;
+    font-size:42px;line-height:1.08;color:#f6c344;text-transform:uppercase;letter-spacing:.5px;
+    -webkit-text-stroke:2.5px #3b2a1a;paint-order:stroke fill;text-shadow:0 4px 0 #3b2a1a, 0 8px 14px rgba(0,0,0,.35)}
+  #big span{opacity:0;display:inline-block;margin:0 6px}
+  #end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;padding:0 40px;text-align:center}
+  #end .h{font-family:Georgia,serif;font-weight:900;font-size:46px;line-height:1.02;color:#f6c344;text-transform:uppercase;
+    -webkit-text-stroke:2.5px #3b2a1a;paint-order:stroke fill;text-shadow:0 4px 0 #3b2a1a}
+  #end .s{margin-top:14px;font-size:21px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  #end .cta{margin-top:30px;background:#f4ead6;border:3px solid #2b2118;border-radius:6px;padding:9px 18px;font-weight:800;font-size:20px;color:#1d1a16;box-shadow:4px 5px 0 rgba(0,0,0,.25)}
+  #end .handle{margin-top:14px;color:#fff;font-weight:700;font-size:16px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  #src{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:10px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px #000;opacity:0;padding:0 30px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><svg id="scene" viewBox="0 0 540 960"></svg></div>
+  <div id="big"></div>
+  <div id="cap"></div>
+  <div id="stamp"></div>
+  <div id="tag"></div>
+  <div id="end"><div class="h" id="eh"></div><div class="s" id="es"></div><div class="cta" id="ec"></div><div class="handle">@aquacoreglobal</div></div>
+  <div id="src"></div>
+</div>
+<script>
+const C=window.CFG, SEG={};C.timing.segments.forEach(s=>SEG[s.id]=s);
+const T=id=>SEG[id];
+</script>
+<script src="lib.js"></script>
+<script>document.write('<script src="'+C.scenes+'"><\/script>')</script>
+<script>
+function current(t){let cur=SCHED[0],idx=0;SCHED.forEach((s,i)=>{if(t>=(i?T(s[0]).start-.25:0)){cur=s;idx=i}});return [cur,idx]}
+
+// captions: reveal display words proportionally to spoken word timings
+function revealCount(seg,t,n){const w=seg.words;if(t<seg.start)return 0;let k=0;w.forEach(x=>{if(t>=x.t)k++});return Math.min(n,Math.ceil(k/w.length*n))}
+let lastCap='';
+window.render=t=>{
+  const [[id,draw,o],i]=current(t);const seg=T(id);const st=i?seg.start-.25:0;const en=i<SCHED.length-1?T(SCHED[i+1][0]).start-.25:C.timing.total;
+  const lt=t-st,k=pr(t,st,en);
+  $("scene").innerHTML=draw(lt);
+  $("cam").style.transform=`scale(${o.zoom[0]+(o.zoom[1]-o.zoom[0])*k})`;
+  const tx=C.text[id]||{};
+  // big hook text
+  const big=$("big");if(tx.big){if(big.dataset.k!==id){big.dataset.k=id;big.innerHTML=tx.big.split(" ").map(w=>`<span>${w}</span>`).join(" ")}
+    const sp=[...big.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{const on=j<n;s.style.opacity=on?1:0;s.style.transform=on?'scale(1)':'scale(.7)'});big.style.opacity=1;big.style.top=(tx.bigTop||300)+'px'}
+  else big.style.opacity=0;
+  // caption box
+  const cap=$("cap");if(tx.cap){if(cap.dataset.k!==id){cap.dataset.k=id;cap.innerHTML=tx.cap.split(" ").map(w=>`<span>${w}</span>`).join(" ")}
+    const sp=[...cap.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{s.style.opacity=1;s.style.display=j<n?'inline':'none'});cap.style.opacity=n>0?1:0}
+  else cap.style.opacity=0;
+  // stamp
+  const stp=$("stamp");if(tx.stamp){stp.textContent=tx.stamp;const p=back(pr(lt,0,.35));stp.style.opacity=clamp(p*2);stp.style.transform=`rotate(-4deg) scale(${.6+.4*p})`}else stp.style.opacity=0;
+  // tag (name label)
+  const tg=$("tag");if(tx.tag){tg.textContent=tx.tag[0];tg.style.left=tx.tag[1]+"px";tg.style.top=tx.tag[2]+"px";const p=back(pr(lt,.5,.85));tg.style.opacity=clamp(p*2);tg.style.transform=`rotate(3deg) scale(${.6+.4*p})`}else tg.style.opacity=0;
+  // end card
+  const isEnd=id==='end';const e=isEnd?ease(pr(lt,0,.5)):0;$("end").style.opacity=e;$("src").style.opacity=e;
+  if(isEnd){$("eh").innerHTML=C.end.h;$("es").textContent=C.end.s;$("ec").textContent=C.end.cta;$("ec").style.opacity=ease(pr(lt,1,1.4))}
+  $("src").textContent=C.source;
+};
+</script>
+</body>
+</html>
