@@ -24,6 +24,6 @@ Puedes generarlas en ChatGPT (imágenes), Midjourney, Gemini o con vidIQ. Copia 
 
 ## Recomendaciones importantes
 
-1. **No presentes imágenes de IA como despliegues reales de AquaCore.** La página ya muestra "Illustrative image" en cada foto. Para donantes y gobiernos, una imagen inventada presentada como real puede destruir tu credibilidad.
+1. **No presentes imágenes de IA como despliegues reales de AquaCore.** Las fotos ya no llevan la etiqueta "Illustrative image" (decisión del cliente), así que no las uses en informes o propuestas como si fueran fotos de proyectos reales. Para donantes y gobiernos, una imagen inventada presentada como real puede destruir tu credibilidad.
 2. **Dignidad:** evita imágenes de sufrimiento extremo o de niños enfermos ("poverty porn"). Las ONGs serias lo rechazan.
 3. **Lo ideal a mediano plazo:** fotos reales de tu primer piloto, con consentimiento firmado de las personas fotografiadas. Esas fotos valen más que cualquier imagen generada.
