@@ -1,0 +1,12 @@
+{"voice":"fr-FR-HenriNeural","rate":"-4%","lead":0.3,"gap":0.35,"tail":4.6,
+ "segments":[
+  {"id":"hook","text":"Chaque jour, les femmes et les filles passent deux cents millions d'heures à chercher de l'eau.","pause_after":0.6},
+  {"id":"amina","text":"Voici Amina. Elle a douze ans."},
+  {"id":"t0500","text":"À cinq heures du matin, pendant que son village dort, elle marche déjà.","pause_after":0.5},
+  {"id":"t0630","text":"L'eau la plus proche est une rivière, à une heure de marche."},
+  {"id":"clear","text":"Elle a l'air claire. Elle n'est pas sûre.","pause_after":0.5},
+  {"id":"t0800","text":"Elle rapporte vingt litres. Vingt kilos, sur sa tête.","pause_after":0.5},
+  {"id":"t0830","text":"L'école a commencé il y a une demi-heure.","pause_after":0.6},
+  {"id":"t1700","text":"Demain, elle recommencera.","pause_after":0.5},
+  {"id":"end","text":"Partagez l'histoire d'Amina, et abonnez-vous pour les histoires derrière l'eau."}
+ ]}

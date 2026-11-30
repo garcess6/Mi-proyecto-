@@ -1,0 +1,12 @@
+{"voice":"en-US-AndrewNeural","rate":"-6%","lead":0.3,"gap":0.35,"tail":4.6,
+ "segments":[
+  {"id":"hook","text":"Every day, women and girls spend two hundred million hours collecting water.","pause_after":0.6},
+  {"id":"amina","text":"This is Amina. She's twelve."},
+  {"id":"t0500","text":"At five a.m., while her village sleeps, she's already walking.","pause_after":0.5},
+  {"id":"t0630","text":"The nearest water is a river, one hour away."},
+  {"id":"clear","text":"It looks clear. It isn't safe.","pause_after":0.5},
+  {"id":"t0800","text":"She carries twenty litres home. That's twenty kilos, on her head.","pause_after":0.5},
+  {"id":"t0830","text":"School started half an hour ago.","pause_after":0.6},
+  {"id":"t1700","text":"Tomorrow, she'll do it again.","pause_after":0.5},
+  {"id":"end","text":"Share Amina's story, and follow for the stories behind the water."}
+ ]}

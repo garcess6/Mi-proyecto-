@@ -1,0 +1,206 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>A Day With Amina</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  #stage{position:relative;width:540px;height:960px;overflow:hidden}
+  #cam{position:absolute;inset:0;transform-origin:50% 55%}
+  svg{position:absolute;inset:0;width:540px;height:960px}
+  #cap{position:absolute;top:92px;left:50%;transform:translateX(-50%);max-width:470px;background:#fff;border:2px solid #2b2118;
+    border-radius:6px;padding:7px 13px;font-size:21px;font-weight:600;color:#1d1a16;line-height:1.28;text-align:center;
+    box-shadow:0 3px 0 rgba(0,0,0,.18);opacity:0}
+  #cap span{opacity:0}
+  #cap{width:max-content}
+  #stamp{position:absolute;left:34px;top:178px;background:#f4ead6;border:3px solid #2b2118;border-radius:4px;padding:2px 16px 4px;
+    font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:54px;color:#1d1a16;letter-spacing:1px;
+    box-shadow:4px 5px 0 rgba(0,0,0,.22);opacity:0}
+  #tag{position:absolute;background:#f4ead6;border:2.5px solid #2b2118;border-radius:4px;padding:3px 12px;
+    font-family:Georgia,serif;font-weight:800;font-size:24px;color:#1d1a16;box-shadow:3px 4px 0 rgba(0,0,0,.2);opacity:0}
+  #big{position:absolute;left:24px;right:24px;top:300px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:900;
+    font-size:42px;line-height:1.08;color:#f6c344;text-transform:uppercase;letter-spacing:.5px;
+    -webkit-text-stroke:2.5px #3b2a1a;paint-order:stroke fill;text-shadow:0 4px 0 #3b2a1a, 0 8px 14px rgba(0,0,0,.35)}
+  #big span{opacity:0;display:inline-block;margin:0 6px}
+  #end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;padding:0 40px;text-align:center}
+  #end .h{font-family:Georgia,serif;font-weight:900;font-size:46px;line-height:1.02;color:#f6c344;text-transform:uppercase;
+    -webkit-text-stroke:2.5px #3b2a1a;paint-order:stroke fill;text-shadow:0 4px 0 #3b2a1a}
+  #end .s{margin-top:14px;font-size:21px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  #end .cta{margin-top:30px;background:#f4ead6;border:3px solid #2b2118;border-radius:6px;padding:9px 18px;font-weight:800;font-size:20px;color:#1d1a16;box-shadow:4px 5px 0 rgba(0,0,0,.25)}
+  #end .handle{margin-top:14px;color:#fff;font-weight:700;font-size:16px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  #src{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:10px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px #000;opacity:0;padding:0 30px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><svg id="scene" viewBox="0 0 540 960"></svg></div>
+  <div id="big"></div>
+  <div id="cap"></div>
+  <div id="stamp"></div>
+  <div id="tag"></div>
+  <div id="end"><div class="h" id="eh"></div><div class="s" id="es"></div><div class="cta" id="ec"></div><div class="handle">@aquacoreglobal</div></div>
+  <div id="src"></div>
+</div>
+<script>
+// window.CFG = {timing:{segments:[{id,start,end,words:[{w,t}]}],total}, text:{id:{cap, big?, stamp?, tag?}}, end:{h,s,cta}, source}
+const C=window.CFG, SEG={};C.timing.segments.forEach(s=>SEG[s.id]=s);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),pr=(t,a,b)=>clamp((t-a)/(b-a)),ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const O='#2b2118',SW=2.6; // outline
+const P={ // palettes
+ day:{sky1:'#7cc7ee',sky2:'#bfe6f7',ground:'#e3a86b',ground2:'#d18f52',hill:'#c98b55',tree:'#5f9a3c',tree2:'#4a8030',hut:'#c9874f',roof:'#a8783c',path:'#efc38e',water:'#5bb6d8',star:0},
+ dawn:{sky1:'#1d2d55',sky2:'#5a5f8f',ground:'#7a5b4a',ground2:'#6a4c3e',hill:'#5d4a4f',tree:'#2f4b3c',tree2:'#263f32',hut:'#6e5048',roof:'#5b4238',path:'#8f6f5c',water:'#3f6f8f',star:1},
+ sunset:{sky1:'#f08a4b',sky2:'#f7c873',ground:'#c9814f',ground2:'#b46e40',hill:'#a4643f',tree:'#4a6b33',tree2:'#3d5a2a',hut:'#a96c42',roof:'#8f5a33',path:'#e0a873',water:'#6aa7c0',star:0}};
+
+// ---------- drawing helpers ----------
+const g=(c,a='')=>`<g ${a}>${c}</g>`;
+function sky(p,sun){let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky1}"/><stop offset="1" stop-color="${p.sky2}"/></linearGradient></defs>
+ <rect width="540" height="960" fill="url(#sk)"/>`;
+ if(p.star){for(let i=0;i<40;i++){const x=(i*137)%540,y=(i*71)%420;s+=`<circle cx="${x}" cy="${y}" r="${i%5?1.2:2}" fill="#fff" opacity=".85"/>`}
+   s+=`<circle cx="430" cy="140" r="34" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><circle cx="444" cy="130" r="30" fill="${p.sky1}"/>`}
+ if(sun) s+=`<circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]}" fill="#ffd76a" stroke="${O}" stroke-width="${SW}"/>`;
+ return s}
+const cloud=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 30 Q0 10 20 12 Q28 -6 50 4 Q66 -4 76 14 Q96 14 94 32 Z" fill="#fff" stroke="${O}" stroke-width="${SW}"/></g>`;
+const acacia=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-3 0 L-2 -40 L-14 -62 M-2 -40 L10 -64" stroke="${O}" stroke-width="5" fill="none"/>
+ <path d="M-4 0 L-3 -40 L-15 -62 M-3 -40 L9 -64" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+ <ellipse cx="-2" cy="-70" rx="44" ry="13" fill="${p.tree}" stroke="${O}" stroke-width="${SW}"/><ellipse cx="-8" cy="-78" rx="26" ry="8" fill="${p.tree2}" opacity=".6"/></g>`;
+const bush=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="16" ry="10" fill="${p.tree}" stroke="${O}" stroke-width="${SW}"/></g>`;
+const hut=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-34" y="-46" width="68" height="46" fill="${p.hut}" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="-10" y="-30" width="20" height="30" fill="#3a2a1e" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-44 -42 L0 -92 L44 -42 Z" fill="${p.roof}" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <path d="M-30 -52 L0 -86 M-14 -46 L0 -88 M14 -46 L0 -88 M30 -52 L0 -86" stroke="${O}" stroke-width="1.2" opacity=".45"/></g>`;
+const jerry=(x,y,s,fill='#f2c230',water=0)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-16" y="-36" width="32" height="36" rx="5" fill="${fill}" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="-4" y="-44" width="9" height="9" rx="2" fill="#d6463a" stroke="${O}" stroke-width="2"/><path d="M-10 -30 h14" stroke="${O}" stroke-width="2"/>
+ ${water?`<rect x="-14" y="${-34+34*(1-water)}" width="28" height="${34*water}" rx="3" fill="#9fd3e8" opacity=".55"/>`:''}</g>`;
+// Amina, side view walking (facing right). t drives legs. load: 'empty' (hand) | 'head' | 'none'
+function aminaSide(x,y,s,t,load='empty',walk=1){const a=Math.sin(t*7)*22*walk,b=-a;
+ const leg=(ang,c)=>`<g transform="rotate(${ang} 0 -60)"><path d="M0 -60 L0 -6" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M0 -60 L0 -6" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-2 -4 h12" stroke="${O}" stroke-width="5" stroke-linecap="round"/></g>`;
+ const armA=load==='head'?-150:Math.sin(t*7+Math.PI)*20*walk;
+ return `<g transform="translate(${x},${y}) scale(${s})">
+ ${leg(b,'#5a3420')}
+ <path d="M-20 -58 Q-18 -108 0 -112 Q18 -108 20 -58 Z" fill="#1f8a8a" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <path d="M-14 -96 h28" stroke="#f2c230" stroke-width="4" opacity=".9"/>
+ ${leg(a,'#6b3e26')}
+ <g transform="rotate(${armA} 2 -104)"><path d="M2 -104 L4 -70" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M2 -104 L4 -70" stroke="#6b3e26" stroke-width="6" stroke-linecap="round"/>
+   ${load==='empty'?`<g transform="translate(4,-52) rotate(${-armA})">${jerry(0,16,.55)}</g>`:''}</g>
+ <circle cx="2" cy="-128" r="17" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-16 -134 Q-14 -156 4 -154 Q20 -152 18 -136 Q4 -146 -16 -134 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+ <circle cx="11" cy="-128" r="2" fill="${O}"/><path d="M12 -119 q4 2 6 -1" stroke="${O}" stroke-width="1.8" fill="none"/>
+ ${load==='head'?jerry(2,-150,.85,'#f2c230',1):''}
+ </g>`}
+// Amina front view (portrait)
+function aminaFront(x,y,s,t){const blink=(t%3.2)<.12?.15:1;return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-14 0 L-12 -60 M14 0 L12 -60" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M-14 0 L-12 -60 M14 0 L12 -60" stroke="#6b3e26" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-30 -58 Q-28 -120 0 -124 Q28 -120 30 -58 Z" fill="#1f8a8a" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-22 -100 h44" stroke="#f2c230" stroke-width="5"/>
+ <path d="M-26 -112 L-38 -64 M26 -112 L38 -64" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M-26 -112 L-38 -64 M26 -112 L38 -64" stroke="#6b3e26" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="0" cy="-146" r="24" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-24 -152 Q-22 -184 0 -182 Q24 -184 24 -152 Q0 -166 -24 -152 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+ <ellipse cx="-8" cy="-146" rx="2.6" ry="${3*blink}" fill="${O}"/><ellipse cx="8" cy="-146" rx="2.6" ry="${3*blink}" fill="${O}"/>
+ <path d="M-6 -134 q6 4 12 0" stroke="${O}" stroke-width="2" fill="none"/></g>`}
+function aminaKneel(x,y,s,t){const dip=Math.sin(t*2)*3;return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-30 -4 L0 -4 L4 -30" stroke="${O}" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M-30 -4 L0 -4 L4 -30" stroke="#6b3e26" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <path d="M-24 -26 Q-20 -84 2 -90 Q22 -80 22 -26 Z" fill="#1f8a8a" stroke="${O}" stroke-width="${SW}" transform="rotate(18 0 -26)"/>
+ <path d="M16 -70 L46 ${-30+dip}" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M16 -70 L46 ${-30+dip}" stroke="#6b3e26" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="26" cy="-104" r="17" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M10 -110 Q12 -132 30 -130 Q46 -128 44 -112 Q30 -122 10 -110 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+ <circle cx="35" cy="-102" r="2" fill="${O}"/></g>`}
+const person=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-6 0 Q-6 -24 0 -26 Q6 -24 6 0 Z" fill="${c}" stroke="${O}" stroke-width="1.6"/><circle cx="0" cy="-31" r="5" fill="#5a3420" stroke="${O}" stroke-width="1.6"/>${jerry(0,-36,.3)}</g>`;
+
+// ---------- scenes ----------
+function village(p,t,opts={}){let s=sky(p,opts.sun);s+=cloud(40+t*4,120,.9)+cloud(330+t*3,70,.7);
+ s+=`<path d="M0 520 Q140 470 270 500 Q400 530 540 480 L540 960 L0 960 Z" fill="${p.hill}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M0 560 Q270 540 540 560 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M250 960 Q300 760 330 640 Q350 580 420 560" stroke="${p.path}" stroke-width="44" fill="none" stroke-linecap="round"/>`;
+ [[70,640,1.1],[180,610,.9],[440,620,1],[120,760,1.4],[480,780,1.3]].forEach(([x,y,k])=>s+=hut(x,y,k,p));
+ [[20,600,1],[300,585,.8],[520,600,.9],[60,900,1.6]].forEach(([x,y,k])=>s+=acacia(x,y,k,p));
+ [[230,700,1],[400,880,1.3],[10,700,1]].forEach(([x,y,k])=>s+=bush(x,y,k,p));
+ if(opts.walkers){for(let i=0;i<9;i++){const u=((t*.06+i/9)%1);const x=330+90*u-((i%3)*40)+u*(-80);const y=640+300*(1-u);
+   s+=person(260+ (i*37)%160 - u*60, 600+u*330, .7+u*.9, ['#1f8a8a','#d6463a','#e86a33','#7a4aa0'][i%4])}}
+ return s}
+function riverScene(p,t){let s=sky(p,[90,180,34])+cloud(320,110,.8);
+ s+=`<path d="M0 470 L540 450 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M0 600 Q270 560 540 610 L540 820 Q270 780 0 830 Z" fill="${p.water}" stroke="${O}" stroke-width="${SW}"/>`;
+ for(let i=0;i<7;i++){const x=(i*90+t*30)%600-30;s+=`<path d="M${x} ${650+i%3*50} q12 -6 24 0" stroke="#e6f6fb" stroke-width="3" fill="none" opacity=".8"/>`}
+ s+=`<path d="M0 820 Q270 780 540 820 L540 960 L0 960 Z" fill="${p.ground2}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=acacia(60,480,1,p)+acacia(470,470,.8,p)+bush(300,470,1,p);
+ s+=aminaKneel(250,830,1.6,t)+jerry(330,830+Math.sin(t*2)*4,1.3,'#f2c230',clamp(t/3)*.8);
+ return s}
+function closeWater(p,t){let s=`<rect width="540" height="960" fill="#cfe9f2"/>`;
+ s+=jerry(270,820,6,'#f2c230',.85);
+ const r=150;s+=`<circle cx="270" cy="470" r="${r}" fill="#dff3f8" stroke="${O}" stroke-width="6"/><path d="M370 580 L460 690" stroke="${O}" stroke-width="22" stroke-linecap="round"/><path d="M370 580 L460 690" stroke="#8a5a34" stroke-width="14" stroke-linecap="round"/>`;
+ const n=Math.floor(clamp(t/1.2)*14);
+ for(let i=0;i<n;i++){const a=i*2.4+t*.6,rr=30+((i*37)%100),x=270+Math.cos(a)*rr,y=470+Math.sin(a)*rr*.9;
+   s+=`<g transform="translate(${x},${y}) rotate(${(i*40+t*60)%360})"><ellipse rx="11" ry="6" fill="#7bbf5a" stroke="${O}" stroke-width="2"/><path d="M11 0 q8 -4 12 2" stroke="${O}" stroke-width="1.8" fill="none"/></g>`}
+ return s}
+function pathScene(p,t){let s=sky(p,[440,160,40])+cloud(60+t*5,120,.8)+cloud(300+t*4,200,.6);
+ s+=`<path d="M0 540 Q270 500 540 540 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M0 760 Q270 730 540 770" stroke="${p.path}" stroke-width="70" fill="none"/>`;
+ const off=(t*40)%300;
+ for(let i=-1;i<3;i++){s+=acacia(600-((i*300+off)%900),560,.9,p)+bush(520-((i*300+off+150)%900),640,1.1,p)}
+ s+=aminaSide(250,790,1.9,t,'head');
+ return s}
+function schoolScene(p,t){let s=sky(p,[90,150,30])+cloud(330,110,.8);
+ s+=`<path d="M0 640 L540 640 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<rect x="70" y="390" width="400" height="250" fill="#f1e2c4" stroke="${O}" stroke-width="${SW}"/><path d="M50 400 L270 310 L490 400 Z" fill="#c4563a" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <rect x="215" y="350" width="110" height="34" fill="#f4ead6" stroke="${O}" stroke-width="2"/><text x="270" y="374" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="20" fill="#1d1a16">${C.school||"SCHOOL"}</text>
+ <rect x="100" y="430" width="340" height="170" fill="#7cc7ee" stroke="${O}" stroke-width="${SW}"/><path d="M270 430 V600 M100 515 H440" stroke="${O}" stroke-width="${SW}"/>`;
+ const seats=[[150,505],[215,505],[325,505],[390,505],[150,590],[215,590],[325,590],[390,590]];
+ seats.forEach(([x,y],i)=>{s+=`<rect x="${x-22}" y="${y-10}" width="44" height="10" fill="#a8783c" stroke="${O}" stroke-width="1.8"/>`;
+   if(i!==6){s+=`<circle cx="${x}" cy="${y-30}" r="10" fill="${['#6b3e26','#5a3420','#7a4a2c'][i%3]}" stroke="${O}" stroke-width="1.8"/><path d="M${x-12} ${y-10} Q${x} ${y-24} ${x+12} ${y-10}" fill="${['#e9e3d2','#1f8a8a','#d6463a'][i%3]}" stroke="${O}" stroke-width="1.8"/>`}});
+ const pulse=.5+.5*Math.sin(t*6);s+=`<circle cx="325" cy="575" r="${30+pulse*4}" fill="none" stroke="#e5484d" stroke-width="5" stroke-dasharray="8 6"/>`;
+ s+=bush(40,660,1.4,p)+bush(500,670,1.2,p);
+ return s}
+function sunsetScene(p,t){let s=sky(p,[270,560-t*14,70]);
+ s+=`<path d="M0 600 Q270 570 540 600 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M270 960 Q300 780 330 640" stroke="${p.path}" stroke-width="50" fill="none" stroke-linecap="round"/>`;
+ s+=hut(80,700,1.2,p)+hut(460,720,1.3,p)+acacia(30,640,1,p)+acacia(500,630,.9,p);
+ s+=aminaSide(300-t*6,860-t*14,1.6-t*.05,t,'empty');
+ return s}
+
+// scene schedule by segment id (from timing)
+const T=id=>SEG[id];
+const SCHED=[
+ ['hook',  (t)=>village(P.day,t,{sun:[440,150,36],walkers:1}), {zoom:[1.0,1.08]}],
+ ['amina', (t)=>village(P.day,t,{sun:[440,150,36]})+aminaFront(270,860,2.2,t), {zoom:[1.05,1.1]}],
+ ['t0500', (t)=>village(P.dawn,t)+aminaSide(150+t*24,880,1.6,t,'empty'), {zoom:[1.0,1.06]}],
+ ['t0630', (t)=>riverScene(P.day,t), {zoom:[1.0,1.06]}],
+ ['clear', (t)=>closeWater(P.day,t), {zoom:[1.0,1.05]}],
+ ['t0800', (t)=>pathScene(P.day,t), {zoom:[1.02,1.0]}],
+ ['t0830', (t)=>schoolScene(P.day,t), {zoom:[1.0,1.07]}],
+ ['t1700', (t)=>sunsetScene(P.sunset,t), {zoom:[1.0,1.05]}],
+ ['end',   (t)=>village(P.dawn,t+20), {zoom:[1.05,1.12]}],
+];
+function current(t){let cur=SCHED[0],idx=0;SCHED.forEach((s,i)=>{if(t>=(i?T(s[0]).start-.25:0)){cur=s;idx=i}});return [cur,idx]}
+
+// captions: reveal display words proportionally to spoken word timings
+function revealCount(seg,t,n){const w=seg.words;if(t<seg.start)return 0;let k=0;w.forEach(x=>{if(t>=x.t)k++});return Math.min(n,Math.ceil(k/w.length*n))}
+let lastCap='';
+window.render=t=>{
+  const [[id,draw,o],i]=current(t);const seg=T(id);const st=i?seg.start-.25:0;const en=i<SCHED.length-1?T(SCHED[i+1][0]).start-.25:C.timing.total;
+  const lt=t-st,k=pr(t,st,en);
+  $("scene").innerHTML=draw(lt);
+  $("cam").style.transform=`scale(${o.zoom[0]+(o.zoom[1]-o.zoom[0])*k})`;
+  const tx=C.text[id]||{};
+  // big hook text
+  const big=$("big");if(tx.big){if(big.dataset.k!==id){big.dataset.k=id;big.innerHTML=tx.big.split(" ").map(w=>`<span>${w}</span>`).join(" ")}
+    const sp=[...big.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{const on=j<n;s.style.opacity=on?1:0;s.style.transform=on?'scale(1)':'scale(.7)'});big.style.opacity=1}
+  else big.style.opacity=0;
+  // caption box
+  const cap=$("cap");if(tx.cap){if(cap.dataset.k!==id){cap.dataset.k=id;cap.innerHTML=tx.cap.split(" ").map(w=>`<span>${w}</span>`).join(" ")}
+    const sp=[...cap.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{s.style.opacity=1;s.style.display=j<n?'inline':'none'});cap.style.opacity=n>0?1:0}
+  else cap.style.opacity=0;
+  // stamp
+  const stp=$("stamp");if(tx.stamp){stp.textContent=tx.stamp;const p=back(pr(lt,0,.35));stp.style.opacity=clamp(p*2);stp.style.transform=`rotate(-4deg) scale(${.6+.4*p})`}else stp.style.opacity=0;
+  // tag (name label)
+  const tg=$("tag");if(tx.tag){tg.textContent=tx.tag[0];tg.style.left=tx.tag[1]+"px";tg.style.top=tx.tag[2]+"px";const p=back(pr(lt,.5,.85));tg.style.opacity=clamp(p*2);tg.style.transform=`rotate(3deg) scale(${.6+.4*p})`}else tg.style.opacity=0;
+  // end card
+  const isEnd=id==='end';const e=isEnd?ease(pr(lt,0,.5)):0;$("end").style.opacity=e;$("src").style.opacity=e;
+  if(isEnd){$("eh").innerHTML=C.end.h;$("es").textContent=C.end.s;$("ec").textContent=C.end.cta;$("ec").style.opacity=ease(pr(lt,1,1.4))}
+  $("src").textContent=C.source;
+};
+</script>
+</body>
+</html>

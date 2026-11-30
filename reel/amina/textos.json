@@ -1,0 +1,91 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Every day, women and girls spend 200 million hours collecting water."
+   },
+   "amina": {
+    "cap": "This is Amina. She's 12.",
+    "tag": [
+     "Amina, 12",
+     318,
+     560
+    ]
+   },
+   "t0500": {
+    "cap": "At 5 a.m., while her village sleeps, she's already walking.",
+    "stamp": "05:00"
+   },
+   "t0630": {
+    "cap": "The nearest water is a river, 1 hour away.",
+    "stamp": "06:30"
+   },
+   "clear": {
+    "cap": "It looks clear. It isn't safe."
+   },
+   "t0800": {
+    "cap": "She carries 20 litres home. That's 20 kilos, on her head.",
+    "stamp": "08:00"
+   },
+   "t0830": {
+    "cap": "School started half an hour ago.",
+    "stamp": "08:30"
+   },
+   "t1700": {
+    "cap": "Tomorrow, she'll do it again.",
+    "stamp": "17:00"
+   }
+  },
+  "end": {
+   "h": "200 million hours.<br>Every single day.",
+   "s": "Share Amina's story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: UNICEF (2016) · Amina is an illustrative story"
+ },
+ "fr": {
+  "text": {
+   "hook": {
+    "big": "Chaque jour, les femmes et les filles passent 200 millions d'heures à chercher de l'eau."
+   },
+   "amina": {
+    "cap": "Voici Amina. Elle a 12 ans.",
+    "tag": [
+     "Amina, 12 ans",
+     300,
+     560
+    ]
+   },
+   "t0500": {
+    "cap": "À 5 h du matin, pendant que son village dort, elle marche déjà.",
+    "stamp": "05:00"
+   },
+   "t0630": {
+    "cap": "L'eau la plus proche est une rivière, à 1 heure de marche.",
+    "stamp": "06:30"
+   },
+   "clear": {
+    "cap": "Elle a l'air claire. Elle n'est pas sûre."
+   },
+   "t0800": {
+    "cap": "Elle rapporte 20 litres. 20 kilos, sur sa tête.",
+    "stamp": "08:00"
+   },
+   "t0830": {
+    "cap": "L'école a commencé il y a une demi-heure.",
+    "stamp": "08:30"
+   },
+   "t1700": {
+    "cap": "Demain, elle recommencera.",
+    "stamp": "17:00"
+   }
+  },
+  "end": {
+   "h": "200 millions d'heures.<br>Chaque jour.",
+   "s": "Partagez l'histoire d'Amina.",
+   "cta": "Abonnez-vous pour les histoires derrière l'eau"
+  },
+  "source": "Données : UNICEF (2016) · Amina est une histoire illustrative",
+  "school": "ÉCOLE"
+ }
+}
