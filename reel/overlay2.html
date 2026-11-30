@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Reel Overlay v2</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:transparent;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  #s{position:relative;width:540px;height:960px}
+  /* house caption style: white on navy pill, lower third, phrase by phrase */
+  .cap{position:absolute;left:36px;right:36px;top:640px;text-align:center;opacity:0}
+  .cap span{display:inline;font-size:25px;font-weight:700;line-height:1.55;color:#fff;letter-spacing:-.2px;
+    background:#0d2b4e;padding:5px 12px;border-radius:9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .cap b{color:#7fd3ff;font-weight:800}
+  #end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:0 40px;color:#fff;background:linear-gradient(180deg,rgba(6,14,24,.55),rgba(6,14,24,.82))}
+  .drop{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    background:linear-gradient(135deg,#3fd0e6,#0a6fd6);margin-bottom:26px}
+  #end h1{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+  #end h1 i{font-style:normal;color:#7fd3ff}
+  .cta{margin-top:28px;font-size:19px;font-weight:700;padding:12px 18px;border-radius:999px;background:#fff;color:#0d2b4e}
+  .handle{margin-top:14px;font-size:15px;font-weight:600;opacity:.85;letter-spacing:.3px}
+  #src{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:9.5px;color:rgba(255,255,255,.7);padding:0 30px}
+  #black{position:absolute;inset:0;background:#000;opacity:0}
+</style>
+</head>
+<body>
+<div id="s">
+  <div id="caps"></div>
+  <div id="end"><div class="drop"></div><h1 id="eh"></h1><div class="cta" id="cta"></div><div class="handle">@aquacoreglobal</div></div>
+  <div id="src"></div>
+  <div id="black"></div>
+</div>
+<script>
+// CFG: {captions:[[a,b,html]], end:{at,title,cta}, source, fadeOut:[a,b]}
+const C=window.CFG;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),pr=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>1-Math.pow(1-clamp(x),2);
+const $=id=>document.getElementById(id);
+const caps=C.captions.map(([a,b,h])=>{const d=document.createElement("div");d.className="cap";
+  d.innerHTML=`<span>${h}</span>`;$("caps").appendChild(d);return{a,b,d}});
+$("eh").innerHTML=C.end.title;$("cta").textContent=C.end.cta;$("src").textContent=C.source;
+window.render=t=>{
+  caps.forEach(({a,b,d})=>{d.style.opacity=t>=a&&t<b?Math.min(ease(pr(t,a,a+.12)),1-pr(t,b-.08,b)):0;
+    d.style.transform=`translateY(${(1-ease(pr(t,a,a+.15)))*6}px)`});
+  const E=C.end;$("end").style.opacity=ease(pr(t,E.at,E.at+.5));
+  $("cta").style.opacity=ease(pr(t,E.at+.9,E.at+1.3));
+  $("src").style.opacity=ease(pr(t,E.at+.5,E.at+1));
+  $("black").style.opacity=pr(t,C.fadeOut[0],C.fadeOut[1]);
+};
+</script>
+</body>
+</html>

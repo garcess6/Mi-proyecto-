@@ -1,0 +1,133 @@
+{
+ "out": "videos/2026-12-navidad-v3-en.mp4",
+ "duration": 32,
+ "scenes": [
+  {
+   "clip": "champagne",
+   "ss": 1.2,
+   "dur": 1.6,
+   "grade": "warm"
+  },
+  {
+   "clip": "xmas_table",
+   "ss": 0.6,
+   "dur": 1.4,
+   "grade": "warm"
+  },
+  {
+   "clip": "xmas_toast",
+   "ss": 2.2,
+   "dur": 1.6,
+   "grade": "warm"
+  },
+  {
+   "clip": "tz_dirty_drinking",
+   "ss": 2.5,
+   "dur": 5.0,
+   "x": 0.62,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 3,
+   "dur": 6.0,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_women_jerrycans",
+   "ss": 0,
+   "dur": 6.0,
+   "x": 0.35,
+   "grade": "doc"
+  },
+  {
+   "clip": "river_woman",
+   "ss": 0.5,
+   "dur": 5.0,
+   "grade": "doc"
+  },
+  {
+   "clip": "river_woman",
+   "ss": 6.0,
+   "dur": 5.4,
+   "grade": "end"
+  }
+ ],
+ "captions": [
+  [
+   0.25,
+   1.6,
+   "POV: the hardest choice this Christmas"
+  ],
+  [
+   1.7,
+   3.0,
+   "Red or white?"
+  ],
+  [
+   3.1,
+   4.6,
+   "Champagne or prosecco?"
+  ],
+  [
+   5.1,
+   7.3,
+   "For <b>1 in 4</b> people on Earth,"
+  ],
+  [
+   7.4,
+   9.6,
+   "the choice looks like this."
+  ],
+  [
+   10.1,
+   12.6,
+   "No tap. No filter."
+  ],
+  [
+   12.9,
+   15.5,
+   "Just this."
+  ],
+  [
+   16.1,
+   21.4,
+   "<b>106 million</b> people drink straight from rivers, lakes and ponds."
+  ],
+  [
+   22.0,
+   26.4,
+   "Every single day. Christmas included."
+  ]
+ ],
+ "end": {
+  "at": 26.6,
+  "title": "Before you raise your glass,<br><i>remember who can't.</i>",
+  "cta": "Share this with your Christmas table"
+ },
+ "source": "Data: WHO/UNICEF JMP 2025 · Footage: Pexels (Thirty Story, cottonbro, Melike B, Pavel Danilyuk, Jenum)",
+ "fadeOut": [
+  31.2,
+  32
+ ],
+ "audio": [
+  {
+   "file": "reel/audio/navidad.wav",
+   "at": 0,
+   "vol": 0.9
+  },
+  {
+   "file": "reel/audio/viento.wav",
+   "at": 4.6,
+   "vol": 0.1,
+   "fadein": 0.4,
+   "fadeout_at": 30.5
+  },
+  {
+   "file": "reel/audio/pad.wav",
+   "at": 5.0,
+   "vol": 0.75
+  }
+ ]
+}

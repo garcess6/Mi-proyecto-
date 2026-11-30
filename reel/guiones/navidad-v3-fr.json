@@ -1,0 +1,133 @@
+{
+ "out": "videos/2026-12-navidad-v3-fr.mp4",
+ "duration": 32,
+ "scenes": [
+  {
+   "clip": "champagne",
+   "ss": 1.2,
+   "dur": 1.6,
+   "grade": "warm"
+  },
+  {
+   "clip": "xmas_table",
+   "ss": 0.6,
+   "dur": 1.4,
+   "grade": "warm"
+  },
+  {
+   "clip": "xmas_toast",
+   "ss": 2.2,
+   "dur": 1.6,
+   "grade": "warm"
+  },
+  {
+   "clip": "tz_dirty_drinking",
+   "ss": 2.5,
+   "dur": 5.0,
+   "x": 0.62,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 3,
+   "dur": 6.0,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_women_jerrycans",
+   "ss": 0,
+   "dur": 6.0,
+   "x": 0.35,
+   "grade": "doc"
+  },
+  {
+   "clip": "river_woman",
+   "ss": 0.5,
+   "dur": 5.0,
+   "grade": "doc"
+  },
+  {
+   "clip": "river_woman",
+   "ss": 6.0,
+   "dur": 5.4,
+   "grade": "end"
+  }
+ ],
+ "captions": [
+  [
+   0.25,
+   1.6,
+   "POV : le choix le plus dur de ce Noël"
+  ],
+  [
+   1.7,
+   3.0,
+   "Rouge ou blanc ?"
+  ],
+  [
+   3.1,
+   4.6,
+   "Champagne ou prosecco ?"
+  ],
+  [
+   5.1,
+   7.3,
+   "Pour <b>1 personne sur 4</b> dans le monde,"
+  ],
+  [
+   7.4,
+   9.6,
+   "le choix ressemble à ça."
+  ],
+  [
+   10.1,
+   12.6,
+   "Pas de robinet. Pas de filtre."
+  ],
+  [
+   12.9,
+   15.5,
+   "Juste ça."
+  ],
+  [
+   16.1,
+   21.4,
+   "<b>106 millions</b> de personnes boivent l'eau des rivières, des lacs et des mares."
+  ],
+  [
+   22.0,
+   26.4,
+   "Chaque jour. Noël compris."
+  ]
+ ],
+ "end": {
+  "at": 26.6,
+  "title": "Avant de lever votre verre,<br><i>pensez à ceux qui ne peuvent pas.</i>",
+  "cta": "Partagez avec votre table de Noël"
+ },
+ "source": "Données : OMS/UNICEF JMP 2025 · Images : Pexels (Thirty Story, cottonbro, Melike B, Pavel Danilyuk, Jenum)",
+ "fadeOut": [
+  31.2,
+  32
+ ],
+ "audio": [
+  {
+   "file": "reel/audio/navidad.wav",
+   "at": 0,
+   "vol": 0.9
+  },
+  {
+   "file": "reel/audio/viento.wav",
+   "at": 4.6,
+   "vol": 0.1,
+   "fadein": 0.4,
+   "fadeout_at": 30.5
+  },
+  {
+   "file": "reel/audio/pad.wav",
+   "at": 5.0,
+   "vol": 0.75
+  }
+ ]
+}
