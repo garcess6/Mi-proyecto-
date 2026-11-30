@@ -1,12 +1,84 @@
-{"voice":"en-US-AndrewNeural","rate":"-6%","lead":0.3,"gap":0.35,"tail":4.6,
- "segments":[
-  {"id":"hook","text":"Every day, women and girls spend two hundred million hours collecting water.","pause_after":0.6},
-  {"id":"amina","text":"This is Amina. She's twelve."},
-  {"id":"t0500","text":"At five a.m., while her village sleeps, she's already walking.","pause_after":0.5},
-  {"id":"t0630","text":"The nearest water is a river, one hour away."},
-  {"id":"clear","text":"It looks clear. It isn't safe.","pause_after":0.5},
-  {"id":"t0800","text":"She carries twenty litres home. That's twenty kilos, on her head.","pause_after":0.5},
-  {"id":"t0830","text":"School started half an hour ago.","pause_after":0.6},
-  {"id":"t1700","text":"Tomorrow, she'll do it again.","pause_after":0.5},
-  {"id":"end","text":"Share Amina's story, and follow for the stories behind the water."}
- ]}
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Every day, women and girls spend two hundred million hours collecting water.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "amina",
+   "text": "This is Amina. She's twelve, and she wants to be a doctor.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "you",
+   "text": "At five a.m., your alarm hasn't even gone off.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "t0500",
+   "text": "Amina is already walking.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "path",
+   "text": "Past the baobab. Past the goats. Six thousand steps, in the dark.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "t0630",
+   "text": "An hour later, she reaches the river.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "clear",
+   "text": "The water looks clear. It isn't safe. But it's all there is.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "lift",
+   "text": "Now, the hard part. Twenty litres of water. Twenty kilos.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "suitcase",
+   "text": "That's like carrying a full suitcase on your head. For an hour.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "t0800",
+   "text": "The sun is up now. The path is burning.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "t0830",
+   "text": "School started half an hour ago. Her seat is empty.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "t1700",
+   "text": "In the afternoon, she goes again.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "tally",
+   "text": "Two trips. Four hours. Every single day.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "dream",
+   "text": "Amina still wants to be a doctor. She just needs the time.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "end",
+   "text": "Share Amina's story, and follow for the stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

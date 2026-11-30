@@ -144,3 +144,68 @@ function village(p,t,opts={}){let s=sky(p,opts.sun);s+=cloud(40+t*4,120,.9)+clou
  if(opts.walkers){for(let i=0;i<9;i++){const u=((t*.06+i/9)%1);const x=330+90*u-((i%3)*40)+u*(-80);const y=640+300*(1-u);
    s+=person(260+ (i*37)%160 - u*60, 600+u*330, .7+u*.9, ['#1f8a8a','#d6463a','#e86a33','#7a4aa0'][i%4])}}
  return s}
+
+// ---------- elementos para Amina extendido ----------
+function bedroom(t){const ring=Math.sin(t*40)*3;let s=`<rect width="540" height="960" fill="#2f3a63"/><rect x="330" y="120" width="160" height="200" fill="#1d2848" stroke="${O}" stroke-width="${SW}"/>
+ <circle cx="420" cy="180" r="22" fill="#f4ead6" stroke="${O}" stroke-width="2"/><circle cx="430" cy="174" r="20" fill="#1d2848"/>
+ <rect y="760" width="540" height="200" fill="#4a3f6b" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="40" y="560" width="400" height="150" rx="14" fill="#e9e3f5" stroke="${O}" stroke-width="${SW}"/><rect x="40" y="700" width="400" height="40" fill="#8a7ab8" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M60 600 Q220 540 430 620 L430 700 L60 700 Z" fill="#7aa6d8" stroke="${O}" stroke-width="${SW}"/>
+ <ellipse cx="110" cy="575" rx="48" ry="24" fill="#fff" stroke="${O}" stroke-width="${SW}"/><circle cx="130" cy="580" r="24" fill="#f0c8a0" stroke="${O}" stroke-width="${SW}"/><path d="M112 572 q6 4 12 0 M132 572 q6 4 12 0" stroke="${O}" stroke-width="2" fill="none"/>
+ <rect x="460" y="620" width="60" height="140" fill="#a8783c" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<g transform="translate(${490+ring},590) rotate(${ring*2})"><rect x="-20" y="-36" width="40" height="72" rx="8" fill="#222" stroke="${O}" stroke-width="2.5"/><rect x="-16" y="-30" width="32" height="58" rx="4" fill="#9fd8ef"/><text x="0" y="2" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="11" fill="#1d1a16">05:00</text></g>`;
+ [0,1,2].forEach(i=>{const k=(t*.8+i*.33)%1;s+=`<text x="${170+k*60}" y="${540-k*120}" font-family="Georgia" font-weight="900" font-size="${22+k*16}" fill="#f4ead6" opacity="${1-k}" stroke="${O}" stroke-width="1">z</text>`});
+ return s}
+function goat(x,y,s,t){const b=Math.sin(t*10)*3;return `<g transform="translate(${x},${y}) scale(${s})">
+ <path d="M-28 0 L-28 -24 M-14 0 L-14 -24 M14 0 L14 -24 M26 0 L26 -24" stroke="${O}" stroke-width="5"/>
+ <ellipse cx="0" cy="-36" rx="34" ry="18" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><ellipse cx="-8" cy="-40" rx="10" ry="7" fill="#8a5a34" opacity=".7"/>
+ <g transform="translate(34,${-52+b})"><ellipse rx="13" ry="10" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><path d="M-4 -8 q-6 -14 -14 -12 M4 -8 q2 -14 -4 -16" stroke="${O}" stroke-width="3" fill="none"/><circle cx="5" cy="-2" r="1.8" fill="${O}"/><path d="M8 8 q-2 8 -6 10" stroke="${O}" stroke-width="2" fill="none"/></g>
+ <path d="M-34 -40 q-10 -4 -12 4" stroke="${O}" stroke-width="3" fill="none"/></g>`}
+function baobab(x,y,s,p){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-26 0 Q-30 -80 -18 -120 L18 -120 Q30 -80 26 0 Z" fill="#a07a5a" stroke="${O}" stroke-width="${SW}"/>
+ <path d="M-14 -118 L-40 -150 M0 -120 L-4 -160 M14 -118 L38 -148" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M-14 -118 L-40 -150 M0 -120 L-4 -160 M14 -118 L38 -148" stroke="#a07a5a" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="-42" cy="-156" rx="20" ry="9" fill="${p.tree}" stroke="${O}" stroke-width="2"/><ellipse cx="-4" cy="-166" rx="24" ry="10" fill="${p.tree}" stroke="${O}" stroke-width="2"/><ellipse cx="40" cy="-154" rx="20" ry="9" fill="${p.tree}" stroke="${O}" stroke-width="2"/></g>`}
+function counterBox(x,y,label,val){return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="190" height="66" rx="8" fill="#f4ead6" stroke="${O}" stroke-width="3"/>
+ <text x="14" y="22" font-family="Helvetica" font-weight="800" font-size="13" fill="#6b5a45" letter-spacing="1">${label}</text>
+ <text x="14" y="54" font-family="Georgia" font-weight="900" font-size="30" fill="#1d1a16">${val}</text></g>`}
+function liftScene(t){let s=`<rect width="540" height="960" fill="#bfe6f7"/><path d="M0 700 L540 700 L540 960 L0 960 Z" fill="#e3a86b" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=jerry(170,860,4,'#f2c230',1);
+ const kg=Math.round(20*ease(clamp(t/1.6)));
+ s+=`<g transform="translate(400,560)"><circle r="90" fill="#f4ead6" stroke="${O}" stroke-width="5"/>
+  ${[0,5,10,15,20,25].map(v=>{const a=(-210+v/25*240)*Math.PI/180;return `<path d="M${Math.cos(a)*70} ${Math.sin(a)*70} L${Math.cos(a)*82} ${Math.sin(a)*82}" stroke="${O}" stroke-width="3"/><text x="${Math.cos(a)*55}" y="${Math.sin(a)*55+5}" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="13" fill="#1d1a16">${v}</text>`}).join('')}
+  <g transform="rotate(${-210+kg/25*240})"><path d="M0 0 L72 0" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/></g><circle r="8" fill="${O}"/>
+  <text y="56" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="28" fill="#1d1a16">${kg} kg</text></g>`;
+ return s}
+function suitcaseScene(t){const w=Math.sin(t*3)*4;let s=`<rect width="540" height="960" fill="#f4ead6"/><path d="M0 820 H540" stroke="${O}" stroke-width="${SW}"/>`;
+ // person (generic adult) with suitcase on head, wobbling
+ s+=`<g transform="translate(270,820) rotate(${w*.6})">
+  <path d="M-16 0 L-12 -110 M16 0 L12 -110" stroke="${O}" stroke-width="16" stroke-linecap="round"/><path d="M-16 0 L-12 -110 M16 0 L12 -110" stroke="#2f6f9f" stroke-width="11" stroke-linecap="round"/>
+  <path d="M-40 -100 Q-38 -210 0 -216 Q38 -210 40 -100 Z" fill="#f2c230" stroke="${O}" stroke-width="${SW}"/>
+  <path d="M-34 -200 L-50 -270 M34 -200 L50 -270" stroke="${O}" stroke-width="13" stroke-linecap="round"/><path d="M-34 -200 L-50 -270 M34 -200 L50 -270" stroke="#f0c8a0" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="0" cy="-242" r="28" fill="#f0c8a0" stroke="${O}" stroke-width="${SW}"/><path d="M-10 -246 l6 4 M10 -246 l-6 4" stroke="${O}" stroke-width="2.4"/><ellipse cx="0" cy="-228" rx="7" ry="5" fill="${O}"/>
+  <path d="M-30 -254 q-8 -6 -6 -14" stroke="#7fd3ff" stroke-width="3" fill="none"/>
+  <g transform="translate(0,-292) rotate(${w})"><rect x="-80" y="-60" width="160" height="62" rx="10" fill="#c4363a" stroke="${O}" stroke-width="${SW}"/><path d="M-24 -60 v-14 h48 v14" fill="none" stroke="${O}" stroke-width="5"/>
+   <path d="M-80 -30 H80" stroke="${O}" stroke-width="2" opacity=".5"/><rect x="40" y="-52" width="30" height="20" rx="3" fill="#f4ead6" stroke="${O}" stroke-width="2"/><text x="55" y="-37" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="10" fill="#1d1a16">20kg</text></g></g>`;
+ return s}
+function heatPath(p,t){let s=pathSceneBase(p,t);for(let i=0;i<5;i++){const x=60+i*100,y=480+((t*30+i*20)%60);s+=`<path d="M${x} ${y} q8 -10 0 -20 q-8 -10 0 -20" stroke="#fff" stroke-width="3" fill="none" opacity=".55"/>`}
+ return s+aminaSide(250,790,1.9,t*.8,'head')+`<path d="M${255+4} ${790-1.9*128} q6 6 2 12" stroke="#7fd3ff" stroke-width="4" fill="none"/>`}
+function pathSceneBase(p,t,sun=[440,160,46]){let s=sky(p,sun)+cloud(60+t*5,120,.8);
+ s+=`<path d="M0 540 Q270 500 540 540 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/><path d="M0 760 Q270 730 540 770" stroke="${p.path}" stroke-width="70" fill="none"/>`;
+ const off=(t*40)%300;for(let i=-1;i<3;i++){s+=acacia(600-((i*300+off)%900),560,.9,p)+bush(520-((i*300+off+150)%900),640,1.1,p)}return s}
+function tallyScene(t){let s=`<rect width="540" height="960" fill="#2a2440"/>`;
+ const cx=270,cy=560,r=170;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4ead6" stroke="${O}" stroke-width="6"/>`;
+ const hrs=4*ease(clamp(t/1.8)),a0=-90,a1=-90+hrs/12*360,la=(a1-a0)>180?1:0,rad=x=>x*Math.PI/180;
+ s+=`<path d="M${cx} ${cy} L${cx+Math.cos(rad(a0))*r*.92} ${cy+Math.sin(rad(a0))*r*.92} A${r*.92} ${r*.92} 0 ${la} 1 ${cx+Math.cos(rad(a1))*r*.92} ${cy+Math.sin(rad(a1))*r*.92} Z" fill="#e5484d" opacity=".75"/>`;
+ for(let i=0;i<12;i++){const a=rad(i*30-90);s+=`<path d="M${cx+Math.cos(a)*r*.82} ${cy+Math.sin(a)*r*.82} L${cx+Math.cos(a)*r*.95} ${cy+Math.sin(a)*r*.95}" stroke="${O}" stroke-width="5"/>`}
+ s+=`<path d="M${cx} ${cy} L${cx+Math.cos(rad(a1))*r*.75} ${cy+Math.sin(rad(a1))*r*.75}" stroke="${O}" stroke-width="8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="10" fill="${O}"/>`;
+ s+=`<text x="${cx}" y="${cy+r+70}" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="46" fill="#f6c344" stroke="#3b2a1a" stroke-width="2" paint-order="stroke">${hrs.toFixed(1).replace('.0','')} h</text>`;
+ return s}
+function dreamScene(p,t){let s=village(P.sunset,t,{sun:[440,520,50]})+aminaFront(170,900,2.0,t);
+ const a=ease(clamp(t/.8));
+ s+=`<g opacity="${a}"><circle cx="230" cy="560" r="10" fill="#fff" stroke="${O}" stroke-width="2"/><circle cx="262" cy="520" r="16" fill="#fff" stroke="${O}" stroke-width="2"/>
+  <ellipse cx="370" cy="400" rx="150" ry="120" fill="#fff" stroke="${O}" stroke-width="${SW}"/>
+  <g transform="translate(370,500) scale(1.1)">
+   <path d="M-34 -6 Q-32 -96 0 -100 Q32 -96 34 -6 Z" fill="#fff" stroke="${O}" stroke-width="${SW}"/><path d="M0 -96 V-10 M-8 -86 L0 -70 L8 -86" stroke="${O}" stroke-width="2" fill="none"/>
+   <path d="M-14 -88 Q-22 -60 -6 -48 M14 -88 Q22 -60 6 -48" stroke="#2f6f9f" stroke-width="3.5" fill="none"/><circle cx="0" cy="-46" r="6" fill="#c9d3da" stroke="${O}" stroke-width="2"/>
+   <circle cx="0" cy="-122" r="22" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/><path d="M-22 -128 Q-20 -156 0 -154 Q22 -156 22 -128 Q0 -140 -22 -128 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
+   <circle cx="-7" cy="-122" r="2.4" fill="${O}"/><circle cx="7" cy="-122" r="2.4" fill="${O}"/><path d="M-6 -110 q6 5 12 0" stroke="${O}" stroke-width="2" fill="none"/></g></g>`;
+ return s}

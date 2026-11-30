@@ -5,35 +5,53 @@
     "big": "Every day, women and girls spend 200 million hours collecting water."
    },
    "amina": {
-    "cap": "This is Amina. She's 12.",
+    "cap": "This is Amina. She's 12, and she wants to be a doctor.",
     "tag": [
      "Amina, 12",
      318,
      560
     ]
    },
-   "t0500": {
-    "cap": "At 5 a.m., while her village sleeps, she's already walking.",
+   "you": {
+    "cap": "At 5 a.m., your alarm hasn't even gone off.",
     "stamp": "05:00"
    },
+   "t0500": {
+    "cap": "Amina is already walking."
+   },
+   "path": {
+    "cap": "Past the baobab. Past the goats. 6,000 steps, in the dark."
+   },
    "t0630": {
-    "cap": "The nearest water is a river, 1 hour away.",
+    "cap": "An hour later, she reaches the river.",
     "stamp": "06:30"
    },
    "clear": {
-    "cap": "It looks clear. It isn't safe."
+    "cap": "The water looks clear. It isn't safe. But it's all there is."
+   },
+   "lift": {
+    "cap": "Now, the hard part. 20 litres of water. 20 kilos."
+   },
+   "suitcase": {
+    "cap": "That's like carrying a full suitcase on your head. For an hour."
    },
    "t0800": {
-    "cap": "She carries 20 litres home. That's 20 kilos, on her head.",
+    "cap": "The sun is up now. The path is burning.",
     "stamp": "08:00"
    },
    "t0830": {
-    "cap": "School started half an hour ago.",
+    "cap": "School started half an hour ago. Her seat is empty.",
     "stamp": "08:30"
    },
    "t1700": {
-    "cap": "Tomorrow, she'll do it again.",
-    "stamp": "17:00"
+    "cap": "In the afternoon, she goes again.",
+    "stamp": "15:00"
+   },
+   "tally": {
+    "cap": "Two trips. Four hours. Every single day."
+   },
+   "dream": {
+    "cap": "Amina still wants to be a doctor. She just needs the time."
    }
   },
   "end": {
@@ -49,35 +67,53 @@
     "big": "Chaque jour, les femmes et les filles passent 200 millions d'heures à chercher de l'eau."
    },
    "amina": {
-    "cap": "Voici Amina. Elle a 12 ans.",
+    "cap": "Voici Amina. Elle a 12 ans, et elle veut devenir médecin.",
     "tag": [
      "Amina, 12 ans",
      300,
      560
     ]
    },
-   "t0500": {
-    "cap": "À 5 h du matin, pendant que son village dort, elle marche déjà.",
+   "you": {
+    "cap": "À 5 h du matin, votre réveil n'a même pas sonné.",
     "stamp": "05:00"
    },
+   "t0500": {
+    "cap": "Amina marche déjà."
+   },
+   "path": {
+    "cap": "Après le baobab. Après les chèvres. 6 000 pas, dans le noir."
+   },
    "t0630": {
-    "cap": "L'eau la plus proche est une rivière, à 1 heure de marche.",
+    "cap": "Une heure plus tard, elle atteint la rivière.",
     "stamp": "06:30"
    },
    "clear": {
-    "cap": "Elle a l'air claire. Elle n'est pas sûre."
+    "cap": "L'eau a l'air claire. Elle n'est pas sûre. Mais il n'y a rien d'autre."
+   },
+   "lift": {
+    "cap": "Maintenant, le plus dur. 20 litres d'eau. 20 kilos."
+   },
+   "suitcase": {
+    "cap": "C'est comme porter une valise pleine sur la tête. Pendant une heure."
    },
    "t0800": {
-    "cap": "Elle rapporte 20 litres. 20 kilos, sur sa tête.",
+    "cap": "Le soleil est levé. Le chemin brûle.",
     "stamp": "08:00"
    },
    "t0830": {
-    "cap": "L'école a commencé il y a une demi-heure.",
+    "cap": "L'école a commencé il y a une demi-heure. Sa place est vide.",
     "stamp": "08:30"
    },
    "t1700": {
-    "cap": "Demain, elle recommencera.",
-    "stamp": "17:00"
+    "cap": "L'après-midi, elle y retourne.",
+    "stamp": "15:00"
+   },
+   "tally": {
+    "cap": "Deux trajets. Quatre heures. Chaque jour."
+   },
+   "dream": {
+    "cap": "Amina veut toujours devenir médecin. Il lui faut juste du temps."
    }
   },
   "end": {

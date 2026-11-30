@@ -1,12 +1,84 @@
-{"voice":"fr-FR-HenriNeural","rate":"-4%","lead":0.3,"gap":0.35,"tail":4.6,
- "segments":[
-  {"id":"hook","text":"Chaque jour, les femmes et les filles passent deux cents millions d'heures à chercher de l'eau.","pause_after":0.6},
-  {"id":"amina","text":"Voici Amina. Elle a douze ans."},
-  {"id":"t0500","text":"À cinq heures du matin, pendant que son village dort, elle marche déjà.","pause_after":0.5},
-  {"id":"t0630","text":"L'eau la plus proche est une rivière, à une heure de marche."},
-  {"id":"clear","text":"Elle a l'air claire. Elle n'est pas sûre.","pause_after":0.5},
-  {"id":"t0800","text":"Elle rapporte vingt litres. Vingt kilos, sur sa tête.","pause_after":0.5},
-  {"id":"t0830","text":"L'école a commencé il y a une demi-heure.","pause_after":0.6},
-  {"id":"t1700","text":"Demain, elle recommencera.","pause_after":0.5},
-  {"id":"end","text":"Partagez l'histoire d'Amina, et abonnez-vous pour les histoires derrière l'eau."}
- ]}
+{
+ "voice": "fr-FR-HenriNeural",
+ "rate": "-4%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Chaque jour, les femmes et les filles passent deux cents millions d'heures à chercher de l'eau.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "amina",
+   "text": "Voici Amina. Elle a douze ans, et elle veut devenir médecin.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "you",
+   "text": "À cinq heures du matin, votre réveil n'a même pas sonné.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "t0500",
+   "text": "Amina marche déjà.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "path",
+   "text": "Après le baobab. Après les chèvres. Six mille pas, dans le noir.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "t0630",
+   "text": "Une heure plus tard, elle atteint la rivière.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "clear",
+   "text": "L'eau a l'air claire. Elle n'est pas sûre. Mais il n'y a rien d'autre.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "lift",
+   "text": "Maintenant, le plus dur. Vingt litres d'eau. Vingt kilos.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "suitcase",
+   "text": "C'est comme porter une valise pleine sur la tête. Pendant une heure.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "t0800",
+   "text": "Le soleil est levé. Le chemin brûle.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "t0830",
+   "text": "L'école a commencé il y a une demi-heure. Sa place est vide.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "t1700",
+   "text": "L'après-midi, elle y retourne.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "tally",
+   "text": "Deux trajets. Quatre heures. Chaque jour.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "dream",
+   "text": "Amina veut toujours devenir médecin. Il lui faut juste du temps.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "end",
+   "text": "Partagez l'histoire d'Amina, et abonnez-vous pour les histoires derrière l'eau.",
+   "pause_after": 0.3
+  }
+ ]
+}
