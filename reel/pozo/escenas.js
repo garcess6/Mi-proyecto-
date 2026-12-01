@@ -31,10 +31,14 @@ function seep(t){let s=sky(P.day,[460,90,30]);
  return s}
 window.SCHED=[
  ['hook',(t)=>hookWell(t),{zoom:[1.0,1.06]}],
+ ['day0',(t)=>celebrate(t),{zoom:[1.0,1.04]}],
  ['day1',(t)=>day1(t),{zoom:[1.0,1.05]}],
+ ['spot',(t)=>village(P.day,t,{sun:[440,150,36]})+well(330,780,1.5,P.day)+latrine(110,760,1.1)+`<text x="270" y="460" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="${90+6*Math.sin(t*4)}" fill="#e5484d" stroke="${O}" stroke-width="3">?</text>`,{zoom:[1.0,1.08]}],
+ ['day2',(t)=>sickKids(t),{zoom:[1.0,1.05]}],
  ['day3',(t)=>day3(t),{zoom:[1.0,1.07]}],
  ['micro',(t)=>micro(t),{zoom:[1.0,1.05]}],
  ['seep',(t)=>seep(t),{zoom:[1.0,1.04]}],
+ ['fix',(t)=>wellFixed(t),{zoom:[1.0,1.05]}],
  ['stat',(t)=>peopleGrid(t,[2,7,13,16],'#7bbf5a'),{zoom:[1.0,1.03]}],
  ['end',(t)=>village(P.sunset,t+5,{sun:[270,600,60]})+well(270,820,1.4,P.sunset),{zoom:[1.05,1.12]}],
 ];

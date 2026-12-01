@@ -1,33 +1,53 @@
 {
  "voice": "en-US-AndrewNeural",
- "rate": "-6%",
+ "rate": "-5%",
  "lead": 0.3,
  "gap": 0.35,
  "tail": 4.6,
  "segments": [
   {
    "id": "hook",
-   "text": "This well looks perfect.",
+   "text": "This well looks perfect. Watch what happens in three days.",
    "pause_after": 0.6
   },
   {
+   "id": "day0",
+   "text": "Day zero. The new well is finished. The whole village celebrates.",
+   "pause_after": 0.5
+  },
+  {
    "id": "day1",
-   "text": "The water is crystal clear. The whole village drinks from it.",
+   "text": "Day one. The water is crystal clear. Everyone drinks from it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "spot",
+   "text": "Can you spot the problem? Take a second. Look closely.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "day2",
+   "text": "Day two. A few kids have stomach aches. Nobody worries yet.",
    "pause_after": 0.5
   },
   {
    "id": "day3",
-   "text": "Then, the children start getting sick.",
+   "text": "Day three. Half the children are sick.",
    "pause_after": 0.7
   },
   {
    "id": "micro",
-   "text": "Under a microscope, the truth appears.",
+   "text": "So they test the water. Under a microscope, the truth appears.",
    "pause_after": 0.5
   },
   {
    "id": "seep",
-   "text": "Germs from a nearby latrine had reached the water. Invisible to the eye.",
+   "text": "Germs from a latrine, just a few steps away, had seeped into the water. Invisible to the eye.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "fix",
+   "text": "The fix? Move the latrine far away, protect the well, and test the water.",
    "pause_after": 0.6
   },
   {
@@ -37,7 +57,7 @@
   },
   {
    "id": "end",
-   "text": "Clear doesn't mean safe. Share this, and follow for the stories behind the water.",
+   "text": "Clear doesn't mean safe. Did you spot it? Follow for more.",
    "pause_after": 0.3
   }
  ]

@@ -23,10 +23,14 @@ function chad(t){let s=sky(P.dawn)+`<path d="M0 640 Q270 610 540 640 L540 960 L0
  return s+`<circle cx="270" cy="830" r="${200+8*Math.sin(t*7)}" fill="#ffb03a" opacity=".12"/>`}
 window.SCHED=[
  ['hook',(t)=>splitHook(t),{zoom:[1.0,1.05]}],
- ['lyon',(t)=>lyon(t),{zoom:[1.0,1.06]}],
+ ['lyon',(t)=>lyon(t),{zoom:[1.0,1.04]}],
+ ['debate',(t)=>lyon(t)+`<g transform="translate(270,470)"><text x="-90" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="46" fill="#7a1f2b" stroke="${O}" stroke-width="1.5" opacity="${(Math.floor(t*2)%2)?1:.25}">RED?</text><text x="90" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="46" fill="#c9b23a" stroke="${O}" stroke-width="1.5" opacity="${(Math.floor(t*2)%2)?.25:1}">WHITE?</text></g>`,{zoom:[1.04,1.1]}],
  ['tap',(t)=>tapScene(t),{zoom:[1.0,1.05]}],
- ['chad',(t)=>chad(t),{zoom:[1.0,1.07]}],
+ ['taps',(t)=>tapScene(t+3)+counterBox(170,700,'TAPS TODAY',Math.round(18*ease(clamp(t/2.5)))+'+'),{zoom:[1.0,1.04]}],
+ ['chad',(t)=>chad(t),{zoom:[1.0,1.05]}],
+ ['hole',(t)=>dryHole(t),{zoom:[1.0,1.06]}],
  ['question',(t)=>cupMurky(t),{zoom:[1.0,1.05]}],
+ ['same',(t)=>splitHook(t+5),{zoom:[1.06,1.0]}],
  ['stat',(t)=>peopleGrid(t,[1,6,11,12,18]),{zoom:[1.0,1.03]}],
  ['end',(t)=>village(P.dawn,t+20),{zoom:[1.05,1.12]}],
 ];

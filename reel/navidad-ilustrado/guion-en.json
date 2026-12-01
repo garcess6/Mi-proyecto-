@@ -1,34 +1,54 @@
 {
  "voice": "en-US-AndrewNeural",
- "rate": "-6%",
+ "rate": "-5%",
  "lead": 0.3,
  "gap": 0.35,
  "tail": 4.6,
  "segments": [
   {
    "id": "hook",
-   "text": "Tonight, two families sit down for Christmas dinner.",
+   "text": "Same night. Two Christmas dinners. Spot the difference.",
    "pause_after": 0.6
   },
   {
    "id": "lyon",
-   "text": "In Lyon, the Martins argue about one thing. Red, or white?",
-   "pause_after": 0.5
-  },
-  {
-   "id": "tap",
-   "text": "Water? Nobody thinks about it. It just comes from the tap.",
-   "pause_after": 0.6
-  },
-  {
-   "id": "chad",
-   "text": "In a village in Chad, the Mahamats ask something else.",
+   "text": "In Lyon, France, meet the Martins.",
    "pause_after": 0.4
   },
   {
-   "id": "question",
-   "text": "Will today's water make the children sick?",
+   "id": "debate",
+   "text": "Their biggest problem tonight? Red, or white.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "tap",
+   "text": "Water? Nobody even thinks about it. It just comes out of the tap.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "taps",
+   "text": "Quick question. How many times did you turn on a tap today? Five? Ten? More?",
    "pause_after": 0.7
+  },
+  {
+   "id": "chad",
+   "text": "Now, a village in Chad. Meet the Mahamats.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "hole",
+   "text": "This afternoon, their water came from a hole dug in a dry riverbed.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "question",
+   "text": "Their biggest question tonight? Will this water make the children sick?",
+   "pause_after": 0.6
+  },
+  {
+   "id": "same",
+   "text": "Same night. Same stars. Very different questions.",
+   "pause_after": 0.6
   },
   {
    "id": "stat",
@@ -37,7 +57,7 @@
   },
   {
    "id": "end",
-   "text": "This Christmas, share this story. And follow for the stories behind the water.",
+   "text": "This Christmas, share this story with your table. And follow for more.",
    "pause_after": 0.3
   }
  ]

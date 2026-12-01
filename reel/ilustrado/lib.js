@@ -305,3 +305,21 @@ function sunsetScene(p,t){let s=sky(p,[270,560-t*14,70]);
 
 
 // scene schedule by segment id (from timing)
+
+// ---------- extras dos mesas / pozo largos ----------
+function dryHole(t){let s=sky(P.sunset,[420,560,50])+`<path d="M0 600 Q270 570 540 600 L540 960 L0 960 Z" fill="#d9a066" stroke="${O}" stroke-width="${SW}"/>`;
+ for(let i=0;i<8;i++)s+=`<path d="M${20+i*70} ${700+(i%3)*60} l20 10 l-6 14 l18 6" stroke="#a8703f" stroke-width="2" fill="none"/>`;
+ s+=`<ellipse cx="300" cy="820" rx="120" ry="40" fill="#6a4c3e" stroke="${O}" stroke-width="${SW}"/><ellipse cx="300" cy="830" rx="80" ry="22" fill="#8a6a3a"/>`;
+ return s+aminaKneel(170,830,1.4,t).replace(/#1f8a8a/g,'#7a4aa0')+jerry(450,840,1.2,'#f2c230',.5)+acacia(500,620,.9,P.sunset)}
+function celebrate(t){let s=village(P.day,t,{sun:[440,150,36]})+well(270,760,1.4,P.day);
+ [[100,'#d6463a'],[190,'#7a4aa0'],[350,'#1f8a8a'],[440,'#f2c230']].forEach(([x,c],i)=>{const j=Math.abs(Math.sin(t*6+i))*18;s+=`<g transform="translate(0,${-j})">${headBody(x,930,1,['#6b3e26','#5a3420','#7a4a2c','#6b3e26'][i],c,null,{t})}</g>`});
+ for(let i=0;i<14;i++){const k=(t*.5+i/14)%1;s+=`<rect x="${(i*41)%540}" y="${k*700}" width="8" height="12" fill="${['#e5484d','#f6c344','#7fd3ff','#3f8a4a'][i%4]}" transform="rotate(${i*30+t*200} ${(i*41)%540} ${k*700})"/>`}
+ return s}
+function sickKids(t){let s=`<rect width="540" height="960" fill="#b5784a"/><rect y="720" width="540" height="240" fill="#7a4e30" stroke="${O}" stroke-width="${SW}"/>`;
+ [[140,760],[290,770],[430,760]].forEach(([x,y],i)=>{s+=headBody(x,y,1.2,['#6b3e26','#5a3420','#7a4a2c'][i],['#f2c230','#d6463a','#1f8a8a'][i],null,{t,sad:1})+`<path d="M${x-20} ${y-30} q20 ${10+Math.sin(t*5+i)*4} 40 0" stroke="${O}" stroke-width="3" fill="none"/>`});
+ return s}
+function wellFixed(t){let s=sky(P.day,[440,150,36])+`<path d="M0 600 Q270 570 540 600 L540 960 L0 960 Z" fill="${P.day.ground}" stroke="${O}" stroke-width="${SW}"/>`+well(330,820,1.5,P.day);
+ s+=`<g transform="translate(70,640) scale(.7)"><rect x="-30" y="-80" width="60" height="80" fill="#a8783c" stroke="${O}" stroke-width="${SW}"/><path d="M-36 -80 L0 -100 L36 -80 Z" fill="#7a4a2c" stroke="${O}" stroke-width="${SW}"/></g>`;
+ s+=`<path d="M110 600 H260" stroke="${O}" stroke-width="3" stroke-dasharray="10 8"/><text x="185" y="590" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="20" fill="#1d1a16">far away</text>`;
+ const k=ease(clamp(t/1));s+=`<g transform="translate(450,460) scale(${k})"><circle r="46" fill="#3f8a4a" stroke="${O}" stroke-width="4"/><path d="M-20 0 l14 14 l26 -28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
+ return s}

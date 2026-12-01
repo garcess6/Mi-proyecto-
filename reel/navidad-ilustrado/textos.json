@@ -6,28 +6,41 @@
     "bigTop": 402
    },
    "lyon": {
-    "cap": "In Lyon, the Martins argue about one thing: red or white?",
+    "cap": "In Lyon, France, meet the Martins.",
     "stamp": "20:00",
     "tag": [
-     "Lyon, France",
+     "The Martins",
      300,
      330
     ]
    },
+   "debate": {
+    "cap": "Their biggest problem tonight? Red… or white?"
+   },
    "tap": {
-    "cap": "Water? Nobody thinks about it. It just comes from the tap."
+    "cap": "Water? Nobody even thinks about it. It just comes out of the tap."
+   },
+   "taps": {
+    "cap": "Quick question. How many times did you turn on a tap today? 5? 10? More?"
    },
    "chad": {
-    "cap": "In a village in Chad, the Mahamats ask something else.",
+    "cap": "Now, a village in Chad. Meet the Mahamats.",
     "stamp": "20:00",
     "tag": [
-     "Chad",
-     380,
+     "The Mahamats",
+     360,
      560
     ]
    },
+   "hole": {
+    "cap": "This afternoon, their water came from a hole dug in a dry riverbed.",
+    "stamp": "16:00"
+   },
    "question": {
-    "cap": "Will today's water make the children sick?"
+    "cap": "Their biggest question tonight? Will this water make the children sick?"
+   },
+   "same": {
+    "cap": "Same night. Same stars. Very different questions."
    },
    "stat": {
     "big": "1 in 4 people on Earth still don't have safe water at home.",

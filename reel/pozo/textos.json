@@ -2,21 +2,35 @@
  "en": {
   "text": {
    "hook": {
-    "big": "This well looks perfect."
+    "big": "This well looks perfect. Watch what happens in 3 days."
+   },
+   "day0": {
+    "cap": "Day 0. The new well is finished. The whole village celebrates.",
+    "stamp": "Day 0"
    },
    "day1": {
-    "cap": "The water is crystal clear. The whole village drinks from it.",
+    "cap": "Day 1. The water is crystal clear. Everyone drinks from it.",
     "stamp": "Day 1"
    },
+   "spot": {
+    "cap": "Can you spot the problem? Take a second. Look closely."
+   },
+   "day2": {
+    "cap": "Day 2. A few kids have stomach aches. Nobody worries yet.",
+    "stamp": "Day 2"
+   },
    "day3": {
-    "cap": "Then the children start getting sick.",
+    "cap": "Day 3. Half the children are sick.",
     "stamp": "Day 3"
    },
    "micro": {
-    "cap": "Under a microscope, the truth appears."
+    "cap": "So they test the water. Under a microscope, the truth appears."
    },
    "seep": {
-    "cap": "Germs from a nearby latrine had reached the water. Invisible to the eye."
+    "cap": "Germs from a latrine, just a few steps away, had seeped into the water."
+   },
+   "fix": {
+    "cap": "The fix? Move the latrine far away, protect the well, and test the water."
    },
    "stat": {
     "big": "1.7 billion people drink from a source contaminated with faeces.",
@@ -25,7 +39,7 @@
   },
   "end": {
    "h": "Clear ≠ safe.",
-   "s": "Share this story.",
+   "s": "Did you spot it? Comment below.",
    "cta": "Follow for the stories behind the water"
   },
   "source": "Data: WHO (2022 data) · Illustrative story"
