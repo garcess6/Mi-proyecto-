@@ -1,0 +1,33 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Remember Amina? One year later…"
+   },
+   "point": {
+    "cap": "A safe water point opened in her village.",
+    "stamp": "Day 1"
+   },
+   "minutes": {
+    "cap": "5 minutes away, instead of hours."
+   },
+   "class": {
+    "cap": "Now, at 8 a.m., she's in class. Hand up, first answer.",
+    "stamp": "08:00"
+   },
+   "progress": {
+    "cap": "Since 2015, 961 million people have gained safe drinking water."
+   },
+   "still": {
+    "big": "But 1 in 4 people on Earth still don't have it.",
+    "bigTop": 250
+   }
+  },
+  "end": {
+   "h": "Safe water<br>gives back time.",
+   "s": "Share Amina's story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2025 · Amina is an illustrative story"
+ }
+}

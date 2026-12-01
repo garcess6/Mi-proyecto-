@@ -1,0 +1,30 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "One of these glasses could make you sick."
+   },
+   "guess": {
+    "cap": "A, B or C? Take a guess."
+   },
+   "count": {
+    "cap": "3… 2… 1…"
+   },
+   "reveal": {
+    "cap": "Glass B. But you couldn't have known."
+   },
+   "rule": {
+    "cap": "Safe drinking water must have 0 E. coli in every 100 mL."
+   },
+   "lesson": {
+    "cap": "You can't see it. You can't smell it. Only testing tells you."
+   }
+  },
+  "end": {
+   "h": "Did you guess right?",
+   "s": "Comment A, B or C.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "WHO Guidelines for drinking-water quality · Illustrative example"
+ }
+}

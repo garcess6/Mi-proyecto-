@@ -209,3 +209,35 @@ function dreamScene(p,t){let s=village(P.sunset,t,{sun:[440,520,50]})+aminaFront
    <circle cx="0" cy="-122" r="22" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/><path d="M-22 -128 Q-20 -156 0 -154 Q22 -156 22 -128 Q0 -140 -22 -128 Z" fill="#e86a33" stroke="${O}" stroke-width="${SW}"/>
    <circle cx="-7" cy="-122" r="2.4" fill="${O}"/><circle cx="7" cy="-122" r="2.4" fill="${O}"/><path d="M-6 -110 q6 5 12 0" stroke="${O}" stroke-width="2" fill="none"/></g></g>`;
  return s}
+
+// ---------- elementos semana 2 ----------
+function grandma(x,y,s,t){return headBody(x,y,s,'#5a3420','#7a4aa0','#c9c3b8',{t}).replace('</g>',`<path d="M-22 -86 Q0 -108 22 -86" stroke="#e86a33" stroke-width="7" fill="none" stroke-linecap="round"/></g>`)}
+function potFire(x,y,s,t,water='#9fd8ef',steam=1){let o=fire(x,y+10,s*1.1,t)+`<g transform="translate(${x},${y-30}) scale(${s})"><path d="M-60 -10 Q-60 40 0 44 Q60 40 60 -10 Z" fill="#3a3a3a" stroke="${O}" stroke-width="${SW}"/><ellipse cx="0" cy="-10" rx="60" ry="14" fill="${water}" stroke="${O}" stroke-width="${SW}"/>`;
+ if(steam)for(let i=0;i<3;i++){const k=(t*.7+i/3)%1;o+=`<path d="M${-24+i*24} ${-20-k*90} q10 -12 0 -24 q-10 -12 0 -24" stroke="#fff" stroke-width="4" fill="none" opacity="${.8*(1-k)}"/>`}
+ for(let i=0;i<5;i++){const k=(t*1.5+i/5)%1;o+=`<circle cx="${-40+i*20}" cy="${-10-k*4}" r="${3+k*3}" fill="#fff" opacity="${1-k}"/>`}
+ return o+'</g>'}
+function glassABC(x,y,s,label,germs=0,t=0){let o=`<g transform="translate(${x},${y}) scale(${s})"><path d="M-46 -150 L-36 0 H36 L46 -150 Z" fill="#eef8fc" stroke="${O}" stroke-width="${SW}"/><path d="M-43 -110 L-37 -4 H37 L43 -110 Z" fill="#9fd8ef" opacity=".55"/>`;
+ for(let i=0;i<germs;i++){const a=i*2.2+t,xx=Math.sin(a)*22,yy=-60+Math.cos(a*1.3)*35;o+=`<g transform="translate(${xx},${yy}) rotate(${i*50+t*90})"><ellipse rx="7" ry="4" fill="#7bbf5a" stroke="${O}" stroke-width="1.6"/></g>`}
+ return o+`<rect x="-26" y="20" width="52" height="46" rx="6" fill="#f4ead6" stroke="${O}" stroke-width="2.5"/><text x="0" y="56" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="34" fill="#1d1a16">${label}</text></g>`}
+function testTube(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 -200 V-20 Q-22 10 0 10 Q22 10 22 -20 V-200" fill="#eef8fc" stroke="${O}" stroke-width="${SW}"/><path d="M-20 -110 V-20 Q-20 8 0 8 Q20 8 20 -20 V-110 Z" fill="#9fd8ef"/>
+ <rect x="-34" y="-212" width="68" height="16" rx="4" fill="#c9d3da" stroke="${O}" stroke-width="2"/></g>`}
+function cow(x,y,s,t){const b=Math.sin(t*3)*2;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-40 0 V-34 M-22 0 V-34 M22 0 V-34 M40 0 V-34" stroke="${O}" stroke-width="7"/>
+ <ellipse cx="0" cy="-52" rx="52" ry="26" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><ellipse cx="-16" cy="-58" rx="14" ry="10" fill="#6b4a2f"/><ellipse cx="22" cy="-46" rx="10" ry="8" fill="#6b4a2f"/>
+ <g transform="translate(-56,${-60+b})"><ellipse rx="18" ry="14" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><path d="M-10 -12 q-10 -12 -18 -8 M10 -12 q10 -12 18 -8" stroke="${O}" stroke-width="3" fill="none"/><ellipse cx="-8" cy="8" rx="9" ry="6" fill="#e8b0a0" stroke="${O}" stroke-width="1.6"/><circle cx="-4" cy="-3" r="2" fill="${O}"/></g></g>`}
+function washer(x,y,s,t,dress){return `<g transform="translate(${x},${y}) scale(${s})">${headBody(0,0,1,'#5a3420',dress,'#e86a33',{t})}
+ <rect x="${-30+Math.sin(t*4)*8}" y="-10" width="60" height="20" rx="4" fill="#e5484d" stroke="${O}" stroke-width="2"/></g>`}
+function waterPoint(x,y,s,t){let o=`<g transform="translate(${x},${y}) scale(${s})"><rect x="-70" y="-10" width="140" height="20" fill="#b9a68a" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="-12" y="-150" width="24" height="140" fill="#2f6f9f" stroke="${O}" stroke-width="${SW}"/><path d="M12 -130 H50 V-110" stroke="${O}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M12 -130 H50 V-110" stroke="#c9d3da" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <rect x="45" y="-104" width="10" height="${90}" fill="#9fd8ef" opacity=".9"/>${jerry(50,0,.9,'#f2c230',clamp(t/3))}
+ <rect x="-40" y="-190" width="80" height="34" rx="5" fill="#f4ead6" stroke="${O}" stroke-width="2"/><text x="0" y="-166" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="15" fill="#1d1a16">SAFE WATER</text></g>`;return o}
+function classroomFull(t){let s=`<rect width="540" height="960" fill="#f1e2c4"/><rect x="80" y="300" width="380" height="210" fill="#2f5a3f" stroke="${O}" stroke-width="5"/>
+ <text x="270" y="390" text-anchor="middle" font-family="Georgia" font-size="40" fill="#f4ead6">H₂O = water</text><text x="270" y="450" text-anchor="middle" font-family="Georgia" font-size="28" fill="#f4ead6">2 + 2 = 4</text>
+ <rect y="760" width="540" height="200" fill="#c9a06a" stroke="${O}" stroke-width="${SW}"/>`;
+ const seats=[[110,640],[270,640],[430,640],[110,820],[270,820],[430,820]];
+ seats.forEach(([x,y],i)=>{s+=headBody(x,y,1.05,['#6b3e26','#5a3420','#7a4a2c'][i%3],i===4?'#1f8a8a':['#e9e3d2','#d6463a','#2f6f9f'][i%3],i===4?'#e86a33':null,{t})+`<rect x="${x-50}" y="${y}" width="100" height="16" fill="#a8783c" stroke="${O}" stroke-width="2"/>`});
+ const up=Math.sin(t*3)*6;s+=`<path d="M300 ${760} L330 ${640+up}" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M300 760 L330 ${640+up}" stroke="#6b3e26" stroke-width="7" stroke-linecap="round"/>`;
+ return s}
+function bigNumber(t,val,label,col='#f6c344',unit='MILLION'){const v=Math.round(val*ease(clamp(t/1.6)));return `<rect width="540" height="960" fill="#2a2440"/>
+ <text x="270" y="560" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="170" fill="${col}" stroke="#3b2a1a" stroke-width="5" paint-order="stroke">${v}</text>
+ <text x="270" y="630" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="48" fill="${col}" letter-spacing="6">${unit}</text>
+ <text x="270" y="690" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="24" fill="#f4ead6">${label}</text>`}

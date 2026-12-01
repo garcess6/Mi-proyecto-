@@ -1,0 +1,35 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "106 million people drink straight from rivers, lakes and ponds."
+   },
+   "up": {
+    "cap": "Upstream, the cattle drink and cool off."
+   },
+   "mid": {
+    "cap": "A little further down, people wash their clothes."
+   },
+   "down": {
+    "cap": "Downstream, Fatima fills her jerrycan.",
+    "tag": [
+     "Fatima, 10",
+     320,
+     600
+    ]
+   },
+   "same": {
+    "cap": "Same river. Same water."
+   },
+   "tap": {
+    "cap": "For millions of families, this is the only tap they have."
+   }
+  },
+  "end": {
+   "h": "Same river.<br>Same water.",
+   "s": "Share this story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2025 · Illustrative story"
+ }
+}

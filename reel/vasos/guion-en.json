@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "One of these glasses could make you sick.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "guess",
+   "text": "A, B, or C? Take a guess.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "count",
+   "text": "Three. Two. One.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "reveal",
+   "text": "Glass B. But you couldn't have known.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "rule",
+   "text": "Safe drinking water must have zero E. coli in every hundred millilitres.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "lesson",
+   "text": "You can't see it. You can't smell it. Only testing tells you.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "end",
+   "text": "Did you guess right? Comment A, B, or C. And follow for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

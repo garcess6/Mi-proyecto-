@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Remember Amina? This is her, one year later.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "point",
+   "text": "A safe water point opened in her village.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "minutes",
+   "text": "Five minutes away, instead of hours.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "class",
+   "text": "Now, at eight a.m., she's in class. Hand up, first answer.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "progress",
+   "text": "Since 2015, nine hundred and sixty one million people have gained safe drinking water.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "still",
+   "text": "But one in four people on Earth still don't have it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Safe water gives back time. Follow for the stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

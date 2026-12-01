@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Grandma had one rule about water.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "awa",
+   "text": "This is Mama Awa. Every morning, before anything else, she boils the water.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "right",
+   "text": "Is she right? Partly.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "germs",
+   "text": "A rolling boil kills the germs that cause disease.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "mud",
+   "text": "But it doesn't remove mud, or chemicals.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "fuel",
+   "text": "And it costs firewood, time and money. Every single day.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Boiling helps. Safe water needs more. Follow for the stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

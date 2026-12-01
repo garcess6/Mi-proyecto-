@@ -1,0 +1,44 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-6%",
+ "lead": 0.3,
+ "gap": 0.35,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "One hundred and six million people drink straight from rivers, lakes and ponds.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "up",
+   "text": "Upstream, the cattle drink and cool off.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "mid",
+   "text": "A little further down, people wash their clothes.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "down",
+   "text": "Downstream, Fatima fills her jerrycan.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "same",
+   "text": "Same river. Same water.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "tap",
+   "text": "For millions of families, this is the only tap they have.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Share this, and follow for the stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}
