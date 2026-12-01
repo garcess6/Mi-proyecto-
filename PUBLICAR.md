@@ -29,6 +29,9 @@ Así funciona: **Claude prepara los cambios → tú los apruebas en GitHub con u
 4. En **Branch to deploy** elige **`main`**. El resto se completa solo, porque el archivo `netlify.toml` ya indica que se publique la carpeta `sitio`.
 5. Haz clic en **Deploy**. En 1–2 minutos tendrás un enlace de prueba (algo como `nombre.netlify.app`).
 
+> Si Netlify no detecta la configuración, elige **"Configure manually"**: Build command **vacío**, Publish directory **`sitio`**.
+> El primer despliegue de `main` falla con *"Deploy directory 'sitio' does not exist"* mientras el Pull Request no esté fusionado. Es normal; se arregla solo al hacer "Merge".
+
 ### Paso 2. Aprobar los cambios
 1. Claude abre un **Pull Request** en GitHub con los cambios.
 2. Netlify crea automáticamente una **vista previa** de ese Pull Request, con un enlace para revisarla.
