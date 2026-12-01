@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1e34c24d">
+<link rel="stylesheet" href="../assets/style.css?v=698d74a9">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -58,7 +58,7 @@
   <div class="wrap">
     <span class="tag rv">Designed for regional &amp; national programs</span>
     <h2 class="h2 rv">Built to plug into<br><span class="c">public systems.</span></h2>
-    <div class="cards3 cards3"><div class="rv"><span class="t">Regional implementation</span><h3>Region by region</h3><p>Phased rollout aligned with administrative regions and health districts.</p></div><div class="rv d1"><span class="t">Public infrastructure</span><h3>Complement, not replace</h3><p>Protects water from collection to consumption and covers outages.</p></div><div class="rv d2"><span class="t">Operational continuity</span><h3>Supply you can count on</h3><p>Container-level supply, 2-year shelf life, simple storage.</p></div><div class="rv"><span class="t">Institutional coordination</span><h3>Ministries &amp; services</h3><p>Works with water, health and hygiene authorities and local delegates.</p></div><div class="rv d1"><span class="t">Public health</span><h3>Outbreak response</h3><p>Lab-proven 99.9% elimination of cholera and typhoid bacteria.</p></div><div class="rv d2"><span class="t">Budget</span><h3>Transparent planning</h3><p>≈ €6 per person per year. Full quotation on request.</p></div></div>
+    <div class="cards3 cards3"><div class="rv"><span class="t">Regional implementation</span><h3>Region by region</h3><p>Phased rollout aligned with administrative regions and health districts.</p></div><div class="rv d1"><span class="t">Public infrastructure</span><h3>Complement, not replace</h3><p>Protects water from collection to consumption and covers outages.</p></div><div class="rv d2"><span class="t">Operational continuity</span><h3>Supply you can count on</h3><p>Container-level supply, 2-year shelf life, simple storage.</p></div><div class="rv"><span class="t">Institutional coordination</span><h3>Ministries &amp; services</h3><p>Works with water, health and hygiene authorities and local delegates.</p></div><div class="rv d1"><span class="t">Public health</span><h3>Outbreak response</h3><p>Lab-proven 99.9% elimination of cholera and typhoid bacteria.</p></div><div class="rv d2"><span class="t">Budget</span><h3>Transparent planning</h3><p>Predictable cost per beneficiary. Full quotation on request.</p></div></div>
   </div>
 </section>
 <section class="sec s-dark2" id="approvals">
@@ -84,23 +84,26 @@
 <!-- BUDGET -->
 <section class="budget" id="budget">
   <div class="wrap">
-    <span class="tag rv">Budget reality check</span>
-    <h2 class="h2 rv">You have a budget.<br><span class="c">How many people</span> does it protect?</h2>
+    <span class="tag rv">Impact calculator</span>
+    <h2 class="h2 rv">One order.<br><span class="c">How many people</span> does it protect?</h2>
     <div class="bud-grid">
       <div class="bud-in rv">
-        <label for="bud">Your program budget</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="100,000" aria-label="Budget in euros"></div>
-        <div class="quick" id="quick"><button data-v="10000">€10K</button><button data-v="100000" class="on">€100K</button><button data-v="500000">€500K</button><button data-v="1000000">€1M</button></div>
+        <label for="bud">Order size</label>
+        <div class="money"><input id="bud" type="text" inputmode="numeric" value="8" aria-label="Order size in tonnes"><span>tonnes</span></div>
+        <div class="quick" id="quick"><button data-v="8" class="on">8 t · min. order</button><button data-v="16">16 t</button><button data-v="40">40 t</button><button data-v="80">80 t</button></div>
+        <p class="bud-min" id="budMin" hidden></p>
+        <p class="bud-info"><b>Minimum order: 8 tonnes</b> — 8 million 1-gram tablets, about 200 million liters of safe water. Enough for ~133,000 people for a full year.</p>
         <div class="months"><label for="mon">Program length: <b id="monOut" style="color:var(--white)">12 months</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 month</span><span>24 months</span></div></div>
       </div>
       <div class="bud-out rv d1">
-        <div class="o big"><span>People protected</span><b id="oPeople">16,667</b></div>
-        <div class="o"><span>Liters of safe water</span><b id="oLit">25.0M</b></div>
-        <div class="o"><span>Tablets delivered</span><b id="oTabs">1.0M</b></div>
+        <div class="o big"><span>People protected</span><b id="oPeople">133,333</b></div>
+        <div class="o"><span>Liters of safe water</span><b id="oLit">200.0M</b></div>
+        <div class="o"><span>Tablets delivered</span><b id="oTabs">8.0M</b></div>
         <div class="o"><span>Time to first safe liter</span><b>30 min</b></div>
+        <a href="../partnership-inquiry/" class="btn btn-cyan bud-cta">Request a quotation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="bud-note">Estimate at ≈ €0.10 per tablet and 125 L per person per month (≈ €0.50 per person per month). Real costs depend on water quality, volumes, logistics and implementation.</p>
+    <p class="bud-note">Based on 1 tablet per 25 L and 125 L per person per month. Supplied in bulk, by container, from a minimum order of 8 tonnes. Pricing, delivery terms and lead times on request — every quotation depends on country, volume and logistics.</p>
   </div>
 </section>
 
@@ -133,6 +136,6 @@
     <div class="foot-b"><span>© <span class="yr"></span> AquaCore Global Technologies LLC</span><span>Aligned with UN SDG 6 · Clean water &amp; sanitation</span></div>
   </div>
 </footer>
-<script src="../assets/main.js?v=1e34c24d"></script>
+<script src="../assets/main.js?v=698d74a9"></script>
 </body>
 </html>

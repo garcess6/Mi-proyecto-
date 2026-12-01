@@ -159,15 +159,19 @@ $$('.rv,.statbar').forEach(el=>io.observe(el));
 /* budget calculator */
 const bud=$('#bud'),mon=$('#mon');
 if(bud&&mon){
-  const TAB=0.10,PERP=0.50;
-  const short=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':Math.round(n).toLocaleString(LOC);
-  const calc=()=>{const b=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value;
+  const TPP=5; /* tablets per person per month: 125 L / 25 L */
+  const d1=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+  const short=n=>n>=1e9?d1(n/1e9)+(FR?' Md':'B'):n>=1e6?d1(n/1e6)+(FR?' M':'M'):n>=1e4?Math.round(n/1e3)+(FR?' k':'K'):Math.round(n).toLocaleString(LOC);
+  const fit=()=>{bud.style.width=Math.max(1.3,bud.value.length*.88+.35)+'ch'};
+  const calc=()=>{const t=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value,tabs=t*1e6;
     $('#monOut').textContent=m+(FR?' mois':(m>1?' months':' month'));
-    const tabs=Math.floor(b/TAB);$('#oPeople').textContent=Math.floor(b/(PERP*m)).toLocaleString(LOC);
+    $('#oPeople').textContent=Math.floor(tabs/(TPP*m)).toLocaleString(LOC);
     $('#oTabs').textContent=short(tabs);$('#oLit').textContent=short(tabs*25);
-    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b))};
-  bud.addEventListener('input',()=>{const n=bud.value.replace(/[^0-9]/g,'').slice(0,10);bud.value=n?(+n).toLocaleString(LOC):'';calc()});
-  mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=(+x.dataset.v).toLocaleString(LOC);calc()});calc();
+    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===t));
+    const w=$('#budMin');if(w){w.hidden=!(t>0&&t<8);w.textContent=FR?'En dessous de la commande minimale de 8 tonnes. Contactez-nous pour étudier vos options.':'Below the minimum order of 8 tonnes. Contact us to discuss your options.'}
+    fit()};
+  bud.addEventListener('input',()=>{bud.value=bud.value.replace(/[^0-9]/g,'').slice(0,5);calc()});
+  mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=x.dataset.v;calc()});calc();
 }
 /* accordion */
 $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.contains('open');q.parentElement.querySelectorAll('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')});
@@ -307,7 +311,7 @@ FIELD = '''<div class="deploy">
 </div>
 <div class="approvals"><span class="lbl">Government approvals</span><i>Niger</i><i>Senegal</i><i>Burkina Faso · UEMOA</i><i>Ghana</i></div>'''
 
-BUDGET = SRC[SRC.index('<!-- BUDGET -->'):SRC.index('<!-- HOW -->')]
+BUDGET = SRC[SRC.index('<!-- BUDGET -->'):SRC.index('<!-- HOW -->')].replace('href="partnership-inquiry/"', 'href="../partnership-inquiry/"')
 H2H = SRC[SRC.index('<!-- VS AQUATABS -->'):SRC.index('<!-- LANDSCAPE -->')]
 BLIND = SRC[SRC.index('<!-- BLIND SPOT -->'):SRC.index('<!-- VS AQUATABS -->')]
 COMPARE = SRC[SRC.index('<!-- LANDSCAPE -->'):SRC.index('<!-- BUDGET -->')]
@@ -350,7 +354,7 @@ pages[''] = dict(
 def ngos(R):
     return phero(R, '06-flood.jpg', 'For NGOs &amp; humanitarian programs',
         'Impact your donors<br>can <span class="c">measure.</span>',
-        'Safe drinking water at <b>€0.50 per person per month</b>, deployable in days, with a cost-per-beneficiary you can put in a proposal. Built for donor-funded WASH programs and country-level deployment.',
+        'Safe drinking water from <b>≈ €0.50 per person per month</b> in total program cost, deployable in days, with a cost-per-beneficiary you can put in a proposal. Built for donor-funded WASH programs and country-level deployment.',
         btn(R, 'partnership-inquiry/', 'Schedule a technical discussion') + f'<a href="#evidence" class="btn btn-ghost">See the evidence</a>',
         'Mother and son carrying jerrycans through floodwater') + f'''
 <section class="sec s-paper">
@@ -369,7 +373,7 @@ def ngos(R):
   <div class="wrap">
     <span class="tag rv">Predictable cost-per-beneficiary</span>
     <h2 class="h2 rv">One number for<br>every <span class="c">proposal.</span></h2>
-    <p class="lede rv d1">Tablets needed = people × liters per person ÷ 25. At 125 L per person per month, that's 5 tablets — about €0.50.</p>
+    <p class="lede rv d1">Tablets needed = people × liters per person ÷ 25 — 5 tablets per person per month at 125 L. Indicative program cost, including product, transport and distribution. Quotation on request.</p>
     <div class="bigstats">
       <div class="rv"><b>€0.50</b><span>per person / month</span></div>
       <div class="rv d1"><b>€6</b><span>per person / year</span></div>
@@ -428,7 +432,7 @@ def govs(R):
   <div class="wrap">
     <span class="tag rv">Designed for regional &amp; national programs</span>
     <h2 class="h2 rv">Built to plug into<br><span class="c">public systems.</span></h2>
-    {cards([('Regional implementation','Region by region','Phased rollout aligned with administrative regions and health districts.'),('Public infrastructure','Complement, not replace','Protects water from collection to consumption and covers outages.'),('Operational continuity','Supply you can count on','Container-level supply, 2-year shelf life, simple storage.'),('Institutional coordination','Ministries &amp; services','Works with water, health and hygiene authorities and local delegates.'),('Public health','Outbreak response','Lab-proven 99.9% elimination of cholera and typhoid bacteria.'),('Budget','Transparent planning','≈ €6 per person per year. Full quotation on request.')])}
+    {cards([('Regional implementation','Region by region','Phased rollout aligned with administrative regions and health districts.'),('Public infrastructure','Complement, not replace','Protects water from collection to consumption and covers outages.'),('Operational continuity','Supply you can count on','Container-level supply, 2-year shelf life, simple storage.'),('Institutional coordination','Ministries &amp; services','Works with water, health and hygiene authorities and local delegates.'),('Public health','Outbreak response','Lab-proven 99.9% elimination of cholera and typhoid bacteria.'),('Budget','Transparent planning','Predictable cost per beneficiary. Full quotation on request.')])}
   </div>
 </section>
 <section class="sec s-dark2" id="approvals">
@@ -561,8 +565,8 @@ def crisis(R):
     <div class="bigstats rv d1" style="grid-template-columns:1fr 1fr;margin-top:0">
       <div><b>1 → 25 L</b><span>one tablet, one jerrycan</span></div>
       <div><b>30 min</b><span>to safe drinking water</span></div>
-      <div><b>€0.50</b><span>per person per month — less than a coffee</span></div>
-      <div><b>€6</b><span>per person per year</span></div>
+      <div><b>5</b><span>tablets per person per month</span></div>
+      <div><b>133K</b><span>people protected for a year by one 8-tonne order</span></div>
     </div>
   </div>
 </section>
@@ -605,7 +609,7 @@ def partnerships(R):
     <h2 class="h2 rv">Clear roles.<br>Built for scale.</h2>
     <div class="grid2 top">
       <div class="rv"><h3 style="font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem">AquaCore provides</h3><ul class="list-check"><li>Bulk container supply</li><li>Logistics to destination</li><li>Full technical documentation &amp; lab reports</li><li>Program design support &amp; monitoring frameworks</li><li>Deployment training</li></ul></div>
-      <div class="rv d1"><h3 style="font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem">Your organization provides</h3><ul class="list-check"><li>In-country distribution network</li><li>Community sensitization</li><li>Last-mile delivery</li><li>Field monitoring &amp; reporting</li></ul><p class="lede" style="margin-top:20px;font-size:.95rem">Minimum order: container-level bulk procurement. We do not engage in retail or small-lot distribution.</p></div>
+      <div class="rv d1"><h3 style="font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem">Your organization provides</h3><ul class="list-check"><li>In-country distribution network</li><li>Community sensitization</li><li>Last-mile delivery</li><li>Field monitoring &amp; reporting</li></ul><p class="lede" style="margin-top:20px;font-size:.95rem">Minimum order: 8 tonnes — 8 million 1-gram tablets, about 200 million liters of safe water. We do not engage in retail or small-lot distribution.</p></div>
     </div>
   </div>
 </section>
@@ -650,11 +654,11 @@ FAQ = [
  ('Usage','How do I use AquaCore?','Add 1 tablet to 25 liters of water, let it dissolve, wait the recommended contact time — and the water is ready to drink.'),
  ('Usage','Does the water taste like chlorine?','No. AquaCore produces minimal taste and odor.'),
  ('Usage','Is it safe for daily use?','Yes. Chlorine dioxide is widely used in regulated drinking-water systems and is considered safe when used as directed.'),
- ('Cost','How much does it cost per person?','About €0.50 per person per month at 125 L per person — €6 per person per year, or about €6,000 per year for 1,000 people. Final costs depend on volumes, logistics and implementation.'),
+ ('Cost','How much does it cost per person?','About €0.50 per person per month — €6 per person per year — as an indicative program cost, including product, transport and distribution. Quotations depend on volume, destination and logistics.'),
  ('Cost','How does it compare on price?','Bulk chlorine tablets cost less per liter, and are a good choice for clear water without parasite risk. Compared with other chlorine dioxide tablets, which typically treat 1 liter each, AquaCore treats 25 liters per tablet and costs up to 99% less per liter.'),
  ('Cost','Why does this matter for NGOs and large deployments?','Budget predictability, transport volume, storage and speed of deployment — more people protected with the same resources, with a simple cost-per-beneficiary for donor reporting.'),
  ('Logistics','Is AquaCore suitable for emergency response?','Yes. It has been used in flood response in Niger (Islamic Relief, 2018) and is designed for disaster relief, humanitarian missions and remote communities.'),
- ('Logistics','How is AquaCore supplied?','We work with implementing organizations on a bulk container supply model, with logistics to destination. You manage in-country distribution and last-mile delivery.'),
+ ('Logistics','How is AquaCore supplied?','We work with implementing organizations on a bulk container supply model, with logistics to destination, from a minimum order of 8 tonnes (8 million tablets, enough for ~133,000 people for a year). You manage in-country distribution and last-mile delivery.'),
  ('Storage','What is the shelf life?','2 years, with about 10% loss of efficacy each additional year. Store in a cool, dry place.'),
  ('Storage','How should AquaCore be stored?','In a cool, dry place, away from direct sunlight, kept sealed until use.'),
  ('Safety','Is AquaCore safe for children?','Yes, when used according to instructions.'),

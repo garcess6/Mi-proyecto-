@@ -15,15 +15,19 @@ $$('.rv,.statbar').forEach(el=>io.observe(el));
 /* budget calculator */
 const bud=$('#bud'),mon=$('#mon');
 if(bud&&mon){
-  const TAB=0.10,PERP=0.50;
-  const short=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':Math.round(n).toLocaleString(LOC);
-  const calc=()=>{const b=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value;
+  const TPP=5; /* tablets per person per month: 125 L / 25 L */
+  const d1=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+  const short=n=>n>=1e9?d1(n/1e9)+(FR?' Md':'B'):n>=1e6?d1(n/1e6)+(FR?' M':'M'):n>=1e4?Math.round(n/1e3)+(FR?' k':'K'):Math.round(n).toLocaleString(LOC);
+  const fit=()=>{bud.style.width=Math.max(1.3,bud.value.length*.88+.35)+'ch'};
+  const calc=()=>{const t=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value,tabs=t*1e6;
     $('#monOut').textContent=m+(FR?' mois':(m>1?' months':' month'));
-    const tabs=Math.floor(b/TAB);$('#oPeople').textContent=Math.floor(b/(PERP*m)).toLocaleString(LOC);
+    $('#oPeople').textContent=Math.floor(tabs/(TPP*m)).toLocaleString(LOC);
     $('#oTabs').textContent=short(tabs);$('#oLit').textContent=short(tabs*25);
-    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b))};
-  bud.addEventListener('input',()=>{const n=bud.value.replace(/[^0-9]/g,'').slice(0,10);bud.value=n?(+n).toLocaleString(LOC):'';calc()});
-  mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=(+x.dataset.v).toLocaleString(LOC);calc()});calc();
+    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===t));
+    const w=$('#budMin');if(w){w.hidden=!(t>0&&t<8);w.textContent=FR?'En dessous de la commande minimale de 8 tonnes. Contactez-nous pour étudier vos options.':'Below the minimum order of 8 tonnes. Contact us to discuss your options.'}
+    fit()};
+  bud.addEventListener('input',()=>{bud.value=bud.value.replace(/[^0-9]/g,'').slice(0,5);calc()});
+  mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=x.dataset.v;calc()});calc();
 }
 /* accordion */
 $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.contains('open');q.parentElement.querySelectorAll('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')});

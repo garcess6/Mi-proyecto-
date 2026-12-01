@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1e34c24d">
+<link rel="stylesheet" href="../assets/style.css?v=698d74a9">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -53,7 +53,7 @@
     <div class="s"><b><span data-n="2.1" data-d="1">0</span> Md</b><span>personnes sans eau potable gérée en toute sécurité<sup class="src"><a href="#r1">1</a></sup></span></div>
     <div class="s"><b>1 sur 4</b><span>pompes manuelles en panne à tout moment<sup class="src"><a href="#r2">2</a></sup></span></div>
     <div class="s"><b><span data-n="37">0</span>%</b><span>du WASH humanitaire financé (2024)<sup class="src"><a href="#r3">3</a></sup></span></div>
-    <div class="s"><b>€<span data-n="0.5" data-d="2">0</span></b><span>par personne / mois avec AquaCore</span></div>
+    <div class="s"><b>€<span data-n="0.5" data-d="2">0</span></b><span>par personne / mois · coût indicatif du programme</span></div>
   </div>
 </div>
 
@@ -174,7 +174,7 @@
           <tr><td><b>Filtres</b><small>LifeStraw Community, autres</small></td><td>Unité + cartouches ~75 $</td><td>Immédiat</td><td><i class="ok">Oui</i></td><td><i class="part">Se colmate</i></td><td><i class="ok">Bonne</i></td><td><i class="part">Nettoyage, remplacement</i></td></tr>
           <tr><td><b>Autres pastilles de ClO₂</b><small>Katadyn Micropur</small></td><td>~0,45–0,60 $ / L (détail)</td><td>30 min – 4 h</td><td><i class="ok">Oui</i></td><td><i class="part">Meilleur</i></td><td><i class="ok">Minime</i></td><td><i class="ok">Aucun</i></td></tr>
           <tr><td><b>Camions-citernes</b><small>Réponse d’urgence</small></td><td>Très élevé, récurrent</td><td>Quelques jours</td><td><i class="part">Variable</i></td><td>—</td><td>—</td><td><i class="no">Chaque jour</i></td></tr>
-          <tr class="us"><td><b>AquaCore</b><small>Dioxyde de chlore · pastille de 25 L</small></td><td>~0,004 € / L · ~6 € / personne / an</td><td>30 min (4 h pour le Crypto)</td><td><i class="ok">Oui</i></td><td><i class="ok">Oui*</i></td><td><i class="ok">Goût minime</i></td><td><i class="ok">Aucun · conservation 2 ans</i></td></tr>
+          <tr class="us"><td><b>AquaCore</b><small>Dioxyde de chlore · pastille de 25 L</small></td><td>≈ 6 € / personne / an (coût du programme)</td><td>30 min (4 h pour le Crypto)</td><td><i class="ok">Oui</i></td><td><i class="ok">Oui*</i></td><td><i class="ok">Goût minime</i></td><td><i class="ok">Aucun · conservation 2 ans</i></td></tr>
         </tbody>
       </table>
     </div>
@@ -185,23 +185,26 @@
 <!-- BUDGET -->
 <section class="budget" id="budget">
   <div class="wrap">
-    <span class="tag rv">Votre budget, concrètement</span>
-    <h2 class="h2 rv">Vous avez un budget.<br><span class="c">Combien de personnes</span> protège-t-il ?</h2>
+    <span class="tag rv">Calculateur d’impact</span>
+    <h2 class="h2 rv">Une commande.<br><span class="c">Combien de personnes</span> protège-t-il ?</h2>
     <div class="bud-grid">
       <div class="bud-in rv">
-        <label for="bud">Budget de votre programme</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="100,000" aria-label="Budget en euros"></div>
-        <div class="quick" id="quick"><button data-v="10000">€10K</button><button data-v="100000" class="on">€100K</button><button data-v="500000">€500K</button><button data-v="1000000">€1M</button></div>
+        <label for="bud">Taille de la commande</label>
+        <div class="money"><input id="bud" type="text" inputmode="numeric" value="8" aria-label="Taille de la commande en tonnes"><span>tonnes</span></div>
+        <div class="quick" id="quick"><button data-v="8" class="on">8 t · commande min.</button><button data-v="16">16 t</button><button data-v="40">40 t</button><button data-v="80">80 t</button></div>
+        <p class="bud-min" id="budMin" hidden></p>
+        <p class="bud-info"><b>Commande minimale : 8 tonnes</b> — 8 millions de pastilles d’1 gramme, soit environ 200 millions de litres d’eau potable. De quoi couvrir ~133 000 personnes pendant une année entière.</p>
         <div class="months"><label for="mon">Durée du programme : <b id="monOut" style="color:var(--white)">12 mois</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 mois</span><span>24 mois</span></div></div>
       </div>
       <div class="bud-out rv d1">
-        <div class="o big"><span>Personnes protégées</span><b id="oPeople">16,667</b></div>
-        <div class="o"><span>Litres d’eau potable</span><b id="oLit">25.0M</b></div>
-        <div class="o"><span>Pastilles livrées</span><b id="oTabs">1.0M</b></div>
+        <div class="o big"><span>Personnes protégées</span><b id="oPeople">133,333</b></div>
+        <div class="o"><span>Litres d’eau potable</span><b id="oLit">200.0M</b></div>
+        <div class="o"><span>Pastilles livrées</span><b id="oTabs">8.0M</b></div>
         <div class="o"><span>Délai jusqu’au premier litre potable</span><b>30 min</b></div>
+        <a href="partnership-inquiry/" class="btn btn-cyan bud-cta">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="bud-note">Estimation sur la base de ≈ 0,10 € par pastille et 125 L par personne et par mois (≈ 0,50 € par personne et par mois). Les coûts réels dépendent de la qualité de l’eau, des volumes, de la logistique et de la mise en œuvre.</p>
+    <p class="bud-note">Sur la base d’1 pastille pour 25 L et de 125 L par personne et par mois. Livraison en gros, par conteneur, à partir d’une commande minimale de 8 tonnes. Prix, conditions de livraison et délais sur demande — chaque devis dépend du pays, du volume et de la logistique.</p>
   </div>
 </section>
 
@@ -230,7 +233,7 @@
       <figure class="ph rv d1" data-src="../assets/img/05-clinic.jpg"><span class="slot">📷 Image 05 · clinic.jpg</span></figure>
     </div>
     <div class="who-grid">
-      <div class="who-card rv"><span class="t"><a href="for-ngos/">ONG internationales →</a></span><h3>WASH financé par les bailleurs</h3><p class="pain-l">Les bailleurs veulent un coût par bénéficiaire — et les budgets baissent.</p><p class="fix-l">0,50 € par personne et par mois. Une seule formule pour le reporting : personnes × litres ÷ 25.</p></div>
+      <div class="who-card rv"><span class="t"><a href="for-ngos/">ONG internationales →</a></span><h3>WASH financé par les bailleurs</h3><p class="pain-l">Les bailleurs veulent un coût par bénéficiaire — et les budgets baissent.</p><p class="fix-l">Un coût par bénéficiaire prévisible et une seule formule pour le reporting : personnes × litres ÷ 25.</p></div>
       <div class="who-card rv d1"><span class="t"><a href="for-governments/">Gouvernements →</a></span><h3>Programmes nationaux d’eau</h3><p class="pain-l">Les réseaux ruraux prennent des années et exigent des budgets d’entretien.</p><p class="fix-l">Une ligne budgétaire prévisible, déployable région par région pendant la construction des infrastructures.</p></div>
       <div class="who-card rv d2"><span class="t"><a href="solutions/">Réponse d’urgence →</a></span><h3>Inondations, conflits, épidémies</h3><p class="pain-l">Les camions-citernes coûtent cher et l’eau trouble des crues met le chlore en échec.</p><p class="fix-l">Léger à transporter (25 fois moins de pastilles qu’avec des pastilles de 1 L), conservation 2 ans. Utilisé lors de la réponse d’Islamic Relief aux inondations de 2018 au Niger.</p></div>
       <div class="who-card rv"><span class="t"><a href="solutions/">Systèmes de santé →</a></span><h3>Centres de santé et hôpitaux</h3><p class="pain-l">Les épidémies de choléra et de diarrhée commencent par une eau insalubre.</p><p class="fix-l">Protocole validé de désinfection des réservoirs, de l’eau et des surfaces. 99,9 % d’élimination du choléra en laboratoire.</p></div>
@@ -301,7 +304,7 @@
       <div class="qa"><button>Le dioxyde de chlore peut-il être bu sans danger ?<i>+</i></button><div class="a"><div><p>Oui, aux doses de l’eau potable. Le dioxyde de chlore est utilisé dans le traitement réglementé de l’eau municipale et dans les hôpitaux du monde entier. Utilisé selon les instructions, AquaCore convient à un usage quotidien et aux enfants, avec un minimum de sous-produits par rapport au chlore.</p></div></div></div>
       <div class="qa"><button>Pourquoi faut-il jusqu’à 4 heures pour le Cryptosporidium ?<i>+</i></button><div class="a"><div><p>Le Crypto est protégé par une enveloppe résistante. Les bactéries et les virus sont neutralisés en 30 minutes environ ; pour une protection complète contre les parasites, prévoyez jusqu’à 4 heures de contact.</p></div></div></div>
       <div class="qa"><button>Et une eau très boueuse ?<i>+</i></button><div class="a"><div><p>AquaCore reste efficace en eau trouble. Pour les sources très contaminées, nous recommandons une simple préfiltration (tissu ou décantation) avant le traitement.</p></div></div></div>
-      <div class="qa"><button>Comment rendre compte de l’impact aux bailleurs ?<i>+</i></button><div class="a"><div><p>Pastilles nécessaires = personnes × litres par personne ÷ 25. À 125 L par personne et par mois, cela fait 5 pastilles — environ 0,50 € par personne et par mois. Nous fournissons des cadres de suivi pour votre reporting.</p></div></div></div>
+      <div class="qa"><button>Comment rendre compte de l’impact aux bailleurs ?<i>+</i></button><div class="a"><div><p>Pastilles nécessaires = personnes × litres par personne ÷ 25. À 125 L par personne et par mois, cela fait 5 pastilles par personne. Nous fournissons des cadres de suivi pour votre reporting.</p></div></div></div>
       <div class="qa"><button>Pouvez-vous prouver que ça marche ?<i>+</i></button><div class="a"><div><p>Nos pastilles ont été testées par des laboratoires nationaux de santé publique au Cameroun (Centre Pasteur), au Niger (LANSPEX, LABOCEL) et au Burkina Faso (LNSP), avec 99,9 % d’élimination des bactéries du choléra, de la typhoïde, des Shigella et d’E. coli. Elles sont homologuées au Niger, au Sénégal, au Burkina Faso (zone UEMOA) et au Ghana. Demandez les rapports — puis validez-les vous-même lors d’un pilote de terrain.</p></div></div></div>
     </div>
   </div>
@@ -365,6 +368,6 @@
     <div class="foot-b"><span>© <span class="yr"></span> AquaCore Global Technologies LLC</span><span>Aligné sur l’ODD 6 de l’ONU · Eau propre et assainissement</span></div>
   </div>
 </footer>
-<script src="../assets/main.js?v=1e34c24d"></script>
+<script src="../assets/main.js?v=698d74a9"></script>
 </body>
 </html>

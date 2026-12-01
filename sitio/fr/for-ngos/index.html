@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=1e34c24d">
+<link rel="stylesheet" href="../../assets/style.css?v=698d74a9">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -37,7 +37,7 @@
   <div class="wrap">
     <span class="tag rv">Pour les ONG et les programmes humanitaires</span>
     <h1 class="rv">Un impact que vos bailleurs<br>peuvent <span class="c">mesurer.</span></h1>
-    <p class="lede rv d1">De l’eau potable à <b>0,50 € par personne et par mois</b>, déployable en quelques jours, avec un coût par bénéficiaire à intégrer dans vos propositions. Conçu pour les programmes WASH financés par les bailleurs et le déploiement à l’échelle nationale.</p>
+    <p class="lede rv d1">De l’eau potable à partir de <b>≈ 0,50 € par personne et par mois</b> en coût total de programme, déployable en quelques jours, avec un coût par bénéficiaire à intégrer dans vos propositions. Conçu pour les programmes WASH financés par les bailleurs et le déploiement à l’échelle nationale.</p>
     <div class="ctas rv d2"><a href="../partnership-inquiry/" class="btn btn-cyan">Planifier un échange technique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#evidence" class="btn btn-ghost">Voir les preuves</a></div>
   </div>
 </section>
@@ -58,7 +58,7 @@
   <div class="wrap">
     <span class="tag rv">Un coût par bénéficiaire prévisible</span>
     <h2 class="h2 rv">Un seul chiffre pour<br>chaque <span class="c">proposition.</span></h2>
-    <p class="lede rv d1">Pastilles nécessaires = personnes × litres par personne ÷ 25. À 125 L par personne et par mois, cela fait 5 pastilles — environ 0,50 €.</p>
+    <p class="lede rv d1">Pastilles nécessaires = personnes × litres par personne ÷ 25 — 5 pastilles par personne et par mois à 125 L. Coût indicatif du programme, produit, transport et distribution compris. Devis sur demande.</p>
     <div class="bigstats">
       <div class="rv"><b>€0.50</b><span>par personne / mois</span></div>
       <div class="rv d1"><b>€6</b><span>par personne / an</span></div>
@@ -70,23 +70,26 @@
 <!-- BUDGET -->
 <section class="budget s-dark2" id="budget">
   <div class="wrap">
-    <span class="tag rv">Votre budget, concrètement</span>
-    <h2 class="h2 rv">Vous avez un budget.<br><span class="c">Combien de personnes</span> protège-t-il ?</h2>
+    <span class="tag rv">Calculateur d’impact</span>
+    <h2 class="h2 rv">Une commande.<br><span class="c">Combien de personnes</span> protège-t-il ?</h2>
     <div class="bud-grid">
       <div class="bud-in rv">
-        <label for="bud">Budget de votre programme</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="100,000" aria-label="Budget en euros"></div>
-        <div class="quick" id="quick"><button data-v="10000">€10K</button><button data-v="100000" class="on">€100K</button><button data-v="500000">€500K</button><button data-v="1000000">€1M</button></div>
+        <label for="bud">Taille de la commande</label>
+        <div class="money"><input id="bud" type="text" inputmode="numeric" value="8" aria-label="Taille de la commande en tonnes"><span>tonnes</span></div>
+        <div class="quick" id="quick"><button data-v="8" class="on">8 t · commande min.</button><button data-v="16">16 t</button><button data-v="40">40 t</button><button data-v="80">80 t</button></div>
+        <p class="bud-min" id="budMin" hidden></p>
+        <p class="bud-info"><b>Commande minimale : 8 tonnes</b> — 8 millions de pastilles d’1 gramme, soit environ 200 millions de litres d’eau potable. De quoi couvrir ~133 000 personnes pendant une année entière.</p>
         <div class="months"><label for="mon">Durée du programme : <b id="monOut" style="color:var(--white)">12 mois</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 mois</span><span>24 mois</span></div></div>
       </div>
       <div class="bud-out rv d1">
-        <div class="o big"><span>Personnes protégées</span><b id="oPeople">16,667</b></div>
-        <div class="o"><span>Litres d’eau potable</span><b id="oLit">25.0M</b></div>
-        <div class="o"><span>Pastilles livrées</span><b id="oTabs">1.0M</b></div>
+        <div class="o big"><span>Personnes protégées</span><b id="oPeople">133,333</b></div>
+        <div class="o"><span>Litres d’eau potable</span><b id="oLit">200.0M</b></div>
+        <div class="o"><span>Pastilles livrées</span><b id="oTabs">8.0M</b></div>
         <div class="o"><span>Délai jusqu’au premier litre potable</span><b>30 min</b></div>
+        <a href="../partnership-inquiry/" class="btn btn-cyan bud-cta">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="bud-note">Estimation sur la base de ≈ 0,10 € par pastille et 125 L par personne et par mois (≈ 0,50 € par personne et par mois). Les coûts réels dépendent de la qualité de l’eau, des volumes, de la logistique et de la mise en œuvre.</p>
+    <p class="bud-note">Sur la base d’1 pastille pour 25 L et de 125 L par personne et par mois. Livraison en gros, par conteneur, à partir d’une commande minimale de 8 tonnes. Prix, conditions de livraison et délais sur demande — chaque devis dépend du pays, du volume et de la logistique.</p>
   </div>
 </section>
 
@@ -148,6 +151,6 @@
     <div class="foot-b"><span>© <span class="yr"></span> AquaCore Global Technologies LLC</span><span>Aligné sur l’ODD 6 de l’ONU · Eau propre et assainissement</span></div>
   </div>
 </footer>
-<script src="../../assets/main.js?v=1e34c24d"></script>
+<script src="../../assets/main.js?v=698d74a9"></script>
 </body>
 </html>

@@ -182,6 +182,14 @@ tr.us .ok{color:var(--cyan)}
 .bud-out .o span{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75;max-width:200px}
 .bud-out .o b{font-stretch:68%;font-weight:900;font-size:2.4rem;line-height:1;text-align:right}
 .bud-out .o.big b{font-size:clamp(3rem,6vw,4.6rem)}
+.bud-min{margin-top:16px;padding:12px 14px;border-left:3px solid var(--amber);background:rgba(255,181,71,.08);color:var(--amber);font-size:.9rem}
+.bud-min[hidden]{display:none}
+.bud-info{margin-top:22px;padding:16px 18px;border:1px solid var(--line);color:#c5cccd;font-size:.95rem;line-height:1.5}
+.bud-info b{color:var(--cyan)}
+.money input{flex:0 0 auto!important;max-width:70%}
+.money{gap:14px}
+.money span{font-size:clamp(1.6rem,4vw,2.6rem)!important;color:var(--muted)!important;align-self:flex-end;padding-bottom:.4em}
+.bud-cta{justify-content:center;margin-top:1px;clip-path:none}
 .bud-note{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:14px;line-height:1.6}
 
 /* HOW */
@@ -398,7 +406,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
     <div class="s"><b><span data-n="2.1" data-d="1">0</span>B</b><span>people lack safely managed water<sup class="src"><a href="#r1">1</a></sup></span></div>
     <div class="s"><b>1 in 4</b><span>handpumps broken at any time<sup class="src"><a href="#r2">2</a></sup></span></div>
     <div class="s"><b><span data-n="37">0</span>%</b><span>of humanitarian WASH funded (2024)<sup class="src"><a href="#r3">3</a></sup></span></div>
-    <div class="s"><b>€<span data-n="0.5" data-d="2">0</span></b><span>per person / month with AquaCore</span></div>
+    <div class="s"><b>€<span data-n="0.5" data-d="2">0</span></b><span>per person / month · indicative program cost</span></div>
   </div>
 </div>
 
@@ -519,7 +527,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
           <tr><td><b>Filters</b><small>LifeStraw Community, others</small></td><td>Unit + ~$75 cartridges</td><td>Immediate</td><td><i class="ok">Yes</i></td><td><i class="part">Clogs</i></td><td><i class="ok">Good</i></td><td><i class="part">Cleaning, replacement</i></td></tr>
           <tr><td><b>Other ClO₂ tablets</b><small>Katadyn Micropur</small></td><td>~$0.45–0.60 / L (retail)</td><td>30 min – 4 h</td><td><i class="ok">Yes</i></td><td><i class="part">Better</i></td><td><i class="ok">Minimal</i></td><td><i class="ok">None</i></td></tr>
           <tr><td><b>Water trucking</b><small>Emergency response</small></td><td>Very high, recurring</td><td>Days</td><td><i class="part">Depends</i></td><td>—</td><td>—</td><td><i class="no">Every day</i></td></tr>
-          <tr class="us"><td><b>AquaCore</b><small>Chlorine dioxide · 25 L tablet</small></td><td>~€0.004 / L · ~€6 / person / yr</td><td>30 min (4 h for Crypto)</td><td><i class="ok">Yes</i></td><td><i class="ok">Yes*</i></td><td><i class="ok">Minimal taste</i></td><td><i class="ok">None · 2-year shelf life</i></td></tr>
+          <tr class="us"><td><b>AquaCore</b><small>Chlorine dioxide · 25 L tablet</small></td><td>≈ €6 / person / yr (program cost)</td><td>30 min (4 h for Crypto)</td><td><i class="ok">Yes</i></td><td><i class="ok">Yes*</i></td><td><i class="ok">Minimal taste</i></td><td><i class="ok">None · 2-year shelf life</i></td></tr>
         </tbody>
       </table>
     </div>
@@ -530,23 +538,26 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
 <!-- BUDGET -->
 <section class="budget" id="budget">
   <div class="wrap">
-    <span class="tag rv">Budget reality check</span>
-    <h2 class="h2 rv">You have a budget.<br><span class="c">How many people</span> does it protect?</h2>
+    <span class="tag rv">Impact calculator</span>
+    <h2 class="h2 rv">One order.<br><span class="c">How many people</span> does it protect?</h2>
     <div class="bud-grid">
       <div class="bud-in rv">
-        <label for="bud">Your program budget</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="100,000" aria-label="Budget in euros"></div>
-        <div class="quick" id="quick"><button data-v="10000">€10K</button><button data-v="100000" class="on">€100K</button><button data-v="500000">€500K</button><button data-v="1000000">€1M</button></div>
+        <label for="bud">Order size</label>
+        <div class="money"><input id="bud" type="text" inputmode="numeric" value="8" aria-label="Order size in tonnes"><span>tonnes</span></div>
+        <div class="quick" id="quick"><button data-v="8" class="on">8 t · min. order</button><button data-v="16">16 t</button><button data-v="40">40 t</button><button data-v="80">80 t</button></div>
+        <p class="bud-min" id="budMin" hidden></p>
+        <p class="bud-info"><b>Minimum order: 8 tonnes</b> — 8 million 1-gram tablets, about 200 million liters of safe water. Enough for ~133,000 people for a full year.</p>
         <div class="months"><label for="mon">Program length: <b id="monOut" style="color:var(--white)">12 months</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 month</span><span>24 months</span></div></div>
       </div>
       <div class="bud-out rv d1">
-        <div class="o big"><span>People protected</span><b id="oPeople">16,667</b></div>
-        <div class="o"><span>Liters of safe water</span><b id="oLit">25.0M</b></div>
-        <div class="o"><span>Tablets delivered</span><b id="oTabs">1.0M</b></div>
+        <div class="o big"><span>People protected</span><b id="oPeople">133,333</b></div>
+        <div class="o"><span>Liters of safe water</span><b id="oLit">200.0M</b></div>
+        <div class="o"><span>Tablets delivered</span><b id="oTabs">8.0M</b></div>
         <div class="o"><span>Time to first safe liter</span><b>30 min</b></div>
+        <a href="partnership-inquiry/" class="btn btn-cyan bud-cta">Request a quotation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="bud-note">Estimate at ≈ €0.10 per tablet and 125 L per person per month (≈ €0.50 per person per month). Real costs depend on water quality, volumes, logistics and implementation.</p>
+    <p class="bud-note">Based on 1 tablet per 25 L and 125 L per person per month. Supplied in bulk, by container, from a minimum order of 8 tonnes. Pricing, delivery terms and lead times on request — every quotation depends on country, volume and logistics.</p>
   </div>
 </section>
 
@@ -575,7 +586,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
       <figure class="ph rv d1" data-src="img/05-clinic.jpg"><span class="slot">📷 Image 05 · clinic.jpg</span></figure>
     </div>
     <div class="who-grid">
-      <div class="who-card rv"><span class="t">International NGOs</span><h3>Donor-funded WASH</h3><p class="pain-l">Donors want cost per beneficiary — and budgets are down.</p><p class="fix-l">€0.50 per person per month. One formula for reporting: people × liters ÷ 25.</p></div>
+      <div class="who-card rv"><span class="t">International NGOs</span><h3>Donor-funded WASH</h3><p class="pain-l">Donors want cost per beneficiary — and budgets are down.</p><p class="fix-l">A predictable cost per beneficiary and one formula for reporting: people × liters ÷ 25.</p></div>
       <div class="who-card rv d1"><span class="t">Governments</span><h3>National water programs</h3><p class="pain-l">Rural networks take years and need maintenance budgets.</p><p class="fix-l">Predictable line item, deployable region by region while infrastructure is built.</p></div>
       <div class="who-card rv d2"><span class="t">Emergency response</span><h3>Floods, conflict, outbreaks</h3><p class="pain-l">Water trucking is expensive and turbid flood water defeats chlorine.</p><p class="fix-l">Ships light (25× fewer tablets than 1 L tablets), 2-year shelf life. Used in Islamic Relief’s 2018 flood response in Niger.</p></div>
       <div class="who-card rv"><span class="t">Health systems</span><h3>Clinics & hospitals</h3><p class="pain-l">Cholera and diarrheal outbreaks start with unsafe water.</p><p class="fix-l">Validated protocol for reservoir, water and surface disinfection. 99.9% cholera kill in lab tests.</p></div>
@@ -646,7 +657,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
       <div class="qa"><button>Is chlorine dioxide safe to drink?<i>+</i></button><div class="a"><div><p>Yes, at drinking-water doses. Chlorine dioxide is used in regulated municipal water treatment and hospitals worldwide. Used as directed, AquaCore is safe for daily use and for children, with minimal byproducts compared with chlorine.</p></div></div></div>
       <div class="qa"><button>Why does Cryptosporidium take up to 4 hours?<i>+</i></button><div class="a"><div><p>Crypto is protected by a tough outer shell. Bacteria and viruses are neutralized in about 30 minutes; for full protection against parasites, allow up to 4 hours of contact time.</p></div></div></div>
       <div class="qa"><button>What about very muddy water?<i>+</i></button><div class="a"><div><p>AquaCore stays effective in turbid water. For heavily contaminated sources we recommend simple pre-filtration (cloth or settling) before treatment.</p></div></div></div>
-      <div class="qa"><button>How do I report impact to donors?<i>+</i></button><div class="a"><div><p>Tablets needed = people × liters per person ÷ 25. At 125 L per person per month that's 5 tablets — about €0.50 per person per month. We provide monitoring frameworks for your reporting.</p></div></div></div>
+      <div class="qa"><button>How do I report impact to donors?<i>+</i></button><div class="a"><div><p>Tablets needed = people × liters per person ÷ 25. At 125 L per person per month that's 5 tablets per person. We provide monitoring frameworks for your reporting.</p></div></div></div>
       <div class="qa"><button>Can you prove it works?<i>+</i></button><div class="a"><div><p>Our tablets have been tested by national public-health laboratories in Cameroon (Centre Pasteur), Niger (LANSPEX, LABOCEL) and Burkina Faso (LNSP), with 99.9% elimination of cholera, typhoid, Shigella and E. coli bacteria. They are approved in Niger, Senegal, Burkina Faso (UEMOA zone) and Ghana. Request the reports — then validate them yourself in a field pilot.</p></div></div></div>
     </div>
   </div>
