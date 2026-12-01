@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=44d6207c">
+<link rel="stylesheet" href="../../assets/style.css?v=698d74a9">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -84,25 +84,26 @@
 <!-- BUDGET -->
 <section class="budget" id="budget">
   <div class="wrap">
-    <span class="tag rv">Votre budget, concrètement</span>
-    <h2 class="h2 rv">Vous avez un budget.<br><span class="c">Combien de personnes</span> protège-t-il ?</h2>
+    <span class="tag rv">Calculateur d’impact</span>
+    <h2 class="h2 rv">Une commande.<br><span class="c">Combien de personnes</span> protège-t-il ?</h2>
     <div class="bud-grid">
       <div class="bud-in rv">
-        <label for="bud">Budget de votre programme</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="800,000" aria-label="Budget en euros"></div>
-        <div class="quick" id="quick"><button data-v="800000" class="on">800 k€ · commande min.</button><button data-v="1600000">1,6 M€</button><button data-v="4000000">4 M€</button><button data-v="8000000">8 M€</button></div>
+        <label for="bud">Taille de la commande</label>
+        <div class="money"><input id="bud" type="text" inputmode="numeric" value="8" aria-label="Taille de la commande en tonnes"><span>tonnes</span></div>
+        <div class="quick" id="quick"><button data-v="8" class="on">8 t · commande min.</button><button data-v="16">16 t</button><button data-v="40">40 t</button><button data-v="80">80 t</button></div>
         <p class="bud-min" id="budMin" hidden></p>
         <p class="bud-info"><b>Commande minimale : 8 tonnes</b> — 8 millions de pastilles d’1 gramme, soit environ 200 millions de litres d’eau potable. De quoi couvrir ~133 000 personnes pendant une année entière.</p>
         <div class="months"><label for="mon">Durée du programme : <b id="monOut" style="color:var(--white)">12 mois</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 mois</span><span>24 mois</span></div></div>
       </div>
       <div class="bud-out rv d1">
         <div class="o big"><span>Personnes protégées</span><b id="oPeople">133,333</b></div>
-        <div class="o"><span>Litres d’eau potable</span><b id="oLit">25.0M</b></div>
-        <div class="o"><span>Pastilles livrées</span><b id="oTabs">1.0M</b></div>
+        <div class="o"><span>Litres d’eau potable</span><b id="oLit">200.0M</b></div>
+        <div class="o"><span>Pastilles livrées</span><b id="oTabs">8.0M</b></div>
         <div class="o"><span>Délai jusqu’au premier litre potable</span><b>30 min</b></div>
+        <a href="../partnership-inquiry/" class="btn btn-cyan bud-cta">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="bud-note">Estimation sur la base de ≈ 0,10 € par pastille et 125 L par personne et par mois (≈ 0,50 € par personne et par mois). Livraison en gros, par conteneur, à partir d’une commande minimale de 8 tonnes. Les coûts réels dépendent de la qualité de l’eau, des volumes, de la logistique et de la mise en œuvre.</p>
+    <p class="bud-note">Sur la base d’1 pastille pour 25 L et de 125 L par personne et par mois. Livraison en gros, par conteneur, à partir d’une commande minimale de 8 tonnes. Prix, conditions de livraison et délais sur demande — chaque devis dépend du pays, du volume et de la logistique.</p>
   </div>
 </section>
 
@@ -135,6 +136,6 @@
     <div class="foot-b"><span>© <span class="yr"></span> AquaCore Global Technologies LLC</span><span>Aligné sur l’ODD 6 de l’ONU · Eau propre et assainissement</span></div>
   </div>
 </footer>
-<script src="../../assets/main.js?v=44d6207c"></script>
+<script src="../../assets/main.js?v=698d74a9"></script>
 </body>
 </html>

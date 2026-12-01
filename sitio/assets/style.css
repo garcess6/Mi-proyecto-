@@ -176,6 +176,10 @@ tr.us .ok{color:var(--cyan)}
 .bud-min[hidden]{display:none}
 .bud-info{margin-top:22px;padding:16px 18px;border:1px solid var(--line);color:#c5cccd;font-size:.95rem;line-height:1.5}
 .bud-info b{color:var(--cyan)}
+.money input{flex:0 0 auto!important;max-width:70%}
+.money{gap:14px}
+.money span{font-size:clamp(1.6rem,4vw,2.6rem)!important;color:var(--muted)!important;align-self:flex-end;padding-bottom:.4em}
+.bud-cta{justify-content:center;margin-top:1px;clip-path:none}
 .bud-note{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:14px;line-height:1.6}
 
 /* HOW */

@@ -186,6 +186,10 @@ tr.us .ok{color:var(--cyan)}
 .bud-min[hidden]{display:none}
 .bud-info{margin-top:22px;padding:16px 18px;border:1px solid var(--line);color:#c5cccd;font-size:.95rem;line-height:1.5}
 .bud-info b{color:var(--cyan)}
+.money input{flex:0 0 auto!important;max-width:70%}
+.money{gap:14px}
+.money span{font-size:clamp(1.6rem,4vw,2.6rem)!important;color:var(--muted)!important;align-self:flex-end;padding-bottom:.4em}
+.bud-cta{justify-content:center;margin-top:1px;clip-path:none}
 .bud-note{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:14px;line-height:1.6}
 
 /* HOW */
@@ -534,25 +538,26 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
 <!-- BUDGET -->
 <section class="budget" id="budget">
   <div class="wrap">
-    <span class="tag rv">Budget reality check</span>
-    <h2 class="h2 rv">You have a budget.<br><span class="c">How many people</span> does it protect?</h2>
+    <span class="tag rv">Impact calculator</span>
+    <h2 class="h2 rv">One order.<br><span class="c">How many people</span> does it protect?</h2>
     <div class="bud-grid">
       <div class="bud-in rv">
-        <label for="bud">Your program budget</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="800,000" aria-label="Budget in euros"></div>
-        <div class="quick" id="quick"><button data-v="800000" class="on">€800K · min. order</button><button data-v="1600000">€1.6M</button><button data-v="4000000">€4M</button><button data-v="8000000">€8M</button></div>
+        <label for="bud">Order size</label>
+        <div class="money"><input id="bud" type="text" inputmode="numeric" value="8" aria-label="Order size in tonnes"><span>tonnes</span></div>
+        <div class="quick" id="quick"><button data-v="8" class="on">8 t · min. order</button><button data-v="16">16 t</button><button data-v="40">40 t</button><button data-v="80">80 t</button></div>
         <p class="bud-min" id="budMin" hidden></p>
         <p class="bud-info"><b>Minimum order: 8 tonnes</b> — 8 million 1-gram tablets, about 200 million liters of safe water. Enough for ~133,000 people for a full year.</p>
         <div class="months"><label for="mon">Program length: <b id="monOut" style="color:var(--white)">12 months</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 month</span><span>24 months</span></div></div>
       </div>
       <div class="bud-out rv d1">
         <div class="o big"><span>People protected</span><b id="oPeople">133,333</b></div>
-        <div class="o"><span>Liters of safe water</span><b id="oLit">25.0M</b></div>
-        <div class="o"><span>Tablets delivered</span><b id="oTabs">1.0M</b></div>
+        <div class="o"><span>Liters of safe water</span><b id="oLit">200.0M</b></div>
+        <div class="o"><span>Tablets delivered</span><b id="oTabs">8.0M</b></div>
         <div class="o"><span>Time to first safe liter</span><b>30 min</b></div>
+        <a href="partnership-inquiry/" class="btn btn-cyan bud-cta">Request a quotation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="bud-note">Estimate at ≈ €0.10 per tablet and 125 L per person per month (≈ €0.50 per person per month). Supplied in bulk, by container, from a minimum order of 8 tonnes. Real costs depend on water quality, volumes, logistics and implementation.</p>
+    <p class="bud-note">Based on 1 tablet per 25 L and 125 L per person per month. Supplied in bulk, by container, from a minimum order of 8 tonnes. Pricing, delivery terms and lead times on request — every quotation depends on country, volume and logistics.</p>
   </div>
 </section>
 
