@@ -235,6 +235,23 @@ tr.us .ok{color:var(--cyan)}
 .who-head .ph{aspect-ratio:16/8}
 @media (max-width:1080px){.ev-grid,.who-head{grid-template-columns:1fr;gap:40px}}
 
+
+/* VS AQUATABS */
+.h2h{padding:130px 0;background:var(--ink-2);border-block:1px solid var(--line)}
+.h2h-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;margin-top:50px;align-items:start}
+.h2h-grid>*{min-width:0}
+.h2h-table .mx-row{grid-template-columns:1fr 1.15fr 1.25fr}
+.h2h-table .mx-row>*{align-items:flex-start;line-height:1.35}
+.h2h-table i{font-style:normal}
+.h2h-side{position:sticky;top:100px;padding:30px;background:var(--ink);border:1px solid var(--line);border-top:4px solid var(--cyan)}
+.h2h-side .verdict{display:block;font-stretch:70%;font-weight:900;text-transform:uppercase;font-size:2rem;line-height:1}
+.h2h-side p{color:#c5cccd;margin:14px 0 4px}
+.h2h-side strong{color:var(--white)}
+.h2h-side .btn{margin-top:26px;width:100%;justify-content:center}
+.h2h .fine a{text-decoration:underline}
+@media (max-width:1080px){.h2h-grid{grid-template-columns:1fr}.h2h-side{position:static}}
+@media (max-width:620px){.h2h{padding:90px 0}.h2h-table .mx-row{grid-template-columns:1fr 1fr}.h2h-table .mx-row>*:first-child{grid-column:1/-1;padding-bottom:0}.h2h-table .mx-head>*:first-child{display:none}}
+
 /* FAQ */
 .faq{padding:130px 0}
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
@@ -330,6 +347,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.race .fill{transition:none}}
 
 /* ===== multi-page additions ===== */
+@media (max-width:1280px) and (min-width:1081px){.menu{gap:16px}.menu a{font-size:.72rem}.nav .btn{padding:10px 14px;font-size:.75rem}}
 .nav:not(.solid){background:linear-gradient(180deg,rgba(11,14,15,.75),rgba(11,14,15,0))}
 .sec{padding:120px 0;position:relative}
 .s-paper{background:var(--paper);color:var(--ink)}

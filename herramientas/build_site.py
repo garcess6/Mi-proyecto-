@@ -21,6 +21,7 @@ NAV = [
     ('for-governments', 'For Governments'),
     ('a-solvable-crisis', 'The Crisis'),
     ('technology', 'Technology'),
+    ('compare', 'Compare'),
     ('partnership-programs', 'Partnerships'),
     ('q-and-a', 'Q&amp;A'),
 ]
@@ -29,6 +30,7 @@ NAV = [
 css = SRC[SRC.index('<style>') + 7:SRC.index('</style>')]
 css += r'''
 /* ===== multi-page additions ===== */
+@media (max-width:1280px) and (min-width:1081px){.menu{gap:16px}.menu a{font-size:.72rem}.nav .btn{padding:10px 14px;font-size:.75rem}}
 .nav:not(.solid){background:linear-gradient(180deg,rgba(11,14,15,.75),rgba(11,14,15,0))}
 .sec{padding:120px 0;position:relative}
 .s-paper{background:var(--paper);color:var(--ink)}
@@ -280,7 +282,8 @@ FIELD = '''<div class="deploy">
 <div class="approvals"><span class="lbl">Government approvals</span><i>Niger</i><i>Senegal</i><i>Burkina Faso · UEMOA</i><i>Ghana</i></div>'''
 
 BUDGET = SRC[SRC.index('<!-- BUDGET -->'):SRC.index('<!-- HOW -->')]
-BLIND = SRC[SRC.index('<!-- BLIND SPOT -->'):SRC.index('<!-- LANDSCAPE -->')]
+H2H = SRC[SRC.index('<!-- VS AQUATABS -->'):SRC.index('<!-- LANDSCAPE -->')]
+BLIND = SRC[SRC.index('<!-- BLIND SPOT -->'):SRC.index('<!-- VS AQUATABS -->')]
 COMPARE = SRC[SRC.index('<!-- LANDSCAPE -->'):SRC.index('<!-- BUDGET -->')]
 
 def steps4(items):
@@ -363,7 +366,7 @@ def ngos(R):
     <h2 class="h2 rv">Aligned with<br>WASH frameworks.</h2>
     <div class="grid2 top">
       <ul class="list-check rv"><li>Suitable for donor-funded programs and donor reporting</li><li>Country-level supply and regional rollout</li><li>Institutional coordination with ministries and hygiene services</li><li>Field integration with community sensitization</li><li>No infrastructure, power or technical expertise needed</li></ul>
-      <ul class="list-check rv d1"><li>Bulk container supply + logistics to destination</li><li>You manage last-mile distribution and sensitization</li><li>Full technical documentation and lab reports</li><li>2–5 year shelf life — pre-position for emergencies</li><li>Aligned with UN Sustainable Development Goal 6</li></ul>
+      <ul class="list-check rv d1"><li>Bulk container supply + logistics to destination</li><li>You manage last-mile distribution and sensitization</li><li>Full technical documentation and lab reports</li><li>2-year shelf life — pre-position for emergencies</li><li>Aligned with UN Sustainable Development Goal 6</li></ul>
     </div>
   </div>
 </section>
@@ -399,7 +402,7 @@ def govs(R):
   <div class="wrap">
     <span class="tag rv">Designed for regional &amp; national programs</span>
     <h2 class="h2 rv">Built to plug into<br><span class="c">public systems.</span></h2>
-    {cards([('Regional implementation','Region by region','Phased rollout aligned with administrative regions and health districts.'),('Public infrastructure','Complement, not replace','Protects water from collection to consumption and covers outages.'),('Operational continuity','Supply you can count on','Container-level supply, 2–5 year shelf life, simple storage.'),('Institutional coordination','Ministries &amp; services','Works with water, health and hygiene authorities and local delegates.'),('Public health','Outbreak response','Lab-proven 99.9% elimination of cholera and typhoid bacteria.'),('Budget','Transparent planning','≈ €6 per person per year. Full quotation on request.')])}
+    {cards([('Regional implementation','Region by region','Phased rollout aligned with administrative regions and health districts.'),('Public infrastructure','Complement, not replace','Protects water from collection to consumption and covers outages.'),('Operational continuity','Supply you can count on','Container-level supply, 2-year shelf life, simple storage.'),('Institutional coordination','Ministries &amp; services','Works with water, health and hygiene authorities and local delegates.'),('Public health','Outbreak response','Lab-proven 99.9% elimination of cholera and typhoid bacteria.'),('Budget','Transparent planning','≈ €6 per person per year. Full quotation on request.')])}
   </div>
 </section>
 <section class="sec s-dark2" id="approvals">
@@ -433,7 +436,7 @@ def solutions(R):
     {cards([
       ('Public drinking water','Rural &amp; national programs','Decentralized potable water for rural, infrastructure-limited and emergency settings.',['High-volume distribution','Predictable cost per beneficiary','No infrastructure required'],(f'{R}for-ngos/','For NGOs')),
       ('Healthcare &amp; hospitals','Clinics &amp; health systems','Water, reservoir and surface disinfection for clinics and public-health programs.',['Validated reservoir disinfection protocol','Surface and air disinfection','99.9% cholera kill in lab tests']),
-      ('Emergency response','Floods, conflict, outbreaks','Safe water in days, not months, when infrastructure fails.',['Used in Islamic Relief flood response (Niger, 2018)','Pre-position: 2–5 year shelf life','Light to ship and store']),
+      ('Emergency response','Floods, conflict, outbreaks','Safe water in days, not months, when infrastructure fails.',['Used in Islamic Relief flood response (Niger, 2018)','Pre-position: 2-year shelf life','Light to ship and store']),
       ('Agriculture &amp; irrigation','Food production','Water quality and biosecurity for irrigation, greenhouses and agri-processing.',['Pathogen mitigation','Irrigation-compatible','Simple to use in rural areas']),
       ('Aquaculture','Fish farms &amp; hatcheries','Biofilm control and water treatment for ponds, hatcheries and recirculating systems.',['Consistent water quality','Disease risk mitigation','Structured dosage']),
       ('Governments','National programs','Predictable public budget planning and region-by-region deployment.',['Government approvals in West Africa','Institutional coordination','Regional to national scale'],(f'{R}for-governments/','For governments')),
@@ -488,7 +491,7 @@ def technology(R):
       <div><b>Tested range</b><span>pH 5–10, 20–40 °C</span></div>
       <div><b>By-products</b><span>Chlorine dioxide does not form chlorinated by-products such as THMs the way chlorine does</span></div>
       <div><b>Taste</b><span>Minimal taste and odor</span></div>
-      <div><b>Shelf life</b><span>2–5 years, depending on storage</span></div>
+      <div><b>Shelf life</b><span>2 years, then ~10% efficacy loss per year</span></div>
       <div><b>Storage</b><span>Cool, dry place, away from direct sunlight, sealed until use</span></div>
       <div><b>Supply</b><span>Bulk container supply to destination</span></div>
     </div>
@@ -596,6 +599,13 @@ def partnerships(R):
 </section>
 ''' + cta_band(R, 'Explore partnership<br>opportunities.')
 
+# COMPARE -------------------------------------------------------------
+def compare(R):
+    return phero(R, '03-tablet-jerrycan.jpg', 'Compare',
+        'Chlorine is cheap.<br><span class="r">Not always enough.</span>',
+        'How AquaCore compares with chlorine tablets like Aquatabs — and with every other way to get safe water to people: wells, sachets, dispensers, filters and trucking.',
+        btn(R, 'partnership-inquiry/', 'Request a side-by-side field test') + '<a href="#compare" class="btn btn-ghost">See all options</a>', 'Tablet dropped into a jerrycan') + H2H.replace('href="partnership-inquiry/"', f'href="{R}partnership-inquiry/"') + COMPARE + cta_band(R, 'Test AquaCore<br>against what you use today.', 'We will run a side-by-side field test with your own water and your own lab.')
+
 # PARTNERSHIP INQUIRY -------------------------------------------------
 def inquiry(R):
     cta = SRC[SRC.index('<!-- CTA -->'):SRC.index('</main>')]
@@ -619,7 +629,7 @@ FAQ = [
  ('Cost','Why does this matter for NGOs and large deployments?','Budget predictability, transport volume, storage and speed of deployment — more people protected with the same resources, with a simple cost-per-beneficiary for donor reporting.'),
  ('Logistics','Is AquaCore suitable for emergency response?','Yes. It has been used in flood response in Niger (Islamic Relief, 2018) and is designed for disaster relief, humanitarian missions and remote communities.'),
  ('Logistics','How is AquaCore supplied?','We work with implementing organizations on a bulk container supply model, with logistics to destination. You manage in-country distribution and last-mile delivery.'),
- ('Storage','What is the shelf life?','Typically 2–5 years, depending on storage conditions.'),
+ ('Storage','What is the shelf life?','2 years, with about 10% loss of efficacy each additional year. Store in a cool, dry place.'),
  ('Storage','How should AquaCore be stored?','In a cool, dry place, away from direct sunlight, kept sealed until use.'),
  ('Safety','Is AquaCore safe for children?','Yes, when used according to instructions.'),
  ('Safety','Does it leave harmful chemicals in the water?','Chlorine dioxide does not form chlorinated by-products such as THMs the way chlorine does, and produces minimal by-products when used as directed.'),
@@ -676,6 +686,7 @@ SUB = [
  ('solutions', solutions, 'Water Treatment Solutions by Sector | AquaCore', 'Chlorine dioxide water treatment for public drinking water, healthcare, emergency response, agriculture and aquaculture.'),
  ('technology', technology, 'Chlorine Dioxide Water Treatment Technology | AquaCore', 'How AquaCore chlorine dioxide tablets work: 1 tablet, 25 liters, 30 minutes. Specifications and independent lab results.'),
  ('a-solvable-crisis', crisis, 'A Solvable Crisis: Safe Drinking Water in Africa | AquaCore', 'More than 1,400 people die every day in Africa from unsafe water. Simple, scalable purification can change that.'),
+ ('compare', compare, 'AquaCore vs Aquatabs & Other Water Treatment Options | AquaCore', 'How AquaCore chlorine dioxide tablets compare with chlorine tablets like Aquatabs, wells, sachets, dispensers and filters.'),
  ('partnership-programs', partnerships, 'Partnership Programs for Safe Water Access | AquaCore', 'Partner with AquaCore: governments, NGOs, development agencies and distribution partners. Bulk supply, logistics and technical support.'),
  ('partnership-inquiry', inquiry, 'Partnership Inquiry | AquaCore', 'Start a partnership conversation with AquaCore Global Technologies.'),
  ('q-and-a', qa, 'Questions & Answers | AquaCore', 'Answers on AquaCore chlorine dioxide tablets: effectiveness, cost, usage, storage, safety and approvals.'),
