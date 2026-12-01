@@ -198,6 +198,7 @@ def head(title, desc, path, R):
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
+{'<meta name="robots" content="noindex">' if path == 'thank-you' else ''}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -732,7 +733,7 @@ open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(
     '<main>' + phero('/', None, 'Error 404', 'This page<br><span class="r">dried up.</span>', 'The page you are looking for does not exist. Try the home page.', btn('/', '', 'Go to home page')) + '</main>' + footer('/'))
 
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
-urls = [''] + [s for s, *_ in SUB]
+urls = [''] + [s for s, *_ in SUB if s != 'thank-you']
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{DOMAIN}/{u + "/" if u else ""}</loc></url>\n' for u in urls) + '</urlset>\n')
 # Netlify config: security headers + cache for assets
