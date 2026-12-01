@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = 'https://www.aquacoreglobal.com'
 ATTRS = ('placeholder', 'aria-label', 'alt', 'data-alt', 'title')
 # Text that is correct in both languages (names, numbers, sources)
-KEEP = re.compile(r'^(📷 Image.*|AquaCore.*|.*@.*|[A-Z]{2,}[ A-Za-z0-9·.,&/–-]*|.*\d{4}.*|Niger|Ghana|Giardia|Shigella|E\. coli|Vibrio cholerae|Salmonella typhi|Staphylococcus aureus|Cryptosporidium|Biofilm|Healthcare|Aquaculture|Agriculture|Solution|Menu|Contact|Cookies|Budget|Sources|Evidence Action|Katadyn Micropur.*|LifeStraw.*|PATH|Embrace Relief|charity: water.*|P&G Purifier of Water|GEMS Kenya, PLOS NTD|Akvopedia: PUR|Danville, CA 94526|252 Valley Creek Ln.*|Engineering for Change: Aquatabs|Helvetas / Swiss Cooperation|Burkina Faso · UEMOA|pH .*|\W*\d.*)$')
+KEEP = re.compile(r'^(📷 Image.*|AquaCore.*|.*@.*|[A-Z]{2,}[ A-Za-z0-9·.,&/–-]*|.*\d{4}.*|Niger|Ghana|Giardia|Shigella|E\. coli|Vibrio cholerae|Salmonella typhi|Staphylococcus aureus|Cryptosporidium|Biofilm|Healthcare|Aquaculture|Agriculture|Solution|Menu|Contact|Cookies|Budget|Sources|Evidence Action|Katadyn Micropur.*|LifeStraw.*|PATH|Embrace Relief|charity: water.*|P&G Purifier of Water|GEMS Kenya, PLOS NTD|Akvopedia: PUR|Danville, California|Engineering for Change: Aquatabs|Helvetas / Swiss Cooperation|Burkina Faso · UEMOA|pH .*|\W*\d.*)$')
 
 
 LANGS = ('fr', 'es')

@@ -259,7 +259,7 @@ def footer(R, extra=''):
         <p style="color:var(--muted);margin-top:14px;max-width:320px;font-size:.92rem">AquaCore Global Technologies LLC. Chlorine dioxide water treatment for NGOs, governments and public programs.</p>
       </div>
       <div><h4>Explore</h4>{cols}</div>
-      <div><h4>Contact</h4><a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a><a href="tel:+17869131919">+1 (786) 913-1919</a><span>252 Valley Creek Ln<br>Danville, CA 94526</span></div>
+      <div><h4>Contact</h4><a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a><a href="tel:+17869131919">+1 (786) 913-1919</a><span>Danville, California<br>USA</span></div>
       <div><h4>Company</h4><a href="{R}partnership-inquiry/">Partnership inquiry</a><a href="{R}terms-and-conditions/">Terms &amp; conditions</a><a href="{R}privacy-policy/">Privacy policy</a></div>
     </div>
     {extra}
@@ -696,7 +696,7 @@ def terms(R):
 <h2>Reservation of rights</h2><p>We may ask you to remove any link to our website and may amend these terms at any time. By continuing to link to our website, you agree to be bound by these terms.</p>
 <h2>Accuracy of information</h2><p>We aim to keep the information on this website accurate and up to date, but we do not guarantee its completeness or accuracy. Product performance data refers to the specific laboratory tests cited; results in the field depend on water quality, dosage and contact time. Technical documentation is available on request.</p>
 <h2>Disclaimer</h2><p>To the maximum extent permitted by applicable law, we exclude all representations, warranties and conditions relating to this website and its use. Nothing in this disclaimer limits or excludes our liability for death or personal injury, or for fraud or fraudulent misrepresentation, or any liability that may not be excluded under applicable law. As long as the website and its information are provided free of charge, we will not be liable for any loss or damage of any nature.</p>
-<h2>Contact</h2><p>AquaCore Global Technologies LLC · 252 Valley Creek Ln, Danville, CA 94526, USA · <a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a> · +1 (786) 913-1919</p>
+<h2>Contact</h2><p>AquaCore Global Technologies LLC · Danville, California, USA · <a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a> · +1 (786) 913-1919</p>
 </div></section>'''
 
 def privacy(R):
@@ -709,7 +709,7 @@ def privacy(R):
 <h2>Your rights</h2><p>Depending on where you live, including in the European Union, you may have the right to access, correct, delete, restrict or object to the processing of your personal data, and to data portability. To exercise these rights, email <a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a>. Your data may be processed outside your country, including in the United States.</p>
 <h2>Data retention &amp; security</h2><p>We keep inquiry data only as long as needed for the purposes above and apply reasonable administrative, technical and physical safeguards. No transmission over the internet can be guaranteed to be fully secure.</p>
 <h2>Legal disclosure</h2><p>We may disclose information when required by law, or to protect our rights, your safety or the safety of others.</p>
-<h2>Contact</h2><p>AquaCore Global Technologies LLC · 252 Valley Creek Ln, Danville, CA 94526, USA · <a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a></p>
+<h2>Contact</h2><p>AquaCore Global Technologies LLC · Danville, California, USA · <a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a></p>
 </div></section>'''
 
 SUB = [
