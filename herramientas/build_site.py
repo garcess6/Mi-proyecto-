@@ -144,7 +144,8 @@ css += r'''
 # ---------------------------------------------------------------- JS
 JS = r'''
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const FR=document.documentElement.lang==='fr',LOC=FR?'fr-FR':'en-US';
+const LG=document.documentElement.lang,FR=LG==='fr',ES=LG==='es',LOC=FR?'fr-FR':ES?'es-ES':'en-US';
+const L=(en,fr,es)=>FR?fr:ES?es:en;
 /* images */
 $$('.ph[data-src]').forEach(f=>{const i=new Image();i.alt=f.dataset.alt||'';i.decoding='async';i.onload=()=>{f.prepend(i);f.classList.add('has-img')};i.src=f.dataset.src});
 /* nav */
@@ -152,7 +153,7 @@ const nav=$('#nav');
 addEventListener('scroll',()=>{nav&&nav.classList.toggle('solid',scrollY>40)},{passive:true});
 $('#burger')&&($('#burger').onclick=()=>$('#menu').classList.toggle('open'));
 /* reveal + counters */
-const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString(LOC);
+const fmt=(v,d)=>d?v.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d}):Math.round(v).toLocaleString(LOC);
 function count(el){const e=+el.dataset.n,d=+(el.dataset.d||0),t0=performance.now();(function f(n){const p=Math.min((n-t0)/1500,1);el.textContent=fmt(e*(1-Math.pow(1-p,4)),d);if(p<1)requestAnimationFrame(f)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);if(t.id==='race')t.classList.add('go');io.unobserve(t)}),{threshold:.15});
 $$('.rv,.statbar').forEach(el=>io.observe(el));
@@ -161,14 +162,14 @@ const bud=$('#bud'),mon=$('#mon');
 if(bud&&mon){
   const TPP=5; /* tablets per person per month: 125 L / 25 L */
   const d1=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
-  const short=n=>n>=1e9?d1(n/1e9)+(FR?' Md':'B'):n>=1e6?d1(n/1e6)+(FR?' M':'M'):n>=1e4?Math.round(n/1e3)+(FR?' k':'K'):Math.round(n).toLocaleString(LOC);
+  const short=n=>n>=1e9?d1(n/1e9)+L('B',' Md',' mil M'):n>=1e6?d1(n/1e6)+L('M',' M',' M'):n>=1e4?Math.round(n/1e3)+L('K',' k',' mil'):Math.round(n).toLocaleString(LOC);
   const fit=()=>{bud.style.width=Math.max(1.3,bud.value.length*.88+.35)+'ch'};
   const calc=()=>{const t=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value,tabs=t*1e6;
-    $('#monOut').textContent=m+(FR?' mois':(m>1?' months':' month'));
+    $('#monOut').textContent=m+L(m>1?' months':' month',' mois',m>1?' meses':' mes');
     $('#oPeople').textContent=Math.floor(tabs/(TPP*m)).toLocaleString(LOC);
     $('#oTabs').textContent=short(tabs);$('#oLit').textContent=short(tabs*25);
     $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===t));
-    const w=$('#budMin');if(w){w.hidden=!(t>0&&t<8);w.textContent=FR?'En dessous de la commande minimale de 8 tonnes. Contactez-nous pour étudier vos options.':'Below the minimum order of 8 tonnes. Contact us to discuss your options.'}
+    const w=$('#budMin');if(w){w.hidden=!(t>0&&t<8);w.textContent=L('Below the minimum order of 8 tonnes. Contact us to discuss your options.','En dessous de la commande minimale de 8 tonnes. Contactez-nous pour étudier vos options.','Por debajo del pedido mínimo de 8 toneladas. Contáctenos para estudiar sus opciones.')}
     fit()};
   bud.addEventListener('input',()=>{bud.value=bud.value.replace(/[^0-9]/g,'').slice(0,5);calc()});
   mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=x.dataset.v;calc()});calc();
@@ -191,9 +192,9 @@ if(form)form.addEventListener('submit',async e=>{
     const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
     if(!r.ok)throw new Error(r.status);
     form.reset();
-    if(s){s.textContent=FR?'✓ Merci — votre demande a bien été envoyée. Notre équipe vous répondra sous 2 jours ouvrés.':'✓ Thank you — your inquiry has been sent. Our team will reply within 2 business days.';s.style.display='block'}
+    if(s){s.textContent=L('✓ Thank you — your inquiry has been sent. Our team will reply within 2 business days.','✓ Merci — votre demande a bien été envoyée. Notre équipe vous répondra sous 2 jours ouvrés.','✓ Gracias — su solicitud ha sido enviada. Nuestro equipo le responderá en un plazo de 2 días hábiles.');s.style.display='block'}
   }catch(err){
-    if(s){s.innerHTML=(FR?'Désolé, une erreur est survenue. Écrivez-nous à ':'Sorry, something went wrong. Please email us at ')+'<a href="mailto:info@aquacoreglobal.com" style="text-decoration:underline">info@aquacoreglobal.com</a>.';s.style.display='block'}
+    if(s){s.innerHTML=L('Sorry, something went wrong. Please email us at ','Désolé, une erreur est survenue. Écrivez-nous à ','Lo sentimos, se ha producido un error. Escríbanos a ')+'<a href="mailto:info@aquacoreglobal.com" style="text-decoration:underline">info@aquacoreglobal.com</a>.';s.style.display='block'}
   }finally{if(btn){btn.disabled=false;btn.style.opacity=1}}
 });
 $$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
@@ -215,6 +216,7 @@ def head(title, desc, path, R):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{url}">
 <link rel="alternate" hreflang="fr" href="{DOMAIN}/fr/{path + "/" if path else ""}">
+<link rel="alternate" hreflang="es" href="{DOMAIN}/es/{path + "/" if path else ""}">
 <link rel="alternate" hreflang="x-default" href="{url}">
 {'<meta name="robots" content="noindex">' if path == 'thank-you' else ''}
 <meta property="og:type" content="website">
@@ -240,7 +242,7 @@ def header(active, R):
   <div class="wrap">
     <a href="{R or './'}" class="logo" aria-label="AquaCore home"><i>{DROP}</i>AquaCore</a>
     <ul class="menu" id="menu">{items}</ul>
-    <div class="lang" data-slug="{active}"><a href="/{active + "/" if active else ""}" class="on" hreflang="en">EN</a><a href="/fr/{active + "/" if active else ""}" hreflang="fr">FR</a></div>
+    <div class="lang" data-slug="{active}"><a href="/{active + "/" if active else ""}" class="on" hreflang="en">EN</a><a href="/fr/{active + "/" if active else ""}" hreflang="fr">FR</a><a href="/es/{active + "/" if active else ""}" hreflang="es">ES</a></div>
     <a href="{R}partnership-inquiry/" class="btn btn-cyan">Partner with us</a>
     <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
@@ -754,12 +756,14 @@ open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
 urls = [''] + [s for s, *_ in SUB if s != 'thank-you']
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{DOMAIN}/{u + "/" if u else ""}</loc></url>\n  <url><loc>{DOMAIN}/fr/{u + "/" if u else ""}</loc></url>\n' for u in urls) + '</urlset>\n')
+    ''.join(f'  <url><loc>{DOMAIN}/{u + "/" if u else ""}</loc></url>\n  <url><loc>{DOMAIN}/fr/{u + "/" if u else ""}</loc></url>\n  <url><loc>{DOMAIN}/es/{u + "/" if u else ""}</loc></url>\n' for u in urls) + '</urlset>\n')
 # Netlify config: security headers + cache for assets
 open(os.path.join(OUT, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/img/*\n  Cache-Control: public, max-age=604800\n')
 print('Built', 1 + len(SUB), 'pages into', OUT)
 
-# French version (sitio/fr/)
+# Translated versions (sitio/fr/, sitio/es/)
 import importlib.util as _u
-_spec = _u.spec_from_file_location('translate_fr', os.path.join(ROOT, 'herramientas', 'translate_fr.py'))
-_m = _u.module_from_spec(_spec); _spec.loader.exec_module(_m); _m.build(OUT)
+_spec = _u.spec_from_file_location('translate', os.path.join(ROOT, 'herramientas', 'translate.py'))
+_m = _u.module_from_spec(_spec); _spec.loader.exec_module(_m)
+for _l in _m.LANGS:
+    _m.build(OUT, _l)

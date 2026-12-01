@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Crea la versión francesa del sitio en sitio/fr/ a partir de las páginas en inglés.
+"""Crea las versiones traducidas del sitio (sitio/fr/, sitio/es/) a partir de las páginas en inglés.
 
-Las traducciones están en herramientas/fr/*.json (inglés -> francés).
+Las traducciones están en herramientas/<idioma>/*.json (inglés -> idioma).
 Se ejecuta automáticamente al final de build_site.py.
 Si un texto no tiene traducción, queda en inglés y se lista en pantalla.
 """
@@ -15,17 +15,20 @@ ATTRS = ('placeholder', 'aria-label', 'alt', 'data-alt', 'title')
 KEEP = re.compile(r'^(📷 Image.*|AquaCore.*|.*@.*|[A-Z]{2,}[ A-Za-z0-9·.,&/–-]*|.*\d{4}.*|Niger|Ghana|Giardia|Shigella|E\. coli|Vibrio cholerae|Salmonella typhi|Staphylococcus aureus|Cryptosporidium|Biofilm|Healthcare|Aquaculture|Agriculture|Solution|Menu|Contact|Cookies|Budget|Sources|Evidence Action|Katadyn Micropur.*|LifeStraw.*|PATH|Embrace Relief|charity: water.*|P&G Purifier of Water|GEMS Kenya, PLOS NTD|Akvopedia: PUR|Danville, CA 94526|252 Valley Creek Ln.*|Engineering for Change: Aquatabs|Helvetas / Swiss Cooperation|Burkina Faso · UEMOA|pH .*|\W*\d.*)$')
 
 
-def load():
+LANGS = ('fr', 'es')
+
+
+def load(lang):
     d = {}
-    for f in sorted(glob.glob(os.path.join(HERE, 'fr', '*.json'))):
+    for f in sorted(glob.glob(os.path.join(HERE, lang, '*.json'))):
         d.update(json.load(open(f, encoding='utf-8')))
     return d
 
 
 class Rewriter(HTMLParser):
-    def __init__(self, tr, missing):
+    def __init__(self, tr, missing, lang):
         super().__init__(convert_charrefs=True)
-        self.tr, self.missing, self.out, self.raw = tr, missing, [], 0
+        self.tr, self.missing, self.lang, self.out, self.raw = tr, missing, lang, [], 0
 
     def t(self, text):
         core = text.strip()
@@ -45,7 +48,7 @@ class Rewriter(HTMLParser):
     def fix_url(self, k, v):
         if k in ('href', 'src', 'data-src', 'action') and v:
             if v.startswith('/thank-you/'):
-                return '/fr' + v
+                return '/' + self.lang + v
             if not re.match(r'^(https?:|mailto:|tel:|#|/|data:)', v) and 'assets/' in v:
                 return '../' + v
         return v
@@ -62,11 +65,11 @@ class Rewriter(HTMLParser):
                 if tag == 'meta' and k == 'content' and (d.get('name') == 'description' or d.get('property') in ('og:title', 'og:description')):
                     nv = self.t(v)
                 if tag == 'meta' and k == 'content' and d.get('property') == 'og:url':
-                    nv = v.replace(DOMAIN + '/', DOMAIN + '/fr/', 1)
+                    nv = v.replace(DOMAIN + '/', DOMAIN + '/' + self.lang + '/', 1)
                 if tag == 'link' and k == 'href' and d.get('rel') == 'canonical':
-                    nv = v.replace(DOMAIN + '/', DOMAIN + '/fr/', 1)
+                    nv = v.replace(DOMAIN + '/', DOMAIN + '/' + self.lang + '/', 1)
                 if tag == 'html' and k == 'lang':
-                    nv = 'fr'
+                    nv = self.lang
                 nv = self.fix_url(k, nv)
             changed |= nv != v
             new.append((k, nv))
@@ -102,13 +105,14 @@ class Rewriter(HTMLParser):
         self.out.append(f'<!{decl}>')
 
 
-def build(out_dir):
-    tr = load()
+def build(out_dir, lang='fr'):
+    tr = load(lang)
     missing = set()
-    fr_root = os.path.join(out_dir, 'fr')
+    skip = tuple(os.path.join(out_dir, l) for l in LANGS)
+    dst_root = os.path.join(out_dir, lang)
     count = 0
     for dp, dirs, files in os.walk(out_dir):
-        if dp.startswith(fr_root):
+        if dp.startswith(skip):
             continue
         for f in files:
             if not f.endswith('.html') or f == '404.html':
@@ -117,27 +121,30 @@ def build(out_dir):
             rel = os.path.relpath(src_path, out_dir)
             src = open(src_path, encoding='utf-8').read()
             title = re.search('<title>(.*?)</title>', src).group(1)
-            r = Rewriter(tr, missing)
+            r = Rewriter(tr, missing, lang)
             r.feed(src)
             r.close()
             res = ''.join(r.out)
             # page title
             res = res.replace(f'<title>{html.escape(title, quote=False)}</title>', f'<title>{html.escape(tr.get(title, title), quote=False)}</title>', 1)
-            # language switcher: FR active
-            res = re.sub(r'(<div class="lang"[^>]*><a href="[^"]*") class="on"( hreflang="en">EN</a><a href="[^"]*")( hreflang="fr">FR</a>)',
-                         r'\1\2 class="on"\3', res)
-            # English-only structured data is dropped on French pages
+            # language switcher: mark this language as active
+            def sw(m):
+                block = m.group(0).replace(' class="on"', '')
+                return block.replace(f' hreflang="{lang}">', f' class="on" hreflang="{lang}">', 1)
+            res = re.sub(r'<div class="lang"[^>]*>.*?</div>', sw, res, count=1, flags=re.S)
+            # English-only structured data is dropped on translated pages
             res = re.sub(r'<script type="application/ld\+json">.*?</script>', '', res, flags=re.S)
-            dst = os.path.join(fr_root, rel)
+            dst = os.path.join(dst_root, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8').write(res)
             count += 1
-    print(f'Built {count} French pages into {fr_root}')
+    print(f'Built {count} {lang} pages into {dst_root}')
     if missing:
-        print(f'{len(missing)} texts without French translation (left in English):')
+        print(f'{len(missing)} texts without {lang} translation (left in English):')
         for m in sorted(missing):
             print('  -', m[:110])
 
 
 if __name__ == '__main__':
-    build(os.path.join(os.path.dirname(HERE), 'sitio'))
+    for l in LANGS:
+        build(os.path.join(os.path.dirname(HERE), 'sitio'), l)
