@@ -188,6 +188,9 @@ $$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
 '''
 
 # ---------------------------------------------------------------- templates
+import hashlib
+VER = hashlib.md5((css + JS).encode()).hexdigest()[:8]
+
 def head(title, desc, path, R):
     url = DOMAIN + '/' + (path + '/' if path else '')
     return f'''<!doctype html>
@@ -209,7 +212,7 @@ def head(title, desc, path, R):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}assets/style.css">
+<link rel="stylesheet" href="{R}assets/style.css?v={VER}">
 </head>
 <body>
 '''
@@ -245,7 +248,7 @@ def footer(R, extra=''):
     <div class="foot-b"><span>© <span class="yr"></span> AquaCore Global Technologies LLC</span><span>Aligned with UN SDG 6 · Clean water &amp; sanitation</span></div>
   </div>
 </footer>
-<script src="{R}assets/main.js"></script>
+<script src="{R}assets/main.js?v={VER}"></script>
 </body>
 </html>
 '''
@@ -737,5 +740,5 @@ urls = [''] + [s for s, *_ in SUB if s != 'thank-you']
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{DOMAIN}/{u + "/" if u else ""}</loc></url>\n' for u in urls) + '</urlset>\n')
 # Netlify config: security headers + cache for assets
-open(os.path.join(OUT, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=604800\n')
+open(os.path.join(OUT, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/img/*\n  Cache-Control: public, max-age=604800\n')
 print('Built', 1 + len(SUB), 'pages into', OUT)
