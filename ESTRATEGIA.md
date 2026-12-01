@@ -41,3 +41,10 @@ Comunidades de las regiones con menos acceso a agua potable, sobre todo zonas ru
 - **Casi nada se comparte ni se guarda:** hay que diseñar cada video para que se comparta.
 - **Tendencias detectadas (vidIQ, últimos 3 meses):** lo que más rinde es el contraste o yuxtaposición, del tipo "¿Odias la lluvia?…" (98 veces su media) o "Hoy el mundo hace cola por ofertas; en Dodoma, por esto" (89 veces). También funcionan el contraste lujo/realidad en pantalla partida y el comentario sobre un tema viral frente a una crisis olvidada.
 - **Cuidado:** no usar a famosos de forma que parezca que respaldan la marca ni hacer afirmaciones sobre terceros sin fuente. Mostrar a las comunidades con dignidad: a las ONG les preocupa mucho la "pornografía de la pobreza".
+
+## Decisión de canales (01-12-2026)
+- **TikTok:** reels ilustrados de entretenimiento y concienciación (motor `reel/ilustrado/`), solo en inglés, 1 al día a las 10:00 (Africa/Lagos).
+- **Instagram:** contenido profesional grabado por el fundador. No se publican aquí los ilustrados.
+- **Formato ganador:** de 50 a 60 s, ilustración plana, voz neural, texto palabra a palabra, dato con fuente y nota "Illustrative story".
+- **Más quizzes interactivos:** 3 preguntas con cuenta atrás, revelado y "comment your score". Retienen y generan comentarios.
+- **Mezcla semanal orientativa:** 3 quizzes, 2 historias (Amina y otros personajes), 1 "sigue a…" (POV/recorrido) y 1 juicio o mito con marcador.
