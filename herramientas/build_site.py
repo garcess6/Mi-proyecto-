@@ -160,12 +160,14 @@ $$('.rv,.statbar').forEach(el=>io.observe(el));
 const bud=$('#bud'),mon=$('#mon');
 if(bud&&mon){
   const TAB=0.10,PERP=0.50;
-  const short=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':Math.round(n).toLocaleString(LOC);
+  const d1=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+  const short=n=>n>=1e9?d1(n/1e9)+(FR?' Md':'B'):n>=1e6?d1(n/1e6)+(FR?' M':'M'):n>=1e4?Math.round(n/1e3)+(FR?' k':'K'):Math.round(n).toLocaleString(LOC);
   const calc=()=>{const b=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value;
     $('#monOut').textContent=m+(FR?' mois':(m>1?' months':' month'));
     const tabs=Math.floor(b/TAB);$('#oPeople').textContent=Math.floor(b/(PERP*m)).toLocaleString(LOC);
     $('#oTabs').textContent=short(tabs);$('#oLit').textContent=short(tabs*25);
-    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b))};
+    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b));
+    const w=$('#budMin');if(w){w.hidden=!(b>0&&b<800000);w.textContent=FR?'En dessous de la commande minimale de 8 tonnes (≈ 800 000 €). Contactez-nous pour étudier vos options.':'Below the minimum order of 8 tonnes (≈ €800,000). Contact us to discuss your options.'}};
   bud.addEventListener('input',()=>{const n=bud.value.replace(/[^0-9]/g,'').slice(0,10);bud.value=n?(+n).toLocaleString(LOC):'';calc()});
   mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=(+x.dataset.v).toLocaleString(LOC);calc()});calc();
 }
@@ -605,7 +607,7 @@ def partnerships(R):
     <h2 class="h2 rv">Clear roles.<br>Built for scale.</h2>
     <div class="grid2 top">
       <div class="rv"><h3 style="font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem">AquaCore provides</h3><ul class="list-check"><li>Bulk container supply</li><li>Logistics to destination</li><li>Full technical documentation &amp; lab reports</li><li>Program design support &amp; monitoring frameworks</li><li>Deployment training</li></ul></div>
-      <div class="rv d1"><h3 style="font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem">Your organization provides</h3><ul class="list-check"><li>In-country distribution network</li><li>Community sensitization</li><li>Last-mile delivery</li><li>Field monitoring &amp; reporting</li></ul><p class="lede" style="margin-top:20px;font-size:.95rem">Minimum order: container-level bulk procurement. We do not engage in retail or small-lot distribution.</p></div>
+      <div class="rv d1"><h3 style="font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem">Your organization provides</h3><ul class="list-check"><li>In-country distribution network</li><li>Community sensitization</li><li>Last-mile delivery</li><li>Field monitoring &amp; reporting</li></ul><p class="lede" style="margin-top:20px;font-size:.95rem">Minimum order: 8 tonnes — 8 million 1-gram tablets, about 200 million liters of safe water. We do not engage in retail or small-lot distribution.</p></div>
     </div>
   </div>
 </section>
@@ -654,7 +656,7 @@ FAQ = [
  ('Cost','How does it compare on price?','Bulk chlorine tablets cost less per liter, and are a good choice for clear water without parasite risk. Compared with other chlorine dioxide tablets, which typically treat 1 liter each, AquaCore treats 25 liters per tablet and costs up to 99% less per liter.'),
  ('Cost','Why does this matter for NGOs and large deployments?','Budget predictability, transport volume, storage and speed of deployment — more people protected with the same resources, with a simple cost-per-beneficiary for donor reporting.'),
  ('Logistics','Is AquaCore suitable for emergency response?','Yes. It has been used in flood response in Niger (Islamic Relief, 2018) and is designed for disaster relief, humanitarian missions and remote communities.'),
- ('Logistics','How is AquaCore supplied?','We work with implementing organizations on a bulk container supply model, with logistics to destination. You manage in-country distribution and last-mile delivery.'),
+ ('Logistics','How is AquaCore supplied?','We work with implementing organizations on a bulk container supply model, with logistics to destination, from a minimum order of 8 tonnes (8 million tablets, enough for ~133,000 people for a year). You manage in-country distribution and last-mile delivery.'),
  ('Storage','What is the shelf life?','2 years, with about 10% loss of efficacy each additional year. Store in a cool, dry place.'),
  ('Storage','How should AquaCore be stored?','In a cool, dry place, away from direct sunlight, kept sealed until use.'),
  ('Safety','Is AquaCore safe for children?','Yes, when used according to instructions.'),

@@ -16,12 +16,14 @@ $$('.rv,.statbar').forEach(el=>io.observe(el));
 const bud=$('#bud'),mon=$('#mon');
 if(bud&&mon){
   const TAB=0.10,PERP=0.50;
-  const short=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':Math.round(n).toLocaleString(LOC);
+  const d1=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+  const short=n=>n>=1e9?d1(n/1e9)+(FR?' Md':'B'):n>=1e6?d1(n/1e6)+(FR?' M':'M'):n>=1e4?Math.round(n/1e3)+(FR?' k':'K'):Math.round(n).toLocaleString(LOC);
   const calc=()=>{const b=+bud.value.replace(/[^0-9]/g,'')||0,m=+mon.value;
     $('#monOut').textContent=m+(FR?' mois':(m>1?' months':' month'));
     const tabs=Math.floor(b/TAB);$('#oPeople').textContent=Math.floor(b/(PERP*m)).toLocaleString(LOC);
     $('#oTabs').textContent=short(tabs);$('#oLit').textContent=short(tabs*25);
-    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b))};
+    $$('#quick button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b));
+    const w=$('#budMin');if(w){w.hidden=!(b>0&&b<800000);w.textContent=FR?'En dessous de la commande minimale de 8 tonnes (≈ 800 000 €). Contactez-nous pour étudier vos options.':'Below the minimum order of 8 tonnes (≈ €800,000). Contact us to discuss your options.'}};
   bud.addEventListener('input',()=>{const n=bud.value.replace(/[^0-9]/g,'').slice(0,10);bud.value=n?(+n).toLocaleString(LOC):'';calc()});
   mon.oninput=calc;$$('#quick button').forEach(x=>x.onclick=()=>{bud.value=(+x.dataset.v).toLocaleString(LOC);calc()});calc();
 }

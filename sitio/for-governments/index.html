@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=1e34c24d">
+<link rel="stylesheet" href="../assets/style.css?v=44d6207c">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -89,18 +89,20 @@
     <div class="bud-grid">
       <div class="bud-in rv">
         <label for="bud">Your program budget</label>
-        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="100,000" aria-label="Budget in euros"></div>
-        <div class="quick" id="quick"><button data-v="10000">€10K</button><button data-v="100000" class="on">€100K</button><button data-v="500000">€500K</button><button data-v="1000000">€1M</button></div>
+        <div class="money"><span>€</span><input id="bud" type="text" inputmode="numeric" value="800,000" aria-label="Budget in euros"></div>
+        <div class="quick" id="quick"><button data-v="800000" class="on">€800K · min. order</button><button data-v="1600000">€1.6M</button><button data-v="4000000">€4M</button><button data-v="8000000">€8M</button></div>
+        <p class="bud-min" id="budMin" hidden></p>
+        <p class="bud-info"><b>Minimum order: 8 tonnes</b> — 8 million 1-gram tablets, about 200 million liters of safe water. Enough for ~133,000 people for a full year.</p>
         <div class="months"><label for="mon">Program length: <b id="monOut" style="color:var(--white)">12 months</b></label><input id="mon" type="range" min="1" max="24" value="12"><div class="months-out"><span>1 month</span><span>24 months</span></div></div>
       </div>
       <div class="bud-out rv d1">
-        <div class="o big"><span>People protected</span><b id="oPeople">16,667</b></div>
+        <div class="o big"><span>People protected</span><b id="oPeople">133,333</b></div>
         <div class="o"><span>Liters of safe water</span><b id="oLit">25.0M</b></div>
         <div class="o"><span>Tablets delivered</span><b id="oTabs">1.0M</b></div>
         <div class="o"><span>Time to first safe liter</span><b>30 min</b></div>
       </div>
     </div>
-    <p class="bud-note">Estimate at ≈ €0.10 per tablet and 125 L per person per month (≈ €0.50 per person per month). Real costs depend on water quality, volumes, logistics and implementation.</p>
+    <p class="bud-note">Estimate at ≈ €0.10 per tablet and 125 L per person per month (≈ €0.50 per person per month). Supplied in bulk, by container, from a minimum order of 8 tonnes. Real costs depend on water quality, volumes, logistics and implementation.</p>
   </div>
 </section>
 
@@ -133,6 +135,6 @@
     <div class="foot-b"><span>© <span class="yr"></span> AquaCore Global Technologies LLC</span><span>Aligned with UN SDG 6 · Clean water &amp; sanitation</span></div>
   </div>
 </footer>
-<script src="../assets/main.js?v=1e34c24d"></script>
+<script src="../assets/main.js?v=44d6207c"></script>
 </body>
 </html>
