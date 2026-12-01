@@ -169,11 +169,21 @@ if(fq){let cat='All';const apply=()=>{const t=fq.value.trim().toLowerCase();$$('
   $$('#faqCats button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#faqCats button').forEach(x=>x.classList.toggle('on',x===b));apply()});fq.oninput=apply}
 /* video */
 $$('.video[data-yt]').forEach(v=>v.onclick=()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="AquaCore technology video"></iframe>`;v.onclick=null});
-/* inquiry form -> email */
+/* inquiry form -> Netlify Forms (arrives by email, no mail app needed) */
 const form=$('#form');
-if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),g=k=>d.get(k)||'';
-  const body=`Name: ${g('name')}\nEmail: ${g('email')}\nPhone: ${g('phone')}\nCountry/Region: ${g('country')}\nOrganization: ${g('type')}\nArea of interest: ${g('area')}\nProgram scale: ${g('scale')}\nMain water problem: ${g('water')}\n\n${g('message')}`;
-  location.href=`mailto:info@aquacoreglobal.com?subject=${encodeURIComponent('Partnership inquiry — '+g('country'))}&body=${encodeURIComponent(body)}`;const s=$('#sent');if(s)s.style.display='block'};
+if(form)form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const s=$('#sent'),btn=form.querySelector('button[type=submit]');
+  if(btn){btn.disabled=true;btn.style.opacity=.6}
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    form.reset();
+    if(s){s.textContent='✓ Thank you — your inquiry has been sent. Our team will reply within 2 business days.';s.style.display='block'}
+  }catch(err){
+    if(s){s.innerHTML='Sorry, something went wrong. Please email us at <a href="mailto:info@aquacoreglobal.com" style="text-decoration:underline">info@aquacoreglobal.com</a>.';s.style.display='block'}
+  }finally{if(btn){btn.disabled=false;btn.style.opacity=1}}
+});
 $$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
 '''
 
@@ -690,6 +700,7 @@ SUB = [
  ('partnership-programs', partnerships, 'Partnership Programs for Safe Water Access | AquaCore', 'Partner with AquaCore: governments, NGOs, development agencies and distribution partners. Bulk supply, logistics and technical support.'),
  ('partnership-inquiry', inquiry, 'Partnership Inquiry | AquaCore', 'Start a partnership conversation with AquaCore Global Technologies.'),
  ('q-and-a', qa, 'Questions & Answers | AquaCore', 'Answers on AquaCore chlorine dioxide tablets: effectiveness, cost, usage, storage, safety and approvals.'),
+ ('thank-you', lambda R: phero(R, None, 'Inquiry received', 'Thank<br><span class="c">you.</span>', 'Your inquiry has been sent. Our team will reply within 2 business days.', btn(R, '', 'Back to home page')), 'Thank you | AquaCore', 'Your inquiry has been sent.'),
  ('terms-and-conditions', terms, 'Terms and Conditions | AquaCore', 'Terms and conditions for aquacoreglobal.com.'),
  ('privacy-policy', privacy, 'Privacy Policy | AquaCore', 'Privacy policy for aquacoreglobal.com.'),
 ]
