@@ -2,28 +2,46 @@
  "en": {
   "text": {
    "hook": {
-    "big": "One of these glasses could make you sick."
+    "big": "3 questions about water. Most people get them wrong."
    },
-   "guess": {
-    "cap": "A, B or C? Take a guess."
+   "q1": {
+    "cap": "Question 1. One of these glasses could make you sick. A, B or C?",
+    "stamp": "Q1"
    },
-   "count": {
+   "c1": {
     "cap": "3… 2… 1…"
    },
-   "reveal": {
-    "cap": "Glass B. But you couldn't have known."
+   "a1": {
+    "cap": "Glass B. And you couldn't have known. It looks exactly the same."
    },
-   "rule": {
-    "cap": "Safe drinking water must have 0 E. coli in every 100 mL."
+   "q2": {
+    "cap": "Question 2. True or false? If water doesn't smell bad, it's safe to drink.",
+    "stamp": "Q2"
    },
-   "lesson": {
-    "cap": "You can't see it. You can't smell it. Only testing tells you."
+   "c2": {
+    "cap": "3… 2… 1…"
+   },
+   "a2": {
+    "cap": "False. The germs that make people sick usually have no smell at all."
+   },
+   "q3": {
+    "cap": "Question 3. How many E. coli are allowed in safe drinking water? 10, 1 or 0?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…"
+   },
+   "a3": {
+    "cap": "Zero. Not a single one, in every 100 mL."
+   },
+   "score": {
+    "cap": "So, how did you do? Comment your score out of 3."
    }
   },
   "end": {
-   "h": "Did you guess right?",
-   "s": "Comment A, B or C.",
-   "cta": "Follow for the stories behind the water"
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /3",
+   "cta": "Follow for more water quizzes"
   },
   "source": "WHO Guidelines for drinking-water quality · Illustrative example"
  }

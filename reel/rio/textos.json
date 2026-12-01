@@ -4,14 +4,24 @@
    "hook": {
     "big": "106 million people drink straight from rivers, lakes and ponds."
    },
+   "start": {
+    "cap": "Follow this leaf. It starts upstream. Clean, cold and fast."
+   },
    "up": {
-    "cap": "Upstream, the cattle drink and cool off."
+    "cap": "First stop: the cattle. They drink, they cool off, and they do… other things.",
+    "stamp": "Stop 1"
    },
    "mid": {
-    "cap": "A little further down, people wash their clothes."
+    "cap": "Second stop: laundry day. Soap, and everything that comes off the clothes.",
+    "stamp": "Stop 2"
+   },
+   "swim": {
+    "cap": "Third stop: the village kids. Swimming, splashing, having the best day.",
+    "stamp": "Stop 3"
    },
    "down": {
-    "cap": "Downstream, Fatima fills her jerrycan.",
+    "cap": "Last stop: Fatima. She's 10, and this is her family's drinking water.",
+    "stamp": "Stop 4",
     "tag": [
      "Fatima, 10",
      320,
@@ -19,7 +29,7 @@
     ]
    },
    "same": {
-    "cap": "Same river. Same water."
+    "cap": "Same river. Same water. Everything upstream ends up here."
    },
    "tap": {
     "cap": "For millions of families, this is the only tap they have."

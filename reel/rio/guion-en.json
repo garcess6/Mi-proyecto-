@@ -1,33 +1,43 @@
 {
  "voice": "en-US-AndrewNeural",
- "rate": "-6%",
+ "rate": "-5%",
  "lead": 0.3,
  "gap": 0.35,
  "tail": 4.6,
  "segments": [
   {
    "id": "hook",
-   "text": "One hundred and six million people drink straight from rivers, lakes and ponds.",
-   "pause_after": 0.6
+   "text": "A hundred and six million people drink straight from rivers, lakes and ponds. Follow this leaf to see why that's a problem.",
+   "pause_after": 0.5
   },
   {
-   "id": "up",
-   "text": "Upstream, the cattle drink and cool off.",
+   "id": "start",
+   "text": "It starts upstream. Clean, cold and fast.",
    "pause_after": 0.4
   },
   {
+   "id": "up",
+   "text": "First stop: the cattle. They drink, they cool off, and they do... other things.",
+   "pause_after": 0.5
+  },
+  {
    "id": "mid",
-   "text": "A little further down, people wash their clothes.",
+   "text": "Second stop: laundry day. Soap, and everything that comes off the clothes.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "swim",
+   "text": "Third stop: the village kids. Swimming, splashing, having the best day.",
    "pause_after": 0.4
   },
   {
    "id": "down",
-   "text": "Downstream, Fatima fills her jerrycan.",
+   "text": "Last stop: Fatima. She's ten, and this is her family's drinking water.",
    "pause_after": 0.6
   },
   {
    "id": "same",
-   "text": "Same river. Same water.",
+   "text": "Same river. Same water. Everything upstream ends up here.",
    "pause_after": 0.6
   },
   {

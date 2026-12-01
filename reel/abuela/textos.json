@@ -2,28 +2,43 @@
  "en": {
   "text": {
    "hook": {
-    "big": "Grandma had one rule about water."
+    "big": "Grandma had one rule about water. And she was only half right."
    },
    "awa": {
-    "cap": "This is Mama Awa. Every morning, before anything else, she boils the water.",
+    "cap": "This is Mama Awa. 71 years old. 6 children. 14 grandchildren.",
     "tag": [
-     "Mama Awa",
-     330,
+     "Mama Awa, 71",
+     300,
      520
-    ],
+    ]
+   },
+   "rule": {
+    "cap": "Every morning, before anything else, she lights the fire and boils the water.",
     "stamp": "06:00"
    },
-   "right": {
-    "cap": "Is she right? Partly."
+   "kids": {
+    "cap": "The grandchildren hate it. It takes forever, and they're thirsty."
+   },
+   "wait": {
+    "cap": "How long would you wait for a glass of water? Be honest."
+   },
+   "check": {
+    "cap": "So, is Grandma right? Let's keep score."
    },
    "germs": {
-    "cap": "A rolling boil kills the germs that cause disease."
+    "cap": "A rolling boil kills the germs that cause disease. Point for Grandma."
    },
    "mud": {
-    "cap": "But it doesn't remove mud or chemicals."
+    "cap": "But it doesn't remove mud or chemicals. Point for the water."
    },
    "fuel": {
-    "cap": "And it costs firewood, time and money. Every single day."
+    "cap": "And every pot needs firewood. Someone has to walk to find it."
+   },
+   "smoke": {
+    "cap": "Plus, the smoke fills her kitchen every single day."
+   },
+   "verdict": {
+    "cap": "Final verdict? Grandma's rule helps. But it isn't enough."
    }
   },
   "end": {

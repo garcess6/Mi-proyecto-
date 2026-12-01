@@ -1,43 +1,68 @@
 {
  "voice": "en-US-AndrewNeural",
- "rate": "-6%",
+ "rate": "-5%",
  "lead": 0.3,
  "gap": 0.35,
  "tail": 4.6,
  "segments": [
   {
    "id": "hook",
-   "text": "Grandma had one rule about water.",
+   "text": "Grandma had one rule about water. And she was only half right.",
    "pause_after": 0.6
   },
   {
    "id": "awa",
-   "text": "This is Mama Awa. Every morning, before anything else, she boils the water.",
+   "text": "This is Mama Awa. Seventy-one years old. Six children. Fourteen grandchildren.",
    "pause_after": 0.5
   },
   {
-   "id": "right",
-   "text": "Is she right? Partly.",
+   "id": "rule",
+   "text": "Every morning, before anything else, she lights the fire and boils the water.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "kids",
+   "text": "The grandchildren hate it. It takes forever, and they're thirsty.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "wait",
+   "text": "How long would you wait for a glass of water? Be honest.",
    "pause_after": 0.6
   },
   {
+   "id": "check",
+   "text": "So, is Grandma right? Let's keep score.",
+   "pause_after": 0.4
+  },
+  {
    "id": "germs",
-   "text": "A rolling boil kills the germs that cause disease.",
+   "text": "A rolling boil kills the germs that cause disease. Point for Grandma.",
    "pause_after": 0.5
   },
   {
    "id": "mud",
-   "text": "But it doesn't remove mud, or chemicals.",
+   "text": "But it doesn't remove mud, or chemicals. Point for the water.",
    "pause_after": 0.5
   },
   {
    "id": "fuel",
-   "text": "And it costs firewood, time and money. Every single day.",
+   "text": "And every pot needs firewood. Someone has to walk to find it.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "smoke",
+   "text": "Plus, the smoke fills her kitchen every single day.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "verdict",
+   "text": "Final verdict? Grandma's rule helps. But it isn't enough.",
    "pause_after": 0.6
   },
   {
    "id": "end",
-   "text": "Boiling helps. Safe water needs more. Follow for the stories behind the water.",
+   "text": "Safe water needs more than a pot. Follow for the stories behind the water.",
    "pause_after": 0.3
   }
  ]

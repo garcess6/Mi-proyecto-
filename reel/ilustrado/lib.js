@@ -241,3 +241,67 @@ function bigNumber(t,val,label,col='#f6c344',unit='MILLION'){const v=Math.round(
  <text x="270" y="560" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="170" fill="${col}" stroke="#3b2a1a" stroke-width="5" paint-order="stroke">${v}</text>
  <text x="270" y="630" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="48" fill="${col}" letter-spacing="6">${unit}</text>
  <text x="270" y="690" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="24" fill="#f4ead6">${label}</text>`}
+
+// ---------- elementos versión larga ----------
+function scoreboard(t,a,b,la='GRANDMA',lb='THE WATER'){const pop=back(clamp(t/.4));return `<g transform="translate(270,300) scale(${.8+.2*pop})"><rect x="-200" y="-70" width="400" height="140" rx="12" fill="#2a2440" stroke="${O}" stroke-width="5"/>
+ <text x="-100" y="-28" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="18" fill="#f4ead6" letter-spacing="1">${la}</text><text x="100" y="-28" text-anchor="middle" font-family="Helvetica" font-weight="800" font-size="18" fill="#f4ead6" letter-spacing="1">${lb}</text>
+ <text x="-100" y="48" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="64" fill="#f6c344">${a}</text><text x="0" y="40" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="40" fill="#f4ead6">–</text><text x="100" y="48" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="64" fill="#7fd3ff">${b}</text></g>`}
+function smoke(x,y,t,n=5){let s='';for(let i=0;i<n;i++){const k=(t*.35+i/n)%1;s+=`<circle cx="${x+Math.sin(k*6+i)*30}" cy="${y-k*380}" r="${18+k*40}" fill="#8a8a8a" opacity="${.45*(1-k)}"/>`}return s}
+function timerBox(x,y,sec){const m=Math.floor(sec/60),s=Math.floor(sec%60);return counterBox(x,y,'WAITING',`${m}:${String(s).padStart(2,'0')}`)}
+function tfCards(t,pick){const c=(x,l,col,on)=>`<g transform="translate(${x},620) scale(${on?1.12:1})"><rect x="-100" y="-60" width="200" height="120" rx="14" fill="${on?col:'#f4ead6'}" stroke="${O}" stroke-width="5"/><text y="16" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="44" fill="${on?'#fff':'#1d1a16'}">${l}</text></g>`;
+ return `<rect width="540" height="960" fill="#f4ead6"/>`+c(150,'TRUE','#3f8a4a',pick==='T')+c(390,'FALSE','#e5484d',pick==='F')}
+function optCards(t,opts,pick){return `<rect width="540" height="960" fill="#f4ead6"/>`+opts.map((o,i)=>{const x=100+i*170,on=pick===i;return `<g transform="translate(${x},620) scale(${on?1.15:1})"><circle r="70" fill="${on?'#3f8a4a':'#fff'}" stroke="${O}" stroke-width="5"/><text y="22" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="62" fill="${on?'#fff':'#1d1a16'}">${o}</text></g>`}).join('')}
+function countdown(t,bg){const n=3-Math.min(2,Math.floor(t/.75));return (bg||'')+`<circle cx="270" cy="380" r="${90+10*((t/.75)%1)}" fill="#e5484d" stroke="${O}" stroke-width="5"/><text x="270" y="420" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="110" fill="#fff">${n}</text>`}
+function noseIcon(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0 -60 Q-10 0 -30 30 Q-10 44 10 36 Q24 40 30 28 Q14 -10 10 -60 Z" fill="#c98f65" stroke="${O}" stroke-width="${SW}"/>${[0,1,2].map(i=>`<path d="M${-60-i*16} ${-20+i*20} q-10 -10 0 -20" stroke="#7fd3ff" stroke-width="4" fill="none" opacity=".7"/>`).join('')}</g>`}
+function leaf(x,y,s,t){return `<g transform="translate(${x},${y+Math.sin(t*3)*5}) rotate(${Math.sin(t*2)*15}) scale(${s})"><path d="M-26 0 Q0 -22 26 0 Q0 22 -26 0 Z" fill="#7bbf5a" stroke="${O}" stroke-width="2.5"/><path d="M-26 0 H22" stroke="${O}" stroke-width="1.6"/></g>`}
+function swimmer(x,y,s,t,ph){return `<g transform="translate(${x},${y+Math.sin(t*4+ph)*4}) scale(${s})"><circle r="14" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/><circle cx="-4" cy="-2" r="1.8" fill="${O}"/><circle cx="5" cy="-2" r="1.8" fill="${O}"/><path d="M-5 5 q5 4 10 0" stroke="${O}" stroke-width="1.8" fill="none"/>
+ <path d="M-26 14 q8 ${-10+Math.sin(t*6+ph)*6} 16 0 M10 14 q8 ${-10+Math.cos(t*6+ph)*6} 16 0" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-30 18 q30 -8 60 0" stroke="#e6f6fb" stroke-width="4" fill="none"/></g>`}
+function football(p,t){let s=sky(p,[440,150,36])+`<path d="M0 560 L540 560 L540 960 L0 960 Z" fill="#8fbf5a" stroke="${O}" stroke-width="${SW}"/><path d="M60 600 V900 H480 V600" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>`;
+ s+=`<g transform="translate(470,640)"><path d="M-40 0 V-90 H40 V0" stroke="#fff" stroke-width="7" fill="none"/></g>`;
+ const bx=150+260*((t*.4)%1),by=820-Math.abs(Math.sin(t*3))*150;
+ s+=aminaSide(130+((t*.4)%1)*200,880,1.5,t*1.4,'none')+walker(330,900,1.4,t*1.3+1,'#d6463a','#f2c230','none')+walker(240,870,1.2,t*1.2+2,'#7a4aa0','#1f8a8a','none');
+ s+=`<g transform="translate(${bx},${by}) rotate(${t*300})"><circle r="16" fill="#fff" stroke="${O}" stroke-width="${SW}"/><path d="M-6 -4 l6 -6 l6 4 l-2 8 h-8 Z" fill="${O}"/></g>`;
+ return s}
+
+function riverScene(p,t){let s=sky(p,[90,180,34])+cloud(320,110,.8);
+ s+=`<path d="M0 470 L540 450 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M0 600 Q270 560 540 610 L540 820 Q270 780 0 830 Z" fill="${p.water}" stroke="${O}" stroke-width="${SW}"/>`;
+ for(let i=0;i<7;i++){const x=(i*90+t*30)%600-30;s+=`<path d="M${x} ${650+i%3*50} q12 -6 24 0" stroke="#e6f6fb" stroke-width="3" fill="none" opacity=".8"/>`}
+ s+=`<path d="M0 820 Q270 780 540 820 L540 960 L0 960 Z" fill="${p.ground2}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=acacia(60,480,1,p)+acacia(470,470,.8,p)+bush(300,470,1,p);
+ s+=aminaKneel(250,830,1.6,t)+jerry(330,830+Math.sin(t*2)*4,1.3,'#f2c230',clamp(t/3)*.8);
+ return s}
+function closeWater(p,t){let s=`<rect width="540" height="960" fill="#cfe9f2"/>`;
+ s+=jerry(270,820,6,'#f2c230',.85);
+ const r=150;s+=`<circle cx="270" cy="470" r="${r}" fill="#dff3f8" stroke="${O}" stroke-width="6"/><path d="M370 580 L460 690" stroke="${O}" stroke-width="22" stroke-linecap="round"/><path d="M370 580 L460 690" stroke="#8a5a34" stroke-width="14" stroke-linecap="round"/>`;
+ const n=Math.floor(clamp(t/1.2)*14);
+ for(let i=0;i<n;i++){const a=i*2.4+t*.6,rr=30+((i*37)%100),x=270+Math.cos(a)*rr,y=470+Math.sin(a)*rr*.9;
+   s+=`<g transform="translate(${x},${y}) rotate(${(i*40+t*60)%360})"><ellipse rx="11" ry="6" fill="#7bbf5a" stroke="${O}" stroke-width="2"/><path d="M11 0 q8 -4 12 2" stroke="${O}" stroke-width="1.8" fill="none"/></g>`}
+ return s}
+function pathScene(p,t){let s=sky(p,[440,160,40])+cloud(60+t*5,120,.8)+cloud(300+t*4,200,.6);
+ s+=`<path d="M0 540 Q270 500 540 540 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M0 760 Q270 730 540 770" stroke="${p.path}" stroke-width="70" fill="none"/>`;
+ const off=(t*40)%300;
+ for(let i=-1;i<3;i++){s+=acacia(600-((i*300+off)%900),560,.9,p)+bush(520-((i*300+off+150)%900),640,1.1,p)}
+ s+=aminaSide(250,790,1.9,t,'head');
+ return s}
+function schoolScene(p,t){let s=sky(p,[90,150,30])+cloud(330,110,.8);
+ s+=`<path d="M0 640 L540 640 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<rect x="70" y="390" width="400" height="250" fill="#f1e2c4" stroke="${O}" stroke-width="${SW}"/><path d="M50 400 L270 310 L490 400 Z" fill="#c4563a" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/>
+ <rect x="215" y="350" width="110" height="34" fill="#f4ead6" stroke="${O}" stroke-width="2"/><text x="270" y="374" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="20" fill="#1d1a16">${C.school||"SCHOOL"}</text>
+ <rect x="100" y="430" width="340" height="170" fill="#7cc7ee" stroke="${O}" stroke-width="${SW}"/><path d="M270 430 V600 M100 515 H440" stroke="${O}" stroke-width="${SW}"/>`;
+ const seats=[[150,505],[215,505],[325,505],[390,505],[150,590],[215,590],[325,590],[390,590]];
+ seats.forEach(([x,y],i)=>{s+=`<rect x="${x-22}" y="${y-10}" width="44" height="10" fill="#a8783c" stroke="${O}" stroke-width="1.8"/>`;
+   if(i!==6){s+=`<circle cx="${x}" cy="${y-30}" r="10" fill="${['#6b3e26','#5a3420','#7a4a2c'][i%3]}" stroke="${O}" stroke-width="1.8"/><path d="M${x-12} ${y-10} Q${x} ${y-24} ${x+12} ${y-10}" fill="${['#e9e3d2','#1f8a8a','#d6463a'][i%3]}" stroke="${O}" stroke-width="1.8"/>`}});
+ const pulse=.5+.5*Math.sin(t*6);s+=`<circle cx="325" cy="575" r="${30+pulse*4}" fill="none" stroke="#e5484d" stroke-width="5" stroke-dasharray="8 6"/>`;
+ s+=bush(40,660,1.4,p)+bush(500,670,1.2,p);
+ return s}
+function sunsetScene(p,t){let s=sky(p,[270,560-t*14,70]);
+ s+=`<path d="M0 600 Q270 570 540 600 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<path d="M270 960 Q300 780 330 640" stroke="${p.path}" stroke-width="50" fill="none" stroke-linecap="round"/>`;
+ s+=hut(80,700,1.2,p)+hut(460,720,1.3,p)+acacia(30,640,1,p)+acacia(500,630,.9,p);
+ s+=aminaSide(300-t*6,860-t*14,1.6-t*.05,t,'empty');
+ return s}
+
+
+// scene schedule by segment id (from timing)

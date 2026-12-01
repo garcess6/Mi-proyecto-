@@ -4,16 +4,30 @@
    "hook": {
     "big": "Remember Amina? One year later…"
    },
+   "before": {
+    "cap": "Quick recap. 2 trips to the river. 20 kilos on her head. An empty seat in class.",
+    "stamp": "Before"
+   },
    "point": {
-    "cap": "A safe water point opened in her village.",
-    "stamp": "Day 1"
+    "cap": "Then, a safe water point opened in her village.",
+    "stamp": "After"
    },
    "minutes": {
     "cap": "5 minutes away, instead of hours."
    },
+   "question": {
+    "cap": "So, what would you do with 4 extra hours a day? Think about it."
+   },
    "class": {
-    "cap": "Now, at 8 a.m., she's in class. Hand up, first answer.",
+    "cap": "Amina's answer? School. At 8 a.m., she's in class. Hand up, first answer.",
     "stamp": "08:00"
+   },
+   "play": {
+    "cap": "In the afternoon, football with her friends. She's the striker, obviously.",
+    "stamp": "16:00"
+   },
+   "dream": {
+    "cap": "And the dream? Still a doctor. Now, she has the time."
    },
    "progress": {
     "cap": "Since 2015, 961 million people have gained safe drinking water."

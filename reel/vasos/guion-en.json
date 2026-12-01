@@ -1,43 +1,68 @@
 {
  "voice": "en-US-AndrewNeural",
- "rate": "-6%",
+ "rate": "-5%",
  "lead": 0.3,
  "gap": 0.35,
  "tail": 4.6,
  "segments": [
   {
    "id": "hook",
-   "text": "One of these glasses could make you sick.",
-   "pause_after": 0.4
+   "text": "Three questions about water. Most people get them wrong. Let's see how you do.",
+   "pause_after": 0.5
   },
   {
-   "id": "guess",
-   "text": "A, B, or C? Take a guess.",
-   "pause_after": 0.4
+   "id": "q1",
+   "text": "Question one. One of these glasses could make you sick. A, B, or C?",
+   "pause_after": 0.3
   },
   {
-   "id": "count",
+   "id": "c1",
    "text": "Three. Two. One.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a1",
+   "text": "Glass B. And you couldn't have known. It looks exactly the same.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "q2",
+   "text": "Question two. True or false? If water doesn't smell bad, it's safe to drink.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c2",
+   "text": "Three. Two. One.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a2",
+   "text": "False. The germs that make people sick usually have no smell at all.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "q3",
+   "text": "Question three. How many E. coli are allowed in safe drinking water? Ten, one, or zero?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c3",
+   "text": "Three. Two. One.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a3",
+   "text": "Zero. Not a single one, in every hundred millilitres.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "score",
+   "text": "So, how did you do? Comment your score, out of three.",
    "pause_after": 0.4
-  },
-  {
-   "id": "reveal",
-   "text": "Glass B. But you couldn't have known.",
-   "pause_after": 0.5
-  },
-  {
-   "id": "rule",
-   "text": "Safe drinking water must have zero E. coli in every hundred millilitres.",
-   "pause_after": 0.5
-  },
-  {
-   "id": "lesson",
-   "text": "You can't see it. You can't smell it. Only testing tells you.",
-   "pause_after": 0.5
   },
   {
    "id": "end",
-   "text": "Did you guess right? Comment A, B, or C. And follow for more.",
+   "text": "And follow for more water quizzes.",
    "pause_after": 0.3
   }
  ]
