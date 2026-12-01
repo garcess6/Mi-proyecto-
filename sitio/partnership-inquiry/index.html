@@ -40,7 +40,8 @@
         <div><span>Office</span>252 Valley Creek Ln, Danville, CA 94526</div>
       </div>
     </div>
-    <form id="form" class="rv d1">
+    <form id="form" class="rv d1" name="partnership-inquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="partnership-inquiry"><p hidden><label>Leave empty <input name="bot-field"></label></p>
       <div class="two"><div class="f"><label for="fn">Full name *</label><input id="fn" name="name" required></div><div class="f"><label for="fe">Email *</label><input id="fe" name="email" type="email" required></div></div>
       <div class="two"><div class="f"><label for="fp">Phone *</label><input id="fp" name="phone" type="tel" required></div><div class="f"><label for="fc">Country / region *</label><input id="fc" name="country" required></div></div>
       <div class="two">
@@ -50,7 +51,7 @@
       <div class="f"><label for="fw">Main water problem</label><select id="fw" name="water"><option>Turbid / surface water</option><option>Broken or no infrastructure</option><option>Disease outbreak (cholera, diarrhea)</option><option>Low adoption of current treatment</option><option>Emergency / displacement</option><option>Other</option></select></div>
       <div class="f"><label for="fm">Message *</label><textarea id="fm" name="message" rows="3" required placeholder="People to reach, timeline, water source…"></textarea></div>
       <button class="btn btn-cyan" type="submit" style="justify-self:start">Send inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <div class="sent" id="sent">✓ Your email app is opening with your inquiry ready to send.</div>
+      <div class="sent" id="sent" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
