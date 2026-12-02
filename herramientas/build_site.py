@@ -368,6 +368,8 @@ pages = {}
 # HOME --------------------------------------------------------------
 main = SRC[SRC.index('<main id="top">'):SRC.index('</main>') + 7]
 main = main.replace('data-src="img/', 'data-src="assets/img/')
+# keyword line above the slogan (for Google)
+main = main.replace('<h1 class="rv">Safe water<br>', '<span class="tag rv">Chlorine dioxide water purification tablets</span>\n    <h1 class="rv">Safe water<br>', 1)
 main = main.replace('href="#cta"', 'href="partnership-inquiry/"')
 # link "who" cards to sub pages
 main = main.replace('<span class="t">International NGOs</span>', '<span class="t"><a href="for-ngos/">International NGOs →</a></span>')
@@ -377,14 +379,14 @@ for t in ['Emergency response', 'Health systems', 'Agriculture', 'Aquaculture']:
 main = main.replace('<a href="#cta" class="btn btn-ink rv d3">', '<a href="partnership-inquiry/" class="btn btn-ink rv d3">')
 refs = SRC[SRC.index('<ol class="refs">'):SRC.index('</ol>') + 5]
 pages[''] = dict(
-    title='AquaCore | Safe Water in 30 Minutes, Not 30 Months',
-    desc='Chlorine dioxide water treatment tablets for NGOs and governments. Lab-tested by national public-health labs, government-approved in West Africa. 1 tablet, 25 liters, 30 minutes.',
+    title='AquaCore Global | Water Purification Tablets Manufacturer – Chlorine Dioxide',
+    desc='Chlorine dioxide water purification tablets for NGOs and governments. 1 tablet = 25 L of safe water in 30 minutes. Lab-tested, approved in West Africa. Bulk orders from 8 tonnes.',
     body=main,
     extra=f'<div class="sources"><h4 style="font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Sources</h4>{refs}</div>')
 
 # FOR NGOS -----------------------------------------------------------
 def ngos(R):
-    return phero(R, '06-flood.jpg', 'For NGOs &amp; humanitarian programs',
+    return phero(R, '06-flood.jpg', 'Water purification tablets for NGOs &amp; WASH programs',
         'Impact your donors<br>can <span class="c">measure.</span>',
         'Safe drinking water from <b>≈ €0.50 per person per month</b> in total program cost, deployable in days, with a cost-per-beneficiary you can put in a proposal. Built for donor-funded WASH programs and country-level deployment.',
         btn(R, 'partnership-inquiry/', 'Schedule a technical discussion') + f'<a href="#evidence" class="btn btn-ghost">See the evidence</a>',
@@ -443,7 +445,7 @@ def ngos(R):
 
 # FOR GOVERNMENTS ----------------------------------------------------
 def govs(R):
-    return phero(R, '02-broken-pump.jpg', 'For governments &amp; public infrastructure',
+    return phero(R, '02-broken-pump.jpg', 'Bulk water purification tablets for governments',
         'A budget line<br>you can <span class="c">plan around.</span>',
         'Strengthen safe water access in regions where centralized treatment is limited, broken or years away — with predictable costs and products already approved by public authorities in West Africa.',
         btn(R, 'partnership-inquiry/', 'Request an institutional proposal') + f'<a href="#approvals" class="btn btn-ghost">See approvals</a>',
@@ -526,7 +528,7 @@ def solutions(R):
 # TECHNOLOGY ---------------------------------------------------------
 def technology(R):
     how = SRC[SRC.index('<!-- HOW -->'):SRC.index('<!-- WHO -->')].replace('data-src="img/', f'data-src="{R}assets/img/')
-    return phero(R, '03-tablet-jerrycan.jpg', 'Technology',
+    return phero(R, '03-tablet-jerrycan.jpg', 'Chlorine dioxide water purification tablets',
         'Chlorine dioxide.<br><span class="c">In a tablet.</span>',
         'A controlled-dose, effervescent tablet that releases stabilized chlorine dioxide (ClO₂) — the disinfectant used by municipal water plants and hospitals. No equipment, no power, no technical expertise.',
         btn(R, 'partnership-inquiry/', 'Request technical documentation'), 'Hand dropping a tablet into a jerrycan') + how + BLIND.replace('href="#r6"', f'href="{R}#r6"') + f'''
@@ -743,10 +745,10 @@ def privacy(R):
 </div></section>'''
 
 SUB = [
- ('for-ngos', ngos, 'Scalable Water Treatment for NGOs | AquaCore', 'Safe drinking water for donor-funded WASH programs at €0.50 per person per month. Lab-tested chlorine dioxide tablets, field-proven in West Africa.'),
- ('for-governments', govs, 'Water Treatment for Governments & Public Programs | AquaCore', 'Predictable, government-approved chlorine dioxide water treatment for regional and national water access programs.'),
+ ('for-ngos', ngos, 'Water Purification Tablets for NGOs & WASH Programs | AquaCore Global', 'Water purification tablets for donor-funded WASH programs: ≈ €0.50 per person per month in total program cost. Chlorine dioxide, lab-tested, field-proven in West Africa.'),
+ ('for-governments', govs, 'Bulk Water Purification Tablets for Governments | AquaCore Global', 'Bulk chlorine dioxide water purification tablets for national and regional water programs. Approved by public authorities in West Africa, with a predictable cost per beneficiary.'),
  ('solutions', solutions, 'Water Treatment Solutions by Sector | AquaCore', 'Chlorine dioxide water treatment for public drinking water, healthcare, emergency response, agriculture and aquaculture.'),
- ('technology', technology, 'Chlorine Dioxide Water Treatment Technology | AquaCore', 'How AquaCore chlorine dioxide tablets work: 1 tablet, 25 liters, 30 minutes. Specifications and independent lab results.'),
+ ('technology', technology, 'Chlorine Dioxide Water Purification Tablets: How They Work | AquaCore Global', 'How AquaCore chlorine dioxide water purification tablets work: 1 tablet treats 25 L in 30 minutes, even in turbid water. Specifications and independent lab results.'),
  ('a-solvable-crisis', crisis, 'A Solvable Crisis: Safe Drinking Water in Africa | AquaCore', 'More than 1,400 people die every day in Africa from unsafe water. Simple, scalable purification can change that.'),
  ('compare', compare, 'AquaCore vs Aquatabs & Other Water Treatment Options | AquaCore', 'How AquaCore chlorine dioxide tablets compare with chlorine tablets like Aquatabs, wells, sachets, dispensers and filters.'),
  ('partnership-programs', partnerships, 'Partnership Programs for Safe Water Access | AquaCore', 'Partner with AquaCore: governments, NGOs, development agencies and distribution partners. Bulk supply, logistics and technical support.'),
