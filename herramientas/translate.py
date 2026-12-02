@@ -116,6 +116,12 @@ def ld(raw, tr, lang):
         for it in data['itemListElement']:
             it['item'] = it['item'].replace(DOMAIN + '/', f'{DOMAIN}/{lang}/', 1)
             it['name'] = HOME[lang] if it['position'] == 1 else tr.get(it['name'], it['name'])
+    if data.get('@type') == 'Article':
+        for k in ('url', 'mainEntityOfPage'):
+            data[k] = data[k].replace(DOMAIN + '/', f'{DOMAIN}/{lang}/', 1)
+        for k in ('headline', 'description'):
+            data[k] = tr.get(data[k], data[k])
+        data['inLanguage'] = lang
     for node in data.get('@graph', []):
         if node['@type'] == 'WebSite':
             node['url'] = f'{DOMAIN}/{lang}/'

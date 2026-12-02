@@ -114,6 +114,22 @@ css += r'''
 .faq-search:focus{outline:0;border-color:var(--cyan)}
 .qa .cat{display:block;font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);margin-bottom:6px;font-weight:400}
 .qa[hidden]{display:none}
+/* guides */
+.guide{max-width:860px}
+.guide h2{font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.6rem;line-height:1.05;margin:48px 0 14px}
+.guide h3{font-weight:700;font-size:1.15rem;margin:30px 0 8px;color:var(--white)}
+.guide p,.guide li{color:#c5cccd;margin:10px 0;font-size:1.05rem}
+.guide ul,.guide ol{padding-left:22px}
+.guide a{color:var(--cyan);text-decoration:underline}
+.guide .note{font-size:.85rem;color:var(--muted);margin-top:28px}
+.guide .tbl{overflow-x:auto;margin:22px 0}
+.guide table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:540px}
+.guide th,.guide td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.guide th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);background:var(--ink-2)}
+.guide td{color:#c5cccd;background:var(--ink)}.guide td:first-child{color:var(--white);font-weight:600;background:var(--ink-2)}
+.guide .src{border-top:1px solid var(--line);margin-top:52px;padding-top:22px}
+.guide .src h3{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+.guide .src li{font-size:.85rem}
 .legal{max-width:840px}
 .legal h2{font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.5rem;margin:44px 0 12px}
 .legal p,.legal li{color:#c5cccd;margin:10px 0}
@@ -208,6 +224,7 @@ VER = hashlib.md5((css + JS).encode()).hexdigest()[:8]
 import json
 CRUMB = {slug: html.unescape(label) for slug, label in NAV}
 CRUMB['partnership-inquiry'] = 'Partnership inquiry'
+CRUMB['guides'] = 'Guides'
 
 def ld(path, R):
     """JSON-LD for Google: Organization + WebSite on the home page, breadcrumbs on section pages.
@@ -225,6 +242,20 @@ def ld(path, R):
             {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': 'AquaCore',
              'inLanguage': 'en', 'publisher': {'@id': DOMAIN + '/#organization'}},
         ]}
+    elif path in GUIDE_BY_SLUG:
+        g = GUIDE_BY_SLUG[path]
+        url = DOMAIN + '/' + path + '/'
+        crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': DOMAIN + '/guides/'},
+            {'@type': 'ListItem', 'position': 3, 'name': g['label'], 'item': url},
+        ]}
+        art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['title'], 'description': g['desc'],
+               'url': url, 'mainEntityOfPage': url, 'inLanguage': 'en', 'image': DOMAIN + '/assets/img/' + g['img'],
+               'datePublished': '2026-12-02', 'dateModified': '2026-12-02',
+               'author': {'@type': 'Organization', 'name': 'AquaCore Global Technologies LLC', 'url': DOMAIN + '/'},
+               'publisher': {'@type': 'Organization', 'name': 'AquaCore Global Technologies LLC', 'logo': {'@type': 'ImageObject', 'url': DOMAIN + '/assets/logo.png'}}}
+        return ''.join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>\n' for d in (crumbs, art))
     elif path in CRUMB:
         data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN + '/'},
@@ -288,7 +319,7 @@ def footer(R, extra=''):
         <a href="{R or './'}" class="logo"><i>{DROP}</i>AquaCore</a>
         <p style="color:var(--muted);margin-top:14px;max-width:320px;font-size:.92rem">AquaCore Global Technologies LLC. Chlorine dioxide water treatment for NGOs, governments and public programs.</p>
       </div>
-      <div><h4>Explore</h4>{cols}</div>
+      <div><h4>Explore</h4>{cols}<a href="{R}guides/">Guides</a></div>
       <div><h4>Contact</h4><a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a><a href="tel:+17869131919">+1 (786) 913-1919</a><span>Danville, California<br>USA</span></div>
       <div><h4>Company</h4><a href="{R}partnership-inquiry/">Partnership inquiry</a><a href="{R}terms-and-conditions/">Terms &amp; conditions</a><a href="{R}privacy-policy/">Privacy policy</a></div>
     </div>
@@ -665,10 +696,10 @@ def partnerships(R):
 
 # COMPARE -------------------------------------------------------------
 def compare(R):
-    return phero(R, '03-tablet-jerrycan.jpg', 'Compare',
+    return phero(R, '03-tablet-jerrycan.jpg', 'Aquatabs alternative',
         'Chlorine is cheap.<br><span class="r">Not always enough.</span>',
         'How AquaCore compares with chlorine tablets like Aquatabs — and with every other way to get safe water to people: wells, sachets, dispensers, filters and trucking.',
-        btn(R, 'partnership-inquiry/', 'Request a side-by-side field test') + '<a href="#compare" class="btn btn-ghost">See all options</a>', 'Tablet dropped into a jerrycan') + H2H.replace('href="partnership-inquiry/"', f'href="{R}partnership-inquiry/"') + COMPARE + cta_band(R, 'Test AquaCore<br>against what you use today.', 'We will run a side-by-side field test with your own water and your own lab.')
+        btn(R, 'partnership-inquiry/', 'Request a side-by-side field test') + '<a href="#compare" class="btn btn-ghost">See all options</a>', 'Tablet dropped into a jerrycan') + H2H.replace('href="partnership-inquiry/"', f'href="{R}partnership-inquiry/"') + COMPARE + compare_extra(R) + cta_band(R, 'Test AquaCore<br>against what you use today.', 'We will run a side-by-side field test with your own water and your own lab.')
 
 # PARTNERSHIP INQUIRY -------------------------------------------------
 def inquiry(R):
@@ -744,13 +775,189 @@ def privacy(R):
 <h2>Contact</h2><p>AquaCore Global Technologies LLC · Danville, California, USA · <a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a></p>
 </div></section>'''
 
+# GUIDES ---------------------------------------------------------------
+SRC_GEMS = ('GEMS study: Cryptosporidium burden', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4878811/')
+SRC_EPA_CRYPTO = ('US EPA 40 CFR 141.720 (chlorine dioxide and Cryptosporidium)', 'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-W/subject-group-ECFRab1f1d1909bbf32/section-141.720')
+SRC_EPA_DBP = ('US EPA disinfection by-products rules', 'https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules')
+SRC_MSF = ('MSF medical guidelines: supply of safe water', 'https://medicalguidelines.msf.org/en/node/832')
+SRC_EHP = ('Chlorine adoption review, EHP 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9885856')
+SRC_UNICEF = ('UNICEF Supply: NaDCC tablets', 'https://supply.unicef.org/s1588360.html')
+SRC_WHO_CHOLERA = ('WHO fact sheet: cholera', 'https://www.who.int/news-room/fact-sheets/detail/cholera')
+SRC_PUR = ('Akvopedia: PUR flocculant-disinfectant', 'https://Akvopedia.org/wiki/PUR_-_Flocculant/Disinfectant')
+SRC_LABS = 'AquaCore lab reports: Centre Pasteur du Cameroun 2012; LANSPEX Niger 2017; LABOCEL Niger 2017; LNSP Burkina Faso 2015 (available on request)'
+
+def article(blocks):
+    out = ''
+    for b in blocks:
+        k = b[0]
+        if k == 'h2': out += f'<h2>{b[1]}</h2>'
+        elif k == 'h3': out += f'<h3>{b[1]}</h3>'
+        elif k == 'p': out += f'<p>{b[1]}</p>'
+        elif k == 'note': out += f'<p class="note">{b[1]}</p>'
+        elif k in ('ul', 'ol'): out += f'<{k}>' + ''.join(f'<li>{x}</li>' for x in b[1]) + f'</{k}>'
+        elif k == 'table':
+            out += '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{h}</th>' for h in b[1]) + '</tr></thead><tbody>'
+            out += ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in b[2]) + '</tbody></table></div>'
+        elif k == 'src':
+            out += '<div class="src"><h3>Sources</h3><ol>' + ''.join(
+                f'<li><a href="{u}" target="_blank" rel="noopener">{l}</a></li>' if u else f'<li>{l}</li>'
+                for l, u in [(x, None) if isinstance(x, str) else x for x in b[1]]) + '</ol></div>'
+    return f'<section class="sec" style="padding-top:20px"><div class="wrap guide">{out}</div></section>'
+
+GUIDES = [
+ dict(slug='chlorine-vs-chlorine-dioxide', label='Chlorine vs chlorine dioxide', img='03-tablet-jerrycan.jpg', alt='Tablet dropped into a jerrycan',
+  title='Chlorine vs Chlorine Dioxide Tablets (NaDCC vs ClO₂) | AquaCore Global',
+  desc='Chlorine (NaDCC) or chlorine dioxide (ClO₂) water purification tablets? What each one does well, where chlorine falls short, and how to choose for your WASH program.',
+  tag='Guide · Water purification tablets', h1='Chlorine or<br><span class="c">chlorine dioxide?</span>',
+  lede='Both are water purification tablets, but they do not do the same job. A practical guide to NaDCC and ClO₂ tablets for WASH program and procurement teams.',
+  card='What each type of tablet does well, where chlorine falls short and how to choose.',
+  blocks=[
+  ('h2', 'Two different disinfectants'),
+  ('p', 'Most water purification tablets used in humanitarian programs, including Aquatabs and UNICEF’s generic tablets, contain sodium dichloroisocyanurate (NaDCC). In water, NaDCC releases free chlorine, the same disinfectant used in most piped water systems.'),
+  ('p', 'Chlorine dioxide (ClO₂) is a different molecule. It is used by municipal water plants and hospitals, and it attacks microorganisms through a different chemical route than chlorine. AquaCore tablets release stabilized chlorine dioxide in a controlled dose: 1 tablet treats 25 liters.'),
+  ('h2', 'What chlorine tablets do well'),
+  ('ul', ['They are cheap: bulk chlorine tablets cost less per liter than any chlorine dioxide tablet.',
+          'They are proven: decades of use, and the default in many WASH contracts.',
+          'They kill most bacteria and viruses in clear water.',
+          'They leave a residual that protects stored water for a limited time.']),
+  ('h2', 'Where chlorine falls short'),
+  ('ul', ['Cryptosporidium: this parasite is highly tolerant to chlorine. In the GEMS study it was the leading pathogen associated with death in toddlers aged 12–23 months.',
+          'Turbid water: chlorination guidelines assume clear water, below 5 NTU. Particles shield microbes and use up the chlorine.',
+          'By-products: chlorine reacts with organic matter and forms trihalomethanes (THMs), which drinking-water rules limit.',
+          'Taste: the chlorine taste is a documented reason why families stop treating their water.']),
+  ('h2', 'What chlorine dioxide changes'),
+  ('ul', ['Cryptosporidium: chlorine dioxide is a recognized treatment under US EPA rules. Inactivation depends on dose and contact time, so allow up to 4 hours.',
+          'It does not form THMs with organic matter.',
+          'Minimal taste and odor, which helps families keep using it.',
+          'It oxidizes iron and manganese, a common problem in boreholes.',
+          'In lab tests, AquaCore eliminated 99.9% of Vibrio cholerae, Salmonella typhi, Shigella and E. coli in 20 minutes, from pH 5 to 10.']),
+  ('h2', 'Side by side'),
+  ('table', ['Criterion', 'Chlorine tablets (NaDCC)', 'Chlorine dioxide (AquaCore)'], [
+      ['Bacteria and viruses', 'Yes', 'Yes'],
+      ['Cryptosporidium', 'No: highly tolerant', 'Yes, with up to 4 h contact time'],
+      ['Turbid water', 'Clear water only (&lt;5 NTU)', 'Tested on contaminated river and lake water'],
+      ['Chlorinated by-products (THMs)', 'Forms THMs', 'Does not form THMs'],
+      ['Taste', 'Chlorine taste', 'Minimal'],
+      ['Liters per tablet', '1–200 L, depending on strength', '25 L'],
+      ['Price per liter', 'Lower in bulk', 'Higher than bulk chlorine']]),
+  ('h2', 'How to choose'),
+  ('p', 'You do not have to pick one for everything. Many programs keep chlorine for clear water and use chlorine dioxide where chlorine falls short:'),
+  ('ul', ['Turbid rivers, ponds and flood water', 'Areas with Cryptosporidium risk, especially for infants and toddlers',
+          'Water stored for days in jerrycans', 'Boreholes with iron and manganese', 'Communities that refuse chlorinated water']),
+  ('p', 'The best test is your own water. We run side-by-side field tests against the tablets you use today, with your own laboratory.'),
+  ('note', 'Aquatabs is a registered trademark of its owner; AquaCore is not affiliated with it. Comparison based on public information as of December 2026.'),
+  ('src', [SRC_UNICEF, SRC_GEMS, SRC_MSF, SRC_EPA_DBP, SRC_EHP, SRC_EPA_CRYPTO, SRC_LABS]),
+ ]),
+ dict(slug='cholera-water-treatment', label='Cholera outbreaks', img='06-flood.jpg', alt='Mother and son carrying jerrycans through floodwater',
+  title='Water Purification Tablets for Cholera Outbreaks | AquaCore Global',
+  desc='How household water treatment tablets fit into a cholera response: what to look for, how to use them in flood and turbid water, and lab results against Vibrio cholerae.',
+  tag='Guide · Emergency response', h1='Cholera spreads<br>through <span class="r">water.</span>',
+  lede='Treating drinking water at home is one of the fastest ways to protect families while longer-term water and sanitation work goes on. What to look for in a water purification tablet for a cholera response.',
+  card='What to look for in a tablet, how to use it during an outbreak and how to plan supply.',
+  blocks=[
+  ('h2', 'Why water treatment matters in a cholera outbreak'),
+  ('p', 'Cholera is an acute diarrhoeal infection caused by consuming food or water contaminated with the bacterium Vibrio cholerae. WHO describes access to safe water, basic sanitation and hygiene as essential to preventing and controlling it.'),
+  ('p', 'Repairing water systems and building latrines takes time. Household water treatment can start within days: families treat the water they collect, in the containers they already use.'),
+  ('p', 'It is one part of a response that also includes sanitation, hygiene promotion, oral rehydration and case management, not a replacement for them.'),
+  ('h2', 'What to look for in a tablet'),
+  ('ul', ['Proven against Vibrio cholerae, with lab reports you can share with health authorities.',
+          'Works in the water people actually drink during outbreaks, which is often turbid flood, river or pond water.',
+          'A taste people accept, so they keep treating their water after the first days.',
+          'Protection for water stored in jerrycans.',
+          'Simple dosing that can be explained in one sentence.',
+          'Compact logistics: fewer pallets to move into affected areas.']),
+  ('h2', 'How AquaCore meets these needs'),
+  ('ul', ['National public-health laboratories in Niger, Cameroon and Burkina Faso recorded 99.9% elimination of Vibrio cholerae in 20 minutes, from pH 5 to 10.',
+          'Tested on heavily contaminated river and lake water (Centre Pasteur du Cameroun, 2012).',
+          'Minimal taste and odor.',
+          'Residual protection for up to 4 days, and up to 1 month in sealed storage (manufacturer data).',
+          '1 tablet treats 25 liters: an 8-tonne order protects about 133,000 people for a year.',
+          'Used in flood response in Niger (Islamic Relief, 2018).',
+          'Government approvals in Niger, Senegal, Burkina Faso (valid across the UEMOA zone) and Ghana.']),
+  ('h2', 'How to use it during an outbreak'),
+  ('ol', ['If the water is cloudy, let it settle and pour it through a clean cloth.',
+          'Add 1 tablet to 25 liters of water in a clean container.',
+          'Wait 30 minutes before drinking.',
+          'Keep the container covered and take water out with a clean cup or a tap.',
+          'Combine with handwashing with soap and safe sanitation.']),
+  ('h2', 'Planning supply'),
+  ('p', 'We supply implementing organizations in bulk, from a minimum order of 8 tonnes (8 million tablets), with logistics to destination. Lead times depend on country, volume and logistics, so contact us before the rainy season if your area is at risk.'),
+  ('src', [SRC_WHO_CHOLERA, SRC_MSF, SRC_LABS]),
+ ]),
+ dict(slug='turbid-water-treatment', label='Turbid water', img='01-hero.jpg', alt='Woman carrying a jerrycan on her head',
+  title='Treating Turbid Water: Why Chlorine Tablets Fall Short | AquaCore Global',
+  desc='Cloudy river, pond and flood water defeats many chlorine tablets. How turbidity affects disinfection, how to pre-treat water and when to use chlorine dioxide tablets.',
+  tag='Guide · Turbid water', h1='Cloudy water<br>hides <span class="r">pathogens.</span>',
+  lede='In many places, the water people drink comes from rivers, ponds and flooded wells. A practical guide to treating turbid water at household level.',
+  card='How turbidity affects disinfection, how to pre-treat water and when to use chlorine dioxide.',
+  blocks=[
+  ('h2', 'What turbidity is'),
+  ('p', 'Turbidity is the cloudiness of water caused by suspended particles: clay, silt, organic matter and microorganisms. It is measured in NTU (nephelometric turbidity units). Clear drinking water is usually below 1 NTU, while river water after heavy rain can reach hundreds.'),
+  ('h2', 'Why it is a problem for chlorine'),
+  ('ul', ['Particles shield bacteria and parasites from the disinfectant.',
+          'Organic matter uses up chlorine before it can act, so the dose that works in clear water may not be enough.',
+          'Chlorine reacts with that organic matter and forms by-products such as trihalomethanes (THMs).',
+          'Treatment guidelines therefore recommend chlorination for clear water, below 5 NTU.']),
+  ('h2', 'Step 1: reduce the turbidity'),
+  ('ul', ['Settle: leave the water to stand for a few hours and pour off the clearer water on top.',
+          'Filter: pour it through a clean, folded cotton cloth.',
+          'Flocculant-disinfectant sachets combine both steps, but they need stirring, a second container and more time.']),
+  ('h2', 'Step 2: disinfect'),
+  ('p', 'Chlorine dioxide reacts with fewer of the compounds found in natural water than chlorine does: it does not react with ammonia and it does not form THMs with organic matter, so more of the dose stays available for disinfection.'),
+  ('p', 'AquaCore has been tested on heavily contaminated river and lake water (Centre Pasteur du Cameroun, 2012). For very turbid or heavily contaminated sources, we still recommend settling or cloth filtration first.'),
+  ('ol', ['Settle the water or filter it through a cloth.',
+          'Add 1 tablet to 25 liters.',
+          'Wait 30 minutes, or up to 4 hours where parasites such as Cryptosporidium are a risk.',
+          'Store the water covered.']),
+  ('h2', 'Where this matters most'),
+  ('ul', ['Flood response, when wells and latrines are flooded',
+          'Communities that rely on rivers, ponds and open wells',
+          'Rainy seasons, when turbidity and diarrhoeal disease often rise together']),
+  ('src', [SRC_MSF, SRC_EPA_DBP, SRC_PUR, SRC_LABS]),
+ ]),
+]
+GUIDE_BY_SLUG = {g['slug']: g for g in GUIDES}
+
+def guide_cards(R):
+    return cards([('Guide', g['label'], g['card'], [], (f'{R}{g["slug"]}/', 'Read the guide')) for g in GUIDES])
+
+def guide_page(g):
+    def fn(R):
+        return phero(R, g['img'], g['tag'], g['h1'], g['lede'],
+                     btn(R, 'partnership-inquiry/', 'Request a side-by-side field test'), g['alt']) + article(g['blocks']) + f'''
+<section class="sec s-dark2"><div class="wrap"><span class="tag rv">More guides</span>{cards([('Guide', o['label'], o['card'], [], (f'{R}{o["slug"]}/', 'Read the guide')) for o in GUIDES if o is not g])}</div></section>
+''' + cta_band(R, 'Test AquaCore<br>on your own water.', 'We will run a side-by-side field test with your own water and your own lab.')
+    return fn
+
+def guides_hub(R):
+    return phero(R, None, 'Guides', 'Guides for<br><span class="c">WASH teams.</span>',
+                 'Practical answers on water purification tablets, written for program, technical and procurement teams.') + f'''
+<section class="sec" style="padding-top:20px"><div class="wrap">{guide_cards(R)}</div></section>
+''' + cta_band(R, 'Have a question<br>we have not covered?', 'Our technical team will reply directly.')
+
+COMPARE_FAQ = [
+ ('Is AquaCore an alternative to Aquatabs?', 'Yes, for the situations where chlorine falls short. Aquatabs are chlorine (NaDCC) tablets. AquaCore tablets use chlorine dioxide, a recognized treatment for Cryptosporidium that does not form THMs and has minimal taste. Each AquaCore tablet treats 25 liters.'),
+ ('Should we replace Aquatabs completely?', 'Not necessarily. Chlorine tablets cost less per liter and work well for clear water without parasite risk. Many programs keep chlorine for clear water and use AquaCore for turbid water, Cryptosporidium risk, water stored for days and communities that refuse the chlorine taste.'),
+ ('Can we test AquaCore against the tablets we use today?', 'Yes. We run side-by-side field tests with your own water and your own laboratory, before any bulk order.'),
+]
+
+def compare_extra(R):
+    qa_html = ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in COMPARE_FAQ)
+    ldq = ','.join('{"@type":"Question","name":%s,"acceptedAnswer":{"@type":"Answer","text":%s}}' % (json.dumps(q, ensure_ascii=False), json.dumps(a, ensure_ascii=False)) for q, a in COMPARE_FAQ)
+    return f'''
+<section class="sec"><div class="wrap guide"><span class="tag rv">Aquatabs alternative</span><h2>Common questions</h2>{qa_html}</div></section>
+<section class="sec s-dark2"><div class="wrap"><span class="tag rv">Guides</span>{guide_cards(R)}</div></section>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{ldq}]}}</script>
+'''
+
 SUB = [
  ('for-ngos', ngos, 'Water Purification Tablets for NGOs & WASH Programs | AquaCore Global', 'Water purification tablets for donor-funded WASH programs: ≈ €0.50 per person per month in total program cost. Chlorine dioxide, lab-tested, field-proven in West Africa.'),
  ('for-governments', govs, 'Bulk Water Purification Tablets for Governments | AquaCore Global', 'Bulk chlorine dioxide water purification tablets for national and regional water programs. Approved by public authorities in West Africa, with a predictable cost per beneficiary.'),
  ('solutions', solutions, 'Water Treatment Solutions by Sector | AquaCore', 'Chlorine dioxide water treatment for public drinking water, healthcare, emergency response, agriculture and aquaculture.'),
  ('technology', technology, 'Chlorine Dioxide Water Purification Tablets: How They Work | AquaCore Global', 'How AquaCore chlorine dioxide water purification tablets work: 1 tablet treats 25 L in 30 minutes, even in turbid water. Specifications and independent lab results.'),
  ('a-solvable-crisis', crisis, 'A Solvable Crisis: Safe Drinking Water in Africa | AquaCore', 'More than 1,400 people die every day in Africa from unsafe water. Simple, scalable purification can change that.'),
- ('compare', compare, 'AquaCore vs Aquatabs & Other Water Treatment Options | AquaCore', 'How AquaCore chlorine dioxide tablets compare with chlorine tablets like Aquatabs, wells, sachets, dispensers and filters.'),
+ ('compare', compare, 'Aquatabs Alternative? AquaCore vs Aquatabs Compared | AquaCore Global', 'Looking for an Aquatabs alternative? An honest comparison of chlorine (NaDCC) tablets like Aquatabs with AquaCore chlorine dioxide tablets, plus wells, sachets, dispensers and filters.'),
+ ('guides', guides_hub, 'Water Treatment Guides for NGOs & WASH Programs | AquaCore Global', 'Practical guides on water purification tablets: chlorine vs chlorine dioxide, cholera outbreaks and turbid water. Written for WASH program and procurement teams.'),
  ('partnership-programs', partnerships, 'Partnership Programs for Safe Water Access | AquaCore', 'Partner with AquaCore: governments, NGOs, development agencies and distribution partners. Bulk supply, logistics and technical support.'),
  ('partnership-inquiry', inquiry, 'Partnership Inquiry | AquaCore', 'Start a partnership conversation with AquaCore Global Technologies.'),
  ('q-and-a', qa, 'Questions & Answers | AquaCore', 'Answers on AquaCore chlorine dioxide tablets: effectiveness, cost, usage, storage, safety and approvals.'),
@@ -758,6 +965,7 @@ SUB = [
  ('terms-and-conditions', terms, 'Terms and Conditions | AquaCore', 'Terms and conditions for aquacoreglobal.com.'),
  ('privacy-policy', privacy, 'Privacy Policy | AquaCore', 'Privacy policy for aquacoreglobal.com.'),
 ]
+SUB += [(g['slug'], guide_page(g), g['title'], g['desc']) for g in GUIDES]
 
 # ---------------------------------------------------------------- write
 if os.path.exists(OUT):
