@@ -105,6 +105,25 @@ class Rewriter(HTMLParser):
         self.out.append(f'<!{decl}>')
 
 
+HOME = {'fr': 'Accueil', 'es': 'Inicio'}
+
+
+def ld(raw, tr, lang):
+    data = json.loads(raw)
+    if data.get('@type') == 'FAQPage':
+        return ''
+    if data.get('@type') == 'BreadcrumbList':
+        for it in data['itemListElement']:
+            it['item'] = it['item'].replace(DOMAIN + '/', f'{DOMAIN}/{lang}/', 1)
+            it['name'] = HOME[lang] if it['position'] == 1 else tr.get(it['name'], it['name'])
+    for node in data.get('@graph', []):
+        if node['@type'] == 'WebSite':
+            node['url'] = f'{DOMAIN}/{lang}/'
+            node['@id'] = f'{DOMAIN}/{lang}/#website'
+            node['inLanguage'] = lang
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+
 def build(out_dir, lang='fr'):
     tr = load(lang)
     missing = set()
@@ -132,8 +151,8 @@ def build(out_dir, lang='fr'):
                 block = m.group(0).replace(' class="on"', '')
                 return block.replace(f' hreflang="{lang}">', f' class="on" hreflang="{lang}">', 1)
             res = re.sub(r'<div class="lang"[^>]*>.*?</div>', sw, res, count=1, flags=re.S)
-            # English-only structured data is dropped on translated pages
-            res = re.sub(r'<script type="application/ld\+json">.*?</script>', '', res, flags=re.S)
+            # structured data: FAQ answers are English-only (dropped); the rest gets this language's URLs and names
+            res = re.sub(r'<script type="application/ld\+json">(.*?)</script>', lambda m: ld(m.group(1), tr, lang), res, flags=re.S)
             dst = os.path.join(dst_root, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8').write(res)

@@ -204,6 +204,36 @@ $$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
 import hashlib
 VER = hashlib.md5((css + JS).encode()).hexdigest()[:8]
 
+# ---------------------------------------------------------------- structured data (schema.org)
+import json
+CRUMB = {slug: html.unescape(label) for slug, label in NAV}
+CRUMB['partnership-inquiry'] = 'Partnership inquiry'
+
+def ld(path, R):
+    """JSON-LD for Google: Organization + WebSite on the home page, breadcrumbs on section pages.
+    translate.py adapts URLs and names for /fr/ and /es/."""
+    if path == '' and R != '/':  # home page (not the 404)
+        data = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'Organization', '@id': DOMAIN + '/#organization',
+             'name': 'AquaCore Global Technologies LLC', 'alternateName': 'AquaCore',
+             'url': DOMAIN + '/', 'logo': DOMAIN + '/assets/logo.png', 'image': DOMAIN + '/assets/img/01-hero.jpg',
+             'description': 'Chlorine dioxide water treatment tablets for NGOs and governments. 1 tablet treats 25 liters in 30 minutes.',
+             'email': 'info@aquacoreglobal.com', 'telephone': '+1-786-913-1919',
+             'address': {'@type': 'PostalAddress', 'addressLocality': 'Danville', 'addressRegion': 'CA', 'addressCountry': 'US'},
+             'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'info@aquacoreglobal.com',
+                              'telephone': '+1-786-913-1919', 'availableLanguage': ['English', 'French', 'Spanish']}},
+            {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': 'AquaCore',
+             'inLanguage': 'en', 'publisher': {'@id': DOMAIN + '/#organization'}},
+        ]}
+    elif path in CRUMB:
+        data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': CRUMB[path], 'item': DOMAIN + '/' + path + '/'},
+        ]}
+    else:
+        return ''
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+
 def head(title, desc, path, R):
     url = DOMAIN + '/' + (path + '/' if path else '')
     return f'''<!doctype html>
@@ -230,7 +260,7 @@ def head(title, desc, path, R):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{R}assets/style.css?v={VER}">
-</head>
+{ld(path, R)}</head>
 <body>
 '''
 
@@ -733,6 +763,7 @@ if os.path.exists(OUT):
 os.makedirs(os.path.join(OUT, 'assets', 'img'))
 open(os.path.join(OUT, 'assets', 'style.css'), 'w', encoding='utf-8').write(css)
 open(os.path.join(OUT, 'assets', 'main.js'), 'w', encoding='utf-8').write(JS)
+shutil.copy(os.path.join(ROOT, 'herramientas', 'logo.png'), os.path.join(OUT, 'assets', 'logo.png'))
 open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1fd3ff"/><path d="M16 5S8 14 8 19a8 8 0 0016 0c0-5-8-14-8-14z" fill="#0b0e0f"/></svg>')
 for f in os.listdir(os.path.join(ROOT, 'propuesta-3', 'img')):
     if f.endswith('.jpg'):
