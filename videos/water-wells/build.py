@@ -126,9 +126,9 @@ html = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
       <audio id="vo" class="clip" src="assets/mix.wav" data-start="0" data-duration="{END}"></audio>
       <div id="tag" class="abs" style="left:0;top:95px;width:1080px;text-align:center;z-index:3"><div class="pill"><img src="assets/logo-drop.png" style="height:46px;width:auto" />WATER EXPLAINED · <b>WELLS</b></div></div>
+      <video id="hv0" class="clip abs" src="assets/clip.mp4" data-start="{HOOK_SEG[0]}" data-duration="{round(HOOK_SEG[2] - HOOK_SEG[1], 2)}" data-media-start="{HOOK_SEG[1]}" muted playsinline style="left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
       <div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:2">
-        <video id="hv0" class="clip fv" src="assets/clip.mp4" data-start="{HOOK_SEG[0]}" data-duration="{round(HOOK_SEG[2] - HOOK_SEG[1], 2)}" data-media-start="{HOOK_SEG[1]}" muted playsinline></video>
-        <img id="hfz" class="clip fv" src="assets/fr_3.1.jpg" data-start="{round(HOOK_SEG[0] + HOOK_SEG[2] - HOOK_SEG[1], 2)}" data-duration="{round(T[1] - HOOK_SEG[0] - (HOOK_SEG[2] - HOOK_SEG[1]), 2)}" />
+        <img id="hfz" class="clip fv" src="assets/fr_3.1.jpg" data-start="0" data-duration="{round(T[1] - HOOK_SEG[0] - (HOOK_SEG[2] - HOOK_SEG[1]), 2)}" />
         <div id="hkb" style="position:absolute;inset:0;border:22px solid #111418;border-radius:70px;opacity:0"></div>
         <div class="cred" style="font-size:24px;bottom:auto;top:200px;left:30px">Video: {CREDIT}</div>
       </div>
@@ -276,7 +276,7 @@ html = f'''<!doctype html>
       const GX = 910, GY = 1130;
       gAt(GX, GY, 0, "o"); gTalk(0);
       gPoint(540, 1200, 0.75);
-      gPoint(760, 600, W(0, "four"));
+      gPoint(575, 670, W(0, "four") + 0.8);
       CL.forEach((c, k) => {{
         const i = k + 1, S = SEC[k], voEnd = S.vo + LINES[i][1];
         gAt(GX, GY, S.start, k === 1 ? "smile" : "hmm"); gTalk(i);
