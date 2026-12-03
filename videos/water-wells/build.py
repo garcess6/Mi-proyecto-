@@ -31,29 +31,46 @@ SECTIONS = [
          verdict="✓ MAINTENANCE", col=GREEN, src="", glass=False),
 ]
 
-# ---------- schedule
-VO_AT, CLIPS = [], []          # VO start times; (t, a, b) clip audio placements
-t = 0.1
-CLIPS.append((t, 0.0, 2.4)); HOOK_SEG = (t, 0.0, 2.4)
-VO_AT.append(round(t + 2.4 + 0.15, 2))
-SHRINK = round(VO_AT[0] + 1.2, 2)
+# ---------- schedule (continuous: footage keeps playing under the voice)
+BR = os.path.join(HERE, "broll")
+HOOK_SRC = [("walk_road", 0)]
+SEC_SRC = [[("village", 0), ("walk_road", 6)], [("drill1", 0), ("drill2", 0), ("pump_child", 2)], [("pour_boy", 1)], [("pump_woman", 1), ("pump_girl", 2)]]
+VO_AT, CLIPS = [0.5], []
+SHRINK = round(VO_AT[0] + 3.0, 2)
 SPLASH = round(VO_AT[0] + VD[0] - 1.3, 2)
+HOOK_SEG = (0.0, 0.0, round(SHRINK + 0.2, 2))
 T = [0.0]
 t = round(VO_AT[0] + VD[0] + 0.35, 2)
-SEC = []
-for k, s in enumerate(SECTIONS):
+SEC = []; off = HOOK_SEG[2]; PARTS = [(HOOK_SRC, HOOK_SEG[2])]
+for k, s_ in enumerate(SECTIONS):
     T.append(t); st = t
-    a, b, fr = s["segs"][0]
-    CLIPS.append((t, a, b)); segs = [(t, a, b, fr)]
-    t = round(t + (b - a) + 0.1, 2)
-    VO_AT.append(t); vo_t = t
-    t = round(t + VD[k + 1] + 0.15, 2)
-    for (a2, b2, fr2) in s["segs"][1:]:
-        CLIPS.append((t, a2, b2)); segs.append((t, a2, b2, fr2)); t = round(t + (b2 - a2) + 0.1, 2)
-    t = round(t + 0.55, 2)
-    SEC.append(dict(start=st, end=t, vo=vo_t, segs=segs))
+    vo_t = round(st + 0.7, 2); VO_AT.append(vo_t)
+    end = round(vo_t + VD[k + 1] + 0.75, 2)
+    d = round(end - st, 2)
+    SEC.append(dict(start=st, end=end, vo=vo_t, segs=[(st, off, round(off + d, 2), None)]))
+    PARTS.append((SEC_SRC[k], d)); off = round(off + d, 2); t = end
 T.append(t); VO_AT.append(round(t + 0.15, 2)); t = round(t + 0.15 + VD[5] + 0.9, 2)
 T.append(t); END = round(t + 3.2, 2); T.append(END)
+
+# build the footage track
+def vf(name):
+    w = int(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", os.path.join(BR, name + ".mp4")]).decode().strip())
+    return "crop=ih*886/1270:ih:(iw-ih*886/1270)/2:0,scale=886:1270" if w > 1500 else "scale=886:-2,crop=886:1270:0:(ih-1270)/2"
+tmp = os.path.join(HERE, "tmp_parts"); os.makedirs(tmp, exist_ok=True)
+lst = []
+for pi, (srcs, need) in enumerate(PARTS):
+    pieces, have, n = [], 0.0, 0
+    while have < need - 0.01:
+        name, ss = srcs[n % len(srcs)]; n += 1
+        avail = dur(os.path.join(BR, name + ".mp4")) - ss
+        take = round(min(avail, need - have), 3)
+        out = os.path.join(tmp, f"p{pi}_{n}.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(take), "-i", os.path.join(BR, name + ".mp4"), "-vf", vf(name) + ",fps=30,setsar=1", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", out], check=True)
+        pieces.append(out); have += dur(out)
+    lst += pieces
+open(os.path.join(tmp, "list.txt"), "w").write("".join(f"file '{p}'\n" for p in lst))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "list.txt"), "-c:v", "libx264", "-r", "30", "-g", "30", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", os.path.join(P, "assets", "clip.mp4")], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(HOOK_SEG[2] - 0.05), "-i", os.path.join(P, "assets", "clip.mp4"), "-frames:v", "1", "-q:v", "3", os.path.join(P, "assets", "fr_hook.jpg")], check=True)
 
 chol = open(CHOL).read()
 helpers = chol[chol.index("      function figure("):chol.index("      // cholera bacterium")]
@@ -70,7 +87,7 @@ for k, sec in enumerate(SEC, 1):
     for j, (ts, a, b, fr) in enumerate(sec["segs"]):
         nxt = sec["segs"][j + 1][0] if j + 1 < len(sec["segs"]) else sec["end"]
         media += f'        <video id="vid{k}_{j}" class="clip fv" src="assets/clip.mp4" data-start="{ts}" data-duration="{round(b - a, 2)}" data-media-start="{a}" muted playsinline></video>\n'
-        media += f'        <img id="frz{k}_{j}" class="clip fv" src="assets/{fr}" data-start="{round(ts + b - a, 2)}" data-duration="{round(nxt - ts - (b - a), 2)}" />\n'
+        pass
     media += '        <div class="cred">' + SECTIONS[k - 1]["cred"] + '</div>\n      </div>\n'
 
 # the lines the creators say, shown as their own captions (white, on dark) during clip playback
@@ -126,9 +143,9 @@ html = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
       <audio id="vo" class="clip" src="assets/mix.wav" data-start="0" data-duration="{END}"></audio>
       <div id="tag" class="abs" style="left:0;top:95px;width:1080px;text-align:center;z-index:3"><div class="pill"><img src="assets/logo-drop.png" style="height:46px;width:auto" />WATER EXPLAINED · <b>WELLS</b></div></div>
-      <video id="hv0" class="clip abs" src="assets/clip.mp4" data-start="{HOOK_SEG[0]}" data-duration="{round(HOOK_SEG[2] - HOOK_SEG[1], 2)}" data-media-start="{HOOK_SEG[1]}" muted playsinline style="left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+      <video id="hv0" class="clip abs" src="assets/clip.mp4" data-start="0" data-duration="{HOOK_SEG[2]}" data-media-start="0" muted playsinline style="left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
       <div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:2">
-        <img id="hfz" class="clip fv" src="assets/fr_3.1.jpg" data-start="0" data-duration="{round(T[1] - HOOK_SEG[0] - (HOOK_SEG[2] - HOOK_SEG[1]), 2)}" />
+        <img id="hfz" class="clip fv" src="assets/fr_hook.jpg" data-start="0" data-duration="{T[1]}" />
         <div id="hkb" style="position:absolute;inset:0;border:22px solid #111418;border-radius:70px;opacity:0"></div>
         <div class="cred" style="font-size:24px;bottom:auto;top:200px;left:30px">Video: {CREDIT}</div>
       </div>
@@ -186,7 +203,7 @@ html = f'''<!doctype html>
       tl.fromTo("#hk", {{ x: 0, y: 0, scaleX: 1.06, scaleY: 1.06, rotation: 0, borderRadius: 0, transformOrigin: "0% 0%" }}, {{ x: 80, y: 430, scaleX: {CW} / 1080, scaleY: {CH} / 1920, rotation: -4, borderRadius: 70, duration: 0.55, ease: "power3.inOut" }}, {SHRINK});
       tl.fromTo("#hkb", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {SHRINK} + 0.2);
       titleIn("ht", {SHRINK} + 0.3);
-      const tLikes = W(0, "four") - 0.1;
+      const tLikes = {SHRINK} + 0.5;
       sfx("pop", tLikes); sfx("pop", tLikes + 0.9);
       tl.fromTo("#hl", {{ x: 300, opacity: 0, rotation: 6 }}, {{ x: 0, opacity: 1, rotation: 3, duration: 0.3, ease: "back.out(2)" }}, tLikes);
       tl.fromTo("#hv", {{ x: 300, opacity: 0, rotation: -6 }}, {{ x: 0, opacity: 1, rotation: -3, duration: 0.3, ease: "back.out(2)" }}, tLikes + 0.9);
@@ -276,7 +293,7 @@ html = f'''<!doctype html>
       const GX = 910, GY = 1130;
       gAt(GX, GY, 0, "o"); gTalk(0);
       gPoint(540, 1200, 0.75);
-      gPoint(575, 670, W(0, "four") + 0.8);
+      gPoint(575, 670, {SHRINK} + 1.4);
       CL.forEach((c, k) => {{
         const i = k + 1, S = SEC[k], voEnd = S.vo + LINES[i][1];
         gAt(GX, GY, S.start, k === 1 ? "smile" : "hmm"); gTalk(i);

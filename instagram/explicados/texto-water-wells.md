@@ -1,6 +1,6 @@
 # Water Explained · Wells ("1 in 4 pumps broken?")
 
-- **Vídeo:** `AquaCore_WaterWells_9x16.mp4` (56 s), hecho solo con imágenes de stock de Pexels (sin clips tuyos)
+- **Vídeo:** `AquaCore_WaterWells_9x16.mp4` (48 s, el clip sigue en movimiento mientras habla la voz), hecho solo con imágenes de stock de Pexels (sin clips tuyos)
 - **Portada:** `AquaCore_WaterWells_portada.png`
 - Imágenes: Pexels (zeki subaşı, bernitia kemp, Thirty Story, Kashif Shah, Peter Smit). Pexels no obliga a citar, pero lo ponemos por transparencia.
 

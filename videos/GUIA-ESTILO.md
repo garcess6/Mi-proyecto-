@@ -33,3 +33,9 @@ Basado en las referencias de @eldatomanda. Versión dinámica en `videos/reality
 6. Fondo cuadriculado azul claro, ritmo de un cambio en pantalla cada ~1 s, presentador gota señalando.
    **Sonido:** clic en cada toque del dedo, whoosh en entradas y salidas, pop en pegatinas, golpe en sellos y veredictos, ding en la pantalla de marca y el final (efectos propios en `videos/reality-raw-water/sfx/`).
 7. Clip ajeno: máx. 10-20 s, sin su audio, crédito siempre visible. En TikTok, mejor con "Stitch".
+
+## Clip en movimiento bajo la voz (desde el 03/12/2026)
+- En cada sección el clip **sigue reproduciéndose dentro de la tarjeta mientras la voz da los datos**; ya no se congela.
+- Si el clip es de alguien hablando, su audio se baja mientras habla nuestra voz.
+- Implementación: `videos/water-wells/build.py` (calcula cuánto dura cada sección y monta la pista de imágenes con esa duración, encadenando o repitiendo clips si hace falta).
+- Exportar por tramos (`--start/--end`) y unirlos: la exportación completa de una sola vez a veces sale corrupta.
