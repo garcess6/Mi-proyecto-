@@ -116,6 +116,7 @@ css += r'''
 .qa[hidden]{display:none}
 /* guides */
 .guide{max-width:860px}
+.gstrip{padding:70px 0}.gstrip .lede{margin-top:16px;font-size:1.2rem;max-width:820px}.gstrip a{color:var(--cyan);text-decoration:underline}
 .guide h2{font-stretch:78%;font-weight:850;text-transform:uppercase;font-size:1.6rem;line-height:1.05;margin:48px 0 14px}
 .guide h3{font-weight:700;font-size:1.15rem;margin:30px 0 8px;color:var(--white)}
 .guide p,.guide li{color:#c5cccd;margin:10px 0;font-size:1.05rem}
@@ -472,7 +473,7 @@ def ngos(R):
     {steps4([('Technical review','Lab documentation, water sources and program objectives.'),('Feasibility','Volumes, logistics and cost-per-beneficiary modeling for donors.'),('Pilot deployment','Field activation with your own water testing.'),('Regional scaling','Country-level supply, regional rollout, reporting.')])}
   </div>
 </section>
-''' + cta_band(R, 'Ready to explore<br>a water access program?')
+''' + guide_strip(R, 'cholera-water-treatment', 'Planning a cholera or flood response?', 'Read the guide: water purification tablets for cholera outbreaks') + cta_band(R, 'Ready to explore<br>a water access program?')
 
 # FOR GOVERNMENTS ----------------------------------------------------
 def govs(R):
@@ -554,7 +555,7 @@ def solutions(R):
     </div>
   </div>
 </section>
-''' + cta_band(R, 'Looking to implement a<br>sector-specific program?')
+''' + guide_strip(R, 'turbid-water-treatment', 'Working with river, pond or flood water?', 'Read the guide: treating turbid water') + cta_band(R, 'Looking to implement a<br>sector-specific program?')
 
 # TECHNOLOGY ---------------------------------------------------------
 def technology(R):
@@ -599,7 +600,7 @@ def technology(R):
     <div class="ev-grid">{LABS}<div class="field rv d1">{FIELD}</div></div>
   </div>
 </section>
-''' + cta_band(R, 'Get the full<br>lab documentation.')
+''' + guide_strip(R, 'chlorine-vs-chlorine-dioxide', 'Not sure whether you need chlorine or chlorine dioxide?', 'Read the guide: chlorine vs chlorine dioxide tablets') + cta_band(R, 'Get the full<br>lab documentation.')
 
 # CRISIS -------------------------------------------------------------
 def crisis(R):
@@ -918,6 +919,9 @@ GUIDES = [
 ]
 GUIDE_BY_SLUG = {g['slug']: g for g in GUIDES}
 
+def guide_strip(R, slug, lead, label):
+    return f'<section class="sec s-dark2 gstrip"><div class="wrap"><span class="tag rv">Guide</span><p class="lede rv d1">{lead} <a href="{R}{slug}/">{label} →</a></p></div></section>'
+
 def guide_cards(R):
     return cards([('Guide', g['label'], g['card'], [], (f'{R}{g["slug"]}/', 'Read the guide')) for g in GUIDES])
 
@@ -975,9 +979,12 @@ open(os.path.join(OUT, 'assets', 'style.css'), 'w', encoding='utf-8').write(css)
 open(os.path.join(OUT, 'assets', 'main.js'), 'w', encoding='utf-8').write(JS)
 shutil.copy(os.path.join(ROOT, 'herramientas', 'logo.png'), os.path.join(OUT, 'assets', 'logo.png'))
 open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1fd3ff"/><path d="M16 5S8 14 8 19a8 8 0 0016 0c0-5-8-14-8-14z" fill="#0b0e0f"/></svg>')
+from PIL import Image
 for f in os.listdir(os.path.join(ROOT, 'propuesta-3', 'img')):
     if f.endswith('.jpg'):
         shutil.copy(os.path.join(ROOT, 'propuesta-3', 'img', f), os.path.join(OUT, 'assets', 'img', f))
+        # lighter WebP copy for the pages (~40% smaller); the .jpg stays for social previews
+        Image.open(os.path.join(ROOT, 'propuesta-3', 'img', f)).save(os.path.join(OUT, 'assets', 'img', f[:-4] + '.webp'), 'WEBP', quality=78, method=6)
 
 home = pages['']
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(
@@ -1001,6 +1008,14 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding=
 # Netlify config: security headers + cache for assets
 open(os.path.join(OUT, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/img/*\n  Cache-Control: public, max-age=604800\n')
 print('Built', 1 + len(SUB), 'pages into', OUT)
+
+# pages load the WebP images
+for _dp, _ds, _fs in os.walk(OUT):
+    for _f in _fs:
+        if _f.endswith('.html'):
+            _p = os.path.join(_dp, _f); _t = open(_p, encoding='utf-8').read()
+            _n = re.sub(r'(data-src="[^"]+)\.jpg"', r'\1.webp"', _t)
+            if _n != _t: open(_p, 'w', encoding='utf-8').write(_n)
 
 # Translated versions (sitio/fr/, sitio/es/)
 import importlib.util as _u
