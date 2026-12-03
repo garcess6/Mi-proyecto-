@@ -226,6 +226,7 @@ import json
 CRUMB = {slug: html.unescape(label) for slug, label in NAV}
 CRUMB['partnership-inquiry'] = 'Partnership inquiry'
 CRUMB['guides'] = 'Guides'
+CRUMB['projects'] = 'Projects'
 
 def ld(path, R):
     """JSON-LD for Google: Organization + WebSite on the home page, breadcrumbs on section pages.
@@ -244,16 +245,16 @@ def ld(path, R):
             {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': 'AquaCore',
              'inLanguage': 'en', 'publisher': {'@id': DOMAIN + '/#organization'}},
         ]}
-    elif path in GUIDE_BY_SLUG:
-        g = GUIDE_BY_SLUG[path]
+    elif path in ARTICLE_BY_SLUG:
+        g = ARTICLE_BY_SLUG[path]
         url = DOMAIN + '/' + path + '/'
         crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': DOMAIN + '/guides/'},
+            {'@type': 'ListItem', 'position': 2, 'name': PARENT_LABEL[g['parent']], 'item': DOMAIN + '/' + g['parent'] + '/'},
             {'@type': 'ListItem', 'position': 3, 'name': g['label'], 'item': url},
         ]}
         art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['title'], 'description': g['desc'],
-               'url': url, 'mainEntityOfPage': url, 'inLanguage': 'en', 'image': DOMAIN + '/assets/img/' + g['img'],
+               'url': url, 'mainEntityOfPage': url, 'inLanguage': 'en', 'image': DOMAIN + '/assets/img/' + g.get('img', '01-hero.jpg'),
                'datePublished': '2026-12-02', 'dateModified': '2026-12-02',
                'author': {'@type': 'Organization', 'name': 'AquaCore Global Technologies LLC', 'url': DOMAIN + '/'},
                'publisher': {'@type': 'Organization', 'name': 'AquaCore Global Technologies LLC', 'logo': {'@type': 'ImageObject', 'url': DOMAIN + '/assets/logo.png'}}}
@@ -321,7 +322,7 @@ def footer(R, extra=''):
         <a href="{R or './'}" class="logo"><i>{DROP}</i>AquaCore</a>
         <p style="color:var(--muted);margin-top:14px;max-width:320px;font-size:.92rem">AquaCore Global Technologies LLC. Chlorine dioxide water treatment for NGOs, governments and public programs.</p>
       </div>
-      <div><h4>Explore</h4>{cols}<a href="{R}guides/">Guides</a></div>
+      <div><h4>Explore</h4>{cols}<a href="{R}guides/">Guides</a><a href="{R}projects/">Projects</a></div>
       <div><h4>Contact</h4><a href="mailto:info@aquacoreglobal.com">info@aquacoreglobal.com</a><a href="tel:+17869131919">+1 (786) 913-1919</a><span>Danville, California<br>USA</span></div>
       <div><h4>Company</h4><a href="{R}partnership-inquiry/">Partnership inquiry</a><a href="{R}terms-and-conditions/">Terms &amp; conditions</a><a href="{R}privacy-policy/">Privacy policy</a></div>
     </div>
@@ -370,11 +371,11 @@ LABS = '''<div class="labs rv">
 </div>'''
 
 FIELD = '''<div class="deploy">
-  <div><span>Niger · 2018</span><b>Islamic Relief flood response</b><p>291 households, supervised by the regional Directorate of Hydraulics &amp; Sanitation.</p></div>
-  <div><span>Niger · 2019</span><b>Helvetas / Swiss Cooperation</b><p>10,000 tablets distributed in the Dosso region.</p></div>
+  <div><span>Niger · 2018</span><b><a href="../niger-flood-response-gaya-2018/">Islamic Relief flood response →</a></b><p>291 households, supervised by the departmental Directorate of Hydraulics &amp; Sanitation.</p></div>
+  <div><span>Niger · 2019</span><b><a href="../helvetas-kalgo-niger-2019/">Helvetas / Swiss Cooperation →</a></b><p>10,000 tablets distributed in the Dosso region.</p></div>
   <div><span>Senegal</span><b>Community programs</b><p>With national hygiene services, women's groups and neighborhood delegates.</p></div>
 </div>
-<div class="approvals"><span class="lbl">Government approvals</span><i>Niger</i><i>Senegal</i><i>Burkina Faso · UEMOA</i><i>Ghana</i></div>'''
+<div class="approvals"><span class="lbl">Previously authorized in</span><i>Niger</i><i>Burkina Faso</i><i>Senegal</i><i>Ghana</i></div>'''
 
 BUDGET = SRC[SRC.index('<!-- BUDGET -->'):SRC.index('<!-- HOW -->')].replace('href="partnership-inquiry/"', 'href="../partnership-inquiry/"')
 H2H = SRC[SRC.index('<!-- VS AQUATABS -->'):SRC.index('<!-- LANDSCAPE -->')]
@@ -404,6 +405,8 @@ main = main.replace('data-src="img/', 'data-src="assets/img/')
 # keyword line above the slogan (for Google)
 main = main.replace('<h1 class="rv">Safe water<br>', '<span class="tag rv">Chlorine dioxide water purification tablets</span>\n    <h1 class="rv">Safe water<br>', 1)
 main = main.replace('href="#cta"', 'href="partnership-inquiry/"')
+main = main.replace('<b>Islamic Relief flood response</b>', '<b><a href="niger-flood-response-gaya-2018/">Islamic Relief flood response →</a></b>', 1)
+main = main.replace('<b>Helvetas / Swiss Cooperation</b>', '<b><a href="helvetas-kalgo-niger-2019/">Helvetas / Swiss Cooperation →</a></b>', 1)
 # link "who" cards to sub pages
 main = main.replace('<span class="t">International NGOs</span>', '<span class="t"><a href="for-ngos/">International NGOs →</a></span>')
 main = main.replace('<span class="t">Governments</span>', '<span class="t"><a href="for-governments/">Governments →</a></span>')
@@ -413,7 +416,7 @@ main = main.replace('<a href="#cta" class="btn btn-ink rv d3">', '<a href="partn
 refs = SRC[SRC.index('<ol class="refs">'):SRC.index('</ol>') + 5]
 pages[''] = dict(
     title='AquaCore Global | Water Purification Tablets Manufacturer – Chlorine Dioxide',
-    desc='Chlorine dioxide water purification tablets for NGOs and governments. 1 tablet = 25 L of safe water in 30 minutes. Lab-tested, approved in West Africa. Bulk orders from 8 tonnes.',
+    desc='Chlorine dioxide water purification tablets for NGOs and governments. 1 tablet = 25 L of safe water in 30 minutes. Lab-tested, field-proven in West Africa. Bulk orders from 8 tonnes.',
     body=main,
     extra=f'<div class="sources"><h4 style="font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Sources</h4>{refs}</div>')
 
@@ -480,8 +483,8 @@ def ngos(R):
 def govs(R):
     return phero(R, '02-broken-pump.jpg', 'Bulk water purification tablets for governments',
         'A budget line<br>you can <span class="c">plan around.</span>',
-        'Strengthen safe water access in regions where centralized treatment is limited, broken or years away — with predictable costs and products already approved by public authorities in West Africa.',
-        btn(R, 'partnership-inquiry/', 'Request an institutional proposal') + f'<a href="#approvals" class="btn btn-ghost">See approvals</a>',
+        'Strengthen safe water access in regions where centralized treatment is limited, broken or years away — with predictable costs and a formulation already used in public and NGO programs in West Africa.',
+        btn(R, 'partnership-inquiry/', 'Request an institutional proposal') + f'<a href="#approvals" class="btn btn-ghost">See the evidence</a>',
         'Broken village handpump with an empty jerrycan') + f'''
 <section class="sec s-paper">
   <div class="wrap">
@@ -505,8 +508,8 @@ def govs(R):
 <section class="sec s-dark2" id="approvals">
   <div class="wrap">
     <span class="tag rv">Regulatory &amp; public-health frameworks</span>
-    <h2 class="h2 rv">Approved.<br><span class="c">Tested by your peers.</span></h2>
-    <p class="lede rv d1">Our tablets carry government approvals in Niger, Senegal, Burkina Faso (valid across the UEMOA zone) and Ghana, and have been tested by national public-health laboratories.</p>
+    <h2 class="h2 rv">Tested.<br><span class="c">Used by your peers.</span></h2>
+    <p class="lede rv d1">Tested by national public-health laboratories and used in public and NGO programs in West Africa. The formulation was previously authorized by health authorities in Niger, Burkina Faso, Senegal and Ghana (2014–2024) through local distribution partners. Current registration status by country on request.</p>
     <div class="ev-grid">{LABS}<div class="field rv d1">{FIELD}</div></div>
   </div>
 </section>
@@ -536,7 +539,7 @@ def solutions(R):
       ('Emergency response','Floods, conflict, outbreaks','Safe water in days, not months, when infrastructure fails.',['Used in Islamic Relief flood response (Niger, 2018)','Pre-position: 2-year shelf life','Light to ship and store']),
       ('Agriculture &amp; irrigation','Food production','Water quality and biosecurity for irrigation, greenhouses and agri-processing.',['Pathogen mitigation','Irrigation-compatible','Simple to use in rural areas']),
       ('Aquaculture','Fish farms &amp; hatcheries','Biofilm control and water treatment for ponds, hatcheries and recirculating systems.',['Consistent water quality','Disease risk mitigation','Structured dosage']),
-      ('Governments','National programs','Predictable public budget planning and region-by-region deployment.',['Government approvals in West Africa','Institutional coordination','Regional to national scale'],(f'{R}for-governments/','For governments')),
+      ('Governments','National programs','Predictable public budget planning and region-by-region deployment.',['Field-proven in West Africa','Institutional coordination','Regional to national scale'],(f'{R}for-governments/','For governments')),
     ])}
   </div>
 </section>
@@ -730,7 +733,7 @@ FAQ = [
  ('Storage','How should AquaCore be stored?','In a cool, dry place, away from direct sunlight, kept sealed until use.'),
  ('Safety','Is AquaCore safe for children?','Yes, when used according to instructions.'),
  ('Safety','Does it leave harmful chemicals in the water?','Chlorine dioxide does not form chlorinated by-products such as THMs the way chlorine does, and produces minimal by-products when used as directed.'),
- ('Approvals','Where is AquaCore approved?','Government approvals in Niger, Senegal, Burkina Faso (valid across the UEMOA zone) and Ghana.'),
+ ('Approvals','Is AquaCore registered in my country?','The formulation was previously authorized by health authorities in Niger, Burkina Faso, Senegal and Ghana (2014–2024) through local distribution partners. Registration requirements differ by country: ask us for the current status in yours.'),
 ]
 def qa(R):
     cats = ['All'] + list(dict.fromkeys(c for c, _, _ in FAQ))
@@ -875,7 +878,7 @@ GUIDES = [
           'Residual protection for up to 4 days, and up to 1 month in sealed storage (manufacturer data).',
           '1 tablet treats 25 liters: an 8-tonne order protects about 133,000 people for a year.',
           'Used in flood response in Niger (Islamic Relief, 2018).',
-          'Government approvals in Niger, Senegal, Burkina Faso (valid across the UEMOA zone) and Ghana.']),
+          'The formulation was previously authorized by health authorities in Niger, Burkina Faso, Senegal and Ghana (2014–2024) through local distribution partners.']),
   ('h2', 'How to use it during an outbreak'),
   ('ol', ['If the water is cloudy, let it settle and pour it through a clean cloth.',
           'Add 1 tablet to 25 liters of water in a clean container.',
@@ -920,6 +923,115 @@ GUIDES = [
 ]
 GUIDE_BY_SLUG = {g['slug']: g for g in GUIDES}
 
+# PROJECTS -------------------------------------------------------------
+PRODUCT_NOTE = 'Product note: the tablets used were the same chlorine dioxide formulation that AquaCore supplies today, distributed in Niger at the time through our local partner.'
+PROJECTS = [
+ dict(slug='niger-flood-response-gaya-2018', label='Flood response, Gaya (Niger)',
+  title='Flood Response in Gaya, Niger (2018): Household Water Treatment | AquaCore Global',
+  desc='After floods in the Gaya department of Niger, Islamic Relief combined family latrines with household water treatment using chlorine dioxide tablets in 7 villages of Tanda commune.',
+  tag='Project · Niger · 2018', h1='After the flood,<br><span class="c">safe water first.</span>',
+  lede='In early 2018, Islamic Relief Niger supported flood-affected families in the commune of Tanda, Gaya department, with family latrines, handwashing devices and household water treatment.',
+  card='291 households in 7 villages: latrines, handwashing and household water treatment after the floods.',
+  blocks=[
+  ('table', ['Key facts', 'Details'], [
+      ['Where', 'Commune of Tanda, Gaya department, Dosso region, Niger'],
+      ['When', '7 January – 10 February 2018'],
+      ['Implementing partner', 'Islamic Relief Niger'],
+      ['Technical supervision', 'Departmental Directorate of Hydraulics and Sanitation (DDH/A), Gaya'],
+      ['Villages', 'Albarkaizé, Bantali, Tounga Goumbi, Lahiran Karé, L’été, Korwa and Gueyyi'],
+      ['Result', '291 households with family latrines, handwashing devices and treated drinking water']]),
+  ('h2', 'The situation'),
+  ('p', 'Floods in the Gaya department hit the villages of Tanda commune, along the Niger River. One village, Bantali, had to move to a new resettlement site. Islamic Relief Niger responded with food kits, sanitation and water treatment for the affected households.'),
+  ('h2', 'What was done'),
+  ('ul', ['Family latrines were built in 7 villages, with priority for Bantali, where every household received one.',
+          'At each visit, teams ran awareness sessions with a demonstration of the water treatment tablets: dosing, storage and jerrycan disinfection.',
+          'The departmental water service took water samples to check pH and conductivity.',
+          'The commune, the departmental water service and Islamic Relief jointly supervised the work.']),
+  ('h2', 'Results'),
+  ('p', 'According to the departmental water service’s report, the project gave 291 households adequate family latrines and handwashing devices, and access to quality drinking water through the water treatment tablets provided.'),
+  ('p', 'The report recommends continuing latrine construction, building modern water points across the flood-affected area and keeping up hygiene awareness for riverside communities.'),
+  ('h2', 'What it shows'),
+  ('ul', ['Household water treatment can be added to a flood response alongside sanitation, without new infrastructure.',
+          'Local technical services can supervise distribution and train families during routine visits.']),
+  ('note', PRODUCT_NOTE),
+  ('src', ['Activity report, Departmental Directorate of Hydraulics and Sanitation, Gaya (February 2018). Available to partners on request.']),
+ ]),
+ dict(slug='helvetas-kalgo-niger-2019', label='Jerrycan disinfection, Kalgo (Niger)',
+  title='Jerrycan Disinfection with Helvetas in Kalgo, Niger (2019) | AquaCore Global',
+  desc='Helvetas Niger and the Swiss-funded PHRASEA program piloted chlorine dioxide tablets to disinfect the jerrycans used to carry and store drinking water in Kalgo, Dosso region.',
+  tag='Project · Niger · 2019', h1='Clean water,<br><span class="c">clean jerrycans.</span>',
+  lede='Piped water can be safe at the tap and contaminated by the time it is drunk. In 2019, Helvetas Niger piloted chlorine dioxide tablets to disinfect the jerrycans families use to carry and store water.',
+  card='10,000 tablets handed over to disinfect water jerrycans in a Swiss-funded rural water program.',
+  blocks=[
+  ('table', ['Key facts', 'Details'], [
+      ['Where', 'Kalgo village, Dosso region, Niger'],
+      ['When', 'Launched on 26 June 2019'],
+      ['Implementing partner', 'Helvetas Niger'],
+      ['Program', 'PHRASEA rural water and sanitation program, funded by Swiss Cooperation'],
+      ['Scale', '10,000 tablets handed over to the village chief for distribution to households'],
+      ['Dose', '1 tablet (1 g) per 25-liter jerrycan']]),
+  ('h2', 'The problem'),
+  ('p', 'PHRASEA builds piped water systems for rural communities in the Dosso and Maradi regions. The water is safe when it leaves the tap, but it can be re-contaminated during transport and storage.'),
+  ('p', 'A 2019 AKVO survey cited by Helvetas found that 25-liter jerrycans make up 85% of the containers used to carry and store drinking water. They are often dirty and coated with algae, which makes them hard to clean.'),
+  ('h2', 'What was done'),
+  ('ul', ['Before the operation, a baseline survey of households was carried out on the AKVO platform, to measure its effects later.',
+          'A launch ceremony in Kalgo presented the tablets to municipalities, public water and health services, teachers and village communities, and explained how to use them.',
+          '10,000 tablets were handed over to the village chief for free distribution to households, paid for by PHRASEA.']),
+  ('h2', 'Next steps planned'),
+  ('p', 'Helvetas announced that it would help local governments set up a sales channel for the tablets through pharmaceutical depots, health centers and private sellers, making them available in villages and creating income for local vendors.'),
+  ('h2', 'What it shows'),
+  ('ul', ['Water safety does not end at the tap: disinfecting storage containers protects the investment in piped water.',
+          'The dose of 1 tablet per 25 liters matches the standard jerrycan, which keeps instructions simple.']),
+  ('note', PRODUCT_NOTE),
+  ('src', ['Helvetas Niger, press article on the jerrycan disinfection operation in Kalgo, Niamey, 26 June 2019. Available to partners on request.']),
+ ]),
+ dict(slug='dosso-community-programs-niger', label='Community programs, Dosso (Niger)',
+  title='Community Water Treatment Programs in Dosso, Niger (2015–2019) | AquaCore Global',
+  desc='An NGO supplying 65 villages in Kargui Bangou, a municipal agreement in Koygolo and hygiene work in a maternity ward in Dosso: community use of chlorine dioxide tablets in Niger.',
+  tag='Project · Niger · 2015–2019', h1='Village by village.<br><span class="c">Commune by commune.</span>',
+  lede='In the Dosso region of Niger, local NGOs, municipalities and health centers used chlorine dioxide tablets for drinking water and hygiene over several years.',
+  card='65 villages in Kargui Bangou, a municipal agreement in Koygolo and a maternity ward in Dosso.',
+  blocks=[
+  ('h2', 'Kargui Bangou: 65 villages supplied (2018)'),
+  ('p', 'The Nigerien NGO Tchigabban Fourteguey du Niger (TFN) supplied water treatment tablets to 65 villages in the commune of Kargui Bangou to treat household drinking water. In its October 2018 activity report, the NGO planned to increase its order to cover more of the commune’s population and to run awareness campaigns on well hygiene.'),
+  ('h2', 'Koygolo: an agreement with the commune (2019)'),
+  ('p', 'In November 2019, the rural commune of Koygolo, in the Boboye department, signed an agreement on drinking-water and jerrycan treatment with our local partner. After a test phase led by the deputy mayor, the mayor asked for the program to be extended to all the villages of the commune.'),
+  ('h2', 'Tondobon maternity, Dosso: hygiene in a health facility (2015)'),
+  ('p', 'With the NGO RESOP, the tablets were used to disinfect the maternity ward’s surfaces, equipment and latrines, and health workers were trained to disinfect water and storage jerrycans. The maternity staff reported a better understanding of hospital hygiene and no more odors from the treated latrines.'),
+  ('h2', 'What it shows'),
+  ('ul', ['Local NGOs and municipalities can run household water treatment with their own teams.',
+          'Demand grows after a first test: both the NGO and the commune asked to scale up.',
+          'The same tablets serve drinking water, storage containers and hygiene in health facilities.']),
+  ('note', PRODUCT_NOTE),
+  ('src', ['Activity report, NGO Tchigabban Fourteguey du Niger (TFN), Niamey, 15 October 2018.',
+           'Summary report, rural commune of Koygolo, 18 November 2019.',
+           'Health report, Tondobon maternity, Dosso (NGO RESOP), December 2015.',
+           'All documents available to partners on request.']),
+ ]),
+]
+for _p in PROJECTS: _p['parent'] = 'projects'
+for _g in GUIDES: _g['parent'] = 'guides'
+ARTICLE_BY_SLUG = {a['slug']: a for a in GUIDES + PROJECTS}
+PARENT_LABEL = {'guides': 'Guides', 'projects': 'Projects'}
+
+def project_cards(R, items=None):
+    return cards([('Project', p['label'], p['card'], [], (f'{R}{p["slug"]}/', 'Read the project')) for p in (items or PROJECTS)])
+
+def project_page(p):
+    def fn(R):
+        return phero(R, None, p['tag'], p['h1'], p['lede'],
+                     btn(R, 'partnership-inquiry/', 'Plan a pilot in your area')) + article(p['blocks']) + f'''
+<section class="sec s-dark2"><div class="wrap"><span class="tag rv">More projects</span>{project_cards(R, [o for o in PROJECTS if o is not p])}</div></section>
+''' + cta_band(R, 'Planning a<br>similar program?', 'Tell us where, how many people and what water you are dealing with.')
+    return fn
+
+def projects_hub(R):
+    return phero(R, None, 'Projects', 'In the field<br><span class="c">since 2015.</span>',
+                 'Projects run by NGOs, development programs and local governments in Niger with the same chlorine dioxide formulation that AquaCore supplies today.') + f'''
+<section class="sec" style="padding-top:20px"><div class="wrap">{project_cards(R)}<p class="fine" style="margin-top:22px;color:var(--muted)">{PRODUCT_NOTE}</p></div></section>
+''' + cta_band(R, 'Planning a<br>similar program?', 'Tell us where, how many people and what water you are dealing with.')
+
+
 def guide_strip(R, slug, lead, label):
     return f'<section class="sec s-dark2 gstrip"><div class="wrap"><span class="tag rv">Guide</span><p class="lede rv d1">{lead} <a href="{R}{slug}/">{label} →</a></p></div></section>'
 
@@ -957,7 +1069,7 @@ def compare_extra(R):
 
 SUB = [
  ('for-ngos', ngos, 'Water Purification Tablets for NGOs & WASH Programs | AquaCore Global', 'Water purification tablets for donor-funded WASH programs: ≈ €0.50 per person per month in total program cost. Chlorine dioxide, lab-tested, field-proven in West Africa.'),
- ('for-governments', govs, 'Bulk Water Purification Tablets for Governments | AquaCore Global', 'Bulk chlorine dioxide water purification tablets for national and regional water programs. Approved by public authorities in West Africa, with a predictable cost per beneficiary.'),
+ ('for-governments', govs, 'Bulk Water Purification Tablets for Governments | AquaCore Global', 'Bulk chlorine dioxide water purification tablets for national and regional water programs. Field-proven in West Africa, with a predictable cost per beneficiary.'),
  ('solutions', solutions, 'Water Treatment Solutions by Sector | AquaCore', 'Chlorine dioxide water treatment for public drinking water, healthcare, emergency response, agriculture and aquaculture.'),
  ('technology', technology, 'Chlorine Dioxide Water Purification Tablets: How They Work | AquaCore Global', 'How AquaCore chlorine dioxide water purification tablets work: 1 tablet treats 25 L in 30 minutes, even in turbid water. Specifications and independent lab results.'),
  ('a-solvable-crisis', crisis, 'A Solvable Crisis: Safe Drinking Water in Africa | AquaCore', 'More than 1,400 people die every day in Africa from unsafe water. Simple, scalable purification can change that.'),
@@ -971,6 +1083,8 @@ SUB = [
  ('privacy-policy', privacy, 'Privacy Policy | AquaCore', 'Privacy policy for aquacoreglobal.com.'),
 ]
 SUB += [(g['slug'], guide_page(g), g['title'], g['desc']) for g in GUIDES]
+SUB += [('projects', projects_hub, 'Field Projects: Water Treatment in Niger | AquaCore Global', 'Field projects with chlorine dioxide water treatment tablets in Niger: flood response with Islamic Relief, jerrycan disinfection with Helvetas and community programs in Dosso.')]
+SUB += [(p['slug'], project_page(p), p['title'], p['desc']) for p in PROJECTS]
 
 # ---------------------------------------------------------------- write
 if os.path.exists(OUT):

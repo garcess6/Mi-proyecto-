@@ -3,7 +3,7 @@
 ## Esperando material
 - [ ] **Engineering for Change** (engineeringforchange.org, Solutions Library): proponer la ficha de AquaCore junto a la de Aquatabs.
   Hacerlo **en cuanto estén listas las fichas técnicas y el documento de aplicaciones y usos**.
-- [ ] **Páginas de proyectos reales**: Níger, inundaciones (Islamic Relief, 2018) y Dosso (Helvetas, 2019). Faltan datos y fotos de cada proyecto.
+- [x] **Páginas de proyectos reales**: publicadas. Faltan fotos reales de los proyectos.
 - [x] **Redes sociales en los datos para Google**: Instagram y TikTok añadidos. Faltan LinkedIn y YouTube, si se crean.
 
 ## Altas externas
