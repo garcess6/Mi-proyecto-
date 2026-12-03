@@ -234,7 +234,8 @@ def ld(path, R):
         data = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Organization', '@id': DOMAIN + '/#organization',
              'name': 'AquaCore Global Technologies LLC', 'alternateName': 'AquaCore',
-             'url': DOMAIN + '/', 'logo': DOMAIN + '/assets/logo.png', 'image': DOMAIN + '/assets/img/01-hero.jpg',
+             'url': DOMAIN + '/', 'logo': DOMAIN + '/assets/logo.png',
+             'sameAs': ['https://www.instagram.com/aquacoreglobal/', 'https://www.tiktok.com/@aquacoreglobal'], 'image': DOMAIN + '/assets/img/01-hero.jpg',
              'description': 'Chlorine dioxide water treatment tablets for NGOs and governments. 1 tablet treats 25 liters in 30 minutes.',
              'email': 'info@aquacoreglobal.com', 'telephone': '+1-786-913-1919',
              'address': {'@type': 'PostalAddress', 'addressLocality': 'Danville', 'addressRegion': 'CA', 'addressCountry': 'US'},
