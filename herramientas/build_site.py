@@ -335,8 +335,11 @@ def footer(R, extra=''):
 </html>
 '''
 
+ILLUSTRATIVE = {'06-flood.jpg'}  # generated images that could be mistaken for project photos
+
 def phero(R, img, tag, h1, lede, ctas='', alt=''):
-    imgfig = f'<figure class="ph" data-src="{R}assets/img/{img}" data-alt="{alt}"></figure>' if img else ''
+    cap = '<figcaption>Illustrative image</figcaption>' if img in ILLUSTRATIVE else ''
+    imgfig = f'<figure class="ph" data-src="{R}assets/img/{img}" data-alt="{alt}">{cap}</figure>' if img else ''
     cls = 'phero' if img else 'phero short'
     return f'''<section class="{cls}">
   {imgfig}
