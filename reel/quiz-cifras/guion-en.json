@@ -1,0 +1,84 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+10%",
+ "lead": 0.3,
+ "gap": 0.2,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Guess the number. Four water facts. Most people guess way too low. Can you get four out of four?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q1",
+   "text": "Question 1. How many hours do women and girls spend collecting water, every day? Two million, twenty million, or two hundred million?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c1",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a1",
+   "text": "Two hundred million hours. Every day.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q2",
+   "text": "Question 2. In homes without water on site, who usually collects it? Women and girls in three, five, or seven out of ten homes?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c2",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a2",
+   "text": "Seven out of ten. Mostly women and girls over fifteen.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q3",
+   "text": "Question 3. How many people drink straight from rivers, lakes and ponds? One million, ten million, or a hundred and six million?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c3",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a3",
+   "text": "A hundred and six million people.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q4",
+   "text": "Question 4. How many people gained safe drinking water since 2015? Ninety-six million, four hundred million, or nine hundred and sixty one million?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c4",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a4",
+   "text": "Nine hundred and sixty one million. Progress is possible.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "score",
+   "text": "So, how many did you get? Comment your score, out of four.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Follow for a new water quiz every week.",
+   "pause_after": 0.3
+  }
+ ]
+}

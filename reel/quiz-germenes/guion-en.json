@@ -1,0 +1,84 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+10%",
+ "lead": 0.3,
+ "gap": 0.2,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Four questions about germs in water. Only one in five people gets them all. Prove me wrong.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q1",
+   "text": "Question 1. True or false? If water looks clear, it's safe to drink.",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c1",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a1",
+   "text": "False. The germs that make you sick are invisible.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q2",
+   "text": "Question 2. Boiling water kills germs. But does it remove chemicals?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c2",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a2",
+   "text": "No. Boiling doesn't remove mud or chemicals.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q3",
+   "text": "Question 3. How many people drink from a source contaminated with faeces? Seventeen million, a hundred and seventy million, or one point seven billion?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c3",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a3",
+   "text": "One point seven billion. Yes, billion.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q4",
+   "text": "Question 4. How many diarrhoeal deaths are caused by contaminated drinking water each year? Five thousand, fifty thousand, or five hundred thousand?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c4",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a4",
+   "text": "About five hundred thousand. Every single year.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "score",
+   "text": "So, how many did you get? Comment your score, out of four.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Follow for a new water quiz every week.",
+   "pause_after": 0.3
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Water quiz. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. What % of Earth's water is fresh water?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "2.5%. And most of it is frozen in ice and glaciers."
+   },
+   "q2": {
+    "cap": "Q2. How much does a full 20-litre jerrycan weigh?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "20 kilos. Millions carry one on their head every day."
+   },
+   "q3": {
+    "cap": "Q3. How many people lack safe drinking water at home?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "1 in 4. That's 2.1 billion people."
+   },
+   "q4": {
+    "cap": "Q4. Max round trip for water to count as \"basic\" access?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "30 minutes. Anything longer doesn't count as basic."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Data: USGS · WHO/UNICEF JMP 2025"
+ }
+}

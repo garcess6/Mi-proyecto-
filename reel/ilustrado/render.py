@@ -24,6 +24,11 @@ fx = np.zeros(int((D + 1) * SR), np.float32)
 for s in timing["segments"]:
     if "stamp" in tx["text"].get(s["id"], {}):
         i = int(max(0, s["start"] - .2) * SR); fx[i:i+len(pop)] += pop
+tick = (np.sin(2*np.pi*1800*t[:int(.05*SR)]) * np.exp(-t[:int(.05*SR)]*90) * .6).astype(np.float32)
+for s in timing["segments"]:
+    if tx["text"].get(s["id"], {}).get("tick"):
+        for k in range(3):
+            i = int((s["start"] - .25 + k*.75) * SR); fx[i:i+len(tick)] += tick
 sf.write(f"{W}/fx.wav", fx, SR)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{W}/f%04d.png",

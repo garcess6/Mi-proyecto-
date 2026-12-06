@@ -1,0 +1,17 @@
+window.SCHED=[
+ ['hook',(t)=>quizScene(t,(t)=>'',["25%", "10%", "2.5%"],'q',-1),{zoom:[1.0,1.04]}],
+ ['q1',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["25%", "10%", "2.5%"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c1',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["25%", "10%", "2.5%"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a1',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["25%", "10%", "2.5%"],'a',2),{zoom:[1.03,1.0]}],
+ ['q2',(t)=>quizScene(t,(t)=>jerry(270,470,4.2,'#f2c230',.9),["5 kg", "10 kg", "20 kg"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c2',(t)=>quizScene(t,(t)=>jerry(270,470,4.2,'#f2c230',.9),["5 kg", "10 kg", "20 kg"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a2',(t)=>quizScene(t,(t)=>jerry(270,470,4.2,'#f2c230',.9),["5 kg", "10 kg", "20 kg"],'a',2),{zoom:[1.03,1.0]}],
+ ['q3',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["1 in 10", "1 in 4", "1 in 2"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c3',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["1 in 10", "1 in 4", "1 in 2"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a3',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["1 in 10", "1 in 4", "1 in 2"],'a',1),{zoom:[1.03,1.0]}],
+ ['q4',(t)=>quizScene(t,(t)=>aminaSide(270,500,1.5,t,'head'),["30 min", "1 hour", "2 hours"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c4',(t)=>quizScene(t,(t)=>aminaSide(270,500,1.5,t,'head'),["30 min", "1 hour", "2 hours"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a4',(t)=>quizScene(t,(t)=>aminaSide(270,500,1.5,t,'head'),["30 min", "1 hour", "2 hours"],'a',0),{zoom:[1.03,1.0]}],
+ ['score',(t)=>`<rect width="540" height="960" fill="#2a2440"/>`+scoreboard(t,'?','4','YOUR SCORE','OUT OF').replace('translate(270,300)','translate(270,520)'),{zoom:[1.0,1.05]}],
+ ['end',(t)=>quizScene(t,(t)=>globe(270,360,110,t),["25%", "10%", "2.5%"],'q',-1),{zoom:[1.05,1.1]}],
+];

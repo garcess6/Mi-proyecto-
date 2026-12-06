@@ -1,0 +1,17 @@
+window.SCHED=[
+ ['hook',(t)=>quizScene(t,(t)=>'',["2 million", "20 million", "200 million"],'q',-1),{zoom:[1.0,1.04]}],
+ ['q1',(t)=>quizScene(t,(t)=>counterBox(175,330,'EVERY DAY','? hours'),["2 million", "20 million", "200 million"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c1',(t)=>quizScene(t,(t)=>counterBox(175,330,'EVERY DAY','? hours'),["2 million", "20 million", "200 million"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a1',(t)=>quizScene(t,(t)=>counterBox(175,330,'EVERY DAY','? hours'),["2 million", "20 million", "200 million"],'a',2),{zoom:[1.03,1.0]}],
+ ['q2',(t)=>quizScene(t,(t)=>walker(270,520,1.6,t,'#7a4aa0','#f2c230','head'),["3 in 10", "5 in 10", "7 in 10"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c2',(t)=>quizScene(t,(t)=>walker(270,520,1.6,t,'#7a4aa0','#f2c230','head'),["3 in 10", "5 in 10", "7 in 10"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a2',(t)=>quizScene(t,(t)=>walker(270,520,1.6,t,'#7a4aa0','#f2c230','head'),["3 in 10", "5 in 10", "7 in 10"],'a',2),{zoom:[1.03,1.0]}],
+ ['q3',(t)=>quizScene(t,(t)=>cow(270,480,1.6,t),["1 million", "10 million", "106 million"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c3',(t)=>quizScene(t,(t)=>cow(270,480,1.6,t),["1 million", "10 million", "106 million"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a3',(t)=>quizScene(t,(t)=>cow(270,480,1.6,t),["1 million", "10 million", "106 million"],'a',2),{zoom:[1.03,1.0]}],
+ ['q4',(t)=>quizScene(t,(t)=>waterPoint(270,520,1.3,t),["96 million", "400 million", "961 million"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c4',(t)=>quizScene(t,(t)=>waterPoint(270,520,1.3,t),["96 million", "400 million", "961 million"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a4',(t)=>quizScene(t,(t)=>waterPoint(270,520,1.3,t),["96 million", "400 million", "961 million"],'a',2),{zoom:[1.03,1.0]}],
+ ['score',(t)=>`<rect width="540" height="960" fill="#2a2440"/>`+scoreboard(t,'?','4','YOUR SCORE','OUT OF').replace('translate(270,300)','translate(270,520)'),{zoom:[1.0,1.05]}],
+ ['end',(t)=>quizScene(t,(t)=>counterBox(175,330,'EVERY DAY','? hours'),["2 million", "20 million", "200 million"],'q',-1),{zoom:[1.05,1.1]}],
+];

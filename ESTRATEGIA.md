@@ -48,3 +48,15 @@ Comunidades de las regiones con menos acceso a agua potable, sobre todo zonas ru
 - **Formato ganador:** de 50 a 60 s, ilustración plana, voz neural, texto palabra a palabra, dato con fuente y nota "Illustrative story".
 - **Más quizzes interactivos:** 3 preguntas con cuenta atrás, revelado y "comment your score". Retienen y generan comentarios.
 - **Mezcla semanal orientativa:** 3 quizzes, 2 historias (Amina y otros personajes), 1 "sigue a…" (POV/recorrido) y 1 juicio o mito con marcador.
+
+## Informe semana 1 en TikTok (2–5 dic 2026, datos de Metricool a 06-12)
+| Video | Publicado | Vistas | Likes | Coment. | Compart. |
+|---|---|---|---|---|---|
+| Dos mesas de Navidad | 02-12 | 109 | 0 | 0 | 0 |
+| Un día de Amina | 03-12 | 112 | 3 | 0 | 0 |
+| El pozo perfecto | 04-12 | 99 | 0 | 0 | 0 |
+| La regla de la abuela | 05-12 | 39 | 0 | 0 | 0 |
+- La cuenta es nueva y la muestra mínima: entre 1 y 4 días por video. Las historias con personaje (Amina) son las que más interacción tienen.
+- Metricool no devuelve el tiempo de visionado ni el % de video visto. Hace falta una cuenta TikTok **Business** para medir la retención.
+- Tendencias (vidIQ): los quizzes que más rinden usan el gancho de reto de puntuación ("Can you get 5/7?"), un temporizador con tictac y opción múltiple (entre 3,7 y 9,7 veces la media de su cuenta). En el nicho funcionan los "Did you know…" animados (40 veces) y los ensayos animados con datos.
+- Cambios aplicados en la semana 2: quizzes de "Can you get 4/4?" con tictac en la cuenta atrás y tarjetas A/B/C; historias con un giro a mitad del video (Kofi: "the chain snaps").

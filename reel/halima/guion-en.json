@@ -1,0 +1,59 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-10%",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "A clinic. A baby on the way. And no running water.",
+   "pause_after": 0.85
+  },
+  {
+   "id": "meet",
+   "text": "This is Halima. She's the only nurse in a rural clinic.",
+   "pause_after": 0.65
+  },
+  {
+   "id": "night",
+   "text": "At two a.m., a mother arrives in labour.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "tap",
+   "text": "Halima turns the tap. Nothing.",
+   "pause_after": 0.95
+  },
+  {
+   "id": "bucket",
+   "text": "The only water is in a bucket by the door. Carried from a well this morning.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "boil",
+   "text": "So she boils it. To wash her hands, the tools, everything. It takes time they don't have.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "born",
+   "text": "At four a.m., a healthy baby girl is born.",
+   "pause_after": 0.95
+  },
+  {
+   "id": "fact",
+   "text": "More than a billion people are served by health facilities without basic water services.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "imagine",
+   "text": "Imagine giving birth, or working as a nurse, without clean water.",
+   "pause_after": 0.85
+  },
+  {
+   "id": "end",
+   "text": "Share Halima's story, and follow for more stories behind the water.",
+   "pause_after": 0.55
+  }
+ ]
+}

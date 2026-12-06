@@ -1,0 +1,53 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "5 water myths. Myth or fact? Keep score."
+   },
+   "m1": {
+    "cap": "#1. If water looks clear, it's safe.",
+    "stamp": "#1"
+   },
+   "r1": {
+    "cap": "MYTH. The germs that make you sick are invisible."
+   },
+   "m2": {
+    "cap": "#2. Only 2.5% of Earth's water is fresh water.",
+    "stamp": "#2"
+   },
+   "r2": {
+    "cap": "FACT. And most of that is frozen."
+   },
+   "m3": {
+    "cap": "#3. Boiling water removes chemicals.",
+    "stamp": "#3"
+   },
+   "r3": {
+    "cap": "MYTH. Boiling kills germs, but chemicals stay."
+   },
+   "m4": {
+    "cap": "#4. Women and girls do most of the water collecting.",
+    "stamp": "#4"
+   },
+   "r4": {
+    "cap": "FACT. In 7 out of 10 homes without water on site."
+   },
+   "m5": {
+    "cap": "#5. Faeces in water is the biggest risk to drinking-water safety.",
+    "stamp": "#5"
+   },
+   "r5": {
+    "cap": "FACT. 1.7 billion people drink from a contaminated source."
+   },
+   "final": {
+    "cap": "Final score: 3 facts, 2 myths. How did you do?"
+   }
+  },
+  "end": {
+   "h": "How did<br>you do?",
+   "s": "Comment your score /5",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO · USGS · WHO/UNICEF JMP 2023"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-4%",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Kofi is fourteen. And he just invented a way to beat the water walk.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "meet",
+   "text": "Every morning, Kofi carries water for his family. Twenty litres at a time. Four trips.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "idea",
+   "text": "Then, he had an idea. His grandfather's old bike.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "build",
+   "text": "Four jerrycans. Eighty litres. One trip, instead of four.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "hill",
+   "text": "There's just one problem. The hill.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "snap",
+   "text": "Halfway up... the chain snaps.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "help",
+   "text": "His sisters push from behind. Then the neighbours join in.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "top",
+   "text": "They make it. Eighty litres, home before school.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "fact",
+   "text": "In rural sub-Saharan Africa, only about half of people have basic drinking water.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "still",
+   "text": "Kofi beat the walk. But the water itself? Still not safe to drink.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "What would you invent? Comment below, and follow for more stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

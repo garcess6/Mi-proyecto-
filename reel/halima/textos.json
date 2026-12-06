@@ -1,0 +1,47 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "A clinic. A baby on the way. And no running water."
+   },
+   "meet": {
+    "cap": "This is Halima. She's the only nurse in a rural clinic.",
+    "tag": [
+     "Nurse Halima",
+     300,
+     560
+    ]
+   },
+   "night": {
+    "cap": "At 2 a.m., a mother arrives in labour.",
+    "stamp": "02:00"
+   },
+   "tap": {
+    "cap": "Halima turns the tap. Nothing."
+   },
+   "bucket": {
+    "cap": "The only water is in a bucket by the door. Carried from a well this morning."
+   },
+   "boil": {
+    "cap": "So she boils it. To wash her hands, the tools, everything. It takes time they don't have."
+   },
+   "born": {
+    "cap": "At 4 a.m., a healthy baby girl is born.",
+    "stamp": "04:00"
+   },
+   "fact": {
+    "big": "1.1 billion people are served by health facilities without basic water.",
+    "bigTop": 250
+   },
+   "imagine": {
+    "cap": "Imagine giving birth, or working as a nurse, without clean water."
+   }
+  },
+  "end": {
+   "h": "Clean water<br>saves lives.",
+   "s": "Share Halima's story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF 2025 (2023 data) · Halima is an illustrative story"
+ }
+}

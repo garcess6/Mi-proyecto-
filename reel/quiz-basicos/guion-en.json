@@ -1,0 +1,84 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+10%",
+ "lead": 0.3,
+ "gap": 0.2,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Four questions about water. Most people only get two. Can you get four out of four?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q1",
+   "text": "Question 1. What percentage of Earth's water is fresh water? Twenty-five, ten, or two and a half percent?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c1",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a1",
+   "text": "Two and a half percent. And most of it is frozen in ice.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q2",
+   "text": "Question 2. How much does a full twenty-litre jerrycan weigh? Five, ten, or twenty kilos?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c2",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a2",
+   "text": "Twenty kilos. And millions carry one on their head every day.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q3",
+   "text": "Question 3. How many people on Earth don't have safe drinking water at home? One in ten, one in four, or one in two?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c3",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a3",
+   "text": "One in four. That's two point one billion people.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q4",
+   "text": "Question 4. For water to count as basic access, how long can the round trip take? Thirty minutes, one hour, or two hours?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c4",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a4",
+   "text": "Thirty minutes. Anything longer doesn't count as basic.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "score",
+   "text": "So, how many did you get? Comment your score, out of four.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Follow for a new water quiz every week.",
+   "pause_after": 0.3
+  }
+ ]
+}

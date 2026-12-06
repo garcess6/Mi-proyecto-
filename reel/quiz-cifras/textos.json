@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Guess the number. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. Hours women & girls spend collecting water, every day?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "200 million hours. Every day."
+   },
+   "q2": {
+    "cap": "Q2. In homes without water on site, women & girls collect it in…",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "7 in 10 homes. Mostly women and girls over 15."
+   },
+   "q3": {
+    "cap": "Q3. People who drink straight from rivers, lakes and ponds?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "106 million people."
+   },
+   "q4": {
+    "cap": "Q4. People who gained safe drinking water since 2015?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "961 million. Progress is possible."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Data: UNICEF (2016) · WHO/UNICEF JMP 2023 & 2025"
+ }
+}

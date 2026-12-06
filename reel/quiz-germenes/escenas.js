@@ -1,0 +1,17 @@
+window.SCHED=[
+ ['hook',(t)=>quizScene(t,(t)=>'',["True", "False", "It depends"],'q',-1),{zoom:[1.0,1.04]}],
+ ['q1',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'?',0,t),["True", "False", "It depends"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c1',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'?',0,t),["True", "False", "It depends"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a1',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'?',0,t),["True", "False", "It depends"],'a',1),{zoom:[1.03,1.0]}],
+ ['q2',(t)=>quizScene(t,(t)=>potFire(270,470,1.3,t),["Yes", "No", "Only some"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c2',(t)=>quizScene(t,(t)=>potFire(270,470,1.3,t),["Yes", "No", "Only some"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a2',(t)=>quizScene(t,(t)=>potFire(270,470,1.3,t),["Yes", "No", "Only some"],'a',1),{zoom:[1.03,1.0]}],
+ ['q3',(t)=>quizScene(t,(t)=>magnifier(270,360,110,t,12),["17 million", "170 million", "1.7 billion"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c3',(t)=>quizScene(t,(t)=>magnifier(270,360,110,t,12),["17 million", "170 million", "1.7 billion"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a3',(t)=>quizScene(t,(t)=>magnifier(270,360,110,t,12),["17 million", "170 million", "1.7 billion"],'a',2),{zoom:[1.03,1.0]}],
+ ['q4',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'!',10,t),["5,000", "50,000", "500,000"],'q',-1),{zoom:[1.0,1.03]}],
+ ['c4',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'!',10,t),["5,000", "50,000", "500,000"],'c',-1),{zoom:[1.0,1.05]}],
+ ['a4',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'!',10,t),["5,000", "50,000", "500,000"],'a',2),{zoom:[1.03,1.0]}],
+ ['score',(t)=>`<rect width="540" height="960" fill="#2a2440"/>`+scoreboard(t,'?','4','YOUR SCORE','OUT OF').replace('translate(270,300)','translate(270,520)'),{zoom:[1.0,1.05]}],
+ ['end',(t)=>quizScene(t,(t)=>glassABC(270,470,1.4,'?',0,t),["True", "False", "It depends"],'q',-1),{zoom:[1.05,1.1]}],
+];

@@ -1,0 +1,51 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Kofi is 14. He just invented a way to beat the water walk."
+   },
+   "meet": {
+    "cap": "Every morning, Kofi carries water for his family. 20 litres at a time. 4 trips.",
+    "tag": [
+     "Kofi, 14",
+     320,
+     560
+    ],
+    "stamp": "06:00"
+   },
+   "idea": {
+    "cap": "Then, he had an idea. His grandfather's old bike."
+   },
+   "build": {
+    "cap": "4 jerrycans. 80 litres. 1 trip instead of 4."
+   },
+   "hill": {
+    "cap": "There's just one problem. The hill."
+   },
+   "snap": {
+    "cap": "Halfway up… the chain snaps.",
+    "stamp": "SNAP!"
+   },
+   "help": {
+    "cap": "His sisters push from behind. Then the neighbours join in."
+   },
+   "top": {
+    "cap": "They make it. 80 litres, home before school.",
+    "stamp": "07:30"
+   },
+   "fact": {
+    "big": "In rural sub-Saharan Africa, only about half of people have basic drinking water.",
+    "bigTop": 250
+   },
+   "still": {
+    "cap": "Kofi beat the walk. But the water itself? Still not safe to drink."
+   }
+  },
+  "end": {
+   "h": "What would<br>you invent?",
+   "s": "Comment below.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2025 via World Bank · Kofi is an illustrative story"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "This yellow jerrycan has the hardest job in the village."
+   },
+   "market": {
+    "cap": "It starts life at the market. Cheap, tough, and very, very yellow.",
+    "stamp": "Stop 0"
+   },
+   "river": {
+    "cap": "Stop one: the river. 20 litres in.",
+    "stamp": "Stop 1"
+   },
+   "head": {
+    "cap": "Stop two: a head. 20 kilos, all the way home.",
+    "stamp": "Stop 2"
+   },
+   "kitchen": {
+    "cap": "Stop three: the kitchen. Drinking, cooking, washing. All from this one can.",
+    "stamp": "Stop 3"
+   },
+   "who": {
+    "cap": "Who carries it? In 7 out of 10 homes without water on site, it's women and girls."
+   },
+   "again": {
+    "cap": "Tomorrow, it does it all again. And the day after."
+   },
+   "count": {
+    "big": "1.8 billion people collect water from outside their home.",
+    "bigTop": 250
+   }
+  },
+  "end": {
+   "h": "One jerrycan.<br>Every single day.",
+   "s": "Share this story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2023 · Illustrative story"
+ }
+}

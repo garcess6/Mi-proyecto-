@@ -323,3 +323,38 @@ function wellFixed(t){let s=sky(P.day,[440,150,36])+`<path d="M0 600 Q270 570 54
  s+=`<path d="M110 600 H260" stroke="${O}" stroke-width="3" stroke-dasharray="10 8"/><text x="185" y="590" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="20" fill="#1d1a16">far away</text>`;
  const k=ease(clamp(t/1));s+=`<g transform="translate(450,460) scale(${k})"><circle r="46" fill="#3f8a4a" stroke="${O}" stroke-width="4"/><path d="M-20 0 l14 14 l26 -28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
  return s}
+
+// ---------- semana 3: quiz v2, bici, clínica, mercado ----------
+function globe(x,y,r,t){return `<g transform="translate(${x},${y}) rotate(${t*8})"><circle r="${r}" fill="#5bb6d8" stroke="${O}" stroke-width="4"/>
+ <path d="M${-r*.5} ${-r*.5} q${r*.3} ${-r*.2} ${r*.5} ${r*.1} q${r*.1} ${r*.4} ${-r*.2} ${r*.5} q${-r*.4} ${-r*.1} ${-r*.3} ${-r*.6} Z" fill="#7bbf5a" stroke="${O}" stroke-width="2.5"/>
+ <path d="M${r*.1} ${-r*.1} q${r*.4} ${-r*.1} ${r*.5} ${r*.3} q${-r*.1} ${r*.5} ${-r*.4} ${r*.5} q${-r*.2} ${-r*.4} ${-r*.1} ${-r*.8} Z" fill="#7bbf5a" stroke="${O}" stroke-width="2.5"/></g>`}
+function quizCards(opts,pick,reveal){return opts.map((o,i)=>{const y=590+i*118,on=reveal&&pick===i,off=reveal&&pick!==i;
+ return `<g transform="translate(270,${y}) scale(${on?1.05:1})" opacity="${off?.45:1}"><rect x="-200" y="-46" width="400" height="92" rx="16" fill="${on?'#3f8a4a':'#fff'}" stroke="${O}" stroke-width="4"/>
+ <circle cx="-158" cy="0" r="26" fill="${on?'#fff':'#f6c344'}" stroke="${O}" stroke-width="3"/><text x="-158" y="10" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="28" fill="#1d1a16">${'ABC'[i]}</text>
+ <text x="20" y="13" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="36" fill="${on?'#fff':'#1d1a16'}">${o}</text></g>`}).join('')}
+function quizScene(t,icon,opts,mode,pick){ // mode: q | c | a
+ let s=`<rect width="540" height="960" fill="#f4ead6"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M0 ${i*100} H540" stroke="#e6dac2" stroke-width="2"/>`).join('')}`;
+ if(mode==='c'){const n=3-Math.min(2,Math.floor(t/.75));s+=`<circle cx="270" cy="390" r="${84+10*((t/.75)%1)}" fill="#e5484d" stroke="${O}" stroke-width="5"/><text x="270" y="428" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="104" fill="#fff">${n}</text>`}
+ else s+=`<g transform="translate(0,${Math.sin(t*2)*4})">${icon(t)}</g>`;
+ return s+quizCards(opts,pick,mode==='a')}
+function bike(x,y,s,t,cans=4,push=0){const wr=t*(push?2:5);let o=`<g transform="translate(${x},${y}) scale(${s})">`;
+ [[-70,0],[70,0]].forEach(([cx])=>{o+=`<g transform="translate(${cx},0) rotate(${wr*57})"><circle r="38" fill="none" stroke="${O}" stroke-width="6"/><path d="M-38 0 H38 M0 -38 V38" stroke="${O}" stroke-width="2"/></g>`});
+ o+=`<path d="M-70 0 L-20 -50 L40 -50 L70 0 M-20 -50 L0 0 L40 -50 M40 -50 L36 -70 M-26 -62 h24" stroke="#c4363a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const pos=[[-50,-60],[-14,-60],[22,-60],[58,-60]].slice(0,cans);pos.forEach(([px,py])=>o+=jerry(px,py-8,.75,'#f2c230',.9));
+ return o+'</g>'}
+function bulb(x,y,s,t){const g=.6+.4*Math.abs(Math.sin(t*5));return `<g transform="translate(${x},${y}) scale(${s})"><circle r="${44}" fill="#ffe27a" opacity="${g*.5}"/><path d="M-20 10 Q-34 -6 -28 -24 Q-18 -44 0 -44 Q18 -44 28 -24 Q34 -6 20 10 Z" fill="#ffd76a" stroke="${O}" stroke-width="3"/><rect x="-14" y="10" width="28" height="16" rx="3" fill="#c9d3da" stroke="${O}" stroke-width="2.5"/></g>`}
+function hill(p,t){let s=sky(p,[440,150,36])+cloud(60+t*5,120,.8);s+=`<path d="M0 960 L0 780 Q270 420 540 380 L540 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`+acacia(470,400,.8,p)+bush(120,760,1.2,p);return s}
+function clinic(t,night=1){let s=`<rect width="540" height="960" fill="${night?'#c9d6dd':'#e3eef2'}"/><rect y="760" width="540" height="200" fill="#a9b7bd" stroke="${O}" stroke-width="${SW}"/>
+ <rect x="360" y="140" width="130" height="130" fill="${night?'#25365f':'#7cc7ee'}" stroke="${O}" stroke-width="${SW}"/>${night?`<circle cx="430" cy="190" r="16" fill="#f4ead6"/>`:''}
+ <g transform="translate(110,200)"><rect x="-40" y="-40" width="80" height="80" rx="8" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M-12 -28 h24 v16 h16 v24 h-16 v16 h-24 v-16 h-16 v-24 h16 Z" fill="#e5484d"/></g>
+ <rect x="60" y="640" width="300" height="50" rx="8" fill="#fff" stroke="${O}" stroke-width="${SW}"/><path d="M60 690 V760 M360 690 V760" stroke="${O}" stroke-width="6"/>`;
+ return s}
+function dryTap(x,y,s,t){const d=(t*1.2)%1;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-80 0 H20 Q50 0 50 30 V50" fill="none" stroke="${O}" stroke-width="26" stroke-linecap="round"/><path d="M-80 0 H20 Q50 0 50 30 V50" fill="none" stroke="#c9d3da" stroke-width="18" stroke-linecap="round"/>
+ <rect x="-50" y="-34" width="30" height="22" rx="5" fill="#e5484d" stroke="${O}" stroke-width="3"/>${d<.3?`<circle cx="50" cy="${66+d*60}" r="4" fill="#9fd8ef" stroke="${O}" stroke-width="1"/>`:''}</g>`}
+const bucket=(x,y,s,fill='#9fd8ef')=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-40 -60 L-32 0 H32 L40 -60 Z" fill="#2f6f9f" stroke="${O}" stroke-width="${SW}"/><ellipse cx="0" cy="-60" rx="40" ry="10" fill="${fill}" stroke="${O}" stroke-width="2.5"/><path d="M-40 -60 Q0 -110 40 -60" fill="none" stroke="${O}" stroke-width="3"/></g>`;
+function baby(x,y,s,t){return `<g transform="translate(${x},${y}) scale(${s}) rotate(${Math.sin(t*2)*3})"><ellipse rx="40" ry="24" fill="#f4ead6" stroke="${O}" stroke-width="${SW}"/><circle cx="-30" cy="-6" r="16" fill="#6b3e26" stroke="${O}" stroke-width="${SW}"/><path d="M-36 -8 q3 2 6 0 M-26 -8 q3 2 6 0" stroke="${O}" stroke-width="1.6" fill="none"/></g>`}
+function market(p,t){let s=sky(p,[440,150,36])+`<path d="M0 640 L540 640 L540 960 L0 960 Z" fill="${p.ground}" stroke="${O}" stroke-width="${SW}"/>`;
+ s+=`<rect x="60" y="420" width="420" height="40" fill="#e5484d" stroke="${O}" stroke-width="${SW}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${60+i*70}" y="420" width="35" height="40" fill="#fff" opacity=".8"/>`).join('')}<path d="M80 460 V680 M460 460 V680" stroke="${O}" stroke-width="8"/>
+ <rect x="70" y="640" width="400" height="30" fill="#a8783c" stroke="${O}" stroke-width="${SW}"/>`;
+ for(let r=0;r<2;r++)for(let c=0;c<5;c++)s+=jerry(120+c*75,640-r*62,1.3,'#f2c230');
+ return s+headBody(450,900,1,'#5a3420','#7a4aa0','#e86a33',{t})}

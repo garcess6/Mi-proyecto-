@@ -1,0 +1,74 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-4%",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Five water myths. Myth, or fact? Keep score at home.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m1",
+   "text": "Number one. If water looks clear, it's safe.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r1",
+   "text": "Myth. The germs that make you sick are invisible.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m2",
+   "text": "Number two. Only two and a half percent of Earth's water is fresh water.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r2",
+   "text": "Fact. And most of that is frozen.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m3",
+   "text": "Number three. Boiling water removes chemicals.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r3",
+   "text": "Myth. Boiling kills germs, but chemicals stay.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m4",
+   "text": "Number four. Women and girls do most of the water collecting.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r4",
+   "text": "Fact. In seven out of ten homes without water on site.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m5",
+   "text": "Number five. Faeces in water is the biggest risk to drinking water safety.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r5",
+   "text": "Fact. One point seven billion people drink from a contaminated source.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "final",
+   "text": "Final score: three facts, two myths. How did you do?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "end",
+   "text": "Comment your score, and follow for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

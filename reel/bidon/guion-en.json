@@ -1,0 +1,54 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-10%",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.6,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "This yellow jerrycan has the hardest job in the village. Follow it for one day.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "market",
+   "text": "It starts life at the market. Cheap, tough, and very, very yellow.",
+   "pause_after": 0.65
+  },
+  {
+   "id": "river",
+   "text": "Stop one: the river. Twenty litres in.",
+   "pause_after": 0.65
+  },
+  {
+   "id": "head",
+   "text": "Stop two: a head. Twenty kilos, all the way home.",
+   "pause_after": 0.65
+  },
+  {
+   "id": "kitchen",
+   "text": "Stop three: the kitchen. Drinking, cooking, washing. All from this one can.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "who",
+   "text": "And who carries it? In seven out of ten homes without water on site, it's women and girls.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "again",
+   "text": "Tomorrow, it does it all again. And the day after.",
+   "pause_after": 0.75
+  },
+  {
+   "id": "count",
+   "text": "Around the world, one point eight billion people collect water from outside their home.",
+   "pause_after": 0.85
+  },
+  {
+   "id": "end",
+   "text": "Share this, and follow for the stories behind the water.",
+   "pause_after": 0.55
+  }
+ ]
+}
