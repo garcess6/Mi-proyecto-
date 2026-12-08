@@ -3,7 +3,7 @@
  "rate": "-5%",
  "lead": 0.3,
  "gap": 0.35,
- "tail": 4.6,
+ "tail": 3.4,
  "segments": [
   {
    "id": "hook",
