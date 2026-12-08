@@ -12,7 +12,9 @@
   #cap{position:absolute;top:92px;left:50%;transform:translateX(-50%);max-width:470px;background:#fff;border:2px solid #2b2118;
     border-radius:6px;padding:7px 13px;font-size:21px;font-weight:600;color:#1d1a16;line-height:1.28;text-align:center;
     box-shadow:0 3px 0 rgba(0,0,0,.18);opacity:0}
-  #cap span{opacity:0}
+  #cap span{opacity:0;margin:0 3px}
+  #cap span.hl{background:#f6c344;padding:0 5px;border-radius:4px}
+  #grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply}
   #cap{width:max-content}
   #stamp{position:absolute;left:34px;top:178px;background:#f4ead6;border:3px solid #2b2118;border-radius:4px;padding:2px 16px 4px;
     font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:54px;color:#1d1a16;letter-spacing:1px;
@@ -41,6 +43,7 @@
   <div id="tag"></div>
   <div id="end"><div class="h" id="eh"></div><div class="s" id="es"></div><div class="cta" id="ec"></div><div class="handle">@aquacoreglobal</div></div>
   <div id="src"></div>
+  <svg id="grain" viewBox="0 0 540 960"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="540" height="960" filter="url(#gn)"/></svg>
 </div>
 <script>
 const C=window.CFG, SEG={};C.timing.segments.forEach(s=>SEG[s.id]=s);
@@ -55,18 +58,22 @@ function current(t){let cur=SCHED[0],idx=0;SCHED.forEach((s,i)=>{if(t>=(i?T(s[0]
 function revealCount(seg,t,n){const w=seg.words;if(t<seg.start)return 0;let k=0;w.forEach(x=>{if(t>=x.t)k++});return Math.min(n,Math.ceil(k/w.length*n))}
 let lastCap='';
 window.render=t=>{
+  document.getElementById('grain').style.display=C.v2?'block':'none';
   const [[id,draw,o],i]=current(t);const seg=T(id);const st=i?seg.start-.25:0;const en=i<SCHED.length-1?T(SCHED[i+1][0]).start-.25:C.timing.total;
   const lt=t-st,k=pr(t,st,en);
   $("scene").innerHTML=draw(lt);
-  $("cam").style.transform=`scale(${o.zoom[0]+(o.zoom[1]-o.zoom[0])*k})`;
+  const punch=C.v2?0.07*(1-ease(clamp(lt/0.3))):0;
+  $("cam").style.transform=`scale(${o.zoom[0]+(o.zoom[1]-o.zoom[0])*k+punch})`;
+  if(C.v2)$("cam").style.filter=lt<0.12?`blur(${(1-lt/0.12)*3}px)`:'none';
   const tx=C.text[id]||{};
   // big hook text
   const big=$("big");if(tx.big){if(big.dataset.k!==id){big.dataset.k=id;big.innerHTML=tx.big.split(" ").map(w=>`<span>${w}</span>`).join(" ")}
     const sp=[...big.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{const on=j<n;s.style.opacity=on?1:0;s.style.transform=on?'scale(1)':'scale(.7)'});big.style.opacity=1;big.style.top=(tx.bigTop||300)+'px'}
   else big.style.opacity=0;
   // caption box
-  const cap=$("cap");if(tx.cap){if(cap.dataset.k!==id){cap.dataset.k=id;cap.innerHTML=tx.cap.split(" ").map(w=>`<span>${w}</span>`).join(" ")}
-    const sp=[...cap.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{s.style.opacity=1;s.style.display=j<n?'inline':'none'});cap.style.opacity=n>0?1:0}
+  const cap=$("cap");if(tx.cap){if(cap.dataset.k!==id){cap.dataset.k=id;cap.innerHTML=tx.cap.split(" ").map(w=>`<span class="${C.v2&&/[0-9%]/.test(w)?'hl':''}">${w}</span>`).join(" ")}
+    const sp=[...cap.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{s.style.opacity=1;s.style.display=j<n?'inline-block':'none';
+      if(C.v2){const tj=seg.words[Math.min(seg.words.length-1,Math.floor(j/sp.length*seg.words.length))].t;const p=back(clamp((t-tj)/0.18));s.style.transform=`scale(${0.6+0.4*p})`}});cap.style.opacity=n>0?1:0}
   else cap.style.opacity=0;
   // stamp
   const stp=$("stamp");if(tx.stamp){stp.textContent=tx.stamp;const p=back(pr(lt,0,.35));stp.style.opacity=clamp(p*2);stp.style.transform=`rotate(-4deg) scale(${.6+.4*p})`}else stp.style.opacity=0;
