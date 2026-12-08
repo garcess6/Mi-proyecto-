@@ -30,3 +30,9 @@ Basado en el análisis plano a plano de los 3 videos con más rendimiento del ni
 7. **Gancho por inversión de tendencia** (audio o meme viral seguido de la realidad del agua) o por una imagen de impacto.
 8. **Material:** primero, metraje propio de terreno (ningún stock lo supera); después, stock documental (Thirty Story/Pexels); y para planos imposibles, IA generativa de alta calidad (Veo 3.1 o Seedance) con aspecto documental, nunca "brillante".
 9. **Revisión de calidad antes de enviar un borrador:** verlo sin sonido (¿se entiende?), con sonido (¿emociona?) y comprobar que nada "huela" a plantilla.
+
+## Calidad v2 (08-12-2026, aprobada)
+- **Voz:** ElevenLabs a través de vidIQ: *Liam* (energético) para quizzes y mitos, *George* (narrador cálido) para historias. Se monta frase a frase con `reel/voz_lineas.py`.
+- **Música:** pistas originales generadas con vidIQ (`reel/audio/musica-quiz.mp3`, `reel/audio/musica-historia.mp3`), que se atenúan solas bajo la voz.
+- **Imagen:** pequeño zoom con desenfoque y "whoosh" en cada cambio de escena, palabras que entran con rebote, cifras resaltadas en amarillo y textura de papel (`v2` en `reel/ilustrado/base.html`).
+- **Coste aproximado:** unos 28 créditos de vidIQ por video (la voz); la música se reutiliza.
