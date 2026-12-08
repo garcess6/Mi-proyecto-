@@ -60,3 +60,9 @@ Comunidades de las regiones con menos acceso a agua potable, sobre todo zonas ru
 - Metricool no devuelve el tiempo de visionado ni el % de video visto. Hace falta una cuenta TikTok **Business** para medir la retención.
 - Tendencias (vidIQ): los quizzes que más rinden usan el gancho de reto de puntuación ("Can you get 5/7?"), un temporizador con tictac y opción múltiple (entre 3,7 y 9,7 veces la media de su cuenta). En el nicho funcionan los "Did you know…" animados (40 veces) y los ensayos animados con datos.
 - Cambios aplicados en la semana 2: quizzes de "Can you get 4/4?" con tictac en la cuenta atrás y tarjetas A/B/C; historias con un giro a mitad del video (Kofi: "the chain snaps").
+
+## Decisión 08-12-2026: volumen para testear
+- Fase de test: **prima el volumen sobre la perfección**. Hay que publicar mucho, medir y replicar lo que funcione.
+- Los reels ilustrados se publican en **TikTok e Instagram (Reels)**, con la etiqueta de IA en ambas. Si coinciden con otras series ("Water Explained") y salen 2 al día, no pasa nada.
+- Horarios: 10:00 y 18:00 (Lagos) para repartir cuando hay 2 en el mismo día.
+- En Instagram, el texto de la publicación es el mismo que en TikTok, pero sin #LearnOnTikTok y con #AquaCore.
