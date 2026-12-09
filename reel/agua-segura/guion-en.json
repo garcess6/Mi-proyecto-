@@ -1,0 +1,48 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.4,
+ "gap": 0.5,
+ "tail": 3.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "No safe tap at home? There are four ways to make water safer. And number four only needs sunlight. Let's go.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "boil",
+   "text": "Method one: boil. Bring the water to a rolling boil for one minute. High up in the mountains, three minutes. It kills germs. But it doesn't remove dirt, or chemicals.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "chlor",
+   "text": "Method two: chlorine. Add the right dose of a chlorine tablet, or household bleach. Then wait at least thirty minutes before you drink.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "filt",
+   "text": "Method three: filter. A good ceramic or membrane filter can trap many germs. But keep it clean, or it stops working.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "sun",
+   "text": "Method four: the sun. Fill a clear plastic bottle, and leave it in full sunlight for six hours. Two days, if it's cloudy. The sun's UV light damages the germs.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "rule",
+   "text": "One rule for all four: start with the clearest water you can. Let it settle, or strain it through a clean cloth first.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "store",
+   "text": "And store it in a clean, covered container, so it doesn't get dirty again.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Save this for later, and send it to someone who might need it. Follow AquaCore for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.4,
+ "gap": 0.5,
+ "tail": 3.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "One sip of contaminated water. Here's what cholera does next, step by step. Stay to the end, because the treatment is almost free.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "sip",
+   "text": "It starts with a single sip. The water looks clean. It tastes normal. But it carries cholera bacteria.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "gut",
+   "text": "The bacteria travel to your small intestine, attach to its wall, and start multiplying.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "toxin",
+   "text": "There, they release a toxin. It makes your gut push water out, instead of absorbing it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "wait",
+   "text": "Somewhere between twelve hours and five days later, it starts. Most people only get mild symptoms, or none at all. But they can still spread the bacteria.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "severe",
+   "text": "In severe cases, it's acute watery diarrhoea. The body loses water fast. And without treatment, cholera can kill within hours.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "ors",
+   "text": "Here's the twist. The main treatment is water. With salt and sugar. It's called oral rehydration solution, and most people recover with it, if they get it fast.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "cure",
+   "text": "But the real cure is safe water and sanitation. So that first sip never happens.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Send this to someone who thinks one sip won't hurt. And follow AquaCore for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

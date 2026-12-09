@@ -1,0 +1,13 @@
+{"en":{"pill":"STEP BY STEP","chapters":["sip","gut","toxin","wait","severe"],
+ "text":{
+  "hook":{"flip":["ONE SIP","WHAT NEXT?"],"cap":"One sip of contaminated water. Here's what *cholera does next, step by step. Stay to the end: the *treatment *is *almost *free.","label":"Cholera, step by step"},
+  "sip":{"flip":["STEP 1","THE SIP"],"cap":"It starts with a single sip. The water *looks *clean. It *tastes *normal. But it carries *cholera *bacteria.","label":"Step 1 of 5","badges":[["VIBRIO CHOLERAE",260,560,4.4]]},
+  "gut":{"flip":["STEP 2","THE GUT"],"cap":"The bacteria travel to your *small *intestine, attach to its wall, and start *multiplying.","label":"Step 2 of 5"},
+  "toxin":{"flip":["STEP 3","THE TOXIN"],"cap":"There, they release a *toxin. It makes your gut *push *water *out, instead of absorbing it.","label":"Step 3 of 5","badges":[["TOXIN",30,290,1.2]]},
+  "wait":{"flip":["STEP 4","THE WAIT"],"cap":"Between 12 hours and 5 days later, it starts. Most people get *mild *symptoms, or none at all. But they can *still *spread *it.","label":"Step 4 of 5"},
+  "severe":{"flip":["STEP 5","SEVERE CASES"],"cap":"In severe cases: *acute *watery *diarrhoea. The body *loses *water *fast. Without treatment, cholera can *kill *within *hours.","label":"Step 5 of 5","badges":[["DEHYDRATION",290,290,3]]},
+  "ors":{"flip":["THE TWIST"],"cap":"The twist? The main treatment is *water. With *salt and *sugar. *Oral *rehydration *solution. Most people recover with it, *if *they *get *it *fast.","label":"Treatment"},
+  "cure":{"flip":["REAL CURE"],"cap":"But the real cure is *safe *water and *sanitation. So that first sip *never *happens.","label":"Prevention"},
+  "cta":{"flip":["SEND THIS"],"cap":"Send this to someone who thinks *\"one *sip *won't *hurt.\" And follow *AquaCore for more.","label":"@aquacoreglobal"}
+ },
+ "source":"Source: WHO Cholera fact sheet · Educational content, not medical advice"}}

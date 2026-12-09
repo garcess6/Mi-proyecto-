@@ -1,0 +1,12 @@
+{"en":{"pill":"SAVE THIS","chapters":["boil","chlor","filt","sun"],
+ "text":{
+  "hook":{"flip":["4 WAYS TO","SAFER WATER"],"cap":"No safe tap at home? There are *four *ways to make water safer. And number 4 only needs *sunlight.","label":"At home · no plumbing needed"},
+  "boil":{"flip":["METHOD 1","BOIL"],"cap":"Method 1: boil. A *rolling *boil for 1 minute. High in the mountains, 3 minutes. It kills germs. But it *doesn't *remove dirt or chemicals.","label":"Method 1 of 4","badges":[["1 MIN",30,290,2],["3 MIN · HIGH ALTITUDE",230,560,5]]},
+  "chlor":{"flip":["METHOD 2","CHLORINE"],"cap":"Method 2: chlorine. The *right *dose of a chlorine tablet, or household bleach. Then *wait at least 30 minutes before you drink.","label":"Method 2 of 4","badges":[["RIGHT DOSE",30,290,1.5],["WAIT 30 MIN",330,560,4.5]]},
+  "filt":{"flip":["METHOD 3","FILTER"],"cap":"Method 3: filter. A good *ceramic or *membrane filter can trap many germs. But *keep *it *clean, or it stops working.","label":"Method 3 of 4","badges":[["CLEAN IT OFTEN",290,560,5]]},
+  "sun":{"flip":["METHOD 4","THE SUN"],"cap":"Method 4: the sun. A *clear *plastic *bottle in full sunlight for 6 hours. 2 days if it's cloudy. *UV *light damages the germs.","label":"Method 4 of 4","badges":[["6 HOURS",30,290,3],["CLOUDY: 2 DAYS",290,560,7]]},
+  "rule":{"flip":["ONE RULE"],"cap":"One rule for all four: start with the *clearest water you can. *Let *it *settle, or *strain it through a clean cloth first.","label":"Before any method"},
+  "store":{"flip":["THEN STORE"],"cap":"And store it in a *clean, *covered container, so it doesn't get dirty again.","label":"After any method"},
+  "cta":{"flip":["SAVE THIS"],"cap":"*Save this for later, and send it to someone who might need it. Follow *AquaCore for more.","label":"@aquacoreglobal"}
+ },
+ "source":"Sources: US CDC — Making Water Safe in an Emergency · CDC Household Water Treatment · WHO"}}
