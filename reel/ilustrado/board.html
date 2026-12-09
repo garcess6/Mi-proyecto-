@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Board Reel</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:#111222;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  #stage{position:relative;width:540px;height:960px;overflow:hidden}
+  #bg{position:absolute;inset:0;width:540px;height:960px}
+  #brand{position:absolute;left:22px;top:34px;display:flex;align-items:center;gap:7px;color:#fff;font-weight:800;font-size:15px;letter-spacing:2.5px}
+  #brand svg{width:18px;height:22px}
+  #pill{position:absolute;right:22px;top:30px;border:1.5px solid #f2c14e;color:#f2c14e;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:1.5px}
+  #flip{position:absolute;left:0;right:0;top:92px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .row{display:flex;gap:4px}
+  .tile{position:relative;width:34px;height:48px;background:linear-gradient(#24253f 0 49%,#1a1b30 51% 100%);border-radius:4px;
+    box-shadow:0 3px 0 #0a0b16,0 6px 12px rgba(0,0,0,.45);font-family:"DejaVu Sans Mono",Menlo,monospace;font-weight:700;font-size:32px;
+    color:#f2c14e;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .tile.w{color:#fff}
+  .sm .tile{width:29px;height:42px;font-size:27px}
+  .sm .tile.sp{width:11px}
+  .tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#0a0b16}
+  .tile.sp{background:transparent;box-shadow:none;width:14px}
+  .tile.sp::after{display:none}
+  #card{position:absolute;left:40px;top:262px;width:460px;height:390px;border-radius:22px;border:2.5px solid #f2c14e;
+    background:radial-gradient(120% 90% at 50% 20%,#2c2d55,#16172c);box-shadow:0 0 0 6px rgba(242,193,78,.08),0 18px 40px rgba(0,0,0,.55);overflow:hidden}
+  #card svg{position:absolute;inset:0;width:460px;height:390px}
+  #label{position:absolute;left:50%;top:636px;transform:translateX(-50%);background:#f2c14e;color:#151628;font-weight:800;font-size:14px;
+    padding:7px 16px;border-radius:20px;letter-spacing:.5px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .badge{position:absolute;background:#151628;border:2px solid #f2c14e;color:#f2c14e;font-weight:900;font-size:20px;padding:6px 13px;border-radius:12px;
+    box-shadow:0 6px 16px rgba(0,0,0,.5);white-space:nowrap;opacity:0}
+  #cap{position:absolute;left:34px;right:34px;top:700px;text-align:center;color:#fff;font-weight:800;font-size:29px;line-height:1.22;
+    text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  #cap span{display:inline-block;margin:0 4px}
+  #cap span.hl{color:#f2c14e}
+  #dots{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;gap:7px}
+  #dots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+  #dots i.on{background:#f2c14e}
+  #src{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;color:rgba(255,255,255,.55);padding:0 30px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bg" viewBox="0 0 540 960"></svg>
+  <div id="brand"><svg viewBox="0 0 18 22"><path d="M9 1 C9 1 1 10 1 14 a8 8 0 0 0 16 0 C17 10 9 1 9 1Z" fill="#f2c14e"/></svg>AQUACORE</div>
+  <div id="pill"></div>
+  <div id="flip"></div>
+  <div id="card"><svg id="scene" viewBox="0 0 460 390"></svg></div>
+  <div id="label"></div>
+  <div class="badge" id="b0"></div><div class="badge" id="b1"></div>
+  <div id="cap"></div>
+  <div id="dots"></div>
+  <div id="src"></div>
+</div>
+<script>
+const C=window.CFG, SEG={};C.timing.segments.forEach(s=>SEG[s.id]=s);
+const T=id=>SEG[id];
+</script>
+<script src="lib.js"></script><script src="boardlib.js"></script>
+<script>document.write('<script src="'+C.scenes+'"><\/script>')</script>
+<script>
+function current(t){let cur=SCHED[0],idx=0;SCHED.forEach((s,i)=>{if(t>=(i?T(s[0]).start-.25:0)){cur=s;idx=i}});return [cur,idx]}
+function revealCount(seg,t,n){const w=seg.words;if(t<seg.start)return 0;let k=0;w.forEach(x=>{if(t>=x.t)k++});return Math.min(n,Math.ceil(k/w.length*n))}
+// background: navy -> purple -> sunset with drifting gold dust
+function bg(t){let s=`<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111222"/><stop offset=".55" stop-color="#2a1f4a"/><stop offset=".85" stop-color="#7a3550"/><stop offset="1" stop-color="#E06A3B"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".48" r=".5"><stop offset="0" stop-color="#f2c14e" stop-opacity=".16"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient></defs>
+ <rect width="540" height="960" fill="url(#bgg)"/><ellipse cx="270" cy="460" rx="330" ry="300" fill="url(#glow)"/>`;
+ for(let i=0;i<55;i++){const sp=6+(i*7)%13,x=(i*97+Math.sin(t*.3+i)*12)%540,y=(960-((i*173+t*sp)%1000))+20,r=i%6?1.1:2.1,o=.25+.5*Math.abs(Math.sin(t*.8+i));
+  s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#f6d27a" opacity="${o.toFixed(2)}"/>`}
+ return s}
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function flipRows(lines,lt){ // each char settles at its own time with random cycling before
+  let k=0;return lines.map((ln,r)=>`<div class="row">`+[...ln].map((ch,j)=>{const settle=.12+k*.035+r*.05;k++;
+    if(ch===' ')return `<div class="tile sp"></div>`;
+    const done=lt>=settle;const c=done?ch:GL[(Math.floor(lt*28)+j*7+r*3)%GL.length];
+    const sq=done?Math.min(1,(lt-settle)/.08):Math.abs(Math.sin(lt*40+j));
+    return `<div class="tile ${r?'w':''}"><span style="display:inline-block;transform:scaleY(${(0.35+0.65*sq).toFixed(2)})">${c}</span></div>`}).join('')+`</div>`).join('')}
+let dotsBuilt=false;
+window.render=t=>{
+  $("bg").innerHTML=bg(t);
+  const [[id,draw,o],i]=current(t);const seg=T(id);const st=i?seg.start-.25:0;const en=i<SCHED.length-1?T(SCHED[i+1][0]).start-.25:C.timing.total;
+  const lt=t-st,k=pr(t,st,en);const tx=C.text[id]||{};
+  $("pill").textContent=C.pill||'';
+  $("scene").innerHTML=draw(lt);
+  // card: pop in on each chapter + slow push
+  const p=back(clamp(lt/.45));const fl=Math.sin(t*1.3)*3;
+  $("card").style.transform=`translateY(${fl.toFixed(1)}px) scale(${(0.92+0.08*p)*(1+0.03*k)})`;
+  $("card").style.opacity=clamp(lt/.2);
+  // flipboard
+  $("flip").innerHTML=flipRows(tx.flip||[],lt);$("flip").className=Math.max(0,...(tx.flip||[]).map(l=>l.length))>11?'sm':'';
+  // label
+  const lb=$("label");lb.style.display=tx.label?'block':'none';lb.textContent=tx.label||'';lb.style.opacity=clamp((lt-.3)/.3);
+  // badges [text,x,y,delay]
+  [0,1].forEach(j=>{const b=$("b"+j),d=(tx.badges||[])[j];if(!d){b.style.opacity=0;return}
+    b.textContent=d[0];b.style.left=d[1]+'px';b.style.top=d[2]+'px';const q=back(clamp((lt-(d[3]||.8))/.3));b.style.opacity=clamp(q*2);b.style.transform=`rotate(${j?3:-3}deg) scale(${.5+.5*q})`});
+  // captions, yellow highlights for numbers and *marked* words
+  const cap=$("cap");if(tx.cap){if(cap.dataset.k!==id){cap.dataset.k=id;cap.innerHTML=tx.cap.split(" ").map(w=>{const hl=/[0-9%]/.test(w)||/^\*/.test(w);return `<span class="${hl?'hl':''}">${w.replace(/\*/g,'')}</span>`}).join(" ")}
+    const sp=[...cap.children];const n=revealCount(seg,t,sp.length);sp.forEach((s,j)=>{s.style.display=j<n?'inline-block':'none';
+      const tj=seg.words[Math.min(seg.words.length-1,Math.floor(j/sp.length*seg.words.length))].t;const q=back(clamp((t-tj)/0.18));s.style.transform=`scale(${0.6+0.4*q})`});cap.style.opacity=1}
+  else cap.style.opacity=0;
+  // chapter progress dots
+  const ch=C.chapters||[];$("dots").innerHTML=ch.map((c,j)=>`<i class="${ch.indexOf(id)>=j||(SCHED.findIndex(s=>s[0]===id)>SCHED.findIndex(s=>s[0]===ch[ch.length-1])&&ch.length)?'on':''}"></i>`).join('');
+  $("src").textContent=C.source;
+};
+</script>
+</body>
+</html>

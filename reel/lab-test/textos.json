@@ -1,0 +1,132 @@
+{
+ "en": {
+  "pill": "90 SECONDS",
+  "chapters": [
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "text": {
+   "hook": {
+    "flip": [
+     "HOW A LAB",
+     "READS WATER"
+    ],
+    "cap": "This is how a lab tells if your water is safe. With one tiny dish. Give me 90 seconds, and you'll *read the result yourself.",
+    "label": "One dish · one answer"
+   },
+   "four": {
+    "flip": [
+     "4 STEPS"
+    ],
+    "cap": "It all comes down to *four steps.",
+    "label": "Step by step"
+   },
+   "s1": {
+    "flip": [
+     "STEP 1",
+     "THE SAMPLE"
+    ],
+    "cap": "Step 1: the sample. A *sterile bottle. Fill it, seal it, *keep *it *cool, and get it to the lab fast.",
+    "label": "Step 1 of 4",
+    "badges": [
+     [
+      "STERILE",
+      40,
+      300,
+      1.2
+     ],
+     [
+      "KEEP COOL",
+      360,
+      560,
+      4.6
+     ]
+    ]
+   },
+   "s2": {
+    "flip": [
+     "STEP 2",
+     "THE FILTER"
+    ],
+    "cap": "Step 2: the filter. Exactly 100 millilitres pass through a membrane with holes so small, *bacteria can't get through.",
+    "label": "Step 2 of 4",
+    "badges": [
+     [
+      "100 mL",
+      30,
+      290,
+      1.5
+     ],
+     [
+      "0.45 µm holes",
+      330,
+      560,
+      4.5
+     ]
+    ]
+   },
+   "s3": {
+    "flip": [
+     "STEP 3",
+     "INCUBATE"
+    ],
+    "cap": "Step 3: incubate. Onto a dish of *bacteria *food, into an incubator at 35 degrees, for about 24 hours.",
+    "label": "Step 3 of 4",
+    "badges": [
+     [
+      "35 °C",
+      30,
+      560,
+      3.5
+     ],
+     [
+      "~24 H",
+      400,
+      290,
+      5.5
+     ]
+    ]
+   },
+   "s4": {
+    "flip": [
+     "STEP 4",
+     "READ IT"
+    ],
+    "cap": "Step 4: read it. Every dot is a *colony from a single bacterium. And with some tests, *E. *coli *turns *blue.",
+    "label": "Step 4 of 4",
+    "badges": [
+     [
+      "BLUE = E. COLI",
+      300,
+      290,
+      5.2
+     ]
+    ]
+   },
+   "rule": {
+    "flip": [
+     "THE RULE"
+    ],
+    "cap": "The World Health Organization's rule is simple. *Zero *E. *coli, in every 100 millilitres. One *blue *dot means faecal contamination.",
+    "label": "WHO guideline"
+   },
+   "payoff": {
+    "flip": [
+     "YOU READ IT"
+    ],
+    "cap": "And that's it. You just *read *a *water *test.",
+    "label": "Clean vs contaminated"
+   },
+   "cta": {
+    "flip": [
+     "SEND THIS"
+    ],
+    "cap": "Send this to someone who always says, *\"it *looks *clean.\" And follow *AquaCore for more.",
+    "label": "@aquacoreglobal"
+   }
+  },
+  "source": "Sources: US EPA Method 1604 · WHO Guidelines for Drinking-water Quality"
+ }
+}

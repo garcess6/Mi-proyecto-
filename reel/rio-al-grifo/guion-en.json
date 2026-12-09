@@ -1,0 +1,58 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.4,
+ "gap": 0.5,
+ "tail": 3.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Before it reached your glass, your tap water was probably a muddy river. Here's how it got clean, stage by stage.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st1",
+   "text": "Stage one: intake. Water is pumped in from a river, a lake, or underground. Screens catch the big stuff. Branches, plastic, even fish.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st2",
+   "text": "Stage two: coagulation. Chemicals are added that neutralise the tiny particles, so they start sticking together.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st3",
+   "text": "Stage three: flocculation. Slow, gentle mixing turns them into bigger, heavier clumps, called floc.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st4",
+   "text": "Stage four: sedimentation. The water rests in huge tanks, and the heavy floc sinks to the bottom.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st5",
+   "text": "Stage five: filtration. The water trickles down through layers of sand and gravel, sometimes charcoal, which trap smaller particles and some germs.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st6",
+   "text": "Stage six: disinfection. Chlorine, or a similar disinfectant, kills the germs that are left. A tiny amount stays in the water, to keep protecting it inside the pipes.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "st7",
+   "text": "Stage seven: tested, stored, and pumped through kilometres of pipes. All the way to your tap.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "fact",
+   "text": "That's the journey most of us never think about. But two point one billion people don't have safely managed drinking water. For many of them, the river is the tap.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "cta",
+   "text": "Send this to someone who takes their tap for granted. And follow AquaCore for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.4,
+ "gap": 0.5,
+ "tail": 3.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "This is how a lab tells if your water is safe. With one tiny dish. Give me ninety seconds, and you'll read the result yourself.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "four",
+   "text": "It all comes down to four steps.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "s1",
+   "text": "Step one: the sample. A sterile bottle. Fill it, seal it, keep it cool, and get it to the lab fast.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "s2",
+   "text": "Step two: the filter. Exactly one hundred millilitres pass through a membrane with holes so small, bacteria can't get through. They stay on the filter.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "s3",
+   "text": "Step three: incubate. The filter goes onto a dish of bacteria food, into an incubator at thirty-five degrees, for about twenty-four hours.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "s4",
+   "text": "Step four: read it. Every dot is a colony that grew from a single bacterium. And with some tests, E. coli turns blue.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "rule",
+   "text": "The World Health Organization's rule is simple. Zero E. coli, in every hundred millilitres. One blue dot means faecal contamination.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "payoff",
+   "text": "And that's it. You just read a water test.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Send this to someone who always says, it looks clean. And follow AquaCore for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

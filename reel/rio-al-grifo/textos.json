@@ -1,0 +1,14 @@
+{"en":{"pill":"STAGE BY STAGE","chapters":["st1","st2","st3","st4","st5","st6","st7"],
+ "text":{
+  "hook":{"flip":["RIVER","TO YOUR TAP"],"cap":"Before it reached your glass, your tap water was probably a *muddy *river. Here's how it got clean, *stage *by *stage.","label":"The journey of your water"},
+  "st1":{"flip":["STAGE 1","INTAKE"],"cap":"Stage 1: intake. Pumped in from a river, a lake, or underground. *Screens catch the big stuff. Branches, plastic, *even *fish.","label":"Stage 1 of 7","badges":[["SCREENS",340,290,2.5]]},
+  "st2":{"flip":["STAGE 2","COAGULATION"],"cap":"Stage 2: coagulation. Chemicals *neutralise the tiny particles, so they start *sticking *together.","label":"Stage 2 of 7","badges":[["+ COAGULANT",30,290,1.6]]},
+  "st3":{"flip":["STAGE 3","FLOCCULATION"],"cap":"Stage 3: flocculation. Slow, gentle mixing makes bigger, heavier clumps, called *floc.","label":"Stage 3 of 7","badges":[["FLOC",380,560,5.5]]},
+  "st4":{"flip":["STAGE 4","SEDIMENTATION"],"cap":"Stage 4: sedimentation. The water rests in *huge *tanks, and the heavy floc *sinks *to *the *bottom.","label":"Stage 4 of 7"},
+  "st5":{"flip":["STAGE 5","FILTRATION"],"cap":"Stage 5: filtration. Down through layers of *sand and *gravel, sometimes *charcoal, trapping smaller particles and some germs.","label":"Stage 5 of 7"},
+  "st6":{"flip":["STAGE 6","DISINFECTION"],"cap":"Stage 6: disinfection. *Chlorine kills the germs that are left. A tiny amount stays in the water, to *keep *protecting *it inside the pipes.","label":"Stage 6 of 7","badges":[["CHLORINE",30,290,1.4],["RESIDUAL IN PIPES",270,560,7.4]]},
+  "st7":{"flip":["STAGE 7","TO YOUR TAP"],"cap":"Stage 7: *tested, *stored, and pumped through *kilometres *of *pipes. All the way to your tap.","label":"Stage 7 of 7","badges":[["TESTED",30,290,1.2]]},
+  "fact":{"flip":["THE OTHER","SIDE"],"cap":"The journey most of us never think about. But 2.1 billion people don't have safely managed drinking water. For many, *the *river *is *the *tap.","label":"WHO/UNICEF JMP 2025"},
+  "cta":{"flip":["SEND THIS"],"cap":"Send this to someone who *takes *their *tap *for *granted. And follow *AquaCore for more.","label":"@aquacoreglobal"}
+ },
+ "source":"Sources: US CDC — How Water Treatment Works · WHO/UNICEF JMP 2025"}}

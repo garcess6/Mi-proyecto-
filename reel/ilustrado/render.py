@@ -16,7 +16,7 @@ D = timing["total"]; FPS = 30; W = tempfile.mkdtemp()
 node = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();
 const p=await b.newPage({{viewport:{{width:540,height:960}},deviceScaleFactor:2}});
 p.on('pageerror',e=>{{console.error('PAGE ERROR',e.message);process.exit(1)}});
-await p.addInitScript(c=>{{window.CFG=c}}, {json.dumps(cfg)});await p.goto('file://{ROOT}/reel/ilustrado/base.html');
+await p.addInitScript(c=>{{window.CFG=c}}, {json.dumps(cfg)});await p.goto('file://{ROOT}/reel/ilustrado/{os.environ.get("BASE","base.html")}');
 for(let i=0;i<{int(D*FPS)};i++){{await p.evaluate(t=>render(t),i/{FPS});await p.screenshot({{path:'{W}/f'+String(i).padStart(4,'0')+'.png'}});}}
 await b.close();}})();"""
 subprocess.run(["node", "-e", node], check=True)
@@ -35,6 +35,19 @@ for s in timing["segments"]:
     if tx["text"].get(s["id"], {}).get("tick"):
         for k in range(3):
             i = int((s["start"] - .25 + k*.75) * SR); fx[i:i+len(tick)] += tick
+clk_t = np.arange(int(.018*SR))/SR
+rng0 = np.random.default_rng(7)
+for s in timing["segments"]:  # split-flap clatter (board theme)
+    fl = tx["text"].get(s["id"], {}).get("flip")
+    if fl:
+        st = max(0, s["start"]-.25); k = 0
+        for r, ln in enumerate(fl):
+            for ch in ln:
+                if ch != ' ':
+                    at = st + .12 + k*.035 + r*.05
+                    c = (rng0.standard_normal(len(clk_t))*np.exp(-clk_t*260)*.22 + np.sin(2*np.pi*(900+rng0.integers(0,500))*clk_t)*np.exp(-clk_t*300)*.18).astype(np.float32)
+                    i = int(at*SR); fx[i:i+len(c)] += c[:len(fx[i:i+len(c)])]
+                k += 1
 if V2:  # whoosh en cada cambio de escena
     rng = np.random.default_rng(1); n = int(.35*SR); tt = np.arange(n)/SR
     noise = rng.standard_normal(n).astype(np.float32); y = np.zeros(n, np.float32); a = 0.0
