@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Water around the world. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. How much of an adult's body is water?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "Up to 60%."
+   },
+   "q2": {
+    "cap": "Q2. Water needed to produce 1 cup of coffee?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "About 140 litres. Mostly to grow the beans."
+   },
+   "q3": {
+    "cap": "Q3. Where do over half of people without basic drinking water live?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "Sub-Saharan Africa."
+   },
+   "q4": {
+    "cap": "Q4. When is World Water Day?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "March 22."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Sources: USGS · Water Footprint Network · WHO/UNICEF JMP 2023 · UN"
+ }
+}

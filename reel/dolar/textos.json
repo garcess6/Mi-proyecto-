@@ -1,0 +1,10 @@
+{"en":{"text":{
+ "hook":{"big":"Follow this $1. It's about to become $4.","bigTop":700},
+ "invest":{"cap":"It's invested in a water point and a toilet, in a small town."},
+ "time":{"cap":"Nobody spends hours walking for water. That time goes to work, and to school."},
+ "health":{"cap":"Fewer people get diarrhoea. Fewer sick days. Fewer clinic bills."},
+ "lives":{"cap":"And some lives are saved, that would have been lost."},
+ "add":{"cap":"WHO estimate: every $1 invested in water and sanitation returns about $4."},
+ "charity":{"cap":"That's not just charity. It's an investment."}},
+ "end":{"h":"Share it with<br>a decision-maker","s":"Someone who decides budgets.","cta":"Follow for more"},
+ "source":"Data: WHO (2012), Global costs and benefits of drinking-water supply and sanitation interventions · Illustrative scenario"}}

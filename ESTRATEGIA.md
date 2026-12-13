@@ -66,3 +66,29 @@ Comunidades de las regiones con menos acceso a agua potable, sobre todo zonas ru
 - Los reels ilustrados se publican en **TikTok e Instagram (Reels)**, con la etiqueta de IA en ambas. Si coinciden con otras series ("Water Explained") y salen 2 al día, no pasa nada.
 - Horarios: 10:00 y 18:00 (Lagos) para repartir cuando hay 2 en el mismo día.
 - En Instagram, el texto de la publicación es el mismo que en TikTok, pero sin #LearnOnTikTok y con #AquaCore.
+
+## Informe semana 2 (6–13 dic 2026, datos de Metricool a 13-12, 09:30 Madrid)
+**TikTok (vídeos):** de 38 a 154 vistas por vídeo; casi sin likes (máx. 3) y sin comentarios ni compartidos. Metricool sigue sin dar retención (TikTok no es Business).
+| Vídeo | Formato | Vistas | Likes |
+|---|---|---|---|
+| Follow the leaf (río) | sigue a… | 154 | 2 |
+| Quiz 3 preguntas (06-12) | quiz | 123 | 1 |
+| Un día de Amina (03-12) | historia | 122 | 3 |
+| Quiz vasos corregido (08-12) | quiz | 114 | 2 |
+| Dos mesas de Navidad | historia | 110 | 0 |
+| Pozo perfecto | historia | 104 | 0 |
+| Clear isn't clean (Water Explained) | stock + datos | 94 | 0 |
+| How a lab reads water (estilo panel) | explicativo | 66 | 0 |
+| Abuela / Amina un año / Rainwater | varios | 38–47 | 0 |
+
+**Instagram (reels):** el mejor reel nuevo es **Amina** (125 vistas, 107 de alcance), con el **salto más bajo (40 %)** y una media de visionado de 22,8 s. Los de "Water Explained" con stock tienen ~100 de alcance, 45–61 % de salto y ~5–7 s de media. "How a lab reads water" (panel) tuvo 34 vistas y un **62 % de salto**, con 3,9 s de media. Sin compartidos ni guardados en ningún reel.
+
+**Conclusiones:**
+- Las **historias con personaje** retienen mejor en Instagram (Amina: 40 % de salto frente a 45–65 % del resto) y están entre las más vistas en TikTok.
+- Los **quizzes** y el formato **"sigue a…"** son los que más vistas sacan en TikTok.
+- El **estilo panel** (tipo @sinmiedoalavion) arranca flojo: alto salto en los 3 primeros segundos. Hay que reforzar el gancho visual (movimiento o personaje desde el segundo 0) antes de descartarlo. Faltan datos de los otros 3 (publicados del 11 al 13).
+- Seguimos sin compartidos ni guardados: el CTA de "send this to…" aún no funciona. Convertir la cuenta de TikTok a **Business** sigue siendo prioritario para ver la retención.
+
+**Tendencias (vidIQ, últimas 4 semanas):** funcionan el contraste "el mundo hace cola por ofertas / ellos por agua" (@water4mercy, 91 veces su media), el testimonio infantil "My friends go to school, but I don't" (@harosomalia, 10,6 veces) y el gancho de pregunta "How much does a drop of water weigh?" (@xcmggroup, 6,7 veces). Lo hemos aplicado en la tanda de la semana 3 (Aisha: "Millions are queuing for Christmas shopping…").
+
+**Tanda de la semana 3 (7 reels, v2):** quiz "safe water at home", quiz "water & health", quiz "around the world", juicio "Water on trial" (5 afirmaciones), historia de Musa (mecánico de bombas; 1 de cada 4 bombas manuales averiada), historia de Aisha (cola en el pozo; 1.800 millones recogen agua fuera de casa) y "Follow this $1" (OMS: cada dólar en agua y saneamiento devuelve ~4; pensado para inversores y gobiernos).

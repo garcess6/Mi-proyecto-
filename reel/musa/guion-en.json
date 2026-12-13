@@ -1,0 +1,58 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Musa is the only pump mechanic for three villages. And today, his phone won't stop ringing.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "meet",
+   "text": "Every week, he rides his motorbike from pump to pump. Tightening bolts. Replacing seals. Keeping the water flowing.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "call",
+   "text": "This morning, the pump in the next village has stopped. Hundreds of people depend on it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "broke",
+   "text": "Without it, families walk back to the river. The old, dirty water source.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "part",
+   "text": "Musa finds the problem. A broken rod. But the spare part is in town. Two hours away.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "ride",
+   "text": "He rides to town, buys the part with money from the village water committee, and rides back before sunset.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "fixed",
+   "text": "One last turn of the wrench. And... water.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "fact",
+   "text": "Around one in four hand pumps in sub-Saharan Africa is out of order at any given time.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "lesson",
+   "text": "Building a pump is the easy part. Keeping it working takes people like Musa.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Who keeps the water flowing where you live? Comment below, and follow for more stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "voice": "Liam (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 3.4,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Water on trial. Five claims. Myth, or fact? Keep score at home.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m1",
+   "text": "Claim one. Freezing water kills all the germs.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r1",
+   "text": "Myth. Many germs survive freezing. Ice is only as safe as the water it's made from.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m2",
+   "text": "Claim two. Sunlight can make water safer to drink.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r2",
+   "text": "Fact. Six hours in a clear bottle, in full sun.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m3",
+   "text": "Claim three. You can catch malaria by drinking dirty water.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r3",
+   "text": "Myth. Malaria spreads through mosquito bites.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m4",
+   "text": "Claim four. For drinking and cooking, use cold tap water, not hot.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r4",
+   "text": "Fact. Hot water can pick up more lead from old pipes.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m5",
+   "text": "Claim five. Washing hands with soap helps prevent diarrhoea.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "r5",
+   "text": "Fact. Soap and water break the chain.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "final",
+   "text": "Final score: three facts, two myths. How did you do?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "end",
+   "text": "Comment your score, and follow for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

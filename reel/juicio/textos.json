@@ -1,0 +1,53 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Water on trial. 5 claims. Myth or fact? Keep score."
+   },
+   "m1": {
+    "cap": "#1. Freezing water kills all the germs.",
+    "stamp": "#1"
+   },
+   "r1": {
+    "cap": "MYTH. Many germs survive freezing. Ice is only as safe as its water."
+   },
+   "m2": {
+    "cap": "#2. Sunlight can make water safer to drink.",
+    "stamp": "#2"
+   },
+   "r2": {
+    "cap": "FACT. 6 hours in a clear bottle, in full sun."
+   },
+   "m3": {
+    "cap": "#3. You can catch malaria by drinking dirty water.",
+    "stamp": "#3"
+   },
+   "r3": {
+    "cap": "MYTH. Malaria spreads through mosquito bites."
+   },
+   "m4": {
+    "cap": "#4. For drinking and cooking, use cold tap water, not hot.",
+    "stamp": "#4"
+   },
+   "r4": {
+    "cap": "FACT. Hot water can pick up more lead from old pipes."
+   },
+   "m5": {
+    "cap": "#5. Washing hands with soap helps prevent diarrhoea.",
+    "stamp": "#5"
+   },
+   "r5": {
+    "cap": "FACT. Soap and water break the chain."
+   },
+   "final": {
+    "cap": "Final score: 3 facts, 2 myths. How did you do?"
+   }
+  },
+  "end": {
+   "h": "How did<br>you do?",
+   "s": "Comment your score /5",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Sources: US CDC · WHO (malaria, hygiene) · US EPA (lead in drinking water)"
+ }
+}

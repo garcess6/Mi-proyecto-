@@ -1,0 +1,10 @@
+{"en":{"text":{
+ "hook":{"big":"Millions are queuing for Christmas shopping. Aisha is queuing too."},
+ "dawn":{"cap":"5 a.m. The line at the borehole is already 40 jerrycans long.","stamp":"05:00"},
+ "wait":{"cap":"She places her yellow jerrycan in the line. And waits. 1 hour. Then 2.","tag":["Aisha, 13",300,560]},
+ "talk":{"cap":"The women share news while they wait. Who's sick. Who's getting married. Whose child passed an exam."},
+ "turn":{"cap":"Finally, her turn. 20 litres. That's all she can carry.","stamp":"07:00"},
+ "home":{"cap":"She walks home as the sun comes up. Her brothers are already leaving for school."},
+ "fact":{"cap":"1.8 billion people still collect their water from outside their home."}},
+ "end":{"h":"Share<br>Aisha's story","s":"Someone should hear it.","cta":"Follow for the stories behind the water"},
+ "source":"Data: WHO/UNICEF JMP 2023 · Aisha is an illustrative story"}}

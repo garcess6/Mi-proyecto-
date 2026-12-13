@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Make water safe at home. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. How long should you boil water to make it safe?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "1 minute at a rolling boil. 3 minutes high in the mountains."
+   },
+   "q2": {
+    "cap": "Q2. After adding chlorine, how long before you drink?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "30 minutes. Chlorine needs time to work."
+   },
+   "q3": {
+    "cap": "Q3. Sunlight disinfection: how long in full sun for a clear bottle?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "6 hours. Or 2 days if it's cloudy."
+   },
+   "q4": {
+    "cap": "Q4. Boiling kills germs. What does it NOT remove?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "Chemicals. Boiling won't remove them."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Source: US CDC (Making Water Safe in an Emergency · Household Water Treatment)"
+ }
+}

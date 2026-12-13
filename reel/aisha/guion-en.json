@@ -1,0 +1,48 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Right now, millions of people are queuing for Christmas shopping. Aisha is queuing too.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "dawn",
+   "text": "It's five in the morning. The line at the borehole is already forty jerrycans long.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "wait",
+   "text": "She places her yellow jerrycan in the line. And waits. One hour. Then two.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "talk",
+   "text": "The women share news while they wait. Who's sick. Who's getting married. Whose child passed an exam.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "turn",
+   "text": "Finally, it's her turn. Twenty litres. That's all she can carry.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "home",
+   "text": "She walks home as the sun comes up. Her brothers are already leaving for school.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "fact",
+   "text": "Around the world, one point eight billion people still have to collect their water from outside their home.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Share Aisha's story. And follow for more stories behind the water.",
+   "pause_after": 0.3
+  }
+ ]
+}

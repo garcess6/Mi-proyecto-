@@ -1,0 +1,48 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Follow this one dollar. It's about to become four.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "invest",
+   "text": "It's invested in a water point and a toilet, in a small town.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "time",
+   "text": "Now, nobody spends hours walking for water. That time goes to work, and to school.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "health",
+   "text": "Fewer people get diarrhoea. So, fewer days lost to sickness. And fewer clinic bills.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "lives",
+   "text": "And some lives are saved, that would have been lost.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "add",
+   "text": "Add it all up, and the World Health Organization estimated that every dollar invested in water and sanitation returns about four.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "charity",
+   "text": "That's not just charity. It's an investment.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "end",
+   "text": "Share this with someone who decides budgets. And follow for more.",
+   "pause_after": 0.3
+  }
+ ]
+}

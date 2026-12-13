@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Water & your health. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. After drinking contaminated water, how soon can cholera start?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "As little as 12 hours. Or up to 5 days later."
+   },
+   "q2": {
+    "cap": "Q2. What treats most cholera cases?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "Oral rehydration solution. Water, salt and sugar, given fast."
+   },
+   "q3": {
+    "cap": "Q3. How does typhoid spread?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "Contaminated food and water."
+   },
+   "q4": {
+    "cap": "Q4. Guinea worm: 3.5 million cases in 1986. Human cases in 2023?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "Just 14. It's almost wiped out."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Sources: WHO (cholera & typhoid fact sheets) · The Carter Center / CDC (Guinea worm)"
+ }
+}

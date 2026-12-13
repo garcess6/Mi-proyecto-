@@ -1,0 +1,12 @@
+{"en":{"text":{
+ "hook":{"big":"The only pump mechanic for 3 villages. And his phone won't stop ringing."},
+ "meet":{"cap":"Every week, Musa rides from pump to pump. Tightening bolts. Replacing seals.","tag":["Musa, mechanic",280,560]},
+ "call":{"cap":"This morning, the pump in the next village has stopped. Hundreds depend on it.","stamp":"07:00"},
+ "broke":{"cap":"Without it, families walk back to the river. The old, dirty water source."},
+ "part":{"cap":"The problem: a broken rod. The spare part is in town. 2 hours away."},
+ "ride":{"cap":"He buys the part with money from the village water committee, and rides back before sunset."},
+ "fixed":{"cap":"One last turn of the wrench. And... water.","stamp":"18:00"},
+ "fact":{"cap":"Around 1 in 4 hand pumps in sub-Saharan Africa is out of order at any given time."},
+ "lesson":{"cap":"Building a pump is the easy part. Keeping it working takes people like Musa."}},
+ "end":{"h":"Who keeps<br>your water flowing?","s":"Comment below.","cta":"Follow for the stories behind the water"},
+ "source":"Data: Foster et al. (2020), via UNICEF/RWSN · Musa is an illustrative story"}}

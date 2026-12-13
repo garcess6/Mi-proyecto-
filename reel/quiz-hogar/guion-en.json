@@ -1,0 +1,83 @@
+{
+ "voice": "Liam (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 3.4,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Four questions about making water safe at home. Can you get four out of four?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q1",
+   "text": "Question 1. How long should you boil water to make it safe? Ten seconds, one minute, or ten minutes?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c1",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a1",
+   "text": "One minute, at a rolling boil. Three, if you live high in the mountains.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q2",
+   "text": "Question 2. After adding chlorine, how long should you wait before drinking? One minute, five minutes, or thirty minutes?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c2",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a2",
+   "text": "Thirty minutes. The chlorine needs time to work.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q3",
+   "text": "Question 3. To disinfect water with sunlight, how long does a clear bottle need in full sun? Thirty minutes, two hours, or six hours?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c3",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a3",
+   "text": "Six hours. Or two days, if it's cloudy.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q4",
+   "text": "Question 4. Boiling kills germs. But what does it NOT remove? Bacteria, viruses, or chemicals?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c4",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a4",
+   "text": "Chemicals. Boiling won't remove them.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "score",
+   "text": "So, how many did you get? Comment your score, out of four.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Follow for a new water quiz every week.",
+   "pause_after": 0.3
+  }
+ ]
+}
