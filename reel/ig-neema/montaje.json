@@ -59,10 +59,10 @@
    "grade": "doc"
   },
   {
-   "clip": "man_drinks_river",
-   "ss": 0.5,
+   "clip": "tz_dirty_source",
+   "ss": 12.0,
    "dur": 2.455,
-   "x": 0.5,
+   "x": 0.45,
    "grade": "doc"
   },
   {
@@ -87,10 +87,10 @@
    "grade": "doc"
   },
   {
-   "clip": "african_road",
-   "ss": 3.0,
+   "clip": "tz_women_jerrycans",
+   "ss": 7.5,
    "dur": 1.882,
-   "x": 0.5,
+   "x": 0.6,
    "grade": "doc"
   },
   {
@@ -122,8 +122,8 @@
    "grade": "warm"
   },
   {
-   "clip": "ice_glass",
-   "ss": 2.0,
+   "clip": "pour_water",
+   "ss": 4.5,
    "dur": 2.052,
    "x": 0.5,
    "grade": "warm"
@@ -282,7 +282,7 @@
   "title": "Would you<br><i>drink this?</i>",
   "cta": "Send this to someone who never thinks about their water"
  },
- "source": "Data: WHO/UNICEF JMP 2025 \u00b7 Neema is an illustrative story \u00b7 Footage: Pexels (Thirty Story, Jenum, Zikria Wakeel, \u015eeyhmus Kino, Qarim Zam, Sharon Nakabirwa, Cemrecan Yurtman, Timur Weber)",
+ "source": "Data: WHO/UNICEF JMP 2025 \u00b7 Neema is an illustrative story \u00b7 Footage: Pexels (Thirty Story, Jenum, \u015eeyhmus Kino, Sharon Nakabirwa, Cemrecan Yurtman)",
  "fadeOut": [
   48.41,
   49.01

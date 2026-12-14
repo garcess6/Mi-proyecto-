@@ -59,7 +59,7 @@
    "grade": "doc"
   },
   {
-   "clip": "bottle_sunset",
+   "clip": "bottle_above",
    "ss": 1.0,
    "dur": 2.063,
    "x": 0.5,
@@ -67,7 +67,7 @@
   },
   {
    "clip": "bottle_above",
-   "ss": 4.0,
+   "ss": 9.0,
    "dur": 2.063,
    "x": 0.5,
    "grade": "doc"
@@ -143,8 +143,8 @@
    "grade": "doc"
   },
   {
-   "clip": "bottle_sunset",
-   "ss": 3.0,
+   "clip": "bottle_above",
+   "ss": 11.0,
    "dur": 8.28,
    "x": 0.5,
    "grade": "end"
@@ -313,7 +313,7 @@
   "title": "<i>Six.</i><br>Six hours of sun.",
   "cta": "Send this to someone who would have laughed too"
  },
- "source": "Method: solar disinfection (SODIS), CDC / WHO \u00b7 Halima is an illustrative story \u00b7 Footage: Pexels (kaboompics, MART PRODUCTION, \u00c7a\u011fr\u0131 Kanmaz, Mir Rajjak, Nicola Narracci, Qarim Zam, Sharon Nakabirwa, Thirty Story)",
+ "source": "Method: solar disinfection (SODIS), CDC / WHO \u00b7 Halima is an illustrative story \u00b7 Footage: Pexels (kaboompics, MART PRODUCTION, Mir Rajjak, Nicola Narracci, Qarim Zam, Sharon Nakabirwa, Thirty Story)",
  "fadeOut": [
   56.91,
   57.51
