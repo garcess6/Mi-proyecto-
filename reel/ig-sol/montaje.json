@@ -1,0 +1,342 @@
+{
+ "out": "videos/2026-12-ig-sol-doc-en.mp4",
+ "duration": 57.51,
+ "scenes": [
+  {
+   "clip": "bottle_above",
+   "ss": 1.0,
+   "dur": 2.865,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottles_close",
+   "ss": 4.0,
+   "dur": 2.865,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottles_close",
+   "ss": 12.0,
+   "dur": 1.937,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottle_above",
+   "ss": 7.0,
+   "dur": 1.937,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "african_road",
+   "ss": 8.0,
+   "dur": 4.076,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "uganda",
+   "ss": 4.0,
+   "dur": 2.855,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "village_rain",
+   "ss": 1.0,
+   "dur": 2.364,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "village_rain",
+   "ss": 8.0,
+   "dur": 2.364,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottle_sunset",
+   "ss": 1.0,
+   "dur": 2.063,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottle_above",
+   "ss": 4.0,
+   "dur": 2.063,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "microbes",
+   "ss": 1.0,
+   "dur": 2.453,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "cells_blue",
+   "ss": 2.0,
+   "dur": 2.453,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottle_above",
+   "ss": 10.0,
+   "dur": 2.453,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottles_close",
+   "ss": 18.0,
+   "dur": 2.337,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottle_above",
+   "ss": 6.0,
+   "dur": 2.337,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "village_rain",
+   "ss": 5.0,
+   "dur": 2.337,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 3.0,
+   "dur": 2.002,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "microbes",
+   "ss": 5.0,
+   "dur": 2.002,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "african_road",
+   "ss": 12.0,
+   "dur": 2.735,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_woman_well",
+   "ss": 5.0,
+   "dur": 2.735,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bottle_sunset",
+   "ss": 3.0,
+   "dur": 8.28,
+   "x": 0.5,
+   "grade": "end"
+  }
+ ],
+ "captions": [
+  [
+   0.3,
+   2.156,
+   "She left her water in the",
+   ""
+  ],
+  [
+   2.156,
+   3.489,
+   "sun for <b>six</b> <b>hours.</b>",
+   ""
+  ],
+  [
+   3.489,
+   5.529,
+   "The whole street <b>laughed.</b>",
+   ""
+  ],
+  [
+   5.729,
+   8.081,
+   "Halima lined up <b>clear</b> plastic bottles",
+   ""
+  ],
+  [
+   8.081,
+   9.503,
+   "on her tin roof.",
+   ""
+  ],
+  [
+   9.603,
+   11.711,
+   "Her neighbour Joseph walked by.",
+   "q"
+  ],
+  [
+   11.711,
+   13.379000000000001,
+   "Are you <b>cooking</b> it?",
+   "q"
+  ],
+  [
+   13.679,
+   15.336,
+   "The kids started calling it the",
+   ""
+  ],
+  [
+   15.336,
+   16.334,
+   "<b>bottle</b> <b>house.</b>",
+   ""
+  ],
+  [
+   16.534,
+   18.432,
+   "Then the rainy season came.",
+   ""
+  ],
+  [
+   18.432,
+   19.353,
+   "And with it,",
+   ""
+  ],
+  [
+   19.353,
+   20.861,
+   "the <b>stomach</b> <b>bugs.</b>",
+   ""
+  ],
+  [
+   21.261,
+   22.565,
+   "Here's the trick.",
+   ""
+  ],
+  [
+   22.565,
+   25.287,
+   "Sunlight carries <b>ultraviolet</b> rays.",
+   ""
+  ],
+  [
+   25.387,
+   26.611,
+   "In a <b>clear</b> <b>bottle,</b>",
+   ""
+  ],
+  [
+   26.611,
+   28.527,
+   "after about <b>six</b> <b>hours</b> of full",
+   ""
+  ],
+  [
+   28.527,
+   30.283,
+   "sun, they damage the <b>germs,</b>",
+   ""
+  ],
+  [
+   30.283,
+   32.446,
+   "so they can't make you sick.",
+   ""
+  ],
+  [
+   32.746,
+   34.954,
+   "<b>Clear</b> <b>bottle.</b> <b>Clear</b> water.",
+   ""
+  ],
+  [
+   34.954,
+   36.948,
+   "<b>Six</b> <b>hours</b> of full sun.",
+   ""
+  ],
+  [
+   36.948,
+   39.455999999999996,
+   "Two days, if it's cloudy.",
+   ""
+  ],
+  [
+   39.756,
+   42.278,
+   "It won't remove mud or chemicals.",
+   ""
+  ],
+  [
+   42.278,
+   43.459999999999994,
+   "<b>Only</b> <b>germs.</b>",
+   ""
+  ],
+  [
+   43.76,
+   46.037,
+   "That week, Joseph knocked on her",
+   "q"
+  ],
+  [
+   46.037,
+   48.08,
+   "door. How many <b>hours</b> did you",
+   "q"
+  ],
+  [
+   48.08,
+   48.73,
+   "say?",
+   "q"
+  ]
+ ],
+ "end": {
+  "at": 49.23,
+  "title": "<i>Six.</i><br>Six hours of sun.",
+  "cta": "Send this to someone who would have laughed too"
+ },
+ "source": "Method: solar disinfection (SODIS), CDC / WHO \u00b7 Halima is an illustrative story \u00b7 Footage: Pexels (kaboompics, MART PRODUCTION, \u00c7a\u011fr\u0131 Kanmaz, Mir Rajjak, Nicola Narracci, Qarim Zam, Sharon Nakabirwa, Thirty Story)",
+ "fadeOut": [
+  56.91,
+  57.51
+ ],
+ "audio": [
+  {
+   "file": "reel/ig-sol/en11/voz.wav",
+   "at": 0,
+   "vol": 1.0
+  },
+  {
+   "file": "reel/audio/musica-historia.mp3",
+   "at": 0,
+   "vol": 0.16,
+   "fadein": 1.0,
+   "fadeout_at": 55.51
+  },
+  {
+   "file": "reel/audio/viento.wav",
+   "at": 0,
+   "vol": 0.07,
+   "fadein": 1.0,
+   "fadeout_at": 55.51
+  }
+ ]
+}

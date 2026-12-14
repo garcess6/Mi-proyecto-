@@ -1,0 +1,305 @@
+{
+ "out": "videos/2026-12-ig-cubo-doc-en.mp4",
+ "duration": 52.18,
+ "scenes": [
+  {
+   "clip": "outdoor_cook",
+   "ss": 2.0,
+   "dur": 2.178,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 9.0,
+   "dur": 2.178,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "boiling_fire",
+   "ss": 1.0,
+   "dur": 2.178,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "boiling_fire",
+   "ss": 3.5,
+   "dur": 2.099,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "outdoor_cook",
+   "ss": 9.0,
+   "dur": 2.099,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "teapot_flame",
+   "ss": 1.0,
+   "dur": 2.099,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "water_container",
+   "ss": 1.0,
+   "dur": 1.968,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "bucket_stream",
+   "ss": 3.0,
+   "dur": 1.968,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 1.0,
+   "dur": 1.792,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_drinking",
+   "ss": 2.0,
+   "dur": 1.792,
+   "x": 0.62,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 5.0,
+   "dur": 2.123,
+   "x": 0.55,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 7.5,
+   "dur": 2.684,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "microbes",
+   "ss": 1.0,
+   "dur": 2.684,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "boiling_fire",
+   "ss": 6.0,
+   "dur": 2.28,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "water_container",
+   "ss": 5.0,
+   "dur": 2.28,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "pour_water",
+   "ss": 1.0,
+   "dur": 3.102,
+   "x": 0.5,
+   "grade": "warm"
+  },
+  {
+   "clip": "ice_glass",
+   "ss": 1.0,
+   "dur": 3.102,
+   "x": 0.5,
+   "grade": "warm"
+  },
+  {
+   "clip": "outdoor_cook",
+   "ss": 14.0,
+   "dur": 2.264,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "pour_water",
+   "ss": 4.0,
+   "dur": 2.264,
+   "x": 0.5,
+   "grade": "warm"
+  },
+  {
+   "clip": "outdoor_cook",
+   "ss": 17.0,
+   "dur": 9.046,
+   "x": 0.5,
+   "grade": "end"
+  }
+ ],
+ "captions": [
+  [
+   0.3,
+   2.642,
+   "He <b>boiled</b> every drop of water.",
+   ""
+  ],
+  [
+   2.642,
+   4.541,
+   "His kids <b>still</b> got <b>sick.</b>",
+   ""
+  ],
+  [
+   4.541,
+   6.234,
+   "Can you spot why?",
+   ""
+  ],
+  [
+   6.534,
+   9.371,
+   "Every morning, Daniel boils the family's",
+   ""
+  ],
+  [
+   9.371,
+   10.941,
+   "water. A full <b>minute,</b>",
+   ""
+  ],
+  [
+   10.941,
+   12.63,
+   "at a rolling boil.",
+   ""
+  ],
+  [
+   12.83,
+   14.548,
+   "Then he pours it into a",
+   ""
+  ],
+  [
+   14.548,
+   16.567,
+   "big <b>open</b> <b>bucket</b> to cool.",
+   ""
+  ],
+  [
+   16.767,
+   17.703,
+   "All day long,",
+   ""
+  ],
+  [
+   17.703,
+   20.151,
+   "everyone <b>dips</b> a cup straight in.",
+   ""
+  ],
+  [
+   20.351,
+   21.424000000000003,
+   "Spotted it?",
+   "big"
+  ],
+  [
+   22.474,
+   24.36,
+   "Every hand and every cup that",
+   ""
+  ],
+  [
+   24.36,
+   26.3,
+   "goes into the <b>bucket</b> can bring",
+   ""
+  ],
+  [
+   26.3,
+   27.543,
+   "<b>germs</b> <b>back</b> in.",
+   ""
+  ],
+  [
+   27.843,
+   29.875,
+   "Boiling makes water safe.",
+   ""
+  ],
+  [
+   29.875,
+   32.003,
+   "<b>Storage</b> keeps it safe.",
+   ""
+  ],
+  [
+   32.403,
+   34.504,
+   "A container with a <b>lid</b> and",
+   ""
+  ],
+  [
+   34.504,
+   36.35,
+   "a <b>tap.</b> Nothing goes in.",
+   ""
+  ],
+  [
+   36.35,
+   38.306,
+   "Water only comes out.",
+   ""
+  ],
+  [
+   38.606,
+   40.741,
+   "Same fire. Same pot.",
+   ""
+  ],
+  [
+   40.741,
+   42.833999999999996,
+   "One small <b>change.</b>",
+   ""
+  ]
+ ],
+ "end": {
+  "at": 43.134,
+  "title": "Does your water<br><i>have a lid?</i>",
+  "cta": "Send this to someone who boils theirs"
+ },
+ "source": "Guidance: US CDC, Safe Water Storage \u00b7 Daniel is an illustrative story \u00b7 Footage: Pexels (Nhi Do, PresetsPix, Vanessa Garcia, Annushka Ahuja, Peggy Anke, Thirty Story, Nicola Narracci, Cemrecan Yurtman, Timur Weber)",
+ "fadeOut": [
+  51.58,
+  52.18
+ ],
+ "audio": [
+  {
+   "file": "reel/ig-cubo/en11/voz.wav",
+   "at": 0,
+   "vol": 1.0
+  },
+  {
+   "file": "reel/audio/musica-historia.mp3",
+   "at": 0,
+   "vol": 0.16,
+   "fadein": 1.0,
+   "fadeout_at": 50.18
+  },
+  {
+   "file": "reel/audio/viento.wav",
+   "at": 0,
+   "vol": 0.07,
+   "fadein": 1.0,
+   "fadeout_at": 50.18
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{"out":"videos/2026-12-ig-sol-doc-en.mp4",
+ "hl":["six","hours","clear","cooking","bottle","house","stomach","bugs","ultraviolet","germs","only","laughed"],
+ "q":["joseph","knock"],
+ "shots":{
+  "hook":[["bottle_above",1.0],["bottles_close",4.0]],
+  "roof":[["bottles_close",12.0],["bottle_above",7.0]],
+  "joseph":[["african_road",8.0]],
+  "kids":[["uganda",4.0]],
+  "rain":[["village_rain",1.0],["village_rain",8.0]],
+  "trick":[["bottle_sunset",1.0],["bottle_above",4.0]],
+  "germs":[["microbes",1.0],["cells_blue",2.0],["bottle_above",10.0]],
+  "rules":[["bottles_close",18.0],["bottle_above",6.0],["village_rain",5.0]],
+  "limit":[["tz_dirty_source",3.0],["microbes",5.0]],
+  "knock":[["african_road",12.0],["tz_woman_well",5.0]],
+  "end":[["bottle_sunset",3.0]]},
+ "end":{"title":"<i>Six.</i><br>Six hours of sun.","cta":"Send this to someone who would have laughed too"},
+ "source":"Method: solar disinfection (SODIS), CDC / WHO · Halima is an illustrative story · Footage: Pexels (kaboompics, MART PRODUCTION, Çağrı Kanmaz, Mir Rajjak, Nicola Narracci, Qarim Zam, Sharon Nakabirwa, Thirty Story)"}

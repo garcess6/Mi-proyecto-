@@ -1,0 +1,16 @@
+{"out":"videos/2026-12-ig-neema-doc-en.mp4",
+ "hl":["drinking","yellow","jerrycan","milky","tea","choice","kilos","rivers","lakes","ponds","this"],
+ "big":["ask"],
+ "shots":{
+  "hook":[["tz_dirty_source",3.0],["tz_dirty_drinking",1.0,0.62]],
+  "walk":[["tz_women_jerrycans",0.5,0.35],["river_woman",0.5]],
+  "scoop":[["tz_dirty_drinking",3.5,0.62],["tz_dirty_source",9.0]],
+  "ask":[["tz_dirty_source",14.0]],
+  "tea":[["tz_dirty_source",6.0,0.6]],
+  "nochoice":[["man_drinks_river",0.5],["river_woman",6.0]],
+  "carry":[["tz_women_jerrycans",4.5,0.4],["tz_woman_well",2.0],["african_road",3.0]],
+  "fact":[["uganda",1.0],["tz_dirty_source",17.0],["child_pump",4.0]],
+  "glass":[["pour_water",1.0,0.5,"warm"],["ice_glass",2.0,0.5,"warm"],["tz_dirty_drinking",5.0,0.62]],
+  "end":[["tz_dirty_source",11.0]]},
+ "end":{"title":"Would you<br><i>drink this?</i>","cta":"Send this to someone who never thinks about their water"},
+ "source":"Data: WHO/UNICEF JMP 2025 · Neema is an illustrative story · Footage: Pexels (Thirty Story, Jenum, Zikria Wakeel, Şeyhmus Kino, Qarim Zam, Sharon Nakabirwa, Cemrecan Yurtman, Timur Weber)"}

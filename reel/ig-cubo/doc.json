@@ -1,0 +1,16 @@
+{"out":"videos/2026-12-ig-cubo-doc-en.mp4",
+ "hl":["boiled","still","minute","open","bucket","dips","germs","back","storage","lid","tap","change","sick"],
+ "big":["spot"],
+ "shots":{
+  "hook":[["outdoor_cook",2.0],["tz_dirty_source",9.0],["boiling_fire",1.0]],
+  "boil":[["boiling_fire",3.5],["outdoor_cook",9.0],["teapot_flame",1.0]],
+  "pour":[["water_container",1.0],["bucket_stream",3.0]],
+  "dip":[["tz_dirty_source",1.0],["tz_dirty_drinking",2.0,0.62]],
+  "spot":[["tz_dirty_source",5.0,0.55]],
+  "hands":[["tz_dirty_source",7.5,0.5],["microbes",1.0]],
+  "rule":[["boiling_fire",6.0],["water_container",5.0]],
+  "fix":[["pour_water",1.0,0.5,"warm"],["ice_glass",1.0,0.5,"warm"]],
+  "same":[["outdoor_cook",14.0],["pour_water",4.0,0.5,"warm"]],
+  "end":[["outdoor_cook",17.0]]},
+ "end":{"title":"Does your water<br><i>have a lid?</i>","cta":"Send this to someone who boils theirs"},
+ "source":"Guidance: US CDC, Safe Water Storage · Daniel is an illustrative story · Footage: Pexels (Nhi Do, PresetsPix, Vanessa Garcia, Annushka Ahuja, Peggy Anke, Thirty Story, Nicola Narracci, Cemrecan Yurtman, Timur Weber)"}

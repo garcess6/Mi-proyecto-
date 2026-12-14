@@ -12,7 +12,10 @@
   .cap{position:absolute;left:36px;right:36px;top:640px;text-align:center;opacity:0}
   .cap span{display:inline;font-size:25px;font-weight:700;line-height:1.55;color:#fff;letter-spacing:-.2px;
     background:#0d2b4e;padding:5px 12px;border-radius:9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .cap b{color:#7fd3ff;font-weight:800}
+  .cap b{color:#f6c344;font-weight:800}
+  .cap.big{top:360px}
+  .cap.big span{font-size:38px;font-weight:800;line-height:1.35;background:#0d2b4e;padding:6px 14px}
+  .cap.q span{font-style:italic;background:#fff;color:#0d2b4e}
   #end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
     text-align:center;padding:0 40px;color:#fff;background:linear-gradient(180deg,rgba(6,14,24,.55),rgba(6,14,24,.82))}
   .drop{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
@@ -38,7 +41,7 @@ const C=window.CFG;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),pr=(t,a,b)=>clamp((t-a)/(b-a));
 const ease=x=>1-Math.pow(1-clamp(x),2);
 const $=id=>document.getElementById(id);
-const caps=C.captions.map(([a,b,h])=>{const d=document.createElement("div");d.className="cap";
+const caps=C.captions.map(([a,b,h,k])=>{const d=document.createElement("div");d.className="cap "+(k||"");
   d.innerHTML=`<span>${h}</span>`;$("caps").appendChild(d);return{a,b,d}});
 $("eh").innerHTML=C.end.title;$("cta").textContent=C.end.cta;$("src").textContent=C.source;
 window.render=t=>{

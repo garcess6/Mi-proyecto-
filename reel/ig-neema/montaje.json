@@ -1,0 +1,311 @@
+{
+ "out": "videos/2026-12-ig-neema-doc-en.mp4",
+ "duration": 49.01,
+ "scenes": [
+  {
+   "clip": "tz_dirty_source",
+   "ss": 3.0,
+   "dur": 1.825,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_drinking",
+   "ss": 1.0,
+   "dur": 1.825,
+   "x": 0.62,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_women_jerrycans",
+   "ss": 0.5,
+   "dur": 2.124,
+   "x": 0.35,
+   "grade": "doc"
+  },
+  {
+   "clip": "river_woman",
+   "ss": 0.5,
+   "dur": 2.124,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_drinking",
+   "ss": 3.5,
+   "dur": 1.561,
+   "x": 0.62,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 9.0,
+   "dur": 1.561,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 14.0,
+   "dur": 2.387,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 6.0,
+   "dur": 3.173,
+   "x": 0.6,
+   "grade": "doc"
+  },
+  {
+   "clip": "man_drinks_river",
+   "ss": 0.5,
+   "dur": 2.455,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "river_woman",
+   "ss": 6.0,
+   "dur": 2.455,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_women_jerrycans",
+   "ss": 4.5,
+   "dur": 1.882,
+   "x": 0.4,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_woman_well",
+   "ss": 2.0,
+   "dur": 1.882,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "african_road",
+   "ss": 3.0,
+   "dur": 1.882,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "uganda",
+   "ss": 1.0,
+   "dur": 2.456,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 17.0,
+   "dur": 2.456,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "child_pump",
+   "ss": 4.0,
+   "dur": 2.456,
+   "x": 0.5,
+   "grade": "doc"
+  },
+  {
+   "clip": "pour_water",
+   "ss": 1.0,
+   "dur": 2.052,
+   "x": 0.5,
+   "grade": "warm"
+  },
+  {
+   "clip": "ice_glass",
+   "ss": 2.0,
+   "dur": 2.052,
+   "x": 0.5,
+   "grade": "warm"
+  },
+  {
+   "clip": "tz_dirty_drinking",
+   "ss": 5.0,
+   "dur": 2.052,
+   "x": 0.62,
+   "grade": "doc"
+  },
+  {
+   "clip": "tz_dirty_source",
+   "ss": 11.0,
+   "dur": 8.353,
+   "x": 0.5,
+   "grade": "end"
+  }
+ ],
+ "captions": [
+  [
+   0.3,
+   1.408,
+   "In some villages,",
+   ""
+  ],
+  [
+   1.408,
+   3.449,
+   "<b>this</b> is the <b>drinking</b> water.",
+   ""
+  ],
+  [
+   3.649,
+   5.648,
+   "Every morning, Neema walks to the",
+   ""
+  ],
+  [
+   5.648,
+   7.798,
+   "river with her <b>yellow</b> <b>jerrycan.</b>",
+   ""
+  ],
+  [
+   7.898,
+   9.172,
+   "She scoops it up,",
+   ""
+  ],
+  [
+   9.172,
+   10.919,
+   "one bowl at a time.",
+   ""
+  ],
+  [
+   11.019,
+   12.456,
+   "Would you drink <b>this?</b>",
+   "big"
+  ],
+  [
+   13.406,
+   15.203,
+   "Her little brother says it looks",
+   ""
+  ],
+  [
+   15.203,
+   16.379,
+   "like <b>milky</b> <b>tea.</b>",
+   ""
+  ],
+  [
+   16.579,
+   17.553,
+   "For her family,",
+   ""
+  ],
+  [
+   17.553,
+   19.042,
+   "there's no other <b>choice.</b>",
+   ""
+  ],
+  [
+   19.042,
+   21.189,
+   "It's the only water there is.",
+   ""
+  ],
+  [
+   21.489,
+   24.012,
+   "Twenty litres. About twenty <b>kilos.</b>",
+   ""
+  ],
+  [
+   24.012,
+   26.093,
+   "She carries it home on her",
+   ""
+  ],
+  [
+   26.093,
+   26.835,
+   "head.",
+   ""
+  ],
+  [
+   27.135,
+   28.292,
+   "Around the world,",
+   ""
+  ],
+  [
+   28.292,
+   30.551,
+   "one hundred and six million people",
+   ""
+  ],
+  [
+   30.551,
+   32.7,
+   "still drink straight from <b>rivers,</b>",
+   ""
+  ],
+  [
+   32.7,
+   34.102,
+   "<b>lakes</b> and <b>ponds.</b>",
+   ""
+  ],
+  [
+   34.502,
+   36.926,
+   "Tonight, you'll fill a glass without",
+   ""
+  ],
+  [
+   36.926,
+   39.124,
+   "thinking. Neema will fill hers...",
+   ""
+  ],
+  [
+   39.124,
+   40.157,
+   "from <b>this.</b>",
+   ""
+  ]
+ ],
+ "end": {
+  "at": 40.657,
+  "title": "Would you<br><i>drink this?</i>",
+  "cta": "Send this to someone who never thinks about their water"
+ },
+ "source": "Data: WHO/UNICEF JMP 2025 \u00b7 Neema is an illustrative story \u00b7 Footage: Pexels (Thirty Story, Jenum, Zikria Wakeel, \u015eeyhmus Kino, Qarim Zam, Sharon Nakabirwa, Cemrecan Yurtman, Timur Weber)",
+ "fadeOut": [
+  48.41,
+  49.01
+ ],
+ "audio": [
+  {
+   "file": "reel/ig-neema/en11/voz.wav",
+   "at": 0,
+   "vol": 1.0
+  },
+  {
+   "file": "reel/audio/musica-historia.mp3",
+   "at": 0,
+   "vol": 0.16,
+   "fadein": 1.0,
+   "fadeout_at": 47.01
+  },
+  {
+   "file": "reel/audio/viento.wav",
+   "at": 0,
+   "vol": 0.07,
+   "fadein": 1.0,
+   "fadeout_at": 47.01
+  }
+ ]
+}
