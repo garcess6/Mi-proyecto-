@@ -1,0 +1,55 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "She left her water in the sun for *six *hours.",
+    "bigTop": 120
+   },
+   "roof": {
+    "cap": "Halima lined up *clear plastic bottles on her tin roof.",
+    "tag": [
+     "Halima",
+     300,
+     300
+    ]
+   },
+   "joseph": {
+    "cap": "“Are you *cooking it?”",
+    "q": true,
+    "tag": [
+     "Joseph, next door",
+     300,
+     640
+    ]
+   },
+   "kids": {
+    "cap": "The kids called it *the *bottle *house."
+   },
+   "rain": {
+    "cap": "Then the rainy season came. And the *stomach *bugs."
+   },
+   "trick": {
+    "cap": "Here's the trick: sunlight carries *ultraviolet rays."
+   },
+   "germs": {
+    "cap": "In a clear bottle, after about 6 hours of full sun, they *damage *the *germs."
+   },
+   "rules": {
+    "cap": "Clear bottle. Clear water. 6 hours of sun. 2 days if cloudy."
+   },
+   "limit": {
+    "cap": "It won't remove mud or chemicals. *Only *germs."
+   },
+   "knock": {
+    "cap": "“How many hours did you say?”",
+    "q": true
+   }
+  },
+  "end": {
+   "h": "Six.",
+   "s": "Send this to someone who would have laughed too.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Method: solar disinfection (SODIS) · CDC / WHO · Halima is an illustrative story"
+ }
+}

@@ -4,7 +4,7 @@ const [dir,lang,out,vdir]=process.argv.slice(2);const VD=vdir||lang;const FR=par
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:540,height:960}});
 p.on('pageerror',e=>{console.log('ERR',e.message)});
 const tm=JSON.parse(fs.readFileSync(`${dir}/${VD}/tiempos.json`));const tx=JSON.parse(fs.readFileSync(`${dir}/textos.json`))[lang];
-await p.addInitScript(c=>{window.CFG=c},{timing:tm,scenes:require('path').relative('reel/ilustrado',`${dir}/escenas.js`),...tx});
+await p.addInitScript(c=>{window.CFG=c},{timing:tm,v2:true,ig:process.env.IG==='1',scenes:require('path').relative('reel/ilustrado',`${dir}/escenas.js`),...tx});
 await p.goto('file://'+process.cwd()+'/reel/ilustrado/'+(process.env.BASE||'base.html'));const files=[];
 for(const [i,s] of tm.segments.entries()){await p.evaluate(t=>render(t),s.start-0.25+(s.end+0.1-s.start)*FR);const f=`/tmp/pv_${i}.png`;await p.screenshot({path:f});files.push(f)}
 await b.close();

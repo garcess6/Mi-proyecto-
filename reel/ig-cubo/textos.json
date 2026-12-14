@@ -1,0 +1,46 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "He *boiled every drop. His kids *still got sick.",
+    "bigTop": 130
+   },
+   "boil": {
+    "cap": "Every morning, Daniel boils the family's water. *A *full *minute.",
+    "tag": [
+     "Daniel",
+     340,
+     700
+    ]
+   },
+   "pour": {
+    "cap": "Then he pours it into a big *open *bucket to cool."
+   },
+   "dip": {
+    "cap": "All day long, everyone *dips *a *cup straight in."
+   },
+   "spot": {
+    "big": "*Spotted *it?",
+    "bigTop": 230
+   },
+   "hands": {
+    "cap": "Every hand and every cup that goes in can *bring *germs *back."
+   },
+   "rule": {
+    "cap": "Boiling makes water safe. *Storage keeps it safe."
+   },
+   "fix": {
+    "cap": "A container with a *lid and a *tap. Nothing goes in. Water only comes out."
+   },
+   "same": {
+    "cap": "Same fire. Same pot. *One *small *change."
+   }
+  },
+  "end": {
+   "h": "Does your water<br>have a lid?",
+   "s": "Send this to someone who boils theirs.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Guidance: US CDC, Safe Water Storage · Daniel is an illustrative story"
+ }
+}

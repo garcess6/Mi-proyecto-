@@ -92,3 +92,42 @@ Comunidades de las regiones con menos acceso a agua potable, sobre todo zonas ru
 **Tendencias (vidIQ, últimas 4 semanas):** funcionan el contraste "el mundo hace cola por ofertas / ellos por agua" (@water4mercy, 91 veces su media), el testimonio infantil "My friends go to school, but I don't" (@harosomalia, 10,6 veces) y el gancho de pregunta "How much does a drop of water weigh?" (@xcmggroup, 6,7 veces). Lo hemos aplicado en la tanda de la semana 3 (Aisha: "Millions are queuing for Christmas shopping…").
 
 **Tanda de la semana 3 (7 reels, v2):** quiz "safe water at home", quiz "water & health", quiz "around the world", juicio "Water on trial" (5 afirmaciones), historia de Musa (mecánico de bombas; 1 de cada 4 bombas manuales averiada), historia de Aisha (cola en el pozo; 1.800 millones recogen agua fuera de casa) y "Follow this $1" (OMS: cada dólar en agua y saneamiento devuelve ~4; pensado para inversores y gobiernos).
+
+## Estudio de Instagram con vidIQ (14-12-2026) y formato «IG v3»
+Decisión: desde el 14-12, Instagram tiene contenido propio. Lo ya programado se publica solo en TikTok (los posts de IG del 14 al 25 de diciembre quedan en borrador).
+
+**Lo que funciona ahora** (outliers de IG de los últimos 30 días, nicho agua/ONG y explicadores animados):
+- **water4mercy**, 90x su mediana (52 s):
+  - un gancho visual impactante más una frase que lo reencuadra («…they're lining up for this»);
+  - subtítulos en cajas azul marino con texto blanco en negrita y diálogos entre comillas;
+  - una pregunta a mitad del vídeo («Would you drink this water?»);
+  - un corte cada 1,5–2,5 s.
+- **worldvision** (130x): problema → historia → intervención → resultado.
+- **Petición de compartir** («send this to…», «share this»): taamaorganization, dawnya1967 y kidkind, entre 29x y 480x.
+- **Gancho con precio**: hdfwitness, «$150 is what it costs…», 18x.
+- **Explicador 2D animado**, picturethisnumber (10x, 84 s):
+  - pregunta cercana como gancho;
+  - texto palabra a palabra con píldoras resaltadas;
+  - un cambio visual cada 1,5–3,5 s;
+  - arco mito → mecanismo → prueba → remate.
+- **Mini-historia con vecino burlón y remate en callback**: wackybolt «cool roof» (6,9x, 69 s).
+
+**Nuestros datos de IG:**
+- La historia de Amina fue lo mejor (40 % de skip).
+- Los explicadores tuvieron entre 45 y 61 % de skip.
+- El formato pizarra tuvo 62 % de skip.
+
+**Formato IG v3** (motor ilustrado con `IG=1`):
+- Subtítulos en caja azul marino con borde amarillo; las palabras clave van resaltadas en amarillo (`*`).
+- Los diálogos van en caja blanca en cursiva (`q`).
+- Cambio de dibujo cada 2–3 s.
+- Pregunta directa al espectador a mitad del vídeo.
+- Cierre con «Send this to someone who…».
+- Duración de 48 a 57 s, voz George.
+
+**Primera tanda:**
+- **ig-neema** («Would you drink this?»). Fuente: JMP 2025, 106 M de personas beben agua superficial.
+- **ig-sol** (SODIS, el vecino que se reía). Fuentes: CDC/OMS.
+- **ig-cubo** («He boiled every drop…», almacenamiento seguro). Fuente: CDC Safe Water Storage.
+
+Las tres son historias ilustrativas.

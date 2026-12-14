@@ -1,0 +1,48 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "In some villages, *this is the drinking water.",
+    "bigTop": 200
+   },
+   "walk": {
+    "cap": "Every morning, Neema walks to the river with her *yellow *jerrycan.",
+    "tag": [
+     "Neema, 12",
+     250,
+     560
+    ]
+   },
+   "scoop": {
+    "cap": "She scoops it up, one bowl at a time."
+   },
+   "ask": {
+    "big": "Would you *drink *this?",
+    "bigTop": 220
+   },
+   "tea": {
+    "cap": "“It looks like milky tea.”",
+    "q": true
+   },
+   "nochoice": {
+    "cap": "There's *no *other *choice. It's the only water there is."
+   },
+   "carry": {
+    "cap": "Twenty litres. About *twenty *kilos. On her head.",
+    "stamp": "20 KG"
+   },
+   "fact": {
+    "cap": "*106 *million people still drink straight from rivers, lakes and ponds."
+   },
+   "glass": {
+    "cap": "Tonight you'll fill a glass without thinking. Neema will fill hers... *from *this."
+   }
+  },
+  "end": {
+   "h": "Would you<br>drink this?",
+   "s": "Send this to someone who has never had to think about their water.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2025 · Neema is an illustrative story"
+ }
+}

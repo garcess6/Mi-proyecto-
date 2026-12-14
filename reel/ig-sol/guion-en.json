@@ -1,0 +1,63 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "She left her water in the sun for six hours. The whole street laughed.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "roof",
+   "text": "Halima lined up clear plastic bottles on her tin roof.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "joseph",
+   "text": "Her neighbour Joseph walked by. \"Are you cooking it?\"",
+   "pause_after": 0.6
+  },
+  {
+   "id": "kids",
+   "text": "The kids started calling it the bottle house.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "rain",
+   "text": "Then the rainy season came. And with it, the stomach bugs.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "trick",
+   "text": "Here's the trick. Sunlight carries ultraviolet rays.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "germs",
+   "text": "In a clear bottle, after about six hours of full sun, they damage the germs, so they can't make you sick.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "rules",
+   "text": "Clear bottle. Clear water. Six hours of full sun. Two days, if it's cloudy.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "limit",
+   "text": "It won't remove mud or chemicals. Only germs.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "knock",
+   "text": "That week, Joseph knocked on her door. \"How many hours did you say?\"",
+   "pause_after": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Six. Send this to someone who would have laughed too.",
+   "pause_after": 0.3
+  }
+ ]
+}

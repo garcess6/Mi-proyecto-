@@ -1,0 +1,58 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "He boiled every drop of water. His kids still got sick. Can you spot why?",
+   "pause_after": 0.6
+  },
+  {
+   "id": "boil",
+   "text": "Every morning, Daniel boils the family's water. A full minute, at a rolling boil.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "pour",
+   "text": "Then he pours it into a big open bucket to cool.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "dip",
+   "text": "All day long, everyone dips a cup straight in.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "spot",
+   "text": "Spotted it?",
+   "pause_after": 1.4
+  },
+  {
+   "id": "hands",
+   "text": "Every hand and every cup that goes into the bucket can bring germs back in.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "rule",
+   "text": "Boiling makes water safe. Storage keeps it safe.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "fix",
+   "text": "A container with a lid and a tap. Nothing goes in. Water only comes out.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "same",
+   "text": "Same fire. Same pot. One small change.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "end",
+   "text": "Does your water have a lid? Send this to someone who boils theirs.",
+   "pause_after": 0.3
+  }
+ ]
+}

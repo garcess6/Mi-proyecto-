@@ -1,0 +1,58 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "In some villages, this is the drinking water.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "walk",
+   "text": "Every morning, Neema walks to the river with her yellow jerrycan.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "scoop",
+   "text": "She scoops it up, one bowl at a time.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "ask",
+   "text": "Would you drink this?",
+   "pause_after": 1.3
+  },
+  {
+   "id": "tea",
+   "text": "Her little brother says it looks like milky tea.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "nochoice",
+   "text": "For her family, there's no other choice. It's the only water there is.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "carry",
+   "text": "Twenty litres. About twenty kilos. She carries it home on her head.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "fact",
+   "text": "Around the world, one hundred and six million people still drink straight from rivers, lakes and ponds.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "glass",
+   "text": "Tonight, you'll fill a glass without thinking. Neema will fill hers... from this.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Send this to someone who has never had to think about their water.",
+   "pause_after": 0.3
+  }
+ ]
+}

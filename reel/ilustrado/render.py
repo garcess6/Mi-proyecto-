@@ -11,7 +11,7 @@ if not os.path.exists(f"{D_}/{VDIR}/voz.wav"):
     subprocess.run([sys.executable, "reel/voz_edge.py", f"{D_}/guion-{L}.json", f"{D_}/{L}"], check=True,
                    env={**os.environ, "SSL_CERT_FILE": "/root/.ccr/ca-bundle.crt"})
 timing = json.load(open(f"{D_}/{VDIR}/tiempos.json")); tx = json.load(open(f"{D_}/textos.json"))[L]
-cfg = {"timing": timing, "v2": V2, "scenes": os.path.relpath(f"{D_}/escenas.js", "reel/ilustrado"), **tx}
+cfg = {"timing": timing, "v2": V2, "ig": os.environ.get("IG")=="1", "scenes": os.path.relpath(f"{D_}/escenas.js", "reel/ilustrado"), **tx}
 D = timing["total"]; FPS = 30; W = tempfile.mkdtemp()
 node = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();
 const p=await b.newPage({{viewport:{{width:540,height:960}},deviceScaleFactor:2}});
