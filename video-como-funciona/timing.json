@@ -1,0 +1,61 @@
+{
+ "total": 50.371,
+ "lines": [
+  {
+   "id": "intro",
+   "say": "This is how AquaCore makes water safe to drink.",
+   "cap": "This is how AquaCore makes water safe to drink.",
+   "start": 0.6,
+   "end": 3.175
+  },
+  {
+   "id": "fill",
+   "say": "Fill any container with twenty-five liters of water, from a well, a river, or a tank. Even cloudy water.",
+   "cap": "Fill any container with 25 liters of water, from a well, a river, or a tank. Even cloudy water.",
+   "start": 3.725,
+   "end": 10.002
+  },
+  {
+   "id": "drop",
+   "say": "Drop in one AquaCore tablet.",
+   "cap": "Drop in one AquaCore tablet.",
+   "start": 10.552,
+   "end": 12.299
+  },
+  {
+   "id": "release",
+   "say": "It fizzes and releases chlorine dioxide, the disinfectant used by municipal water plants and hospitals.",
+   "cap": "It fizzes and releases chlorine dioxide, the disinfectant used by municipal water plants and hospitals.",
+   "start": 12.849,
+   "end": 19.775
+  },
+  {
+   "id": "attack",
+   "say": "Chlorine dioxide spreads through all twenty-five liters and attacks the germs: bacteria, viruses, and parasites like Cryptosporidium, which ordinary chlorine can't stop.",
+   "cap": "Chlorine dioxide spreads through all 25 liters and attacks the germs: bacteria, viruses, and parasites like Cryptosporidium, which ordinary chlorine can't stop.",
+   "start": 20.325,
+   "end": 31.479
+  },
+  {
+   "id": "wait",
+   "say": "Then, wait thirty minutes. In lab tests, bacteria are eliminated in twenty to thirty minutes. For parasites, allow up to four hours.",
+   "cap": "Then, wait 30 minutes. In lab tests, bacteria are eliminated in 20 to 30 minutes. For parasites, allow up to 4 hours.",
+   "start": 32.029,
+   "end": 40.502
+  },
+  {
+   "id": "simple",
+   "say": "No pumps. No power. No training.",
+   "cap": "No pumps. No power. No training.",
+   "start": 41.052,
+   "end": 43.131
+  },
+  {
+   "id": "outro",
+   "say": "One tablet. Twenty-five liters. Thirty minutes. AquaCore. Safe water, today.",
+   "cap": "One tablet. 25 liters. 30 minutes. AquaCore. Safe water, today.",
+   "start": 43.681,
+   "end": 48.621
+  }
+ ]
+}

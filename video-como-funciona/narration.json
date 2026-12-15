@@ -1,0 +1,10 @@
+[
+ {"id":"intro","say":"This is how AquaCore makes water safe to drink.","cap":"This is how AquaCore makes water safe to drink."},
+ {"id":"fill","say":"Fill any container with twenty-five liters of water, from a well, a river, or a tank. Even cloudy water.","cap":"Fill any container with 25 liters of water, from a well, a river, or a tank. Even cloudy water."},
+ {"id":"drop","say":"Drop in one AquaCore tablet.","cap":"Drop in one AquaCore tablet."},
+ {"id":"release","say":"It fizzes and releases chlorine dioxide, the disinfectant used by municipal water plants and hospitals.","cap":"It fizzes and releases chlorine dioxide, the disinfectant used by municipal water plants and hospitals."},
+ {"id":"attack","say":"Chlorine dioxide spreads through all twenty-five liters and attacks the germs: bacteria, viruses, and parasites like Cryptosporidium, which ordinary chlorine can't stop.","cap":"Chlorine dioxide spreads through all 25 liters and attacks the germs: bacteria, viruses, and parasites like Cryptosporidium, which ordinary chlorine can't stop."},
+ {"id":"wait","say":"Then, wait thirty minutes. In lab tests, bacteria are eliminated in twenty to thirty minutes. For parasites, allow up to four hours.","cap":"Then, wait 30 minutes. In lab tests, bacteria are eliminated in 20 to 30 minutes. For parasites, allow up to 4 hours."},
+ {"id":"simple","say":"No pumps. No power. No training.","cap":"No pumps. No power. No training."},
+ {"id":"outro","say":"One tablet. Twenty-five liters. Thirty minutes. AquaCore. Safe water, today.","cap":"One tablet. 25 liters. 30 minutes. AquaCore. Safe water, today."}
+]

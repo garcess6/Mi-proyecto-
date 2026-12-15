@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AquaCore — How it works</title>
+<style>
+  html,body{margin:0;background:#000;}
+  canvas{display:block;width:540px;height:960px;}
+  body.render canvas{width:1080px;height:1920px;}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ---------- Data (filled from timing.json) ----------
+const TIMING = /*TIMING*/null;
+const W = 1080, H = 1920;
+const C = { ink:'#0b0e0f', ink2:'#121718', ink3:'#1a2022', paper:'#f2f0e9', white:'#ffffff',
+  muted:'#8b9598', cyan:'#1fd3ff', cyanD:'#0aa7cf', red:'#ff5533', amber:'#ffb547', green:'#3ee08f' };
+const FONT = '"Inter", "Inter Display", "DejaVu Sans", sans-serif';
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+
+// ---------- helpers ----------
+const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg = (t,a,b)=>clamp((t-a)/(b-a));
+const eo = p=>1-Math.pow(1-p,3);              // ease out cubic
+const eio = p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const back = p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);};
+const lerp=(a,b,p)=>a+(b-a)*p;
+function rng(seed){return ()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function text(s,px,py,size,color,weight=700,align='center',alpha=1){x.save();x.globalAlpha*=alpha;x.font=`${weight} ${size}px ${FONT}`;x.fillStyle=color;x.textAlign=align;x.textBaseline='middle';x.fillText(s,px,py);x.restore();}
+
+const L = {}; TIMING.lines.forEach(l=>L[l.id]=l);
+const ids = TIMING.lines.map(l=>l.id);
+// scene window: from a bit before its line to a bit before next line
+function win(id){const i=ids.indexOf(id);const s=i===0?0:L[id].start-0.35;const e=i===ids.length-1?TIMING.total:L[ids[i+1]].start-0.35;return [s,e];}
+function inS(t,id){const [s,e]=win(id);return t>=s&&t<e;}
+
+// ---------- word timing for captions (proportional, with pauses at punctuation) ----------
+const CAPS = TIMING.lines.map(l=>{
+  const words=l.cap.split(' ');
+  const wts=words.map(w=>Math.max(2,w.replace(/[^A-Za-z0-9]/g,'').length+ (/[0-9]/.test(w)?6:0)) + (/[.,:;]$/.test(w)?4:0));
+  const tot=wts.reduce((a,b)=>a+b,0); let acc=0; const dur=l.end-l.start;
+  const ws=words.map((w,i)=>{const s=l.start+dur*acc/tot; acc+=wts[i]; return {w,s,e:l.start+dur*acc/tot};});
+  // chunk into groups (max ~26 chars, break after punctuation)
+  const groups=[];let g=[];let len=0;
+  ws.forEach(o=>{ if(g.length && (len+o.w.length>26)){groups.push(g);g=[];len=0;}
+    g.push(o);len+=o.w.length+1; if(/[.:]$/.test(o.w)||(/,$/.test(o.w)&&len>14)){groups.push(g);g=[];len=0;} });
+  if(g.length)groups.push(g);
+  return {id:l.id,ws,groups};
+});
+function wordT(id,frag){const c=CAPS.find(c=>c.id===id);const o=c.ws.find(o=>o.w.toLowerCase().includes(frag.toLowerCase()));return o?o.s:L[id].start;}
+
+function drawCaptions(t){
+  for(const c of CAPS){
+    for(let gi=0;gi<c.groups.length;gi++){
+      const g=c.groups[gi]; const gs=g[0].s-0.05; const next=c.groups[gi+1]; const ge=next?next[0].s-0.05:g[g.length-1].e+0.35;
+      if(t<gs||t>=ge) continue;
+      const pop=eo(seg(t,gs,gs+0.18));
+      x.save(); x.font=`800 62px ${FONT}`;
+      const sp=x.measureText(' ').width+10; let tw=0; const widths=g.map(o=>x.measureText(o.w).width); tw=widths.reduce((a,b)=>a+b,0)+sp*(g.length-1);
+      const cy=1690, padX=36;
+      x.globalAlpha=pop; x.fillStyle='rgba(11,14,15,0.78)'; rr(540-tw/2-padX,cy-58,tw+padX*2,116,28); x.fill();
+      let px=540-tw/2; x.textBaseline='middle';
+      g.forEach((o,i)=>{ const active=t>=o.s&&t<o.e+0.08; const said=t>=o.s;
+        x.fillStyle= active?C.cyan:(said?C.white:'rgba(255,255,255,0.55)');
+        const sc= active?1.06:1; x.save(); x.translate(px+widths[i]/2,cy+ (1-pop)*20); x.scale(sc,sc); x.textAlign='center'; x.fillText(o.w,0,0); x.restore();
+        px+=widths[i]+sp; });
+      x.restore();
+    }
+  }
+}
+
+// ---------- background ----------
+function bg(t){
+  const g=x.createRadialGradient(540,900,100,540,900,1300); g.addColorStop(0,'#14242a'); g.addColorStop(1,C.ink);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // subtle grid
+  x.save(); x.globalAlpha=0.06; x.strokeStyle=C.cyan; x.lineWidth=1;
+  const off=(t*12)%60; for(let i=-60;i<W+60;i+=60){x.beginPath();x.moveTo(i+off,0);x.lineTo(i+off,H);x.stroke();}
+  for(let j=-60;j<H+60;j+=60){x.beginPath();x.moveTo(0,j+off);x.lineTo(W,j+off);x.stroke();}
+  x.restore();
+}
+
+// ---------- logo ----------
+function drop(cx,cy,s,color){ // teardrop, s = height
+  x.beginPath(); const r=s*0.36; const top=cy-s*0.5, by=cy+s*0.5-r;
+  x.moveTo(cx,top); x.bezierCurveTo(cx+r*0.35,top+s*0.18,cx+r,by-r*0.55,cx+r,by);
+  x.arc(cx,by,r,0,Math.PI,false); x.bezierCurveTo(cx-r,by-r*0.55,cx-r*0.35,top+s*0.18,cx,top); x.closePath(); x.fillStyle=color; x.fill();
+}
+function logo(cx,cy,size,alpha=1){ x.save(); x.globalAlpha*=alpha; x.fillStyle=C.cyan; rr(cx-size/2,cy-size/2,size,size,size*0.18); x.fill(); drop(cx,cy+size*0.02,size*0.68,C.ink); x.restore(); }
+
+// ---------- jerrycan ----------
+const CAN={x:310,y:640,w:460,h:700}; // body box
+function canPath(){ const {x:cx,y:cy,w,h}=CAN; rr(cx,cy,w,h,46); }
+function drawCan(t,o){ // o: {alpha, level(0..1), murk, fizz, tablet...}
+  const {x:cx,y:cy,w,h}=CAN;
+  x.save(); x.globalAlpha*=o.alpha;
+  // glow back
+  x.shadowColor='rgba(31,211,255,0.35)'; x.shadowBlur=40;
+  x.fillStyle='rgba(18,23,24,0.92)'; canPath(); x.fill(); x.shadowBlur=0;
+  // handle + spout
+  x.strokeStyle=C.cyan; x.lineWidth=10; x.lineJoin='round';
+  rr(cx+40,cy-110,200,90,30); x.stroke();
+  x.fillStyle=C.ink2; x.fillRect(cx+w-150,cy-70,90,72); x.strokeRect(cx+w-150,cy-70,90,72);
+  x.fillStyle=C.cyan; rr(cx+w-165,cy-96,120,34,10); x.fill();
+  // water inside (clip)
+  x.save(); canPath(); x.clip();
+  const lvl=o.level; const surf=cy+h - h*0.92*lvl;
+  if(lvl>0.001){
+    const wave=(xx)=>Math.sin(xx/70+t*3)*8*Math.min(1,lvl*4) + (o.splash||0)*Math.sin(xx/30-t*20)*Math.exp(-Math.abs(xx-540)/120)*18;
+    x.beginPath(); x.moveTo(cx-10,cy+h+10); for(let xx=cx-10;xx<=cx+w+10;xx+=10) x.lineTo(xx,surf+wave(xx)); x.lineTo(cx+w+10,cy+h+10); x.closePath();
+    const g=x.createLinearGradient(0,surf,0,cy+h);
+    // cloudy water: teal mixed with brown silt
+    const m=o.murk; g.addColorStop(0,`rgba(${lerp(40,120,m)|0},${lerp(170,130,m)|0},${lerp(210,90,m)|0},0.85)`);
+    g.addColorStop(1,`rgba(${lerp(15,80,m)|0},${lerp(90,80,m)|0},${lerp(130,55,m)|0},0.95)`);
+    x.fillStyle=g; x.fill();
+    // silt particles
+    const R=rng(7); x.fillStyle=`rgba(190,160,110,${0.55*m})`;
+    for(let i=0;i<70;i++){const px=cx+20+R()*(w-40); const py=lerp(surf+20,cy+h-20,R()); const dy=Math.sin(t*0.8+i)*6; if(py>surf+10){x.beginPath();x.arc(px,py+dy,2+R()*4,0,7);x.fill();}}
+    // ClO2 cloud diffusion
+    if(o.clo2>0){ const rad=lerp(40,900,eio(o.clo2)); const tx=540, ty=cy+h-110;
+      const gg=x.createRadialGradient(tx,ty,10,tx,ty,rad); gg.addColorStop(0,'rgba(255,214,90,0.30)'); gg.addColorStop(0.6,'rgba(255,200,80,0.10)'); gg.addColorStop(1,'rgba(255,200,80,0)');
+      x.fillStyle=gg; x.fillRect(cx,surf,w,h);
+      // molecules
+      const R2=rng(99); const n=Math.floor(60*eio(o.clo2));
+      for(let i=0;i<n;i++){ const a=R2()*Math.PI*2, d=R2()*rad*0.8; const px=tx+Math.cos(a)*d+Math.sin(t*1.3+i)*10, py=ty+Math.sin(a)*d*0.9+Math.cos(t*1.1+i)*10;
+        if(py>surf+12) molecule(px,py,0.55,1); }
+    }
+    // fizz bubbles from tablet
+    if(o.fizz>0){ const R3=rng(3); for(let i=0;i<40;i++){ const ph=(t*0.9+R3())%1; const bx=540+(R3()-0.5)*70+Math.sin(t*4+i)*8; const by=lerp(cy+h-110,surf+8,ph);
+      x.strokeStyle=`rgba(255,255,255,${0.7*o.fizz*(1-ph*0.6)})`; x.lineWidth=3; x.beginPath(); x.arc(bx,by,4+R3()*9,0,7); x.stroke(); } }
+  }
+  // tablet
+  if(o.tab){ const {y:ty,s}=o.tab; x.save(); x.translate(540,ty); x.scale(s,s);
+    x.fillStyle=C.paper; x.shadowColor='rgba(255,255,255,0.6)'; x.shadowBlur=20; x.beginPath(); x.ellipse(0,0,70,26,0,0,7); x.fill(); x.shadowBlur=0;
+    x.fillStyle='#d8d4c8'; x.fillRect(-70,-2,140,16); x.beginPath(); x.ellipse(0,14,70,26,0,0,Math.PI); x.fill();
+    x.fillStyle=C.paper; x.beginPath(); x.ellipse(0,0,70,26,0,0,7); x.fill(); drop(0,0,30,C.cyanD); x.restore(); }
+  x.restore();
+  // outline
+  x.strokeStyle=C.cyan; x.lineWidth=8; canPath(); x.stroke();
+  // measurement marks
+  x.lineWidth=3; for(let i=1;i<=5;i++){const yy=cy+h-h*0.92*i/5; x.beginPath(); x.moveTo(cx+w-6,yy); x.lineTo(cx+w-36,yy); x.stroke(); text(`${i*5} L`,cx+w-58,yy,26,C.cyan,700,'right',0.85);}
+  x.restore();
+}
+function molecule(px,py,s,a){ // O=Cl=O
+  x.save(); x.globalAlpha*=a; x.translate(px,py); x.scale(s,s);
+  x.fillStyle=C.amber; x.beginPath(); x.arc(0,0,14,0,7); x.fill();
+  x.fillStyle='#ff7a59'; x.beginPath(); x.arc(-20,8,10,0,7); x.fill(); x.beginPath(); x.arc(20,8,10,0,7); x.fill(); x.restore(); }
+
+// ---------- small icons ----------
+function iconWell(cx,cy,a){x.save();x.globalAlpha*=a;x.strokeStyle=C.white;x.lineWidth=7;x.lineCap='round';
+  x.beginPath();x.moveTo(cx-50,cy-40);x.lineTo(cx+50,cy-40);x.moveTo(cx-38,cy-40);x.lineTo(cx-38,cy+10);x.moveTo(cx+38,cy-40);x.lineTo(cx+38,cy+10);x.stroke();
+  rr(cx-48,cy+10,96,40,8);x.stroke();x.beginPath();x.moveTo(cx,cy-40);x.lineTo(cx,cy-5);x.stroke();x.restore();}
+function iconRiver(cx,cy,a){x.save();x.globalAlpha*=a;x.strokeStyle=C.white;x.lineWidth=7;x.lineCap='round';
+  for(let k=0;k<3;k++){x.beginPath();for(let i=-50;i<=50;i+=5){const yy=cy-25+k*25+Math.sin(i/14)*8;i===-50?x.moveTo(cx+i,yy):x.lineTo(cx+i,yy);}x.stroke();}x.restore();}
+function iconTank(cx,cy,a){x.save();x.globalAlpha*=a;x.strokeStyle=C.white;x.lineWidth=7;x.lineCap='round';
+  rr(cx-38,cy-45,76,70,10);x.stroke();x.beginPath();x.moveTo(cx-30,cy+25);x.lineTo(cx-30,cy+50);x.moveTo(cx+30,cy+25);x.lineTo(cx+30,cy+50);x.stroke();x.restore();}
+
+function stepLabel(t,id,n,title){ const [s,e]=win(id); const a=eo(seg(t,s,s+0.4))*(1-seg(t,e-0.3,e));
+  if(a<=0)return; x.save(); x.globalAlpha=a; const yy=230-(1-a)*30;
+  x.font=`800 30px ${FONT}`; const lab=`STEP ${n}`; const lw=x.measureText(lab).width+44;
+  x.fillStyle=C.cyan; rr(540-lw/2,yy-80,lw,52,26); x.fill(); text(lab,540,yy-54,30,C.ink,800);
+  text(title,540,yy+20,84,C.white,800); x.restore(); }
+function chip(s,px,py,color,a,size=36,fg=C.ink){ if(a<=0)return; x.save(); x.globalAlpha*=a; x.font=`800 ${size}px ${FONT}`; const w=x.measureText(s).width+size*1.3;
+  x.translate(px,py); x.scale(lerp(0.7,1,back(clamp(a))),lerp(0.7,1,back(clamp(a)))); x.fillStyle=color; rr(-w/2,-size*0.85,w,size*1.7,size*0.85); x.fill(); text(s,0,2,size,fg,800); x.restore(); }
+
+// ---------- germs ----------
+function bacterium(px,py,ang,dead,s=1){x.save();x.translate(px,py);x.rotate(ang);x.scale(s,s);
+  const col=dead?`rgba(120,130,135,${1-dead*0.5})`:'#5fe07a'; x.fillStyle=col; rr(-42,-17,84,34,17); x.fill();
+  x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.moveTo(42,0);x.quadraticCurveTo(60,-10,72,4);x.stroke(); if(dead) crack(); x.restore();}
+function virus(px,py,ang,dead,s=1){x.save();x.translate(px,py);x.rotate(ang);x.scale(s,s);
+  const col=dead?`rgba(120,130,135,${1-dead*0.5})`:C.red; x.strokeStyle=col;x.fillStyle=col;x.lineWidth=4;
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;x.beginPath();x.moveTo(Math.cos(a)*22,Math.sin(a)*22);x.lineTo(Math.cos(a)*36,Math.sin(a)*36);x.stroke();x.beginPath();x.arc(Math.cos(a)*38,Math.sin(a)*38,5,0,7);x.fill();}
+  x.beginPath();x.arc(0,0,24,0,7);x.fill(); if(dead) crack(); x.restore();}
+function crypto(px,py,ang,dead,s=1,shield=0){x.save();x.translate(px,py);x.rotate(ang);x.scale(s,s);
+  const col=dead?`rgba(120,130,135,${1-dead*0.5})`:'#c77dff';
+  if(shield>0&&!dead){x.strokeStyle=`rgba(255,255,255,${0.6*shield})`;x.lineWidth=5;x.setLineDash([10,8]);x.beginPath();x.arc(0,0,58,0,7);x.stroke();x.setLineDash([]);}
+  x.fillStyle=col;x.beginPath();x.arc(0,0,42,0,7);x.fill();x.strokeStyle='rgba(255,255,255,0.5)';x.lineWidth=5;x.stroke();
+  x.fillStyle='rgba(30,10,50,0.45)';for(let i=0;i<4;i++){const a=i/4*Math.PI*2+0.4;x.beginPath();x.ellipse(Math.cos(a)*16,Math.sin(a)*16,13,7,a,0,7);x.fill();}
+  if(dead) crack(); x.restore();}
+function crack(){x.strokeStyle='rgba(11,14,15,0.8)';x.lineWidth=4;x.beginPath();x.moveTo(-14,-14);x.lineTo(14,14);x.moveTo(14,-14);x.lineTo(-14,14);x.stroke();}
+
+// ---------- scenes ----------
+function sceneIntro(t){ const [s,e]=win('intro'); if(t>e+0.4) return; const out=seg(t,e-0.2,e+0.4);
+  const a=eo(seg(t,0.1,0.8))*(1-out);
+  logo(540,760-out*80,lerp(120,240,back(seg(t,0.1,0.9))),a);
+  text('AquaCore',540,960,110,C.white,800,'center',eo(seg(t,0.4,1.0))*(1-out));
+  text('How it works',540,1070,64,C.cyan,700,'center',eo(seg(t,0.8,1.4))*(1-out));
+  text('Chlorine dioxide water purification tablets',540,1160,36,C.muted,600,'center',eo(seg(t,1.2,1.8))*(1-out));
+}
+
+function canState(t){
+  const fs=L.fill.start, ds=L.drop.start, rs=L.release.start;
+  const level=eio(seg(t,fs+0.3,fs+4.5));
+  const murk= 0.35 + 0.65*eo(seg(t,wordT('fill','cloudy')-0.2,wordT('fill','cloudy')+0.8));
+  // tablet falls
+  const fallP=seg(t,ds-0.1,ds+1.0); let tab=null; const surfY=CAN.y+CAN.h-CAN.h*0.92;
+  const bottom=CAN.y+CAN.h-80;
+  if(t>ds-0.1){ let ty; if(fallP<0.55) ty=lerp(300,surfY,eio(fallP/0.55)); else ty=lerp(surfY,bottom,eo((fallP-0.55)/0.45));
+    const dissolve=seg(t,rs+0.5,L.attack.start+2.5); tab={y:ty,s:1-0.85*dissolve}; if(dissolve>=1) tab=null; }
+  const splash=Math.exp(-Math.max(0,t-(ds+0.45))*3)*(t>ds+0.45?1:0);
+  const fizz=seg(t,ds+1.0,ds+1.5)*(1-seg(t,L.attack.start+2,L.attack.start+3.5));
+  const clo2=seg(t,rs+0.6,L.attack.start+3.5);
+  return {level,murk,tab,splash,fizz,clo2};
+}
+
+function sceneFill(t){
+  const st=canState(t); const [fs]=win('fill');
+  const ca=eo(seg(t,fs,fs+0.6));
+  // camera: during attack zoom handled separately
+  const att=win('attack'); const dim= seg(t,att[0],att[0]+0.6)*(1-seg(t,att[1]-0.5,att[1]));
+  const outro=seg(t,win('simple')[0]-0.1,win('simple')[0]+0.5);
+  x.save();
+  if(outro>0){ x.translate(540,990); const sc=lerp(1,0.0001,eio(outro)); x.scale(sc,sc); x.translate(-540,-990);}
+  drawCan(t,{alpha:ca*(1-dim*0.75)*(1-outro),level:st.level,murk:st.murk,tab:st.tab,splash:st.splash,fizz:st.fizz,clo2:st.clo2});
+  // pouring stream
+  const fsT=L.fill.start; const pour=seg(t,fsT+0.2,fsT+0.5)*(1-seg(t,fsT+4.3,fsT+4.8));
+  if(pour>0){ const surf=CAN.y+CAN.h-CAN.h*0.92*st.level; x.save(); x.globalAlpha=pour;
+    const g=x.createLinearGradient(0,380,0,surf); g.addColorStop(0,'rgba(31,211,255,0)'); g.addColorStop(1,'rgba(120,170,170,0.9)');
+    x.fillStyle=g; x.beginPath(); x.moveTo(520,380); for(let yy=380;yy<surf;yy+=20) x.lineTo(518+Math.sin(yy/30+t*12)*4,yy); x.lineTo(562,surf); for(let yy=surf;yy>380;yy-=20) x.lineTo(562+Math.sin(yy/30+t*12)*4,yy); x.closePath(); x.fill(); x.restore(); }
+  x.restore();
+  // source icons (fill scene)
+  const [s,e]=win('fill'); const out=1-seg(t,e-0.3,e);
+  [['well',iconWell,'Well',200],['river',iconRiver,'River',540],['tank',iconTank,'Tank',880]].forEach(([w,fn,lab,px])=>{
+    const a=eo(seg(t,wordT('fill',w)-0.1,wordT('fill',w)+0.4))*out; if(a<=0)return;
+    x.save(); x.translate(0,(1-a)*30); x.fillStyle='rgba(18,23,24,0.9)'; rr(px-110,1395,220,150,26); x.globalAlpha=a; x.fill(); x.strokeStyle='rgba(31,211,255,0.4)'; x.lineWidth=3; x.stroke(); x.globalAlpha=1;
+    fn(px,1450,a); text(lab,px,1515,32,C.white,700,'center',a); x.restore(); });
+  chip('25 liters',540,440,C.cyan,eo(seg(t,wordT('fill','25')-0.1,wordT('fill','25')+0.4))*out,44);
+  chip('Even cloudy water ✓',540,1580,C.amber,0,36);
+}
+
+function sceneDrop(t){ const [s,e]=win('drop'); const a=eo(seg(t,s+0.2,s+0.6))*(1-seg(t,e-0.3,e));
+  chip('1 tablet = 25 L',540,440,C.cyan,a,44);
+  // "cloudy" chip at end of fill shown inside fill window
+}
+
+function sceneRelease(t){ const [s,e]=win('release'); const out=1-seg(t,e-0.3,e);
+  const a=eo(seg(t,wordT('release','chlorine')-0.1,wordT('release','chlorine')+0.4))*out;
+  // label with molecule
+  if(a>0){ x.save(); x.globalAlpha=a; x.fillStyle='rgba(18,23,24,0.92)'; rr(240,380,600,120,60); x.fill(); x.strokeStyle=C.amber; x.lineWidth=4; x.stroke();
+    molecule(320,440,1.3,1); text('ClO₂',425,428,56,C.amber,800,'center'); text('chlorine dioxide',680,440,34,C.white,600,'center'); x.restore(); }
+  const b=eo(seg(t,wordT('release','municipal')-0.1,wordT('release','municipal')+0.4))*out;
+  if(b>0){ [['Water plants',330],['Hospitals',750]].forEach(([lab,px],i)=>{ const bb=eo(seg(t,wordT('release',i?'hospitals':'municipal')-0.1,wordT('release',i?'hospitals':'municipal')+0.4))*out;
+    x.save(); x.globalAlpha=bb; x.translate(0,(1-bb)*30); x.fillStyle='rgba(18,23,24,0.92)'; rr(px-170,1395,340,110,30); x.fill(); x.strokeStyle='rgba(255,181,71,0.6)'; x.lineWidth=3; x.stroke();
+    text(i?'🏥':'🏭',px-110,1450,50,C.white,400); text(lab,px+30,1450,34,C.white,700); x.restore(); }); }
+  const f=eo(seg(t,wordT('release','fizzes')-0.1,wordT('release','fizzes')+0.4))*(1-seg(t,wordT('release','chlorine')-0.3,wordT('release','chlorine')));
+  chip('Fizz…',540,440,C.white,f,44);
+}
+
+// microscope view during attack
+const GERMS=(()=>{const R=rng(42);const arr=[];const kinds=['b','b','b','b','b','b','v','v','v','v','v','c','c','c'];
+  kinds.forEach((k,i)=>{let px,py;do{px=540+(R()-0.5)*620;py=1000+(R()-0.5)*620;}while(Math.hypot(px-540,py-1000)>300);arr.push({k,px,py,ang:R()*6.28,ph:R()*6.28,kill:R()});});return arr;})();
+function sceneAttack(t){ const [s,e]=win('attack'); if(t<s||t>e) return; const out=1-seg(t,e-0.5,e);
+  const open=eio(seg(t,s,s+0.8))*out; const rad=lerp(40,400,open); const cx=540,cy=1000;
+  if(open<=0)return;
+  // lens connector from can
+  x.save(); x.globalAlpha=open;
+  x.save(); x.beginPath(); x.arc(cx,cy,rad,0,7); x.clip();
+  const g=x.createRadialGradient(cx,cy,10,cx,cy,rad); g.addColorStop(0,'#2c5a63'); g.addColorStop(1,'#163238'); x.fillStyle=g; x.fillRect(cx-rad,cy-rad,rad*2,rad*2);
+  const tb=wordT('attack','bacteria'), tv=wordT('attack','viruses'), tp=wordT('attack','parasites'), tc=wordT('attack','ordinary');
+  const tAtk=wordT('attack','attacks');
+  // incoming ClO2 molecules
+  const R=rng(5); for(let i=0;i<34;i++){ const a0=R()*6.28; const sp=0.4+R()*0.6; const ph=((t-s)*sp*0.35+R())%1; const d=lerp(rad+40,20,ph);
+    molecule(cx+Math.cos(a0+t*0.2)*d, cy+Math.sin(a0+t*0.2)*d, 0.9, eo(seg(t,s+0.6,tAtk+0.5))*(1-ph*0.3)); }
+  GERMS.forEach((gm,i)=>{ const wob=Math.sin(t*2+gm.ph)*6; const px=gm.px+wob, py=gm.py+Math.cos(t*1.7+gm.ph)*6;
+    const ang=gm.ang+t*0.3*(i%2?1:-1);
+    let killStart,killDur;
+    if(gm.k==='b'){killStart=lerp(tb+0.6,tv+1.2,gm.kill);killDur=0.6;}
+    else if(gm.k==='v'){killStart=lerp(tv+0.5,tp+0.8,gm.kill);killDur=0.6;}
+    else {killStart=lerp(tc+0.8,e-0.9,gm.kill);killDur=0.8;}
+    const dead=seg(t,killStart,killStart+killDur); const sc=1-0.25*dead;
+    const hl= (gm.k==='b'&&t>tb-0.1&&t<tv)||(gm.k==='v'&&t>tv-0.1&&t<tp)||(gm.k==='c'&&t>tp-0.1);
+    if(hl&&!dead){x.save();x.strokeStyle='rgba(255,255,255,0.35)';x.lineWidth=3;x.beginPath();x.arc(px,py,66+Math.sin(t*6)*4,0,7);x.stroke();x.restore();}
+    if(gm.k==='b') bacterium(px,py,ang,dead,sc); else if(gm.k==='v') virus(px,py,ang,dead,sc);
+    else crypto(px,py,ang,dead,sc,seg(t,tc-0.3,tc+0.2)*(1-seg(t,tc+0.8,tc+1.4)));
+    if(dead>0&&dead<1){ x.save(); x.globalAlpha=1-dead; x.strokeStyle=C.amber; x.lineWidth=4; x.beginPath(); x.arc(px,py,30+dead*60,0,7); x.stroke(); x.restore(); }
+  });
+  x.restore();
+  // lens ring
+  x.strokeStyle=C.cyan; x.lineWidth=14; x.beginPath(); x.arc(cx,cy,rad,0,7); x.stroke();
+  x.lineWidth=3; x.strokeStyle='rgba(31,211,255,0.4)'; x.beginPath(); x.arc(cx,cy,rad+22,0,7); x.stroke();
+  x.restore();
+  text('×1000 · inside the water',540,cy-rad-50,32,C.cyan,700,'center',open);
+  // legend chips
+  chip('Bacteria',230,1475,'#5fe07a',eo(seg(t,tb-0.1,tb+0.4))*out,34);
+  chip('Viruses',540,1475,C.red,eo(seg(t,tv-0.1,tv+0.4))*out,34,C.white);
+  chip('Cryptosporidium',540,1550,'#c77dff',eo(seg(t,wordT('attack','cryptosporidium')-0.1,wordT('attack','cryptosporidium')+0.4))*out,34);
+  chip('Parasites',850,1475,'#c77dff',eo(seg(t,tp-0.1,tp+0.4))*out,34);
+  // chlorine vs ClO2
+  const vs=eo(seg(t,tc-0.2,tc+0.4))*out;
+  if(vs>0){ x.save(); x.globalAlpha=vs; x.fillStyle='rgba(18,23,24,0.95)'; rr(160,300,760,150,34); x.fill(); x.strokeStyle='rgba(255,255,255,0.15)'; x.lineWidth=3; x.stroke();
+    text('vs Cryptosporidium',540,335,28,C.muted,700);
+    text('Chlorine  ✗',350,395,46,C.red,800); text('ClO₂  ✓',740,395,46,C.green,800); x.restore(); }
+}
+
+function sceneWait(t){ const [s,e]=win('wait'); if(t<s-0.2||t>e) return; const out=1-seg(t,e-0.4,e);
+  const a=eo(seg(t,s,s+0.5))*out;
+  // clock ring at top
+  const cx=540, cy=1010, r=170; const p=eio(seg(t,L.wait.start+0.3,L.wait.start+3.2));
+  x.save(); x.globalAlpha=a;
+  x.fillStyle='rgba(18,23,24,0.95)'; x.beginPath(); x.arc(cx,cy,r+20,0,7); x.fill();
+  x.strokeStyle='rgba(255,255,255,0.12)'; x.lineWidth=22; x.beginPath(); x.arc(cx,cy,r,0,7); x.stroke();
+  x.strokeStyle=C.cyan; x.lineCap='round'; x.beginPath(); x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0.001,p)); x.stroke();
+  text(`${Math.round(30*p)}`,cx,cy-12,110,C.white,800); text('minutes',cx,cy+66,32,C.muted,700);
+  x.restore();
+  // result chips
+  const tl=wordT('wait','lab'); const tpz=wordT('wait','parasites');
+  const b=eo(seg(t,tl-0.1,tl+0.4))*out, c=eo(seg(t,tpz-0.1,tpz+0.4))*out;
+  if(b>0){ x.save(); x.globalAlpha=b; x.translate(0,(1-b)*30); x.fillStyle='rgba(18,23,24,0.95)'; rr(110,1390,860,100,30); x.fill(); x.strokeStyle=C.green; x.lineWidth=3; x.stroke();
+    text('✓',170,1440,48,C.green,800); text('Lab tests: bacteria gone in 20–30 min',575,1440,38,C.white,700); x.restore(); }
+  if(c>0){ x.save(); x.globalAlpha=c; x.translate(0,(1-c)*30); x.fillStyle='rgba(18,23,24,0.95)'; rr(110,1510,860,100,30); x.fill(); x.strokeStyle='#c77dff'; x.lineWidth=3; x.stroke();
+    text('⏱',170,1560,44,C.white,400); text('Parasites · allow up to 4 hours',575,1560,40,C.white,700); x.restore(); }
+}
+// hide captions while wait-chips occupy lower area: move them instead -> handled by caption y override
+function sceneSimple(t){ const [s,e]=win('simple'); if(t<s||t>e) return; const out=1-seg(t,e-0.3,e);
+  [['pumps','No pumps','⛽',560],['power','No power','⚡',860],['training','No training','📘',1160]].forEach(([w,lab,ic,py])=>{
+    const tt=wordT('simple',w); const a=eo(seg(t,tt-0.15,tt+0.3))*out; if(a<=0)return;
+    x.save(); x.globalAlpha=a; x.translate((1-a)*-120,0); x.fillStyle='rgba(18,23,24,0.95)'; rr(170,py-110,740,220,40); x.fill(); x.strokeStyle='rgba(31,211,255,0.35)'; x.lineWidth=3; x.stroke();
+    text(ic,300,py,90,C.white,400); text(lab,600,py,70,C.white,800);
+    const k=seg(t,tt+0.25,tt+0.5); x.strokeStyle=C.red; x.lineWidth=12; x.lineCap='round'; x.beginPath(); x.moveTo(245,py-55); x.lineTo(lerp(245,355,k),lerp(py-55,py+55,k)); x.stroke(); x.restore(); });
+}
+function sceneOutro(t){ const [s]=win('outro'); if(t<s) return;
+  const items=[['one','1','tablet',C.paper],['25','25','liters',C.cyan],['30','30','minutes',C.amber]];
+  items.forEach(([w,big,small,col],i)=>{ const tt=wordT('outro',w); const a=eo(seg(t,tt-0.15,tt+0.3)); const fade=1-seg(t,wordT('outro','aquacore.')-0.3,wordT('outro','aquacore.')+0.2);
+    if(a<=0) return; const py=540+i*300; x.save(); x.globalAlpha=a*fade; x.translate(0,(1-a)*40);
+    text(big,330,py,200,col,800); text(small,640,py+10,80,C.white,700,'center'); x.restore();
+    if(i<2){ text('+',540,py+150,60,C.muted,800,'center',a*fade*seg(t,tt+0.3,tt+0.6)); }
+  });
+  const ta=wordT('outro','aquacore.'); const lA=eo(seg(t,ta-0.2,ta+0.5));
+  if(lA>0){ logo(540,720,lerp(80,230,back(seg(t,ta-0.2,ta+0.6))),lA); text('AquaCore',540,920,110,C.white,800,'center',lA);
+    text('Safe water, today.',540,1030,56,C.cyan,700,'center',eo(seg(t,wordT('outro','safe')-0.1,wordT('outro','safe')+0.4)));
+    text('aquacoreglobal.com',540,1220,46,C.white,700,'center',eo(seg(t,ta+1.0,ta+1.6)));
+    text('Chlorine dioxide water treatment for NGOs and governments',540,1290,30,C.muted,600,'center',eo(seg(t,ta+1.3,ta+1.9))); }
+}
+
+function sceneCloudyChip(t){ const tt=wordT('fill','cloudy'); const [,e]=win('fill'); const a=eo(seg(t,tt-0.1,tt+0.4))*(1-seg(t,e-0.3,e)); chip('Even cloudy water',540,1595,C.amber,a,34); }
+
+// ---------- master ----------
+function render(t){
+  x.setTransform(1,0,0,1,0,0); bg(t);
+  sceneIntro(t);
+  if(t>win('fill')[0]-0.1 && t<win('outro')[0]) sceneFill(t);
+  sceneCloudyChip(t);
+  stepLabel(t,'fill',1,'Fill 25 liters');
+  stepLabel(t,'drop',2,'Drop 1 tablet');
+  sceneDrop(t);
+  sceneRelease(t);
+  sceneAttack(t);
+  stepLabel(t,'wait',3,'Wait 30 minutes');
+  sceneWait(t);
+  sceneSimple(t);
+  sceneOutro(t);
+  drawCaptions(t);
+  // progress bar
+  x.fillStyle='rgba(255,255,255,0.1)'; x.fillRect(0,H-10,W,10); x.fillStyle=C.cyan; x.fillRect(0,H-10,W*t/TIMING.total,10);
+}
+window.render=render; window.TOTAL=TIMING.total;
+document.fonts.ready.then(()=>{ window.READY=true; });
+if(!document.body.classList.contains('render')){ const t0=performance.now(); (function loop(){render(((performance.now()-t0)/1000)%TIMING.total);requestAnimationFrame(loop);})(); }
+</script>
+</body></html>
