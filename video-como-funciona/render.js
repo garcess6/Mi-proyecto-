@@ -20,7 +20,7 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
   } else {
     const total = await page.evaluate(() => window.TOTAL); const n = Math.ceil(total * fps);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-      '-i', 'voice.wav', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium',
+      '-i', fs.existsSync(path.join(__dirname,'mix.wav')) ? 'mix.wav' : 'voice.wav', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium',
       '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'aquacore-how-it-works.mp4'], { cwd: __dirname, stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = 0; i < n; i++) { const b = await grab(i / fps); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r)); if (i % 300 === 0) console.log(`frame ${i}/${n}`); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
