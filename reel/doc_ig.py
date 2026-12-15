@@ -29,10 +29,10 @@ for j, s in enumerate(segs):
     for k, sh in enumerate(shots):
         dur = round((b - a) / n, 3)
         scenes.append({"clip": sh[0], "ss": sh[1], "dur": dur, "x": sh[2] if len(sh) > 2 else 0.5,
-                       "grade": "end" if s["id"] == "end" else (sh[3] if len(sh) > 3 else "doc")})
+                       "grade": ("doc" if P["end"].get("brand") else "end") if s["id"] == "end" else (sh[3] if len(sh) > 3 else "doc")})
 endseg = [s for s in segs if s["id"] == "end"][0]
 cfg = {"out": P["out"], "duration": D, "scenes": scenes, "captions": caps,
-       "end": {"at": endseg["start"], "title": P["end"]["title"], "cta": P["end"]["cta"]},
+       "end": {"at": endseg["start"], "title": P["end"]["title"], "cta": P["end"]["cta"], "brand": P["end"].get("brand", False)},
        "source": P["source"], "fadeOut": [D - 0.6, D],
        "audio": [{"file": f"{d}/en11/voz.wav", "at": 0, "vol": 1.0},
                  {"file": "reel/audio/musica-historia.mp3", "at": 0, "vol": 0.16, "fadein": 1.0, "fadeout_at": D - 2},

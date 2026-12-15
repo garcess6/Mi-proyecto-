@@ -1,0 +1,11 @@
+{
+ "neema": {"pill":"💧 WATER STORIES · <b>NEEMA, 12</b>","title":"Would you <span>DRINK</span> this?",
+  "cards":["🌊 <b>river</b> water","🪣 20 litres · <b>on her head</b>","🌍 <b>106 million</b> drink it"],
+  "banner":"⚠ This is the drinking water"},
+ "sol": {"pill":"💧 WATER EXPLAINED · <b>SUN POWER</b>","title":"Can the <span>SUN</span> clean water?",
+  "cards":["☀️ <b>6 hours</b> full sun","🧴 <b>clear</b> bottle","☁️ <b>2 days</b> if cloudy"],
+  "banner":"✓ Kills germs · not mud","ok":true},
+ "cubo": {"pill":"💧 WATER EXPLAINED · <b>SAFE STORAGE</b>","title":"Boiled it. <span>STILL</span> sick?",
+  "cards":["🔥 boiled <b>1 minute</b>","🪣 <b>open</b> bucket","🖐️ hands & <b>cups</b>"],
+  "banner":"⚠ The bucket is the problem"}
+}

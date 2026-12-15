@@ -131,8 +131,9 @@
   ]
  },
  "end": {
-  "title": "Would you<br><i>drink this?</i>",
-  "cta": "Send this to someone who never thinks about their water"
+  "title": "Water stories:<br><i>Neema</i>",
+  "cta": "Would you drink this? 💬",
+  "brand": true
  },
  "source": "Data: WHO/UNICEF JMP 2025 · Neema is an illustrative story · Footage: Pexels (Thirty Story, Jenum, Şeyhmus Kino, Sharon Nakabirwa, Cemrecan Yurtman)"
 }
