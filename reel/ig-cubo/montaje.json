@@ -140,7 +140,7 @@
    "ss": 17.0,
    "dur": 9.046,
    "x": 0.5,
-   "grade": "end"
+   "grade": "doc"
   }
  ],
  "captions": [
@@ -273,8 +273,9 @@
  ],
  "end": {
   "at": 43.134,
-  "title": "Does your water<br><i>have a lid?</i>",
-  "cta": "Send this to someone who boils theirs"
+  "title": "Water explained:<br><i>Safe storage</i>",
+  "cta": "Does your water have a lid? \ud83d\udcac",
+  "brand": true
  },
  "source": "Guidance: US CDC, Safe Water Storage \u00b7 Daniel is an illustrative story \u00b7 Footage: Pexels (Nhi Do, PresetsPix, Vanessa Garcia, Annushka Ahuja, Peggy Anke, Thirty Story, Nicola Narracci, Cemrecan Yurtman, Timur Weber)",
  "fadeOut": [
