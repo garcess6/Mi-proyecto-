@@ -33,7 +33,7 @@ for j, s in enumerate(segs):
 endseg = [s for s in segs if s["id"] == "end"][0]
 cfg = {"out": P["out"], "duration": D, "scenes": scenes, "captions": caps,
        "end": {"at": endseg["start"], "title": P["end"]["title"], "cta": P["end"]["cta"], "brand": P["end"].get("brand", False)},
-       "source": P["source"], "fadeOut": [D - 0.6, D],
+       "source": P["source"], "pill": P.get("pill"), "fadeOut": [D - 0.6, D],
        "audio": [{"file": f"{d}/en11/voz.wav", "at": 0, "vol": 1.0},
                  {"file": "reel/audio/musica-historia.mp3", "at": 0, "vol": 0.16, "fadein": 1.0, "fadeout_at": D - 2},
                  {"file": "reel/audio/viento.wav", "at": 0, "vol": 0.07, "fadein": 1.0, "fadeout_at": D - 2}]}
