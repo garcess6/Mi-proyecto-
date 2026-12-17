@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Video 1 overlay: "Safe water at home · 10 countries ranked". renderAt(t) draws the transparent graphics layer at time t.
+const E=/*EDIT*/null;
+const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
+const C={gold:'#ffc83d',green:'#2ee59d',red:'#ff5a4e',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
+const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
+const LTOP=420,LGAP=118,LX=150,FX=600,FY=1345,FR=120;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const easeOut=k=>1-Math.pow(1-k,3), easeIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const back=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function T(s,px,py,size,col,w=800,al='center',font=F,italic=false){x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,px,py);}
+function ST(s,px,py,size,col,w=800,al='center',font=F,italic=false,blur=16){x.save();x.shadowColor='rgba(0,0,0,0.85)';x.shadowBlur=blur;x.lineWidth=size*0.14;x.strokeStyle='rgba(0,0,0,0.55)';x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.textAlign=al;x.textBaseline='middle';x.strokeText(s,px,py);x.restore();x.save();x.shadowColor='rgba(0,0,0,0.6)';x.shadowBlur=blur;T(s,px,py,size,col,w,al,font,italic);x.restore();}
+function flag(em,cx,cy,r){
+  x.save();x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=r*0.4;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r*1.05,0,7);x.fill();x.restore();
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.font=`${r*2.9}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(em,cx+r*0.02,cy+r*0.12);x.restore();}
+function logo(cx,cy,s){x.save();x.fillStyle=C.cyan;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fill();x.fillStyle=C.ink;x.beginPath();const r=s*0.22,top=cy-s*0.32,by=cy+s*0.1;x.moveTo(cx,top);x.bezierCurveTo(cx+r*0.4,top+s*0.12,cx+r,by-r*0.6,cx+r,by);x.arc(cx,by,r,0,Math.PI);x.bezierCurveTo(cx-r,by-r*0.6,cx-r*0.4,top+s*0.12,cx,top);x.fill();x.restore();}
+
+// ---------- captions: merge "99" ".5" "%" tokens, fix a few words, group into short lines ----------
+const FIX={'populations':'population'};
+const words=[];for(const c of E.caps){let w=c.w.trim();const bare=w.toLowerCase().replace(/[^a-z]/g,'');if(FIX[bare])w=w.replace(new RegExp(bare,'i'),FIX[bare]);
+  const p=words[words.length-1];if(p&&(/^\.\d/.test(w)||/^%/.test(w))){p.w+=w;p.e=c.e;}else words.push({w,s:c.s,e:c.e,clip:c.clip});}
+const groups=[];let g=null;
+for(let i=0;i<words.length;i++){const w=words[i],p=words[i-1];
+  if(!g||g.ws.length>=4||(p&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.35)||(p&&p.clip!==w.clip)){g={ws:[]};groups.push(g);}g.ws.push(w);}
+groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+0.5,n?n.s:1e9);});
+const clean=w=>w.replace(/[.,!?]+$/,'');
+function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;
+  const k=easeOut(cl((t-g.s)/0.12));let fs=70;let ws,tw,sp;
+  do{x.font=`900 ${fs}px ${F}`;sp=fs*0.3;ws=g.ws.map(w=>x.measureText(clean(w.w).toUpperCase()).width);tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);fs-=2;}while(tw>960&&fs>40);fs+=2;
+  const y=1715;let px=540-tw/2;
+  g.ws.forEach((w,i)=>{const act=t>=w.s-0.03&&t<(g.ws[i+1]?g.ws[i+1].s:g.e);const dig=/\d/.test(w.w);
+    const sc=act?1.08:1;x.save();x.globalAlpha=k;x.translate(px+ws[i]/2,y+(1-k)*20);x.scale(sc,sc);
+    ST(clean(w.w).toUpperCase(),0,0,fs,act?C.gold:(dig?C.cyan:C.white),900,'center',F,false,14);x.restore();px+=ws[i]+sp;});}
+
+// ---------- ranking state ----------
+const countries=E.events.filter(e=>e.type==='country');
+const hook=E.events.find(e=>e.type==='hook'), cta=E.events.find(e=>e.type==='cta');
+const GL=0.55; // glide duration
+function header(t){const k=easeOut(cl(t/0.5));x.save();x.globalAlpha=k;x.translate((1-k)*80,0);
+  ST('Safe water',1030,120,60,'#fff',500,'right',FS,true,20);ST('AT HOME',1030,195,86,C.gold,900,'right');ST('10 countries ranked',1030,262,34,'#fff',700,'right');x.restore();}
+function ladder(t){
+  for(let i=0;i<10;i++){const cy=LTOP+i*LGAP,k=easeOut(cl((t-0.25-i*0.06)/0.35));if(k<=0)continue;
+    x.save();x.globalAlpha=k;x.translate(-(1-k)*120,0);
+    ST(String(i+1),58,cy,i===0?64:54,C.gold,900,'center',FS,true,12);
+    const c=countries.find(c=>c.rank===i+1);const filled=c&&t>=c.slot+GL;
+    if(filled){const fk=cl((t-c.slot-GL)/0.4);flag(c.em,LX,cy,48);ST(c.v,LX+66,cy,34,c.good?C.green:C.red,900,'left',F,false,10);
+      if(fk<1){x.save();x.globalAlpha=1-fk;x.strokeStyle=C.gold;x.lineWidth=8;x.beginPath();x.arc(LX,cy,48+fk*40,0,7);x.stroke();x.restore();}}
+    else{const pulse=hook&&t>hook.rank&&t<hook.rank+0.8?1+0.15*Math.sin((t-hook.rank)/0.8*Math.PI):1;
+      x.save();x.fillStyle='rgba(0,0,0,0.35)';x.beginPath();x.arc(LX,cy,46*pulse,0,7);x.fill();x.setLineDash([9,8]);x.strokeStyle=C.gold;x.lineWidth=4;x.stroke();x.restore();
+      ST('?',LX,cy+2,40,'rgba(255,255,255,0.8)',900);}
+    x.restore();}}
+function feature(t){
+  for(const c of countries){if(t<c.show||t>=c.slot+GL)continue;
+    const a=t-c.show, gk=easeIO(cl((t-c.slot)/GL));
+    const sk=back(cl(a/0.4));const cy=LTOP+(c.rank-1)*LGAP;
+    const fx=lerp(FX,LX,gk),fy=lerp(FY,cy,gk),fr=lerp(FR,48,gk)*Math.max(0,sk);
+    if(fr>1)flag(c.em,fx,fy,fr);
+    // name above, percentage pill below (fade out during glide)
+    const ik=easeOut(cl((a-0.15)/0.3))*(1-cl(gk*2.5));
+    if(ik>0){x.save();x.globalAlpha=ik;
+      ST(c.name.toUpperCase(),FX,FY-FR-52,58,'#fff',900,'center',F,false,18);
+      const num=parseFloat(c.v),cnt=num*easeOut(cl((a-0.2)/0.8)),dec=c.v.includes('.')?1:0;
+      x.save();x.fillStyle='rgba(0,0,0,0.6)';rr(FX-190,FY+FR+22,380,110,55);x.fill();x.restore();
+      T(cnt.toFixed(dec)+'%',FX,FY+FR+78,80,c.good?C.green:C.red,900);
+      T('safe water at home',FX,FY+FR+150,30,'#fff',700);
+      if(c.note){const nk=easeOut(cl((a-0.9)/0.3));x.save();x.globalAlpha=ik*nk;x.translate(FX+210,FY-FR+10);x.rotate(0.12);x.scale(0.6+0.4*back(nk),0.6+0.4*back(nk));
+        x.fillStyle=C.gold;rr(-150,-36,300,72,36);x.fill();T(c.note,0,2,34,C.ink,900);x.restore();}
+      x.restore();}}}
+// confetti for #1
+const conf=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<140;i++)conf.push({a:r()*Math.PI*2,v:500+r()*900,sp:r()*10-5,c:['#ffc83d','#2ee59d','#1fd3ff','#fff','#ff5a4e'][i%5],w:10+r()*12});}
+function confetti(t){const ic=countries.find(c=>c.final);if(!ic)return;const a=t-(ic.slot+GL);if(a<0||a>2.6)return;
+  const ox=LX,oy=LTOP;
+  for(const p of conf){const px=ox+Math.cos(p.a)*p.v*a*0.9+40*a,py=oy+Math.sin(p.a)*p.v*a*0.7+600*a*a;
+    x.save();x.globalAlpha=cl(1-(a-1.8)/0.8);x.translate(px,py);x.rotate(p.sp*a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);x.restore();}
+  const gk=cl(1-a/1.2);if(gk>0){x.save();x.globalAlpha=gk;x.strokeStyle=C.gold;x.lineWidth=10;x.shadowColor=C.gold;x.shadowBlur=30;x.beginPath();x.arc(LX,LTOP,60+a*30,0,7);x.stroke();x.restore();}}
+function endcard(t){if(!cta)return;const a=t-cta.s;if(a<0)return;const k=easeOut(cl(a/0.5));
+  x.save();x.globalAlpha=k;x.translate(0,(1-k)*40);
+  x.fillStyle='rgba(11,14,15,0.78)';rr(600-230,1330,460,150,36);x.fill();
+  logo(600-150,1405,84);T('AquaCore',600+30,1380,42,'#fff',900);T('@aquacoreglobal',600+30,1430,30,C.cyan,700);
+  x.restore();
+  const sk=easeOut(cl((a-1.2)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(600,1550);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
+    x.fillStyle=C.gold;rr(-230,-40,460,80,40);x.fill();T('SEND THIS TO A TRAVELLER',0,2,30,C.ink,900);x.restore();}}
+function source(){x.save();x.fillStyle='rgba(0,0,0,0.45)';x.font=`600 24px ${F}`;const s='Source: WHO/UNICEF JMP · 2024 estimates · "safely managed" drinking water';const w=x.measureText(s).width+40;rr(540-w/2,1842,w,44,22);x.fill();T(s,540,1864,24,'rgba(255,255,255,0.9)',600);x.restore();}
+
+window.renderAt=(t)=>{x.clearRect(0,0,W,H);header(t);ladder(t);feature(t);confetti(t);endcard(t);captions(t);source();};
+window.READY=document.fonts.ready;
+</script></body></html>
