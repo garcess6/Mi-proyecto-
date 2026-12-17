@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// AquaCore talking-head overlay templates. render(state) draws one frame.
+// state.bg: 'placeholder' draws a stand-in for the camera footage; 'none' leaves transparent (for compositing over real video).
+const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
+const C={gold:'#ffc83d',green:'#2ee59d',red:'#ff5a4e',amber:'#ffb547',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
+const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"';
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function T(s,px,py,size,col,w=800,al='center',font=F,italic=false){x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,px,py);}
+function shadowText(s,px,py,size,col,w=800,al='center',italic=false){x.save();x.shadowColor='rgba(0,0,0,0.75)';x.shadowBlur=18;T(s,px,py,size,col,w,al,F,italic);x.restore();}
+function flag(em,cx,cy,r){ // circular emoji flag
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.font=`${r*2.9}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(em,cx+r*0.02,cy+r*0.12);x.restore();
+  x.save();x.strokeStyle='rgba(255,255,255,0.9)';x.lineWidth=r*0.09;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();x.restore();}
+function placeholder(){
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a2622');g.addColorStop(1,'#12100e');x.fillStyle=g;x.fillRect(0,0,W,H);
+  // shelves + lamp glow
+  x.fillStyle='rgba(255,190,120,0.10)';x.beginPath();x.arc(880,420,260,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,0.06)';x.lineWidth=10;for(const y of [380,640,900]){x.beginPath();x.moveTo(620,y);x.lineTo(1080,y);x.stroke();}
+  // desk
+  x.fillStyle='#3a2a1d';x.fillRect(0,1640,W,280);
+  // silhouette
+  x.fillStyle='#4a4f55';x.beginPath();x.arc(560,880,190,0,7);x.fill();
+  x.beginPath();x.moveTo(230,1660);x.quadraticCurveTo(250,1150,560,1130);x.quadraticCurveTo(870,1150,890,1660);x.closePath();x.fill();
+  // mic arm
+  x.strokeStyle='#1b1b1b';x.lineWidth=22;x.beginPath();x.moveTo(60,600);x.lineTo(250,980);x.lineTo(340,1130);x.stroke();x.fillStyle='#222';rr(300,1110,90,170,40);x.fill();
+  T('YOUR CAMERA',560,880,38,'rgba(255,255,255,0.55)',800);
+}
+function caption(words,activeIdx,y=1500){ // word-by-word caption, keyword highlight
+  let fs=66;let sp,ws,tw;do{x.font=`900 ${fs}px ${F}`;sp=fs/3;ws=words.map(w=>x.measureText(w.t).width);tw=ws.reduce((a,b)=>a+b,0)+sp*(words.length-1);fs-=2;}while(tw>980&&fs>36);fs+=2;
+  let px=540-tw/2;words.forEach((w,i)=>{x.save();x.shadowColor='rgba(0,0,0,0.85)';x.shadowBlur=16;x.lineWidth=10;x.strokeStyle='rgba(0,0,0,0.6)';
+    x.font=`900 ${fs}px ${F}`;x.textAlign='left';x.textBaseline='middle';x.strokeText(w.t,px,y);x.fillStyle=w.c||(i===activeIdx?C.gold:C.white);x.fillText(w.t,px,y);x.restore();px+=ws[i]+sp;});}
+function logo(cx,cy,s){x.save();x.fillStyle=C.cyan;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fill();x.fillStyle=C.ink;x.beginPath();const r=s*0.22,top=cy-s*0.32,by=cy+s*0.1;x.moveTo(cx,top);x.bezierCurveTo(cx+r*0.4,top+s*0.12,cx+r,by-r*0.6,cx+r,by);x.arc(cx,by,r,0,Math.PI);x.bezierCurveTo(cx-r,by-r*0.6,cx-r*0.4,top+s*0.12,cx,top);x.fill();x.restore();}
+function source(s){x.save();x.globalAlpha=0.85;x.fillStyle='rgba(0,0,0,0.45)';x.font=`600 26px ${F}`;const w=x.measureText(s).width+40;rr(540-w/2,1838,w,48,24);x.fill();T(s,540,1862,26,'#fff',600);x.restore();logo(990,1862,52);}
+
+// ---------- Template 1: blind ranking ----------
+function ranking(st){
+  // header (top-right, Borja-like: serif italic + bold sans)
+  x.save();x.shadowColor='rgba(0,0,0,0.8)';x.shadowBlur=20;
+  T('Safe water',1020,150,62,'#fff',500,'right','"DejaVu Serif",serif',true);
+  T('AT HOME',1020,225,84,C.gold,900,'right');T('10 countries ranked',1020,295,34,'#fff',700,'right');x.restore();
+  // ladder
+  const top=400,gap=122;
+  for(let i=0;i<10;i++){const cy=top+i*gap,cx=150;
+    shadowText(String(i+1),62,cy,58,C.gold,900,'center',true);
+    const f=st.slots[i];
+    if(f){flag(f.em,cx,cy,50);x.save();x.shadowColor='rgba(0,0,0,0.8)';x.shadowBlur=10;T(f.v,cx+70,cy,30,f.good?C.green:C.red,800,'left');x.restore();}
+    else{x.save();x.setLineDash([10,8]);x.strokeStyle=C.gold;x.lineWidth=4;x.beginPath();x.arc(cx,cy,48,0,7);x.stroke();x.restore();}}
+  // featured country
+  if(st.feature){const f=st.feature;x.save();x.shadowColor='rgba(0,0,0,0.6)';x.shadowBlur=40;flag(f.em,600,1180,150);x.restore();
+    x.save();x.fillStyle='rgba(0,0,0,0.55)';rr(390,1350,420,120,60);x.fill();x.restore();T(f.v,600,1410,84,f.good?C.green:C.red,900);
+    if(f.note){x.save();x.fillStyle='rgba(255,255,255,0.92)';rr(400,1480,400,64,32);x.fill();T(f.note,600,1512,32,C.ink,800);x.restore();}}
+  if(st.vo){x.save();x.fillStyle='rgba(255,200,61,0.95)';rr(330,960-560,0,0,0);x.restore();}
+  if(st.caption) caption(st.caption.w,st.caption.a,1640);
+  source('Source: WHO/UNICEF JMP · 2024 estimates');
+}
+// ---------- Template 2: true / false myths ----------
+function myths(st){
+  x.save();x.shadowColor='rgba(0,0,0,0.8)';x.shadowBlur=20;T('WATER MYTHS',540,130,78,'#fff',900);T('true or false?',540,205,52,C.gold,500,'center','"DejaVu Serif",serif',true);x.restore();
+  // card
+  if(st.card){x.save();x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=40;x.fillStyle='rgba(255,255,255,0.96)';rr(120,290,840,260,40);x.fill();x.restore();
+    x.fillStyle=C.cyan;rr(150,270,190,50,25);x.fill();T(`MYTH #${st.card.n}`,245,296,28,C.ink,900);
+    const lines=st.card.lines;lines.forEach((l,i)=>T(l,540,400+i*72-(lines.length-1)*36+20,54,C.ink,800));
+    if(st.card.stamp){const s=st.card.stamp;x.save();x.translate(800,560);x.rotate(-0.18);x.strokeStyle=s.c;x.lineWidth=10;rr(-170,-58,340,116,20);x.stroke();T(s.t,0,4,56,s.c,900);x.restore();}}
+  // tracker list
+  const n=6,w=150,gap=12,sx=540-(n*w+(n-1)*gap)/2;
+  for(let i=0;i<n;i++){const px=sx+i*(w+gap),py=1730;const v=st.track[i];
+    x.save();x.fillStyle=v?'rgba(0,0,0,0.7)':'rgba(0,0,0,0.35)';rr(px,py,w,80,20);x.fill();
+    if(v){x.strokeStyle=v.c;x.lineWidth=5;rr(px,py,w,80,20);x.stroke();T(v.t,px+w/2,py+40,v.t.length>6?24:30,v.c,900);}else T(String(i+1),px+w/2,py+40,32,'rgba(255,255,255,0.45)',800);x.restore();}
+  if(st.caption) caption(st.caption.w,st.caption.a,1580);
+  source('Sources: WHO · US CDC · PNAS 2024');
+}
+window.renderFrame=(st)=>{x.clearRect(0,0,W,H); if(st.bg!=='none') placeholder(); (st.tpl==='ranking'?ranking:myths)(st);};
+window.READY=document.fonts.ready;
+</script></body></html>
