@@ -5,7 +5,7 @@
 // Video 1 overlay: "Safe water at home · 10 countries ranked". renderAt(t) draws the transparent graphics layer at time t.
 const E=/*EDIT*/null;
 const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
-const C={gold:'#ffc83d',green:'#2ee59d',red:'#ff5a4e',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
+const C={gold:'#1fd3ff',green:'#2ee59d',red:'#ff5a4e',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
 const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
 const LTOP=420,LGAP=118,LX=150,FX=600,FY=1345,FR=120;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
@@ -34,7 +34,7 @@ function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;
   const y=1715;let px=540-tw/2;
   g.ws.forEach((w,i)=>{const act=t>=w.s-0.03&&t<(g.ws[i+1]?g.ws[i+1].s:g.e);const dig=/\d/.test(w.w);
     const sc=act?1.05:1;x.save();x.globalAlpha=k;x.translate(px+ws[i]/2,y+(1-k)*20);x.scale(sc,sc);
-    ST(clean(w.w).toUpperCase(),0,0,fs,act?C.gold:(dig?C.cyan:C.white),900,'center',F,false,14);x.restore();px+=ws[i]+sp;});}
+    ST(clean(w.w).toUpperCase(),0,0,fs,act?C.gold:C.white,900,'center',F,false,14);x.restore();px+=ws[i]+sp;});}
 
 // ---------- ranking state ----------
 const countries=E.events.filter(e=>e.type==='country');
@@ -72,7 +72,7 @@ function feature(t){
         x.fillStyle=C.gold;rr(-150,-36,300,72,36);x.fill();T(c.note,0,2,34,C.ink,900);x.restore();}
       x.restore();}}}
 // confetti for #1
-const conf=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<140;i++)conf.push({a:r()*Math.PI*2,v:500+r()*900,sp:r()*10-5,c:['#ffc83d','#2ee59d','#1fd3ff','#fff','#ff5a4e'][i%5],w:10+r()*12});}
+const conf=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<140;i++)conf.push({a:r()*Math.PI*2,v:500+r()*900,sp:r()*10-5,c:['#1fd3ff','#7fe6ff','#0a9fd8','#fff','#2ee59d'][i%5],w:10+r()*12});}
 function confetti(t){const ic=countries.find(c=>c.final);if(!ic)return;const a=t-(ic.slot+GL);if(a<0||a>2.6)return;
   const ox=LX,oy=LTOP;
   for(const p of conf){const px=ox+Math.cos(p.a)*p.v*a*0.9+40*a,py=oy+Math.sin(p.a)*p.v*a*0.7+600*a*a;
