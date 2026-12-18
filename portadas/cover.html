@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0e0f}
+body{font-family:"Inter","DejaVu Sans",sans-serif;color:#fff;position:relative}
+.emoji{font-family:"Noto Color Emoji"}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.shadow{text-shadow:0 6px 30px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.6)}
+.pill{display:inline-block;border-radius:22px;font-weight:900;letter-spacing:1px}
+.logo{width:64px;height:64px;border-radius:14px;background:#1fd3ff;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.brand{font-weight:800;font-size:34px;vertical-align:middle;margin-left:14px}
+/* ranking */
+.flag{width:120px;height:120px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border:5px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.5);background:#fff;position:relative;margin:0 9px}
+.flag span{font-size:150px;line-height:1;transform:translateY(6px)}
+.num{position:absolute;top:-14px;left:-14px;width:50px;height:50px;border-radius:50%;background:#0b0e0f;border:4px solid #1fd3ff;color:#1fd3ff;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;font-family:Inter}
+/* drink */
+.disc{width:132px;height:132px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);margin:0 10px;position:relative}
+.disc span{font-size:78px;line-height:1}
+.q{position:absolute;bottom:-12px;right:-12px;width:52px;height:52px;border-radius:50%;background:#0b0e0f;color:#fff;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center;border:4px solid #1fd3ff}
+</style></head><body>
+<div id="root"></div>
+<script>
+const LOGO=`<span class="logo"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M20 2 C24 12 34 22 34 30 A14 14 0 0 1 6 30 C6 22 16 12 20 2Z" fill="#0b0e0f"/></svg></span>`;
+const which=new URLSearchParams(location.search).get('v');
+const R=document.getElementById('root');
+if(which==='ranking'){
+  R.innerHTML=`
+  <div class="photo" style="background-image:url(src-ranking.jpg);background-position:center 0;transform:scale(1.04);transform-origin:50% 20%"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(11,14,15,0) 0%,rgba(11,14,15,0) 42%,rgba(11,14,15,.78) 60%,rgba(11,14,15,.96) 80%,#0b0e0f 100%)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(31,211,255,0) 40%,rgba(11,14,15,.35) 100%)"></div>
+
+
+  <div class="abs c shadow" style="top:1000px;font-weight:900;font-size:150px;line-height:.92;letter-spacing:-3px">SAFE WATER<br>AT HOME</div>
+  <div class="abs c" style="top:1295px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:62px;padding:14px 38px;transform:rotate(-2deg);display:inline-block;box-shadow:0 10px 30px rgba(31,211,255,.35)">10 COUNTRIES RANKED</span></div>
+
+  <div class="abs c" style="top:1440px">
+    ${['🇪🇸','🇲🇽','🇺🇸','🇳🇬','🇨🇭'].map(e=>`<span class="flag"><span class="emoji">${e}</span></span>`).join('')}
+  </div>
+  <div class="abs c" style="top:1575px">
+    ${['🇮🇳','🇧🇷','🇮🇩','🇲🇦','🇮🇸'].map(e=>`<span class="flag"><span class="emoji">${e}</span></span>`).join('')}
+  </div>
+  <div class="abs c shadow" style="top:1735px;font-weight:800;font-size:44px">Where does <span style="color:#1fd3ff">YOUR</span> country rank? <span class="emoji">👀</span></div>
+  <div class="abs c" style="top:1815px;font-weight:600;font-size:28px;color:rgba(255,255,255,.65)">Data: WHO/UNICEF JMP 2024 · safely managed drinking water</div>
+  `;
+} else {
+  R.innerHTML=`
+  <div class="photo" style="background-image:url(src-drink.jpg);background-position:center 0;filter:brightness(1.18) contrast(1.06) saturate(1.05)"></div>
+  <div class="abs" style="left:0;top:0;bottom:0;width:540px;background:linear-gradient(90deg,rgba(255,90,78,.5),rgba(255,90,78,0) 85%)"></div>
+  <div class="abs" style="right:0;top:0;bottom:0;width:540px;background:linear-gradient(270deg,rgba(46,229,157,.5),rgba(46,229,157,0) 85%)"></div>
+  <div class="abs" style="left:537px;top:0;bottom:0;width:4px;background:#fff;opacity:.35"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(11,14,15,.7) 0%,rgba(11,14,15,.0) 22%,rgba(11,14,15,0) 58%,rgba(11,14,15,.85) 78%,#0b0e0f 100%)"></div>
+
+  <div class="abs" style="top:255px;left:60px"><span class="pill shadow" style="background:#ff5a4e;font-size:58px;padding:14px 30px;transform:rotate(-4deg);display:inline-block;box-shadow:0 10px 30px rgba(0,0,0,.45)">✕ DON'T</span></div>
+  <div class="abs" style="top:255px;right:60px"><span class="pill shadow" style="background:#2ee59d;color:#0b0e0f;font-size:58px;padding:14px 30px;transform:rotate(4deg);display:inline-block;text-shadow:none;box-shadow:0 10px 30px rgba(0,0,0,.45)">✓ DRINK IT</span></div>
+
+  <div class="abs c shadow" style="top:1150px;font-weight:900;font-size:128px;line-height:.92;letter-spacing:-3px">DRINK IT<br>OR <span style="color:#1fd3ff">DON'T?</span></div>
+
+  <div class="abs c" style="top:1430px">
+    ${['🚰','🏞️','🧊','🌧️','🪣'].map(e=>`<span class="disc"><span class="emoji">${e}</span><span class="q">?</span></span>`).join('')}
+  </div>
+  <div class="abs c shadow" style="top:1610px;font-weight:800;font-size:50px">9 waters. Can you get <span style="color:#1fd3ff">9/9</span>? <span class="emoji">👇</span></div>
+  <div class="abs c" style="top:1730px">${LOGO}<span class="brand">@aquacoreglobal</span></div>
+  `;
+}
+window.READY=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode&&i.decode().catch(()=>{}))));
+</script></body></html>
