@@ -5,7 +5,7 @@
 // Africa overlay: "10 African countries · people without basic water". renderAt(t) draws the transparent graphics layer at time t.
 const E=/*EDIT*/null;
 const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
-const C={gold:'#ffd43b',green:'#2ee59d',red:'#ff5a4e',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
+const C={gold:'#1fd3ff',green:'#2ee59d',red:'#1fd3ff',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
 const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
 const LTOP=420,LGAP=118,LX=150,FX=600,FY=1345,FR=120;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
@@ -67,7 +67,7 @@ function feature(t){
       x.save();x.fillStyle='rgba(0,0,0,0.6)';rr(FX-190,FY+FR+22,380,110,55);x.fill();x.restore();
       T(cnt.toFixed(dec)+'M',FX,FY+FR+78,80,C.red,900);
       ST('people without basic water',FX,FY+FR+150,30,'#fff',700,'center',F,false,10);
-      if(c.pct){const pk=easeOut(cl((a-0.7)/0.3));x.save();x.globalAlpha=ik*pk;x.fillStyle=C.red;rr(FX-150,FY-FR-150,300,56,28);x.fill();T(c.pct+' of the country',FX,FY-FR-121,28,'#fff',900);x.restore();}
+      if(c.pct){const pk=easeOut(cl((a-0.7)/0.3));x.save();x.globalAlpha=ik*pk;x.fillStyle=C.red;rr(FX-150,FY-FR-150,300,56,28);x.fill();T(c.pct+' of the country',FX,FY-FR-121,28,C.ink,900);x.restore();}
       if(c.insert){const nk=easeOut(cl((a-0.5)/0.3));x.save();x.globalAlpha=ik*nk;x.fillStyle=C.gold;rr(FX-130,FY+FR+180,260,64,32);x.fill();T('NUMBER '+c.rank,FX,FY+FR+213,34,C.ink,900);x.restore();}
       if(c.note){const nk=easeOut(cl((a-0.9)/0.3));x.save();x.globalAlpha=ik*nk;x.translate(FX+210,FY-FR+10);x.rotate(0.12);x.scale(0.6+0.4*back(nk),0.6+0.4*back(nk));
         x.fillStyle=C.gold;rr(-150,-36,300,72,36);x.fill();T(c.note,0,2,34,C.ink,900);x.restore();}

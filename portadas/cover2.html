@@ -156,12 +156,12 @@ if(v==='africa-hands'){
 const NAMES=['DR Congo','Ethiopia','Nigeria','Tanzania','Kenya','Uganda','Sudan','Madagascar','Niger','Angola'];
 const AFS=[9,8,2,6,3,7,4,0,5,1].map(i=>AF[i]), NMS=[9,8,2,6,3,7,4,0,5,1].map(i=>NAMES[i]); // shuffled so #1 isn't obvious
 if(v==='africa-ladder'){
-  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
-  <div class="a" style="left:330px;top:520px;opacity:.45">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#ff5a4e',base:'#2e2b2b',stroke:'#0b0e0f',sw:.18,glow:.5,only:AFR,w:760,h:781})}</div>
-  <div class="a c h sh" style="top:200px;font-size:112px">WHICH AFRICAN<br>COUNTRY IS <span style="color:#ff5a4e">#1</span>?</div>
-  <div class="a" style="left:50px;top:520px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="row"><div class="rn" style="background:#ff5a4e;color:#fff">${n}</div><div class="rb" style="width:${n<4?330:290}px">?</div></div>`).join('')}</div>
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <div class="a" style="left:330px;top:520px;opacity:.45">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#1fd3ff',base:'#1b2a31',stroke:'#0b0e0f',sw:.18,glow:.5,only:AFR,w:760,h:781})}</div>
+  <div class="a c h sh" style="top:200px;font-size:112px">WHICH AFRICAN<br>COUNTRY IS <span style="color:#1fd3ff">#1</span>?</div>
+  <div class="a" style="left:50px;top:520px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="row"><div class="rn" style="background:#1fd3ff;color:#0b0e0f">${n}</div><div class="rb" style="width:${n<4?330:290}px">?</div></div>`).join('')}</div>
   <img class="cut fade" src="cut-africa3.png" style="left:400px;top:560px;width:780px">
-  <div class="a c" style="top:1440px"><span class="pill" style="background:#ff5a4e;color:#fff;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">NO BASIC WATER · 10 COUNTRIES</span></div>
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">NO BASIC WATER · 10 COUNTRIES</span></div>
   <div class="a c" style="top:1570px">${AFS.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
   ${BRAND}`;
 }
