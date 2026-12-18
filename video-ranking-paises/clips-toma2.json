@@ -107,10 +107,8 @@
   }
  },
  {
-  "file": "IMG_3234.mov",
-  "role": "insert",
-  "in": 0.3,
-  "out": 2.6,
+  "file": "IMG_3266.mov",
+  "role": "country",
   "data": {
    "name": "Morocco",
    "em": "🇲🇦",

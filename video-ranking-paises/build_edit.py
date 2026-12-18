@@ -1,16 +1,28 @@
 # Builds the edit decision list (segments, zooms, events, captions) from word-level transcripts.
-import json, sys, re
+import json, sys, re, subprocess, numpy as np
+def voiced(path):
+    a=subprocess.run(['ffmpeg','-loglevel','error','-i',path,'-af','pan=mono|c0=c0,highpass=f=120','-ar','16000','-f','s16le','-'],capture_output=True).stdout
+    x=np.frombuffer(a,'<i2').astype(float); hop=160; n=len(x)//hop
+    r=20*np.log10(np.sqrt((x[:n*hop].reshape(n,hop)**2).mean(1))+1); return r>np.percentile(r,95)-22
+def refine(W,v):
+    # whisper stretches words over silences; snap each word to where the voice actually is
+    out=[]
+    for w in W:
+        a,b=int(w['s']*100),int(w['e']*100); idx=np.where(v[a:b])[0]
+        if b-a>45 and len(idx): w=dict(w,s=round((a+idx[0])/100,2),e=round((a+idx[-1])/100+0.04,2))
+        out.append(w)
+    return out
 tr=json.load(open(sys.argv[1])); RAW=sys.argv[2]
 CLIPS=[(c['file'],c['role'],c.get('data'),c) for c in json.load(open(sys.argv[3]))]
 norm=lambda w: re.sub(r'[^a-z0-9%]','',w.lower())
-GAP_MAX=0.32; PAD_IN=0.08; PAD_OUT=0.22; KEEP_GAP=0.1
+GAP_MAX=0.3; PAD_IN=0.05; PAD_OUT=0.15; KEEP_GAP=0.08
 segs=[]; events=[]; caps=[]; T=0.0
 for ci,(f,role,d,cfg) in enumerate(CLIPS):
     if role=='insert':   # graphic-only beat over silent footage
         z=1.14; dd=round((cfg['out']-cfg['in'])*30)/30
         segs.append({'file':f,'in':cfg['in'],'out':round(cfg['in']+dd,3),'zoom':z,'T':round(T,3)})
         events.append({'type':'country',**d,'insert':True,'show':round(T+0.15,3),'slot':round(T+dd-0.75,3)}); T+=dd; continue
-    W=[w for w in tr[f]['words'] if not any(a<=w['s']<b for a,b in cfg.get('drop',[])) and w['s']>=cfg.get('from',-1)]
+    W=[w for w in refine(tr[f]['words'],voiced(f'{RAW}/{f}')) if not any(a<=w['s']<b for a,b in cfg.get('drop',[])) and w['s']>=cfg.get('from',-1)]
     if f=='IMG_3208.mov' and 'drop' not in cfg:   # drop the repeated trailing "Number one."
         idx=max(i for i,w in enumerate(W) if norm(w['w'])=='water'); W=W[:idx+1]
     if f=='IMG_3209.mov' and 'drop' not in cfg:   # drop trailing stray word after "travel"
