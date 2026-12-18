@@ -60,7 +60,7 @@ function question(t){for(const q of E.qs){const a=t-q.t;if(a<0||a>q.d+0.5)contin
   x.save();x.globalAlpha=k;x.translate(540,330);x.scale(0.85+0.15*k,0.85+0.15*k);x.font=`900 56px ${F}`;const w=x.measureText(q.text).width+150;
   x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=24;x.fillStyle='rgba(11,14,15,0.88)';rr(-w/2,-52,w,104,52);x.fill();x.shadowBlur=0;
   x.strokeStyle=C.cyan;x.lineWidth=4;x.stroke();x.font=`48px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🎙️',-w/2+60,4);T(q.text,-w/2+100,2,56,'#fff',900,'left');x.restore();}}
-function hook(t){if(t>3.2)return;const k=easeOut(cl(t/0.35))*cl((3.2-t)/0.3);x.save();x.globalAlpha=k;
+function hook(t){const he=items[0].slot-0.15;if(t>he)return;const k=easeOut(cl(t/0.35))*cl((he-t)/0.25);x.save();x.globalAlpha=k;
   ST('TIER LIST',540,120,64,C.yellow,900);ST('every way to get safe water',540,192,48,'#fff',900);x.restore();}
 function source(t){const it=items.find(it=>it.src&&t>=it.show&&t<it.end);if(!it)return;x.save();x.font=`600 22px ${F}`;const w=x.measureText(it.src).width+36;
   x.fillStyle='rgba(0,0,0,0.5)';rr(540-w/2,1376,w,40,20);x.fill();T(it.src,540,1396,22,'rgba(255,255,255,0.9)',600);x.restore();}
@@ -68,6 +68,9 @@ function endcard(t){if(!close)return;const a=t-(close.e-4.2);if(a<0)return;const
   x.fillStyle='rgba(11,14,15,0.82)';rr(540-240,110,480,130,34);x.fill();logo(540-160,175,80);T('AquaCore',540+40,152,42,'#fff',900);T('@aquacoreglobal',540+40,200,30,C.cyan,700);x.restore();
   const sk=easeOut(cl((a-0.6)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,320);x.rotate(-0.03);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
     x.fillStyle=C.yellow;rr(-310,-44,620,88,44);x.fill();T('DEFEND YOUR METHOD',-24,2,40,C.ink,900);x.font=`40px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('👇',258,4);x.restore();}}
-window.renderAt=(t)=>{x.clearRect(0,0,W,H);hook(t);tierlist(t);cardFly(t);question(t);captions(t);source(t);endcard(t);};
+const BR=new Set(['River','Bottled','Well','Chlorine','Truck','Sunlight','Boiling','AquaCore']);
+function brollFrame(t){for(const it of items){if(!BR.has(it.label))continue;const a=t-(it.slot-0.15);if(a<0||a>2.4)continue;
+  const k=cl(a/0.2)*cl((2.4-a)/0.25);x.save();x.globalAlpha=k;x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=30;x.strokeStyle=it.tier==='S'?C.cyan:'#fff';x.lineWidth=7;rr(240,150,600,338,28);x.stroke();x.restore();}}
+window.renderAt=(t)=>{x.clearRect(0,0,W,H);hook(t);brollFrame(t);tierlist(t);cardFly(t);question(t);captions(t);source(t);endcard(t);};
 window.READY=document.fonts.ready;
 </script></body></html>
