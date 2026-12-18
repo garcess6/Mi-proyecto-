@@ -1,0 +1,165 @@
+[
+ {
+  "file": "IMG_3282.mov",
+  "role": "hook",
+  "drop": [
+   [
+    8.3,
+    99
+   ]
+  ]
+ },
+ {
+  "file": "IMG_3286.mov",
+  "role": "country",
+  "data": {
+   "name": "Angola",
+   "em": "🇦🇴",
+   "v": "12.1",
+   "pct": "32%",
+   "rank": 10,
+   "good": false,
+   "key": "angola"
+  },
+  "from": 11.0,
+  "drop": [
+   [
+    18.45,
+    20.2
+   ]
+  ]
+ },
+ {
+  "file": "IMG_3321.mov",
+  "role": "country",
+  "data": {
+   "name": "Niger",
+   "em": "🇳🇪",
+   "v": "12.6",
+   "pct": "47%",
+   "rank": 9,
+   "good": false,
+   "key": "niger"
+  }
+ },
+ {
+  "file": "IMG_3292.mov",
+  "role": "country",
+  "data": {
+   "name": "Madagascar",
+   "em": "🇲🇬",
+   "v": "14.3",
+   "pct": "45%",
+   "rank": 8,
+   "good": false,
+   "key": "madagascar"
+  },
+  "drop": [
+   [
+    2.9,
+    4.4
+   ]
+  ]
+ },
+ {
+  "file": "IMG_3325.mov",
+  "role": "country",
+  "data": {
+   "name": "Sudan",
+   "em": "🇸🇩",
+   "v": "17.7",
+   "pct": "35%",
+   "rank": 7,
+   "good": false,
+   "key": "sudan"
+  }
+ },
+ {
+  "file": "IMG_3290.mov",
+  "role": "country",
+  "data": {
+   "name": "Uganda",
+   "em": "🇺🇬",
+   "v": "18.5",
+   "pct": "37%",
+   "rank": 6,
+   "good": false,
+   "key": "uganda"
+  }
+ },
+ {
+  "file": "IMG_3319.mov",
+  "role": "country",
+  "data": {
+   "name": "Kenya",
+   "em": "🇰🇪",
+   "v": "19.4",
+   "pct": "34%",
+   "rank": 5,
+   "good": false,
+   "key": "kenya"
+  }
+ },
+ {
+  "file": "IMG_3291.mov",
+  "role": "country",
+  "data": {
+   "name": "Tanzania",
+   "em": "🇹🇿",
+   "v": "24.3",
+   "pct": "35%",
+   "rank": 4,
+   "good": false,
+   "key": "tanzania"
+  }
+ },
+ {
+  "file": "IMG_3283.mov",
+  "role": "country",
+  "data": {
+   "name": "Nigeria",
+   "em": "🇳🇬",
+   "v": "41.4",
+   "pct": "18%",
+   "rank": 3,
+   "good": false,
+   "key": "nigeria"
+  },
+  "from": 4.0
+ },
+ {
+  "file": "IMG_3288.mov",
+  "role": "country",
+  "data": {
+   "name": "Ethiopia",
+   "em": "🇪🇹",
+   "v": "58.6",
+   "pct": "44%",
+   "rank": 2,
+   "good": false,
+   "key": "ethiopia"
+  }
+ },
+ {
+  "file": "IMG_3295.mov",
+  "role": "country",
+  "data": {
+   "name": "DR Congo",
+   "em": "🇨🇩",
+   "v": "70.3",
+   "pct": "64%",
+   "rank": 1,
+   "good": false,
+   "key": "congo",
+   "final": true
+  }
+ },
+ {
+  "file": "IMG_3296.mov",
+  "role": "cta",
+  "line": [
+   "Clean water shouldn't depend",
+   "on where you're born."
+  ]
+ }
+]

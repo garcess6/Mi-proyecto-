@@ -42,8 +42,8 @@ def whoosh(d=0.5):
     n=int(d*SR); x=rng.standard_normal(n); out=np.zeros(n); k=np.linspace(40,4,n).astype(int)
     cs=np.cumsum(np.insert(x,0,0)); idx=np.arange(n); lo=np.clip(idx-k//2,0,n); hi=np.clip(idx+k//2,1,n)
     out=(cs[hi]-cs[lo])/(hi-lo); return out*np.sin(np.pi*np.linspace(0,1,n))**2*0.5
-def ding():
-    n=int(1.6*SR); tt=t(n); return sum(np.sin(2*np.pi*f*tt)*a for f,a in ((1320,.3),(1980,.15),(2640,.08)))*np.exp(-tt*3)*0.6
+def ding():  # low impact for #1 (nothing to celebrate)
+    n=int(1.6*SR); tt=t(n); return (np.sin(2*np.pi*(38+50*np.exp(-tt*8))*tt)*np.exp(-tt*2.5)*0.9+sum(np.sin(2*np.pi*f*tt)*a for f,a in ((220,.12),(261.6,.1),(329.6,.08)))*np.exp(-tt*2))
 def riser(d):
     n=int(d*SR); x=rng.standard_normal(n); x=x-lp(x,6); return x*np.linspace(0,1,n)**2*0.12
 GL=0.55
