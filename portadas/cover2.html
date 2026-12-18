@@ -188,5 +188,17 @@ if(v==='africa-grid'){
   <div class="a c" style="top:1520px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:58px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">CAN YOU GUESS IT? <span class="e">👇</span></span></div>
   ${BRAND}`;
 }
+if(v==='tier'){
+  const TC={S:'#ff6b6b',A:'#ffa94d',B:'#ffd43b',C:'#c0eb75',D:'#74c0fc',F:'#4dabf7'};
+  const RW={S:[],A:[['🕳️','Well']],B:[['🏺','Filter'],['💊','Chlorine']],C:[['☀️','Sunlight'],['🔥','Boiling']],D:[['🧴','Bottled'],['🚚','Truck']],F:[['🏞️','River']]};
+  const chip=([e,l])=>`<span style="display:inline-flex;align-items:center;gap:8px;height:68px;padding:0 18px 0 12px;border-radius:12px;background:#fff;color:#0b0e0f;font-weight:800;font-size:30px;margin-right:10px"><span class="e" style="font-size:40px">${e}</span>${l}</span>`;
+  const rows=Object.keys(TC).map(t=>`<div style="display:flex;height:84px;margin-bottom:8px;border-radius:14px;overflow:hidden;background:rgba(11,14,15,.85)"><div style="width:84px;background:${TC[t]};color:#0b0e0f;font-weight:900;font-size:50px;display:flex;align-items:center;justify-content:center">${t}</div><div style="display:flex;align-items:center;padding-left:12px">${t==='S'?`<span style="display:inline-flex;align-items:center;justify-content:center;height:68px;width:200px;border-radius:12px;border:4px dashed #1fd3ff;color:#1fd3ff;font-weight:900;font-size:48px;box-shadow:0 0 30px rgba(31,211,255,.5)">???</span>`:RW[t].map(chip).join('')}</div></div>`).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut" src="cut-tier.png" style="left:90px;top:290px;width:900px;-webkit-mask-image:linear-gradient(#000 80%,transparent 98%)">
+  <div class="a c h sh" style="top:120px;font-size:96px;white-space:nowrap">RANKING EVERY WAY<br>TO GET <span style="color:#1fd3ff">SAFE WATER</span></div>
+  <div class="a" style="left:60px;right:60px;top:1060px">${rows}</div>
+  <div class="a c h sh" style="top:1638px;font-size:58px;letter-spacing:-1px">What's <span style="color:#1fd3ff">S tier</span>? <span class="e">👇</span></div>
+  ${BRAND}`;
+}
 window.READY=document.fonts.ready;
 </script></body></html>
