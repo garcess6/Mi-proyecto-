@@ -42,6 +42,24 @@ function svgMap({vb,ids,hi,hiCol,base,stroke,sw,glow,only,w,h,markers}){
   return `<svg width="${w}" height="${h}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
   <defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${glow||0}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${p}${m}</svg>`;
 }
+  const glass=`<svg width="560" height="720" viewBox="0 0 280 360">
+   <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9d2" stop-opacity=".85"/><stop offset="1" stop-color="#8a9a6a" stop-opacity=".95"/></linearGradient>
+   <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
+   <path d="M40 120 L240 120 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#w)"/>
+   <ellipse cx="140" cy="120" rx="100" ry="10" fill="#e6f5e6" opacity=".8"/>
+   ${[[90,200,5],[170,240,4],[120,290,6],[195,180,3],[80,310,3],[150,170,4],[110,250,2.5],[205,300,3.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5f6b3d" opacity=".55"/>`).join('')}
+   <path d="M30 10 L250 10 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#gl)" stroke="#fff" stroke-width="5" stroke-opacity=".9"/>
+   <path d="M52 30 L70 320" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  </svg>`;
+  const glassM=`<svg width="560" height="720" viewBox="0 0 280 360">
+   <defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b57a" stop-opacity=".9"/><stop offset="1" stop-color="#5e4a22" stop-opacity=".97"/></linearGradient>
+   <linearGradient id="glm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
+   <path d="M40 120 L240 120 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#wm)"/>
+   <ellipse cx="140" cy="120" rx="100" ry="10" fill="#d8c48a" opacity=".85"/>
+   ${[[90,200,5],[170,240,4],[120,290,6],[195,180,3],[80,310,3],[150,170,4],[110,250,2.5],[205,300,3.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3b2c10" opacity=".7"/>`).join('')}
+   <path d="M30 10 L250 10 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#glm)" stroke="#fff" stroke-width="5" stroke-opacity=".9"/>
+   <path d="M52 30 L70 320" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  </svg>`;
 const v=new URLSearchParams(location.search).get('v');const R=document.getElementById('root');
 const BG='background:radial-gradient(ellipse at 50% 35%,#0d3646 0%,#0b1418 55%,#0b0e0f 100%)';
 
@@ -83,15 +101,6 @@ if(v==='drink-face'){
   ${BRAND}`;
 }
 if(v==='drink-noface'){
-  const glass=`<svg width="560" height="720" viewBox="0 0 280 360">
-   <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9d2" stop-opacity=".85"/><stop offset="1" stop-color="#8a9a6a" stop-opacity=".95"/></linearGradient>
-   <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
-   <path d="M40 120 L240 120 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#w)"/>
-   <ellipse cx="140" cy="120" rx="100" ry="10" fill="#e6f5e6" opacity=".8"/>
-   ${[[90,200,5],[170,240,4],[120,290,6],[195,180,3],[80,310,3],[150,170,4],[110,250,2.5],[205,300,3.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5f6b3d" opacity=".55"/>`).join('')}
-   <path d="M30 10 L250 10 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#gl)" stroke="#fff" stroke-width="5" stroke-opacity=".9"/>
-   <path d="M52 30 L70 320" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
-  </svg>`;
   R.innerHTML=`${SPLIT}
   <div class="a c h sh" style="top:240px;font-size:136px">WOULD YOU<br>DRINK THIS?</div>
   <div class="a" style="left:260px;top:560px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))">${glass}</div>
@@ -100,6 +109,17 @@ if(v==='drink-noface'){
   <div class="a" style="right:60px;top:1060px"><span class="pill" style="background:#0b0e0f;color:#2ee59d;font-size:54px;padding:10px 24px;transform:rotate(5deg)">✓ DRINK IT</span></div>
   ${ICONS}
   <div class="a c h sh" style="top:1620px;font-size:60px;letter-spacing:-1px">9 waters. Can you get <span style="color:#1fd3ff">9/9</span>?</div>
+  ${BRAND}`;
+}
+if(v==='drink-mix'){
+  R.innerHTML=`${SPLIT}
+  <div class="a" style="top:245px;left:40px"><span class="pill sh" style="background:#0b0e0f;color:#2ee59d;font-size:116px;padding:6px 34px;letter-spacing:-3px;transform:rotate(-3deg);box-shadow:0 14px 40px rgba(0,0,0,.45)">DRINK IT</span></div>
+  <div class="a" style="top:410px;right:40px"><span class="pill" style="background:#fff;color:#ff5a4e;font-size:116px;padding:6px 34px;letter-spacing:-3px;transform:rotate(2deg);box-shadow:0 14px 40px rgba(0,0,0,.45)">OR DON'T?</span></div>
+  <img class="cut" src="cut-drink.png" style="left:-250px;top:330px;width:960px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 86%)">
+  <div class="a" style="left:560px;top:700px;transform:rotate(6deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))">${glassM.replace('width="560" height="720"','width="440" height="566"')}</div>
+  <div class="a" style="left:860px;top:660px;width:160px;height:160px;border-radius:50%;background:#0b0e0f;border:7px solid #1fd3ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:110px;color:#1fd3ff;transform:rotate(12deg)">?</div>
+  ${ICONS}
+  <div class="a c h sh" style="top:1620px;font-size:60px;letter-spacing:-1px">9 waters. Can you get <span style="color:#1fd3ff">9/9</span>? <span class="e">👇</span></div>
   ${BRAND}`;
 }
 const ABG='background:radial-gradient(ellipse at 50% 45%,#3a1210 0%,#160c0c 55%,#0b0e0f 100%)';
