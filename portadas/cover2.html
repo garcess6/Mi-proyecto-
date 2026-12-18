@@ -153,5 +153,40 @@ if(v==='africa-hands'){
   <div class="a" style="left:0;right:0;top:1700px;height:220px;background:linear-gradient(transparent,#0b0e0f 60%)"></div>
   ${BRAND}`;
 }
+const NAMES=['DR Congo','Ethiopia','Nigeria','Tanzania','Kenya','Uganda','Sudan','Madagascar','Niger','Angola'];
+const AFS=[9,8,2,6,3,7,4,0,5,1].map(i=>AF[i]), NMS=[9,8,2,6,3,7,4,0,5,1].map(i=>NAMES[i]); // shuffled so #1 isn't obvious
+if(v==='africa-ladder'){
+  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
+  <div class="a" style="left:330px;top:520px;opacity:.45">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#ff5a4e',base:'#2e2b2b',stroke:'#0b0e0f',sw:.18,glow:.5,only:AFR,w:760,h:781})}</div>
+  <div class="a c h sh" style="top:200px;font-size:112px">WHICH AFRICAN<br>COUNTRY IS <span style="color:#ff5a4e">#1</span>?</div>
+  <div class="a" style="left:50px;top:520px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="row"><div class="rn" style="background:#ff5a4e;color:#fff">${n}</div><div class="rb" style="width:${n<4?330:290}px">?</div></div>`).join('')}</div>
+  <img class="cut fade" src="cut-africa3.png" style="left:400px;top:560px;width:780px">
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#ff5a4e;color:#fff;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">NO BASIC WATER · 10 COUNTRIES</span></div>
+  <div class="a c" style="top:1570px">${AFS.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='africa-photo'){
+  R.innerHTML=`<img class="a" src="src-africa2.jpg" style="inset:0;width:1080px;height:1920px;object-fit:cover">
+  <div class="a" style="left:0;right:0;top:0;height:900px;background:linear-gradient(#0b0e0f 0%,rgba(11,14,15,.85) 55%,transparent)"></div>
+  <div class="a" style="left:0;right:0;bottom:0;height:700px;background:linear-gradient(transparent,rgba(11,14,15,.9) 45%,#0b0e0f)"></div>
+  <div class="a c" style="top:130px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:50px;padding:10px 30px">AFRICA <span class="e">🌍</span></span></div>
+  <div class="a c h sh" style="top:235px;font-size:60px;letter-spacing:0">ALMOST</div>
+  <div class="a c h sh" style="top:290px;font-size:190px;color:#ff5a4e">300M</div>
+  <div class="a c h sh" style="top:480px;font-size:70px;letter-spacing:-1px">can't get basic<br>drinking water</div>
+  <div class="a c h sh" style="top:1330px;font-size:92px;letter-spacing:-2px">10 countries ranked.</div>
+  <div class="a c" style="top:1460px"><span class="pill" style="background:#ffd43b;color:#0b0e0f;font-size:60px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">GUESS #1 <span class="e">👇</span></span></div>
+  <div class="a c" style="top:1600px">${AFS.map(e=>`<span class="flag" style="width:72px;height:72px"><span class="e" style="font-size:92px">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='africa-grid'){
+  const cell=(e,n)=>`<div style="width:190px;text-align:center"><div style="position:relative;display:inline-block"><span class="flag" style="width:160px;height:160px;border-width:6px;margin:0"><span class="e" style="font-size:205px;transform:translateY(9px)">${e}</span></span><div class="q" style="width:62px;height:62px;font-size:38px;border-color:#ff5a4e;bottom:-6px;right:-10px">?</div></div><div style="font-weight:800;font-size:30px;margin-top:14px">${n}</div></div>`;
+  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
+  <div class="a c h sh" style="top:190px;font-size:116px">RANK THESE<br><span style="color:#ff5a4e">10 AFRICAN</span><br>COUNTRIES</div>
+  <div class="a c sh" style="top:560px;font-weight:800;font-size:44px;color:rgba(255,255,255,.85)">by people without basic drinking water</div>
+  <div class="a" style="left:50px;right:50px;top:690px;display:flex;flex-wrap:wrap;justify-content:center;row-gap:46px">${AFS.map((e,i)=>cell(e,NMS[i])).join('')}</div>
+  <div class="a c h sh" style="top:1330px;font-size:64px;letter-spacing:-1px">#1 has <span style="color:#ff5a4e">70 million</span><br>people without basic water.</div>
+  <div class="a c" style="top:1520px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:58px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">CAN YOU GUESS IT? <span class="e">👇</span></span></div>
+  ${BRAND}`;
+}
 window.READY=document.fonts.ready;
 </script></body></html>
