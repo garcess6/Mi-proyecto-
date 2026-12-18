@@ -56,7 +56,7 @@ def w(path,x):
     with wave.open(path,'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes(d.tobytes())
 qa=np.zeros(N)
 for q in E['qs']:
-    a=subprocess.run(['ffmpeg','-loglevel','error','-i',f"voz/q{q['n']}.mp3",'-af','pan=mono|c0=c0,loudnorm=I=-16:TP=-1.5','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout
+    a=subprocess.run(['ffmpeg','-loglevel','error','-i',f"voz/q{q['n']}.mp3",'-af',f"pan=mono|c0=c0,atempo={q.get('speed',1)},loudnorm=I=-16:TP=-1.5",'-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout
     x=np.frombuffer(a,'<i2').astype(float)/32767; st=int(q['t']*SR); e=min(len(x),N-st); qa[st:st+e]+=x[:e]
 w('/tmp/q.wav',qa)
 w('/tmp/mus.wav',mus/np.abs(mus).max()*0.8); w('/tmp/sfx.wav',sfx/max(1,np.abs(sfx).max())*0.9)
