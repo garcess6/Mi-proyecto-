@@ -1,70 +1,78 @@
-# VÍDEO 4: "300 million people. How do you get them safe water?" (comparativo + nuestra solución)
+# VÍDEO 4: TIER LIST, "Ranking ways to get safe water" (estilo @drethankellum)
 
-Va justo después del vídeo de África: el de África plantea el problema y este cuenta cómo se arregla.
-Une los guiones previstos 4 ("5 ways ranked") y 5 ("Well vs tablet") en uno solo y quita lo técnico (sin Cryptosporidium).
-Formato: tú a cámara, como en el vídeo 1, con una tabla tipo marcador que se va llenando con ✓ y ✕. Duración: unos 60 s.
-Graba cada bloque como una toma, con 1 segundo de silencio al principio y al final.
+Referencia: https://www.instagram.com/reel/Dg2lakDvCEV (un médico clasifica tipos de cardio en una tabla de niveles; 411.000 vistas).
+Va justo después del vídeo de África: ese plantea el problema y este explica cómo se soluciona.
 
----
-
-**1. GANCHO**
-> "Almost 300 million people in just ten African countries don't have basic water. So how do you fix it? Here are five options, and what each one gets wrong."
-
-[PANTALLA] "300 MILLION" en rojo → tabla vacía con 5 filas: 🕳️ Well · 🚚 Water truck · 🔥 Boiling · 💊 Chlorine tablets · AquaCore (tapada con "?").
-
-**2. POZO (WELL)**
-> "Wells. They change lives. But a new borehole can take months, and cost from 3,500 to over 15,000 dollars. And around 1 in 4 hand pumps in sub-Saharan Africa is broken at any given time."
-
-[PANTALLA] "$3,500–15,000+" · "1 in 4 pumps broken". Se marca la fila.
-
-**3. CAMIÓN CISTERNA (WATER TRUCK)**
-> "Water trucks. Fast in an emergency, but very expensive. And when the truck stops coming, so does the water."
-
-**4. HERVIR (BOILING)**
-> "Boiling. It kills germs. But you need fuel every single day, and it doesn't remove mud or chemicals."
-
-**5. PASTILLAS DE CLORO (CHLORINE TABLETS)**
-> "Chlorine tablets. Cheap, and they work against most bacteria and viruses. But they work best in clear water, some parasites can survive chlorine, and many people stop using them because of the taste."
-
-**6. AQUACORE**
-> "And this is what we make at AquaCore. Chlorine dioxide tablets: the same disinfectant used by water treatment plants and hospitals. One tablet, 25 litres, 30 minutes. No power, no equipment, and almost no taste."
-
-**7. PRUEBA (opcional, recomendable)**
-> "In lab tests in Niger, it killed 99.9% of cholera, E. coli and salmonella bacteria in 20 minutes."
-
-[PANTALLA] "99.9% · LANSPEX lab, Niger".
-
-**8. CIERRE**
-> "No single option fixes everything. Wells are the long-term answer. Tablets reach people today, before the well arrives, and when it breaks. Follow to see how we do it."
-
-[PANTALLA] Tabla completa + logo + aquacoreglobal.com.
+## Cómo funciona el formato
+- Tú a cámara, en el mismo encuadre de siempre (cara arriba). La tabla de niveles S·A·B·C·D·F ocupa la mitad de abajo.
+- **Valentina dice el nombre de cada opción fuera de cámara**, como en el Drink it or Don't. Sale una tarjeta con el icono.
+- **Tú dices el nivel nada más empezar** ("D tier.") y luego 1 o 2 frases. La tarjeta vuela a su fila.
+- Ritmo rápido: **unos 5–6 segundos por opción**. 9 opciones, unos 60 segundos en total.
+- La fila **S se queda vacía hasta el final**, con una "?", para que la gente se quede hasta el final.
+- Graba cada opción como una toma, con 1 segundo de silencio antes y después.
+- Si Valentina no está, di tú el nombre al principio ("Boiling? C tier…").
 
 ---
 
-## Tabla que aparece en pantalla
+**0. GANCHO** (tú)
+> "Almost 300 million people in Africa don't have basic water. Let's rank every way to fix it. Tier list."
 
-| | Ready in days | No daily fuel | Nothing to break | Good taste | Long-term source |
-|---|---|---|---|---|---|
-| 🕳️ Well | ✕ | ✓ | ✕ | ✓ | ✓ |
-| 🚚 Water truck | ✓ | ✕ | ✕ | ✓ | ✕ |
-| 🔥 Boiling | ✓ | ✕ | ✓ | ✓ | ✕ |
-| 💊 Chlorine tablets | ✓ | ✓ | ✓ | ✕ | ✕ |
-| **AquaCore** | ✓ | ✓ | ✓ | ✓ | ✕ |
+**1. VALENTINA: "River water?"**
+> "F tier. Drinking straight from the river is how cholera and typhoid spread. Never drink it untreated."
 
-Dejamos a propósito "Long-term source: ✕" en AquaCore. Así se ve que no vendemos humo: complementamos los pozos, no los sustituimos. Esto da credibilidad ante ONGs y gobiernos.
+**2. VALENTINA: "Bottled water?"**
+> "D tier. It's safe, but way too expensive for a family every single day. And it leaves a mountain of plastic."
+
+**3. VALENTINA: "A well?"**
+> "A tier. The long-term answer. But it takes months, costs thousands of dollars, and around 1 in 4 hand pumps in sub-Saharan Africa is broken."
+
+**4. VALENTINA: "A water filter?"**
+> "B tier. A good ceramic filter traps many germs. But it needs cleaning, and it can crack or clog."
+
+**5. VALENTINA: "Chlorine tablets?"**
+> "B tier. Cheap, and they kill most bacteria and viruses. But they need clear water, and many people quit because of the taste."
+
+**6. VALENTINA: "Water trucks?"**
+> "D tier. Great in an emergency. But it's expensive, and when the truck stops coming, so does the water."
+
+**7. VALENTINA: "Sunlight?"**
+> "C tier. A clear plastic bottle in full sun for six hours kills germs. Free, but slow, and it only works with clear water."
+
+**8. VALENTINA: "Boiling?"**
+> "C tier. It kills germs. But you need fuel every single day, and it doesn't remove mud or chemicals."
+
+**9. VALENTINA: "And chlorine dioxide tablets?"**
+> "S tier. And yes, this is what we make at AquaCore. The same disinfectant used by water treatment plants and hospitals. One tablet, 25 litres, 30 minutes. No power, almost no taste."
+
+**10. CIERRE** (tú)
+> "Wells are for tomorrow. Tablets are for today. The best water is the one people can actually get right now. Defend your method in the comments."
+
+---
+
+## Tabla final
+| Nivel | Opciones |
+|---|---|
+| **S** | AquaCore (dióxido de cloro) |
+| **A** | Pozo |
+| **B** | Filtro de cerámica · Pastillas de cloro |
+| **C** | Luz solar · Hervir |
+| **D** | Agua embotellada · Camión cisterna |
+| **F** | Agua del río sin tratar |
+
+## Por qué funciona
+- Es el formato de la referencia: cada opción tiene un veredicto rápido y honesto, y "Defend your … in the comments" genera comentarios.
+- Decimos abiertamente que AquaCore es nuestro ("yes, this is what we make"). Así no parece un anuncio escondido, y el pozo en A deja claro que no vendemos humo.
 
 ## Cosas que NO decimos (todavía no tenemos pruebas propias)
-- Que funciona contra Cryptosporidium o Giardia. Ningún informe de laboratorio de AquaCore lo prueba.
-- Que funciona en agua turbia. No se ha medido.
-- Que es más barato que las pastillas de cloro. Por litro no lo es.
-- Nombres de otras ONGs, marcas o creadores (por ejemplo, campañas de pozos famosas).
+- Que funciona contra Cryptosporidium o Giardia, o en agua turbia.
+- Que es más barato que las pastillas de cloro.
+- Nombres de otras ONGs, marcas o creadores.
 
 ## Extra muy recomendable: plano del producto (B-roll)
-5 a 10 segundos de una pastilla AquaCore cayendo en un bidón o una botella con agua, burbujeando. Graba en vertical, con buena luz y de cerca. Si puede ser, también un plano del envase. Es el plano que más vende en el bloque 6.
+5–10 segundos de una pastilla AquaCore cayendo en un bidón o una botella, burbujeando, en vertical y de cerca. Lo uso como tarjeta del nivel S, que es el momento clave.
 
 ## Fuentes
-- Coste de pozos: RWSN / IRC (US$3.500–15.000+). Bombas rotas: Foster et al. 2020 (~1 de cada 4).
-- Camiones cisterna: NRC / ODI (caros y no sostenibles).
-- Hervir: US CDC. Cloro: MSF (agua clara, <5 NTU); el sabor como barrera de uso (estudios en PMC).
-- AquaCore: informes LANSPEX (Níger, 2017), 99,9 % contra Vibrio cholerae, Salmonella typhi, Shigella y E. coli en 20 min.
-- 300 millones: WHO/UNICEF JMP 2024 (suma de los 10 países del vídeo de África, unos 289 M).
+- Pozos: RWSN / IRC (coste); Foster et al. 2020 (~1 de cada 4 bombas rotas).
+- Camiones cisterna: NRC / ODI. Hervir y luz solar (6 h de sol pleno): US CDC.
+- Cloro: MSF (agua clara); el sabor como barrera de uso (estudios en PMC).
+- 300 millones: WHO/UNICEF JMP 2024 (suma de los 10 países del vídeo de África, ~289 M).
