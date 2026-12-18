@@ -1,13 +1,95 @@
 [
- {"file":"IMG_3247.mov","role":"hook"},
- {"file":"IMG_3251.mov","role":"item","v":"drink","label":"Tap water in Spain","icon":"🚰","badge":"🇪🇸","fix":{"top":"Tap"}},
- {"file":"IMG_3253.mov","role":"item","v":"dont","label":"Mountain stream","icon":"🏞️","fix":{"Are":"A","mountains":"mountain","trim?":"stream?"}},
- {"file":"IMG_3254.mov","role":"item","v":"dont","label":"Ice cubes abroad","icon":"🧊"},
- {"file":"IMG_3255.mov","role":"item","v":"drink","label":"Boiled 1 minute","icon":"♨️"},
- {"file":"IMG_3256.mov","role":"item","v":"dont","label":"Rainwater from the roof","icon":"🌧️","fix":{"training":"treating"}},
- {"file":"IMG_3257.mov","role":"item","v":"drink","label":"Sealed bottle","icon":"BOTTLE"},
- {"file":"IMG_3259.mov","role":"item","v":"dont","label":"Hotel tap for your teeth","icon":"🪥","from":0.55,"fix":{"tub":"tap","brushing":"Brushing"}},
- {"file":"IMG_3260.mov","role":"item","v":"dont","label":"Village well","icon":"🪣","fix":{"wall?":"well?","Walls":"Wells"}},
- {"file":"IMG_3263.mov","role":"item","v":"drink","label":"Purification tablet","icon":"LOGO","drop":[[6.75,8.5]]},
- {"file":"IMG_3264.mov","role":"cta","from":5.3}
+ {
+  "file": "IMG_3247.mov",
+  "role": "hook"
+ },
+ {
+  "file": "IMG_3251.mov",
+  "role": "item",
+  "v": "drink",
+  "label": "Tap water in Spain",
+  "icon": "🚰",
+  "badge": "🇪🇸",
+  "fix": {
+   "top": "Tap"
+  }
+ },
+ {
+  "file": "IMG_3253.mov",
+  "role": "item",
+  "v": "dont",
+  "label": "Mountain stream",
+  "icon": "🏞️",
+  "fix": {
+   "Are": "A",
+   "mountains": "mountain",
+   "trim?": "stream?"
+  }
+ },
+ {
+  "file": "IMG_3254.mov",
+  "role": "item",
+  "v": "dont",
+  "label": "Ice cubes abroad",
+  "icon": "🧊"
+ },
+ {
+  "file": "IMG_3255.mov",
+  "role": "item",
+  "v": "drink",
+  "label": "Boiled 1 minute",
+  "icon": "♨️"
+ },
+ {
+  "file": "IMG_3256.mov",
+  "role": "item",
+  "v": "dont",
+  "label": "Rainwater from the roof",
+  "icon": "🌧️",
+  "fix": {
+   "training": "treating"
+  }
+ },
+ {
+  "file": "IMG_3257.mov",
+  "role": "item",
+  "v": "drink",
+  "label": "Sealed bottle",
+  "icon": "BOTTLE"
+ },
+ {
+  "file": "IMG_3259.mov",
+  "role": "item",
+  "v": "dont",
+  "label": "Hotel tap for your teeth",
+  "icon": "🪥",
+  "from": 0.55,
+  "fix": {
+   "tub": "tap",
+   "brushing": "Brushing"
+  }
+ },
+ {
+  "file": "IMG_3260.mov",
+  "role": "item",
+  "v": "dont",
+  "label": "Village well",
+  "icon": "🪣",
+  "fix": {
+   "wall?": "well?",
+   "Walls": "Wells"
+  }
+ },
+ {
+  "file": "IMG_3263.mov",
+  "role": "item",
+  "v": "drink",
+  "label": "Purification tablet",
+  "icon": "LOGO"
+ },
+ {
+  "file": "IMG_3264.mov",
+  "role": "cta",
+  "from": 5.3
+ }
 ]
