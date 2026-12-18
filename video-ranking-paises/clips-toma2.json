@@ -1,0 +1,146 @@
+[
+ {
+  "file": "IMG_3234.mov",
+  "role": "hook"
+ },
+ {
+  "file": "IMG_3235.mov",
+  "role": "country",
+  "data": {
+   "name": "Spain",
+   "em": "🇪🇸",
+   "v": "99.5%",
+   "rank": 2,
+   "good": true,
+   "key": "spain"
+  }
+ },
+ {
+  "file": "IMG_3246.mov",
+  "role": "country",
+  "data": {
+   "name": "Mexico",
+   "em": "🇲🇽",
+   "v": "43%",
+   "rank": 8,
+   "good": false,
+   "key": "mexico",
+   "note": "access ≠ safe"
+  }
+ },
+ {
+  "file": "IMG_3237.mov",
+  "role": "country",
+  "data": {
+   "name": "USA",
+   "em": "🇺🇸",
+   "v": "97.6%",
+   "rank": 3,
+   "good": true,
+   "key": "usa"
+  }
+ },
+ {
+  "file": "IMG_3238.mov",
+  "role": "country",
+  "drop": [
+   [
+    4.4,
+    6.9
+   ]
+  ],
+  "data": {
+   "name": "Nigeria",
+   "em": "🇳🇬",
+   "v": "29.9%",
+   "rank": 10,
+   "good": false,
+   "key": "nigeria"
+  }
+ },
+ {
+  "file": "IMG_3239.mov",
+  "role": "country",
+  "data": {
+   "name": "Switzerland",
+   "em": "🇨🇭",
+   "v": "96.7%",
+   "rank": 4,
+   "good": true,
+   "key": "switzerland"
+  }
+ },
+ {
+  "file": "IMG_3240.mov",
+  "role": "country",
+  "data": {
+   "name": "India",
+   "em": "🇮🇳",
+   "v": "76.4%",
+   "rank": 7,
+   "good": false,
+   "key": "india"
+  }
+ },
+ {
+  "file": "IMG_3241.mov",
+  "role": "country",
+  "data": {
+   "name": "Brazil",
+   "em": "🇧🇷",
+   "v": "88.6%",
+   "rank": 5,
+   "good": true,
+   "key": "brazil"
+  }
+ },
+ {
+  "file": "IMG_3242.mov",
+  "role": "country",
+  "data": {
+   "name": "Indonesia",
+   "em": "🇮🇩",
+   "v": "30.5%",
+   "rank": 9,
+   "good": false,
+   "key": "indonesia"
+  }
+ },
+ {
+  "file": "IMG_3234.mov",
+  "role": "insert",
+  "in": 0.3,
+  "out": 2.6,
+  "data": {
+   "name": "Morocco",
+   "em": "🇲🇦",
+   "v": "80%",
+   "rank": 6,
+   "good": true,
+   "key": "morocco"
+  }
+ },
+ {
+  "file": "IMG_3243.mov",
+  "role": "country",
+  "data": {
+   "name": "Iceland",
+   "em": "🇮🇸",
+   "v": "100%",
+   "rank": 1,
+   "good": true,
+   "key": "iceland",
+   "final": true
+  }
+ },
+ {
+  "file": "IMG_3244.mov",
+  "role": "cta",
+  "from": 3.2,
+  "tail": 0.9,
+  "line": [
+   "Safe water shouldn't depend",
+   "on where you're born."
+  ]
+ }
+]
