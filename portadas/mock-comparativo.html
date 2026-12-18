@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0e0f;font-family:Inter,sans-serif;color:#fff}
+.e{font-family:"Noto Color Emoji"}.a{position:absolute}
+.photo{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(src-ranking.jpg) center 0/cover}
+table{border-collapse:separate;border-spacing:0 10px;width:1000px}
+th{font-size:22px;font-weight:800;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.5px;padding:0 4px;line-height:1.1;vertical-align:bottom}
+td{background:rgba(255,255,255,.08);height:84px;text-align:center;font-size:44px;font-weight:900}
+td:first-child{text-align:left;padding-left:18px;font-size:30px;border-radius:16px 0 0 16px;width:300px}
+td:last-child{border-radius:0 16px 16px 0}
+.y{color:#2ee59d}.n{color:#ff5a4e}.p{color:rgba(255,255,255,.25)}
+tr.hl td{background:rgba(31,211,255,.22);box-shadow:inset 0 0 0 0 #1fd3ff}
+tr.hl td:first-child{box-shadow:inset 5px 0 0 #1fd3ff}
+.cap{font-weight:900;font-size:56px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+</style></head><body>
+<div class="photo"></div>
+<div class="a" style="left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(11,14,15,.85),rgba(11,14,15,0))"></div>
+<div class="a" style="left:0;right:0;top:880px;bottom:0;background:linear-gradient(180deg,rgba(11,14,15,0),rgba(11,14,15,.93) 140px,#0b0e0f 300px)"></div>
+<div class="a" style="left:0;right:0;top:130px;text-align:center"><span style="background:#ff5a4e;font-weight:900;font-size:44px;padding:10px 26px;border-radius:16px">300 MILLION · HOW DO YOU FIX IT?</span></div>
+<div class="a cap" style="left:0;right:0;top:760px;text-align:center">MANY PEOPLE STOP <span style="color:#1fd3ff">USING THEM</span></div>
+<div class="a" style="left:40px;top:960px" id="t"></div>
+<div class="a" style="left:0;right:0;top:1800px;text-align:center;font-size:24px;color:rgba(255,255,255,.55);font-weight:600">Sources: RWSN · Foster et al. 2020 · US CDC · MSF · LANSPEX (Niger)</div>
+<script>
+const st=new URLSearchParams(location.search).get('s')||'mid';
+const rows=[['🕳️','Well','nynyy'],['🚚','Water truck','ynnyn'],['🔥','Boiling','ynyyn'],['💊','Chlorine tabs','yyynn'],['💧','AquaCore','yyyyn']];
+const shown=st==='mid'?4:5;
+let h='<table><tr><th></th><th>Ready in days</th><th>No daily fuel</th><th>Nothing to break</th><th>Good taste</th><th>Long-term source</th></tr>';
+rows.forEach((r,i)=>{const vis=i<shown;const hl=(st==='mid'&&i===3)||(st==='end'&&i===4);
+ h+=`<tr class="${hl?'hl':''}"><td><span class="e">${r[0]}</span> ${vis||i<4?r[1]:'???'}</td>`+[...r[2]].map((c,j)=>{
+  if(!vis)return '<td class="p">?</td>'; if(st==='mid'&&i===3&&j>3)return '<td class="p">·</td>';
+  return c==='y'?'<td class="y">✓</td>':'<td class="n">✕</td>';}).join('')+'</tr>';});
+document.getElementById('t').innerHTML=h+'</table>';
+if(st==='end'){document.querySelector('.cap').innerHTML='TABLETS REACH PEOPLE <span style="color:#1fd3ff">TODAY</span>';}
+</script></body></html>
