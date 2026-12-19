@@ -58,7 +58,7 @@ sup.src a{text-decoration:underline;text-underline-offset:2px}
 .burger svg{width:28px;height:28px}
 
 /* HERO */
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 0;overflow:hidden}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 30px;overflow:hidden}
 .hero .ph{position:absolute;inset:0}
 .hero .ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(11,14,15,.96) 0%,rgba(11,14,15,.85) 40%,rgba(11,14,15,.35) 68%,rgba(11,14,15,.05) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 40%)}
 .hero .ph .slot{left:auto;right:16px;top:90px}
