@@ -4,17 +4,17 @@ P={
 20:[("ig","10:00","Daniel: hirvió el agua 🔥","ok"),("tt","10:00","5 water myths 📝","ok"),("tt","14:00","Daniel: hirvió el agua 🔥","ok")],
 21:[("ig","10:00","⭐ Ranking 10 países 🌍 (de nuevo)","me"),("tt","10:00","Del río al grifo 🏞️","ok"),("tt","14:00","Dentro de un laboratorio 🔬","ok")],
 22:[("ig","10:00","Cómo funciona AquaCore 💧","ok"),("tt","10:00","4 formas de hacer el agua segura ☀️","ok"),("tt","14:00","Cómo funciona AquaCore 💧","ok")],
-23:[("tt","10:00","Después de la inundación 🌊","ok"),("tt","14:00","⭐ Drink it or don't 🚰","me")],
+23:[("tt","10:00","Después de la inundación 🌊","ok")],
 24:[("off","","Nochebuena: no se publica 🎄","ok")],
 25:[("off","","Navidad: no se publica 🎄","ok")],
-26:[("ig","10:00","⭐ Drink it or don't 🚰","me"),("tt","10:00","Botella vs grifo 🧴","ok"),("tt","14:00","⭐ África: 10 países 🌍","me")],
+26:[("ig","10:00","⭐ Drink it or don't 🚰","me"),("tt","10:00","Botella vs grifo 🧴","ok"),("tt","14:00","⭐ Drink it or don't 🚰","me")],
 27:[("tt","18:00","Musa, el mecánico 🔧","ok")],
 28:[("tt","10:00","Water on trial ⚖️","ok"),("tt","18:00","Cólera 🦠","ok")],
 29:[("tt","18:00","Water around the world 🌍","ok")],
-30:[("ig","10:00","⭐ África: 10 países 🌍","me"),("tt","10:00","⭐ Tier list","me")],
+30:[("ig","10:00","⭐ África: 10 países 🌍","me"),("tt","10:00","⭐ África: 10 países 🌍","me")],
 102:[("ig","10:00","⭐ Mitos del agua (vídeo 5)","plan"),("tt","10:00","⭐ Mitos del agua (vídeo 5)","plan")],
-105:[("ig","10:00","⭐ Tier list","me"),("tt","10:00","⭐ Cloro: sí / no (vídeo 6)","plan")],
-108:[("ig","10:00","⭐ Cloro: sí / no (vídeo 6)","plan")],
+105:[("ig","10:00","⭐ Tier list","me"),("tt","10:00","⭐ Tier list","me")],
+108:[("ig","10:00","⭐ Cloro: sí / no (vídeo 6)","plan"),("tt","10:00","⭐ Cloro: sí / no (vídeo 6)","plan")],
 }
 cal=calendar.Calendar(0)
 cells=""
@@ -43,7 +43,7 @@ h1{{margin:18px 16px 4px;font-size:22px}} h1 i{{color:#1fd3ff;font-style:normal}
 .off{{background:#33424d;color:#b9c7cf}} .me{{box-shadow:0 0 0 2px #1fd3ff inset}} .plan{{border:2px dashed #1fd3ff;background:#0b1620}}
 @media(max-width:700px){{.g{{grid-template-columns:1fr}} .h,.empty{{display:none}} .c{{min-height:0}} .p{{font-size:13px}}}}
 </style></head><body>
-<h1>Calendario <i>AquaCore</i> · Diciembre 2026 – Enero 2027</h1><p style="margin:0 16px 10px;font-size:13px;color:#9fc">⭐ = vídeos en los que sales tú (uno cada 3–4 días: Instagram: 21 · 26 · 30 · 2 · 5 · 8)</p>
+<h1>Calendario <i>AquaCore</i> · Diciembre 2026 – Enero 2027</h1><p style="margin:0 16px 10px;font-size:13px;color:#9fc">⭐ = vídeos en los que sales tú (uno cada 3–4 días: 21 · 26 · 30 · 2 · 5 · 8)</p>
 <div class="leg"><span class="ig">Instagram (1 al día)</span><span class="tt" style="border:1px solid #25f4ee">TikTok (máx. 2 al día)</span><span class="tt me">⭐ Sales tú</span><span class="plan" style="border:2px dashed #1fd3ff">Propuesta (pendiente de grabar)</span><span class="off">Sin publicación</span></div>
 <div class="g">{"".join(f'<div class="h">{x}</div>' for x in ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"])}{cells}</div>
 </body></html>'''
