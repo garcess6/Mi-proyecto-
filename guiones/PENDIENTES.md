@@ -1,9 +1,9 @@
 # Vídeos pendientes de grabar
 
-| # | Vídeo | Guion | Carpeta de Drive para subirlo |
-|---|---|---|---|
-| 5 | Water myths: true or false? (6 mitos) | `video5-guion-mitos.md` | Aquacore - video 5 |
-| 6 | Chlorine kills it / Chlorine struggles | `video6-guion-cloro.md` | Aquacore - video 6 |
+| # | Vídeo | Se publica | Guion | Carpeta de Drive |
+|---|---|---|---|---|
+| 5 | Water myths: true or false? (6 mitos) | Sáb 2 ene | `video5-guion-mitos.md` | Aquacore - video 5 |
+| 6 | Chlorine kills it / Chlorine struggles | Vie 8 ene | `video6-guion-cloro.md` | Aquacore - video 6 |
 
 ## Recordatorios de grabación (para todos)
 - Cabeza más alta en el plano, con aire por encima (ahí van las imágenes y mini-vídeos).
