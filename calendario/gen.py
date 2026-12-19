@@ -1,6 +1,6 @@
 import calendar, json
 P={
-19:[("tt","10:00","Nurse Halima 🏥","ok"),("ig","18:00","⭐ Ranking 10 países 🌍","me"),("tt","18:00","⭐ Ranking 10 países 🌍","me")],
+19:[("tt","10:00","✅ Publicado · Nurse Halima 🏥","ok"),("ig","18:00","✅ Publicado · ⭐ Ranking 10 países 🌍","me"),("tt","18:00","✅ Publicado · ⭐ Ranking 10 países 🌍","me")],
 20:[("ig","10:00","Daniel: hirvió el agua 🔥","ok"),("tt","10:00","5 water myths 📝","ok"),("tt","14:00","Daniel: hirvió el agua 🔥","ok")],
 21:[("tt","10:00","Del río al grifo 🏞️","ok"),("tt","14:00","Dentro de un laboratorio 🔬","ok")],
 22:[("ig","10:00","Cómo funciona AquaCore 💧","ok"),("tt","10:00","4 formas de hacer el agua segura ☀️","ok"),("tt","14:00","Cómo funciona AquaCore 💧","ok")],
