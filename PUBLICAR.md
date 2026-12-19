@@ -68,3 +68,5 @@ Con esta opción, cada cambio futuro implica volver a subir la carpeta.
 
 ## Para editar en el futuro
 Las páginas se generan con `python3 herramientas/build_site.py`, a partir de `propuesta-3/index.html` (la portada) y del propio script (el resto de las páginas). Cambia el contenido allí y vuelve a ejecutar el script.
+
+<!-- Redeploy: portada compacta (PR #16) - 2026-12-19 -->
