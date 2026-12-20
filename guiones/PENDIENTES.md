@@ -4,6 +4,11 @@
 |---|---|---|---|---|
 | 5 | Water myths: true or false? (6 mitos) | Sáb 2 ene | `video5-guion-mitos.md` | Aquacore - video 5 |
 | 6 | Chlorine kills it / Chlorine struggles | Vie 8 ene | `video6-guion-cloro.md` | Aquacore - video 6 |
+| 7 | Clear water can still make you sick | Dom 11 ene | `videos-7-11-estrategia.md` | Aquacore - video 7 |
+| 8 | 4 water things you're paying for that don't work | Mié 14 ene | `videos-7-11-estrategia.md` | Aquacore - video 8 |
+| 9 | Can you drink the tap water there? | Sáb 17 ene | `videos-7-11-estrategia.md` | Aquacore - video 9 |
+| 10 | 1 in 4 people can't trust their water | Mar 20 ene | `videos-7-11-estrategia.md` | Aquacore - video 10 |
+| 11 | 5 mistakes when you store water at home | Vie 23 ene | `videos-7-11-estrategia.md` | Aquacore - video 11 |
 
 ## Recordatorios de grabación (para todos)
 - Cabeza más alta en el plano, con aire por encima (ahí van las imágenes y mini-vídeos).
