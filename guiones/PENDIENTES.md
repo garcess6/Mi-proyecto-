@@ -13,3 +13,6 @@
 
 ## Ya grabados y programados
 - Vídeo 1: Ranking de países · Vídeo 2: Drink it / Don't · Vídeo 3: Africa top 10 · Vídeo 4: Tier list.
+
+## Para más adelante
+- **Reels de prueba (Trial Reels) en Instagram:** probarlos cuando @aquacoreglobal tenga 200 seguidores o más (algunas páginas de Metricool dicen 1.000). No se pueden combinar con colaboradores. En Metricool hay que activar "Share automatically with everyone" al crearlos; si no, pasarlos a mano: Perfil → Reels → el vídeo → View insights → Share to everyone.
