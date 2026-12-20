@@ -43,7 +43,7 @@ h1{{margin:18px 16px 4px;font-size:22px}} h1 i{{color:#1fd3ff;font-style:normal}
 .off{{background:#33424d;color:#b9c7cf}} .me{{box-shadow:0 0 0 2px #1fd3ff inset}} .plan{{border:2px dashed #1fd3ff;background:#0b1620}}
 @media(max-width:700px){{.g{{grid-template-columns:1fr}} .h,.empty{{display:none}} .c{{min-height:0}} .p{{font-size:13px}}}}
 </style></head><body>
-<h1>Calendario <i>AquaCore</i> · Diciembre 2026 – Enero 2027</h1><p style="margin:0 16px 10px;font-size:13px;color:#9fc">⭐ = vídeos en los que sales tú (uno cada 3–4 días: 21 · 26 · 30 · 2 · 5 · 8)</p>
+<h1>Calendario <i>AquaCore</i> · Diciembre 2026 – Enero 2027 <span style="font-size:15px;color:#9fc">· horas de California (PT)</span></h1><p style="margin:0 16px 10px;font-size:13px;color:#9fc">⭐ = vídeos en los que sales tú (uno cada 3–4 días: 21 · 26 · 30 · 2 · 5 · 8)</p>
 <div class="leg"><span class="ig">Instagram (1 al día)</span><span class="tt" style="border:1px solid #25f4ee">TikTok (máx. 2 al día)</span><span class="tt me">⭐ Sales tú</span><span class="plan" style="border:2px dashed #1fd3ff">Propuesta (pendiente de grabar)</span><span class="off">Sin publicación</span></div>
 <div class="g">{"".join(f'<div class="h">{x}</div>' for x in ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"])}{cells}</div>
 </body></html>'''
