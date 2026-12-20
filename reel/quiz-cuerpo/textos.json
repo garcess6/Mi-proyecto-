@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Water and *your *body. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. How much of an adult's body is water?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "About *60%."
+   },
+   "q2": {
+    "cap": "Q2. How much water does one person need each day: drinking, cooking, washing?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "*50–100 *litres a day (UN)."
+   },
+   "q3": {
+    "cap": "Q3. Oral rehydration solution treats dehydration from diarrhoea. What's in it?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "Clean *water, *salt *and *sugar. Simple, cheap, life-saving."
+   },
+   "q4": {
+    "cap": "Q4. Washing hands with soap can cut diarrhoea cases by how much?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "*Up *to *40%."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Sources: USGS (water in the body) · UN (50–100 L/day) · WHO (ORS) · US CDC (handwashing)"
+ }
+}

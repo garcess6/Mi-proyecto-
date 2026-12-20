@@ -1,0 +1,37 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Follow this *raindrop. It looks perfectly clean.",
+    "bigTop": 560
+   },
+   "roof": {
+    "cap": "It lands on a tin roof. Dust. Leaves. Bird droppings."
+   },
+   "gutter": {
+    "cap": "It slides into the gutter, past a dead leaf and last week's rain."
+   },
+   "tank": {
+    "cap": "Then into the water tank. The lid has been left *open."
+   },
+   "mosq": {
+    "cap": "Mosquitoes lay their eggs. Dust blows in."
+   },
+   "cup": {
+    "cap": "Tomorrow morning, this drop is someone's *cup of water."
+   },
+   "fact": {
+    "cap": "Rain is clean when it falls. On its way to your tank, it can pick up *germs and *chemicals."
+   },
+   "tips": {
+    "cap": "Keep it clean. Keep it *covered. *Treat it before you drink."
+   }
+  },
+  "end": {
+   "h": "Got a<br>rain tank?",
+   "s": "Send this to someone who does.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Source: US CDC (Rainwater Collection) · Illustrative story"
+ }
+}

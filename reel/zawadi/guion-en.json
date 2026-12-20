@@ -1,0 +1,53 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Zawadi is eleven. She does her maths homework in a queue.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "queue",
+   "text": "Every morning before school, she waits at the water point with two yellow jerrycans.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "line",
+   "text": "Forty people ahead of her. She counts them. Then she does long division.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "carry",
+   "text": "Then she walks home with twenty litres. Then she walks to school.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "late",
+   "text": "The bell has already rung. Again.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "fact",
+   "text": "Around the world, one point eight billion people still collect water from outside their home.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "who",
+   "text": "And in seven out of ten of those homes, it's women and girls who carry it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "dream",
+   "text": "Zawadi wants to be an engineer. She's already good at maths.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "end",
+   "text": "Imagine what she could do with her mornings back. Share Zawadi's story.",
+   "pause_after": 0.3
+  }
+ ]
+}

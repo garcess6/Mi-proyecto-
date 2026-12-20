@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Water in *Africa. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. What is the longest river in Africa?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "The *Nile."
+   },
+   "q2": {
+    "cap": "Q2. What is the largest lake in Africa?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "*Lake *Victoria."
+   },
+   "q3": {
+    "cap": "Q3. In homes without water on site, who usually fetches it?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "*Women *and *girls. In 7 out of 10 of those homes."
+   },
+   "q4": {
+    "cap": "Q4. In sub-Saharan Africa, how many hand pumps are broken at any given time?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "Around *1 *in *4."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Sources: Encyclopaedia Britannica · WHO/UNICEF JMP 2023 · Foster et al. 2020 (hand pump functionality)"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "voice": "Liam (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Four water claims. Myth or fact? Keep score.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c1",
+   "text": "Claim one. If water looks clear, it's safe to drink.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "v1",
+   "text": "Myth. Germs that make you sick are invisible.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2",
+   "text": "Claim two. Freezing water kills the germs, so ice is always safe.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "v2",
+   "text": "Myth. Freezing doesn't kill all germs. Ice is only as safe as the water it's made from.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c3",
+   "text": "Claim three. You can catch cholera from drinking water.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "v3",
+   "text": "Fact. Cholera spreads through contaminated water and food.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c4",
+   "text": "Claim four. Washing your hands with soap helps stop diarrhoea.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "v4",
+   "text": "Fact. It can cut cases by up to forty percent.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "score",
+   "text": "Two myths, two facts. How many did you get? Comment your score.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Follow for more water myths, busted.",
+   "pause_after": 0.3
+  }
+ ]
+}

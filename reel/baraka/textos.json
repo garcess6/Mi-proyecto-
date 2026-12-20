@@ -1,0 +1,47 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "It's 2 a.m. Baraka has had *diarrhoea since dinner.",
+    "bigTop": 330
+   },
+   "weak": {
+    "cap": "He's 3. He's tired, and his lips are dry.",
+    "tag": [
+     "Baraka, 3",
+     300,
+     520
+    ]
+   },
+   "mum": {
+    "cap": "His mum, Esther, remembers what the nurse told her."
+   },
+   "ors": {
+    "cap": "A small packet. *Oral *rehydration *salts. Mixed into *clean, *safe water."
+   },
+   "sips": {
+    "cap": "Small sips. Again and again. All night long."
+   },
+   "why": {
+    "cap": "Diarrhoea drains water and salts from the body. *ORS puts them back."
+   },
+   "fact": {
+    "big": "Diarrhoeal disease is a *leading *cause of death in young children. Most of it is *preventable.",
+    "bigTop": 640
+   },
+   "clinic": {
+    "cap": "Can't drink? Very weak? Blood? Go to a *health *worker straight away."
+   },
+   "morning": {
+    "cap": "By morning, Baraka asks for *breakfast.",
+    "stamp": "07:00"
+   }
+  },
+  "end": {
+   "h": "Share this.",
+   "s": "It might help at 2 a.m.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Source: WHO (diarrhoeal disease) · Baraka is an illustrative story · Educational content, not medical advice"
+ }
+}

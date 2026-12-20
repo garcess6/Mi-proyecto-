@@ -131,3 +131,16 @@ Decisión: desde el 14-12, Instagram tiene contenido propio. Lo ya programado se
 - **ig-cubo** («He boiled every drop…», almacenamiento seguro). Fuente: CDC Safe Water Storage.
 
 Las tres son historias ilustrativas.
+
+## Informe semanal 13–19 dic 2026 (ciclo del 20-12-2026)
+
+**TikTok (vistas / likes):** quiz hogar 342/23 (2 com.) · adivina el número 321/21 · gérmenes 274/12 (1 share) · quiz 4/4 266/15 · salud 152/6 · Kofi 182/6 · Aisha 134 (1 share) · Halima 131 · $1 115 · bidón 105 · ranking 101.
+→ Los **quizzes rinden ~2x** que las historias. Seguir con 3 quizzes/semana; las historias siguen, pero con gancho más fuerte en el segundo 1.
+
+**Instagram Reels:** Neema doc 19 vistas, alcance 12, 1 like, 69 % skip, 7 s de media · Sol doc 6 vistas, 100 % skip, 2,1 s · ranking (otra sesión) 181 vistas, alcance 150, 59,9 % skip, 14,6 s.
+→ El alcance en IG es muy bajo todavía (cuenta pequeña). El formato ranking/lista retiene más que la historia documental. Cubo doc sale el 20-12 a las 19:00.
+
+**Tendencias vidIQ (outliers):** series de veredicto rápido («Can I wash my hands in this water?», 271x) · montaje de contraste primer mundo vs. realidad (454x) · plano crudo único, sin narración (135x) · experto + B-roll (67,8x) · peticiones de compartir de ONG (34,8x).
+→ Ideas: serie «Safe or not?» de veredicto rápido; un contraste «your morning vs. hers».
+
+**Producción de esta semana (7 reels ilustrados, solo inglés, para TikTok):** quiz-cuerpo, quiz-africa, quiz-historia (Liam) · zawadi, baraka (George; con «Educational content, not medical advice») · gota «follow this raindrop» (George) · mitos2, mito/hecho con marcador (Liam). Las fuentes van en pantalla. Pendiente de aprobación antes de programar. Para Instagram se mantiene el formato documental de marca (decisión del usuario).

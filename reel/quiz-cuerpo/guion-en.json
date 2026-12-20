@@ -1,0 +1,83 @@
+{
+ "voice": "Liam (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 3.4,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Four questions about water and your body. Can you get four out of four?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q1",
+   "text": "Question 1. How much of an adult's body is water? Thirty percent, sixty percent, or ninety percent?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c1",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a1",
+   "text": "About sixty percent.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q2",
+   "text": "Question 2. How much water does one person need each day for drinking, cooking and washing? Five litres, fifty to a hundred litres, or five hundred litres?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c2",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a2",
+   "text": "Fifty to a hundred litres a day, according to the UN.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q3",
+   "text": "Question 3. Oral rehydration solution treats dehydration from diarrhoea. What's in it? Water and lemon, water and milk, or water, salt and sugar?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c3",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a3",
+   "text": "Clean water, salt and sugar. Simple, cheap, and it saves lives.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "q4",
+   "text": "Question 4. Washing hands with soap can cut diarrhoea cases by how much? Four percent, up to forty percent, or one hundred percent?",
+   "pause_after": 0.2
+  },
+  {
+   "id": "c4",
+   "text": "Three. Two. One.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "a4",
+   "text": "Up to forty percent.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "score",
+   "text": "So, how many did you get? Comment your score, out of four.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Follow for a new water quiz every week.",
+   "pause_after": 0.3
+  }
+ ]
+}

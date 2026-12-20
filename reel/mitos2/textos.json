@@ -1,0 +1,47 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "4 water claims. *Myth or *fact? Keep score.",
+    "bigTop": 520
+   },
+   "c1": {
+    "cap": "#1. If water looks clear, it's safe to drink.",
+    "stamp": "#1"
+   },
+   "v1": {
+    "cap": "*MYTH. The germs that make you sick are invisible."
+   },
+   "c2": {
+    "cap": "#2. Freezing kills the germs, so ice is always safe.",
+    "stamp": "#2"
+   },
+   "v2": {
+    "cap": "*MYTH. Ice is only as safe as the water it's made from."
+   },
+   "c3": {
+    "cap": "#3. You can catch cholera from drinking water.",
+    "stamp": "#3"
+   },
+   "v3": {
+    "cap": "*FACT. Cholera spreads through contaminated water and food."
+   },
+   "c4": {
+    "cap": "#4. Washing hands with soap helps stop diarrhoea.",
+    "stamp": "#4"
+   },
+   "v4": {
+    "cap": "*FACT. It can cut cases by up to 40%."
+   },
+   "score": {
+    "cap": "2 myths, 2 facts. How many did you get?"
+   }
+  },
+  "end": {
+   "h": "How did<br>you do?",
+   "s": "Comment your score /4",
+   "cta": "Follow for more water myths, busted"
+  },
+  "source": "Sources: US CDC (food & water safety for travellers · handwashing) · WHO (cholera fact sheet)"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "It's two in the morning, and Baraka has had diarrhoea since dinner.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "weak",
+   "text": "He's three. He's tired, and his lips are dry.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "mum",
+   "text": "His mum, Esther, remembers what the nurse told her.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "ors",
+   "text": "A small packet. Oral rehydration salts. Mixed into clean, safe water.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "sips",
+   "text": "Small sips. Again and again. All night long.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "why",
+   "text": "Diarrhoea drains water and salts from the body. O R S puts them back.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "fact",
+   "text": "Diarrhoeal disease is one of the leading causes of death in young children. Most of it is preventable and treatable.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "clinic",
+   "text": "If a child can't drink, gets very weak, or there's blood, go to a health worker straight away.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "morning",
+   "text": "By morning, Baraka asks for breakfast.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "end",
+   "text": "Share this. Someone you know might need it at two in the morning.",
+   "pause_after": 0.3
+  }
+ ]
+}

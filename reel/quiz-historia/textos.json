@@ -1,0 +1,63 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "The *history of clean water. Can you get 4/4?",
+    "bigTop": 330
+   },
+   "q1": {
+    "cap": "Q1. Dr John Snow traced a London cholera outbreak to one water pump. In what year?",
+    "stamp": "Q1"
+   },
+   "c1": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a1": {
+    "cap": "*1854. He had the pump handle removed."
+   },
+   "q2": {
+    "cap": "Q2. Jersey City became the first US city to disinfect its drinking water every day. When?",
+    "stamp": "Q2"
+   },
+   "c2": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a2": {
+    "cap": "*1908. With chlorine."
+   },
+   "q3": {
+    "cap": "Q3. When did the UN recognise water and sanitation as a human right?",
+    "stamp": "Q3"
+   },
+   "c3": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a3": {
+    "cap": "*2010."
+   },
+   "q4": {
+    "cap": "Q4. When is World Water Day?",
+    "stamp": "Q4"
+   },
+   "c4": {
+    "cap": "3… 2… 1…",
+    "tick": true
+   },
+   "a4": {
+    "cap": "*March *22. Every year."
+   },
+   "score": {
+    "cap": "So, how many did you get? Comment your score out of 4."
+   }
+  },
+  "end": {
+   "h": "How many<br>did you get?",
+   "s": "Comment your score /4",
+   "cta": "Follow for a new water quiz every week"
+  },
+  "source": "Sources: US CDC (history of drinking water treatment) · UN General Assembly Res. 64/292 (2010) · UN World Water Day"
+ }
+}

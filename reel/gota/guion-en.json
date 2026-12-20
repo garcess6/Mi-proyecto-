@@ -1,0 +1,53 @@
+{
+ "voice": "George (ElevenLabs)",
+ "lead": 0.3,
+ "gap": 0.3,
+ "tail": 4.0,
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Follow this raindrop. It looks perfectly clean.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "roof",
+   "text": "It lands on a tin roof. Dust. Leaves. Bird droppings.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "gutter",
+   "text": "It slides into the gutter, past a dead leaf and a puddle of last week's rain.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "tank",
+   "text": "Then into the water tank. The lid has been left open.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "mosq",
+   "text": "Mosquitoes lay their eggs. Dust blows in.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "cup",
+   "text": "Tomorrow morning, this drop is someone's cup of water.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "fact",
+   "text": "Rain is clean when it falls. But on its way into your tank, it can pick up germs and chemicals.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "tips",
+   "text": "Keep the roof and gutters clean. Keep the tank covered. And treat the water before you drink it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "end",
+   "text": "Rain isn't the problem. The road to your cup is. Send this to someone with a rain tank.",
+   "pause_after": 0.3
+  }
+ ]
+}

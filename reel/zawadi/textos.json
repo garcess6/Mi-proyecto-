@@ -1,0 +1,44 @@
+{
+ "en": {
+  "text": {
+   "hook": {
+    "big": "Zawadi is 11. She does her *maths *homework in a *queue."
+   },
+   "queue": {
+    "cap": "Every morning before school, she waits at the water point with 2 jerrycans.",
+    "tag": [
+     "Zawadi, 11",
+     300,
+     560
+    ],
+    "stamp": "05:30"
+   },
+   "line": {
+    "cap": "40 people ahead of her. She counts them. Then she does long division."
+   },
+   "carry": {
+    "cap": "Then she walks home with 20 litres. Then she walks to school."
+   },
+   "late": {
+    "cap": "The bell has already rung. *Again.",
+    "stamp": "LATE"
+   },
+   "fact": {
+    "big": "1.8 billion people still collect water from *outside *their *home.",
+    "bigTop": 250
+   },
+   "who": {
+    "cap": "In 7 out of 10 of those homes, it's *women and *girls who carry it."
+   },
+   "dream": {
+    "cap": "Zawadi wants to be an *engineer. She's already good at maths."
+   }
+  },
+  "end": {
+   "h": "What would<br>she build?",
+   "s": "Share Zawadi's story.",
+   "cta": "Follow for the stories behind the water"
+  },
+  "source": "Data: WHO/UNICEF JMP 2023 · Zawadi is an illustrative story"
+ }
+}
