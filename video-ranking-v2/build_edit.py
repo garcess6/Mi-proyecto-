@@ -37,7 +37,7 @@ if cold:
 OFF=T
 for ci,cfg in enumerate(CLIPS):
     f=cfg['file']; role=cfg['role']; d=cfg.get('data')
-    W=words(f)
+    W=[w for w in words(f) if w['s']<cfg.get('until',1e9)]   # 'until': drop everything said after this second
     clip_start_T=T
     pre=(DUR[cfg['tts']]+0.3) if cfg.get('tts') else 0
     w0=W[0]['s']-PAD_IN; i0=max(0,w0-pre-cfg.get('lead',0)); iend=W[-1]['e']+PAD_OUT+cfg.get('tail',0)

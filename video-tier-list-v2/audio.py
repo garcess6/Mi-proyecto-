@@ -60,6 +60,13 @@ qa=np.zeros(N)
 for q in E['qs']:
     a=subprocess.run(['ffmpeg','-loglevel','error','-i',q['file'],'-af',f"pan=mono|c0=c0,atempo={q.get('speed',1)},loudnorm=I=-16:TP=-1.5",'-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout
     x=np.frombuffer(a,'<i2').astype(float)/32767; st=int(q['t']*SR); e=min(len(x),N-st); qa[st:st+e]+=x[:e]
+# AI voice sits 3 dB under the speaker (same speech-level measure for both)
+def lev(y):
+    r=np.sqrt((y[:len(y)//4800*4800].reshape(-1,4800)**2).mean(1)); r=r[r>1e-3]; r=r[r>np.percentile(r,50)*0.5]; return np.sqrt((r**2).mean())
+vb=subprocess.run(['ffmpeg','-loglevel','error','-i',base,'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout
+vrms=lev(np.frombuffer(vb,'<i2').astype(float)/32767); qrms=lev(qa)
+qa*=vrms*10**(-3/20)/qrms
+print('voice dB',round(20*np.log10(vrms),1),'q gain dB',round(20*np.log10(vrms*10**(-3/20)/qrms),1))
 w(T+'/q.wav',qa)
 w(T+'/mus.wav',mus/np.abs(mus).max()*0.8); w(T+'/sfx.wav',sfx/max(1,np.abs(sfx).max())*0.9)
 subprocess.run(['ffmpeg','-loglevel','error','-y','-i',base,'-i',T+'/mus.wav','-i',T+'/sfx.wav','-i',T+'/q.wav','-filter_complex',

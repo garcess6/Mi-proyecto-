@@ -45,7 +45,7 @@ ITEMS = [ # file, q, label, emoji, tier, start of last attempt, extra
  ('IMG_3426.mov',None,None,None,None,4.0,{}),
 ]
 QTXT = ['River water?','Bottled water?','A well?','A water filter?','Chlorine tablets?','Water trucks?','Sunlight?','Boiling?','Chlorine dioxide tablets?']
-QSPEED = 1.1; GAP = 0.32
+QSPEED = 1.1; GAP = 0.32; HANDFREE = 0.6
 segs=[]; caps=[]; events=[]; qs=[]; T=0.0; off=0.0
 def fr(x): return round(x*30)/30
 def add_seg(f, a, b, mute=False, pad=0, zoom=1.0):
@@ -70,7 +70,7 @@ def speak(f, W, k, zoom0):
     z=zoom0
     for ri,r in enumerate(runs):
         s = r[0]['s']-0.08; e = r[-1]['e']+(0.35 if ri==len(runs)-1 else 0.08)
-        if k is None and ri==len(runs)-1: e = min(dur(f'{RAW}/{f}')-0.1, r[-1]['e']+1.3)
+        if k is None and ri==len(runs)-1: e = min(dur(f'{RAW}/{f}')-0.1, r[-1]['e']+0.7)   # he reaches for the phone ~1 s after the last word
         if ri>0: z=round(2.06-z,2)
         spans=tighten(voiced(f), s, e)          # CapCut-style: pauses > 0.28 s inside the run are cut
         m=mapper(spans, T)
@@ -82,26 +82,29 @@ def speak(f, W, k, zoom0):
 if COLD:
     f='IMG_3416.mov'; W=[dict(w,w=FIX.get(w['w'].strip(),w['w'].strip())) for w in refine(tr[f]['words'],voiced(f)) if 8.6<=w['s']<12]
     t0=T; speak(f, W, -1, 1.0); events.append({'type':'cold','s':0,'e':round(T,3)}); off=T
-# hook: AI voice over the silent start of the closing take
-hd = dur('voz/hook.wav'); f='IMG_3426.mov'; q0=quiet_before(f,4.25); room=min(q0, 3.9)-0.2
-pad = max(0, hd+0.25-room); qs.append({'file':'voz/hook.wav','t':round(T+0.1,3),'d':round(hd,3),'text':None,'speed':1})
-add_seg(f, 0.2, 0.2+min(room, hd+0.25), mute=True, pad=0);
-if pad>0: segs[-1]['hold']=fr(pad); T+=fr(pad)
-events.append({'type':'hook','s':round(off,3),'e':round(T,3)})
+# hook: his own recorded take (hook.json: {"file":..., "from":...}) - no AI voice over a still picture
+import os
+if os.path.exists('hook.json'):
+    H=json.load(open('hook.json')); f=H['file']
+    W=[dict(w,w=FIX.get(w['w'].strip(),w['w'].strip())) for w in refine(words(f,H.get('from',0)),voiced(f))]
+    t0=T; speak(f, W, -2, 1.0); events.append({'type':'hook','s':round(t0,3),'e':round(T,3)})
+else: events.append({'type':'hook','s':round(off,3),'e':round(off+2.6,3)})
 for k,(f,q,label,em,tier,start,x) in enumerate(ITEMS):
     v=voiced(f); W=refine(words(f,start,x.get('cut')),v)
     if 'drop' in x: W=[w for w in W if not (x['drop'][0]<=w['s']<x['drop'][1])]
     W=[dict(w,w=FIX.get(w['w'].strip(),w['w'].strip())) for w in W if w['w'].strip() not in ('...','')]
     W=apply_phr(W, x.get('phr',{}))
     if q:
-        qd = dur(f'voz/q{q}.mp3')/QSPEED; need = qd+0.15
-        on = W[0]['s']-0.08; qb = quiet_before(f, on); lead = max(0, on-qb)
-        qs.append({'file':f'voz/q{q}.mp3','t':round(T+0.03,3),'d':round(qd,3),'text':QTXT[q-1],'speed':QSPEED})
-        L = min(lead, need); pad = max(0, need-L)
-        if pad>0.02: segs.append({'file':f,'in':round(on-L,3),'out':round(on-L+1/30,3),'pad':0,'speed':1,'mute':True,'zoom':1.0,'T':round(T,3),'hold':fr(pad)}); T+=fr(pad)+1/30
-        if L>0.05: add_seg(f, on-L, on, mute=True)
-        # speech starts exactly where the lead-in ended
-        W[0]=dict(W[0]);
+        # the AI asks while he waits: only the quiet frames right before he speaks, never the
+        # start of the file (hand on the screen) and never a frozen frame
+        qf=f'voz/q{q}_t.wav'; qraw=dur(qf)
+        on = W[0]['s']-0.08; qb = max(quiet_before(f, on), HANDFREE); lead = max(0, on-qb)
+        sp = min(1.35, max(QSPEED, qraw/max(lead-0.25, 0.1))); qd = qraw/sp; need = qd+0.25
+        L = min(lead, need+0.1)
+        early = max(0, min(0.3, need-L))   # not enough room: start the question in the previous take's silent tail
+        if L+early < need: print('WARN short lead', f, round(L+early,2), round(need,2))
+        add_seg(f, on-L, on, mute=True)
+        qs.append({'file':qf,'t':round(T-L+0.05-early,3),'d':round(qd,3),'text':QTXT[q-1],'speed':round(sp,3)})
     t_item0 = T
     speak(f, W, k if q else None, 1.0 if k%2==0 else 1.06)
     if q:

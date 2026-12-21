@@ -69,7 +69,7 @@ function feature(t){
       T('people without basic water',FX,FY+FR+150,30,'#fff',700);
       if(c.insert||c.sayRank===false){const nk=easeOut(cl((a-0.5)/0.3));x.save();x.globalAlpha=ik*nk;x.fillStyle=C.gold;rr(FX-130,FY-FR-160,260,64,32);x.fill();T("NUMBER "+c.rank,FX,FY-FR-127,34,C.ink,900);x.restore();}
       if(c.note){const nk=easeOut(cl((a-0.9)/0.3));x.save();x.globalAlpha=ik*nk;x.translate(FX+150,FY-FR-120);x.rotate(0.10);x.scale(0.6+0.4*back(nk),0.6+0.4*back(nk));
-        x.fillStyle=C.gold;rr(-135,-34,270,68,34);x.fill();T(c.note,0,2,32,C.ink,900);x.restore();}
+        x.font=`900 30px ${F}`;const nw=x.measureText(c.note).width+56;x.fillStyle=C.gold;rr(-nw/2,-32,nw,64,32);x.fill();T(c.note,0,2,30,C.ink,900);x.restore();}
       x.restore();}}}
 // confetti for #1
 const conf=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<140;i++)conf.push({a:r()*Math.PI*2,v:500+r()*900,sp:r()*10-5,c:['#1fd3ff','#7fe6ff','#0a9fd8','#fff','#2ee59d'][i%5],w:10+r()*12});}
