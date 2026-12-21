@@ -35,10 +35,11 @@ for ci,cfg in enumerate(CLIPS):
     W=words(f)
     runs=[[W[0]]]
     for a,b in zip(W,W[1:]): (runs[-1].append(b) if b['s']-a['e']<=GAP_MAX else runs.append([b]))
+    if cfg.get('nosplit'): runs=[W]   # recorded in one go: keep the natural pauses, no jump cuts
     clip_start_T=T
     pre=(DUR[cfg['tts']]+0.3) if cfg.get('tts') else 0
     for ri,r in enumerate(runs):
-        if ri==0: i0=max(0,r[0]['s']-PAD_IN-pre)
+        if ri==0: i0=max(0,r[0]['s']-PAD_IN-pre-cfg.get('lead',0))
         else: i0=max(0,r[0]['s']-KEEP_GAP)
         i1=r[-1]['e']+((PAD_OUT+cfg.get('tail',0)) if ri==len(runs)-1 else KEEP_GAP)
         i1=i0+round((i1-i0)*30)/30

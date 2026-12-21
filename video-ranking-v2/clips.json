@@ -9,6 +9,6 @@
  {"file":"IMG_3393.mov","role":"country","tts":"brazil","data":{"name":"Brazil","em":"🇧🇷","v":"88.6%","rank":5,"good":true,"key":"brazil"}},
  {"file":"IMG_3394.mov","role":"country","tts":"indonesia","data":{"name":"Indonesia","em":"🇮🇩","v":"30.5%","rank":9,"good":false,"key":"indonesia"}},
  {"file":"IMG_3395.mov","role":"country","tts":"morocco","data":{"name":"Morocco","em":"🇲🇦","v":"80%","rank":6,"good":true,"key":"morocco"}},
- {"file":"IMG_3396.mov","role":"country","tail":0.05,"hold":1.5,"data":{"name":"Iceland","em":"🇮🇸","v":"100%","rank":1,"good":true,"key":"iceland","final":true}},
- {"file":"IMG_3397.mov","role":"cta","tail":0.9,"line":["Safe water shouldn't depend","on where you're born."]}
+ {"file":"IMG_3396.mov","role":"country","tail":0.05,"data":{"name":"Iceland","em":"🇮🇸","v":"100%","rank":1,"good":true,"key":"iceland","final":true}},
+ {"file":"IMG_3397.mov","role":"cta","tail":0.9,"nosplit":true,"lead":0.5,"line":["Safe water shouldn't depend","on where you're born."]}
 ]
