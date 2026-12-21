@@ -41,7 +41,7 @@ const countries=E.events.filter(e=>e.type==='country');
 const hook=E.events.find(e=>e.type==='hook'), cta=E.events.find(e=>e.type==='cta');
 const GL=0.55; // glide duration
 function header(t){const k=easeOut(cl(t/0.5));x.save();x.globalAlpha=k;x.translate((1-k)*80,0);
-  ST('Safe water',955,250,56,'#fff',500,'right',FS,true,20);ST('AT HOME',955,322,80,C.gold,900,'right');ST('10 countries ranked',955,386,32,'#fff',700,'right');x.restore();}
+  ST('Safe water',955,160,46,'#fff',500,'right',FS,true,18);ST('AT HOME',955,218,66,C.gold,900,'right');ST('10 countries ranked',955,268,28,'#fff',700,'right');x.restore();}
 function ladder(t){
   for(let i=0;i<10;i++){const cy=LTOP+i*LGAP,k=easeOut(cl((t-OFF-0.25-i*0.06)/0.35));if(k<=0)continue;
     x.save();x.globalAlpha=k;x.translate(-(1-k)*120,0);
@@ -86,11 +86,11 @@ function endcard(t){if(!cta)return;const fin=countries.find(c=>c.final);const st
   x.restore();
   const sk=easeOut(cl((a-1.2)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(650,1505);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
     x.fillStyle=C.gold;rr(-220,-40,440,80,40);x.fill();T('SEND THIS TO A TRAVELLER',0,2,29,C.ink,900);x.restore();}}
-function source(){x.save();x.fillStyle='rgba(0,0,0,0.45)';x.font=`600 21px ${F}`;const s='Source: WHO/UNICEF JMP 2024 · "safely managed" water';const w=x.measureText(s).width+32;rr(955-w,418,w,38,19);x.fill();T(s,955-w/2,437,21,'rgba(255,255,255,0.9)',600);x.restore();}
+function source(){x.save();x.fillStyle='rgba(0,0,0,0.45)';rr(110,1492,300,62,16);x.fill();T('Source: WHO/UNICEF JMP 2024',260,1510,19,'rgba(255,255,255,0.9)',600);T('"safely managed" water',260,1536,19,'rgba(255,255,255,0.9)',600);x.restore();}
 
 const OFF=E.off||0, coldEv=E.events.find(e=>e.type==='cold');
 function cold(t){ // podcast-style teaser: captions + a small tag, then a flash into the video
-  const k=easeOut(cl(t/0.3));x.save();x.globalAlpha=k;x.fillStyle=C.gold;rr(540-150,250,300,64,32);x.fill();T('COMING UP',540,283,32,C.ink,900);x.restore();}
+  const k=easeOut(cl(t/0.3));x.save();x.globalAlpha=k;x.fillStyle=C.gold;rr(540-140,160,280,60,30);x.fill();T('COMING UP',540,191,30,C.ink,900);x.restore();}
 function flash(t){const a=t-OFF;if(!coldEv||a<-0.12||a>0.35)return;x.save();x.globalAlpha=a<0?cl(1+a/0.12):cl(1-a/0.35);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore();}
 window.renderAt=(t)=>{x.clearRect(0,0,W,H);
   if(coldEv&&t<OFF){cold(t);captions(t);flash(t);return;}

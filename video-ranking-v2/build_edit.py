@@ -46,13 +46,14 @@ for ci,cfg in enumerate(CLIPS):
         if ri==0 and cfg.get('tts'):
             tts.append({'key':cfg['tts'],'at':round(T+0.08,3)})
             caps.append({'w':d['name']+'?','s':round(T+0.08,3),'e':round(T+0.08+DUR[cfg['tts']],3),'clip':ci,'ai':True})
-        segs.append({'file':f,'in':round(i0,3),'out':round(i1,3),'zoom':zoom,'T':round(T,3)})
+        hold=cfg.get('hold',0) if ri==len(runs)-1 else 0   # freeze the last clean frame (e.g. before the hand reaches the phone)
+        segs.append({'file':f,'in':round(i0,3),'out':round(i1,3),'zoom':zoom,'T':round(T,3),'hold':hold})
         for w in r:
             ww=w['w'].strip(); b=norm(ww)
             if role=='cta' and b=='waters': ww='water'
             if role=='cta' and b=='dont' and ww.lower().startswith("don"): ww="shouldn't"
             caps.append({'w':ww,'s':round(T+w['s']-i0,3),'e':round(T+w['e']-i0,3),'clip':ci})
-        T+=i1-i0
+        T+=i1-i0+hold
     cw=[c for c in caps if c['clip']==ci and not c.get('ai')]
     if role=='hook':
         rk=[c for c in cw if norm(c['w']).startswith('rank')]
