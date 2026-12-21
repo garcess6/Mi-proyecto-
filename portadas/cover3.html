@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0e0f}
+body{font-family:"Inter","DejaVu Sans",sans-serif;color:#fff;position:relative}
+.e{font-family:"Noto Color Emoji";font-weight:400}
+.a{position:absolute}
+.c{left:0;right:0;text-align:center}
+.h{font-weight:900;letter-spacing:-3px;line-height:.9}
+.sh{text-shadow:0 6px 28px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.6)}
+.pill{display:inline-block;border-radius:20px;font-weight:900}
+.cut{position:absolute;filter:drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.fade{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 96%);mask-image:linear-gradient(180deg,#000 72%,transparent 96%)}
+.flag{width:86px;height:86px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border:4px solid #fff;background:#fff;margin:0 6px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.flag span{font-size:110px;line-height:1;transform:translateY(5px)}
+.row{display:flex;align-items:center;height:62px;margin-bottom:12px}
+.rn{width:62px;height:62px;border-radius:14px;background:#1fd3ff;color:#0b0e0f;font-weight:900;font-size:36px;display:flex;align-items:center;justify-content:center}
+.rb{height:62px;border-radius:14px;margin-left:12px;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.35);display:flex;align-items:center;padding-left:20px;font-weight:900;font-size:32px;color:rgba(255,255,255,.6)}
+.disc{width:120px;height:120px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);margin:0 9px;position:relative}
+.disc span{font-size:70px;line-height:1}
+.q{position:absolute;bottom:-10px;right:-10px;width:48px;height:48px;border-radius:50%;background:#0b0e0f;color:#fff;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;border:4px solid #1fd3ff}
+.logo{width:58px;height:58px;border-radius:13px;background:#1fd3ff;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.brand{font-weight:800;font-size:32px;vertical-align:middle;margin-left:12px}
+</style></head><body>
+<div id="root"></div>
+<script src="map.js"></script>
+<script>
+const LOGO=`<span class="logo"><svg width="36" height="40" viewBox="0 0 40 44"><path d="M20 2 C24 12 34 22 34 30 A14 14 0 0 1 6 30 C6 22 16 12 20 2Z" fill="#0b0e0f"/></svg></span>`;
+const BRAND=`<div class="a c" style="top:1750px">${LOGO}<span class="brand">@aquacoreglobal</span></div>`;
+const W10=['ESP','MEX','USA','NGA','CHE','IND','BRA','IDN','MAR','ISL'];
+const WF=['🇪🇸','🇲🇽','🇺🇸','🇳🇬','🇨🇭','🇮🇳','🇧🇷','🇮🇩','🇲🇦','🇮🇸'];
+const A10=['COD','ETH','NGA','TZA','KEN','UGA','SDN','MDG','NER','AGO'];
+const AF=['🇨🇩','🇪🇹','🇳🇬','🇹🇿','🇰🇪','🇺🇬','🇸🇩','🇲🇬','🇳🇪','🇦🇴'];
+const AFR=['DZA','EGY','LBY','TUN','MAR','ESH','MRT','MLI','NER','TCD','SDN','SSD','ERI','DJI','ETH','SOM','KEN','UGA','RWA','BDI','TZA','COD','COG','GAB','GNQ','CMR','CAF','NGA','BEN','TGO','GHA','CIV','LBR','SLE','GIN','GNB','SEN','GMB','BFA','AGO','ZMB','MWI','MOZ','ZWE','BWA','NAM','ZAF','LSO','SWZ','MDG'];
+function svgMap({vb,ids,hi,hiCol,base,stroke,sw,glow,only,w,h,markers}){
+  const keys=only||Object.keys(MAP);
+  let p='';
+  for(const k of keys){if(!MAP[k])continue;const on=hi.includes(k);
+    p+=`<path d="${MAP[k]}" fill="${on?hiCol:base}" stroke="${stroke}" stroke-width="${sw}" ${on&&glow?'filter="url(#g)"':''}/>`;}
+  let m='';if(markers){hi.forEach((k,i)=>{const [cx,cy]=CENT[k];m+=markers(cx,cy,i,k);});}
+  return `<svg width="${w}" height="${h}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
+  <defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${glow||0}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${p}${m}</svg>`;
+}
+  const glass=`<svg width="560" height="720" viewBox="0 0 280 360">
+   <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9d2" stop-opacity=".85"/><stop offset="1" stop-color="#8a9a6a" stop-opacity=".95"/></linearGradient>
+   <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
+   <path d="M40 120 L240 120 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#w)"/>
+   <ellipse cx="140" cy="120" rx="100" ry="10" fill="#e6f5e6" opacity=".8"/>
+   ${[[90,200,5],[170,240,4],[120,290,6],[195,180,3],[80,310,3],[150,170,4],[110,250,2.5],[205,300,3.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5f6b3d" opacity=".55"/>`).join('')}
+   <path d="M30 10 L250 10 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#gl)" stroke="#fff" stroke-width="5" stroke-opacity=".9"/>
+   <path d="M52 30 L70 320" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  </svg>`;
+  const glassM=`<svg width="560" height="720" viewBox="0 0 280 360">
+   <defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b57a" stop-opacity=".9"/><stop offset="1" stop-color="#5e4a22" stop-opacity=".97"/></linearGradient>
+   <linearGradient id="glm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
+   <path d="M40 120 L240 120 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#wm)"/>
+   <ellipse cx="140" cy="120" rx="100" ry="10" fill="#d8c48a" opacity=".85"/>
+   ${[[90,200,5],[170,240,4],[120,290,6],[195,180,3],[80,310,3],[150,170,4],[110,250,2.5],[205,300,3.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3b2c10" opacity=".7"/>`).join('')}
+   <path d="M30 10 L250 10 L222 340 Q220 352 206 352 L74 352 Q60 352 58 340 Z" fill="url(#glm)" stroke="#fff" stroke-width="5" stroke-opacity=".9"/>
+   <path d="M52 30 L70 320" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  </svg>`;
+const v=new URLSearchParams(location.search).get('v');const IMG=new URLSearchParams(location.search).get('img');const R=document.getElementById('root');
+const BG='background:radial-gradient(ellipse at 50% 35%,#0d3646 0%,#0b1418 55%,#0b0e0f 100%)';
+
+if(v==='ranking-face'){
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <div class="a" style="left:-40px;top:430px;opacity:.5">${svgMap({vb:'-170 -84 360 146',hi:W10,hiCol:'#1fd3ff',base:'#1b2a31',stroke:'#0b0e0f',sw:.3,glow:1.2,w:1160,h:472})}</div>
+  <div class="a c h sh" style="top:235px;font-size:118px">WHERE DOES<br><span style="color:#1fd3ff">YOUR COUNTRY</span><br>RANK?</div>
+  <div class="a" style="left:50px;top:640px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="row"><div class="rn">${n}</div><div class="rb" style="width:${n<4?330:290}px">?</div></div>`).join('')}</div>
+  <img class="cut fade" src="${IMG||'cut-ranking.png'}" style="left:430px;top:560px;width:760px">
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">SAFE WATER · 10 COUNTRIES</span></div>
+  <div class="a c" style="top:1570px">${WF.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='ranking-noface'){
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <div class="a c h sh" style="top:240px;font-size:138px">SAFE WATER<br>AT HOME</div>
+  <div class="a c" style="top:540px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:60px;padding:12px 34px;transform:rotate(-2deg)">10 COUNTRIES RANKED</span></div>
+  <div class="a" style="left:-30px;top:720px">${svgMap({vb:'-170 -84 360 146',hi:W10,hiCol:'#1fd3ff',base:'#22343c',stroke:'#0b0e0f',sw:.25,glow:1.4,w:1140,h:462,
+     markers:(x,y,i)=>`<g transform="translate(${x},${y})"><circle r="6" fill="#0b0e0f" stroke="#fff" stroke-width="1.1"/><text y="2.4" text-anchor="middle" font-size="7.5" font-weight="900" fill="#1fd3ff" font-family="Inter">?</text></g>`})}</div>
+  <div class="a c" style="top:1240px">${WF.slice(0,5).map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  <div class="a c" style="top:1345px">${WF.slice(5).map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  <div class="a c h sh" style="top:1480px;font-size:76px;letter-spacing:-1px">Which one is <span style="color:#1fd3ff">#1</span>? <span class="e">👀</span></div>
+  <div class="a c" style="top:1600px;font-weight:600;font-size:28px;color:rgba(255,255,255,.6)">WHO/UNICEF JMP 2024 · safely managed drinking water</div>
+  ${BRAND}`;
+}
+const SPLIT=`<div class="a" style="left:0;top:0;bottom:0;width:540px;background:linear-gradient(160deg,#ff6b5f,#a3231b)"></div>
+  <div class="a" style="right:0;top:0;bottom:0;width:540px;background:linear-gradient(200deg,#4cf0b0,#0c8a5a)"></div>
+  <div class="a" style="left:-60px;top:560px;font-size:620px;font-weight:900;color:rgba(255,255,255,.12);line-height:1">✕</div>
+  <div class="a" style="right:-40px;top:560px;font-size:620px;font-weight:900;color:rgba(255,255,255,.14);line-height:1">✓</div>
+  <div class="a" style="inset:0;background:linear-gradient(180deg,rgba(11,14,15,.35),rgba(11,14,15,0) 25%,rgba(11,14,15,0) 65%,rgba(11,14,15,.92) 85%,#0b0e0f)"></div>`;
+const ICONS=`<div class="a c" style="top:1450px">${['🚰','🏞️','🧊','🌧️','🪣'].map(e=>`<span class="disc"><span class="e">${e}</span><span class="q">?</span></span>`).join('')}</div>`;
+if(v==='drink-face'){
+  R.innerHTML=`${SPLIT}
+  <img class="cut" src="cut-drink.png" style="left:40px;top:170px;width:1000px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 86%)">
+  <div class="a" style="top:250px;left:40px"><span class="pill sh" style="background:#0b0e0f;color:#2ee59d;font-size:120px;padding:6px 34px;letter-spacing:-3px;transform:rotate(-3deg);box-shadow:0 14px 40px rgba(0,0,0,.45)">DRINK IT</span></div>
+  <div class="a" style="top:420px;right:40px"><span class="pill" style="background:#fff;color:#ff5a4e;font-size:120px;padding:6px 34px;letter-spacing:-3px;transform:rotate(2deg);box-shadow:0 14px 40px rgba(0,0,0,.45)">OR DON'T?</span></div>
+  ${ICONS}
+  <div class="a c h sh" style="top:1620px;font-size:60px;letter-spacing:-1px">Can you get <span style="color:#1fd3ff">9/9</span>? <span class="e">👇</span></div>
+  ${BRAND}`;
+}
+if(v==='drink-noface'){
+  R.innerHTML=`${SPLIT}
+  <div class="a c h sh" style="top:240px;font-size:136px">WOULD YOU<br>DRINK THIS?</div>
+  <div class="a" style="left:260px;top:560px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))">${glass}</div>
+  <div class="a" style="left:620px;top:600px;width:190px;height:190px;border-radius:50%;background:#0b0e0f;border:8px solid #1fd3ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:130px;color:#1fd3ff;transform:rotate(10deg)">?</div>
+  <div class="a" style="left:70px;top:720px"><span class="pill" style="background:#0b0e0f;color:#ff5a4e;font-size:54px;padding:10px 24px;transform:rotate(-6deg)">✕ DON'T</span></div>
+  <div class="a" style="right:60px;top:1060px"><span class="pill" style="background:#0b0e0f;color:#2ee59d;font-size:54px;padding:10px 24px;transform:rotate(5deg)">✓ DRINK IT</span></div>
+  ${ICONS}
+  <div class="a c h sh" style="top:1620px;font-size:60px;letter-spacing:-1px">9 waters. Can you get <span style="color:#1fd3ff">9/9</span>?</div>
+  ${BRAND}`;
+}
+if(v==='drink-mix'){
+  R.innerHTML=`${SPLIT}
+  <div class="a" style="top:245px;left:40px"><span class="pill sh" style="background:#0b0e0f;color:#2ee59d;font-size:116px;padding:6px 34px;letter-spacing:-3px;transform:rotate(-3deg);box-shadow:0 14px 40px rgba(0,0,0,.45)">DRINK IT</span></div>
+  <div class="a" style="top:410px;right:40px"><span class="pill" style="background:#fff;color:#ff5a4e;font-size:116px;padding:6px 34px;letter-spacing:-3px;transform:rotate(2deg);box-shadow:0 14px 40px rgba(0,0,0,.45)">OR DON'T?</span></div>
+  <img class="cut" src="cut-drink.png" style="left:-250px;top:330px;width:960px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 86%)">
+  <div class="a" style="left:560px;top:700px;transform:rotate(6deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))">${glassM.replace('width="560" height="720"','width="440" height="566"')}</div>
+  <div class="a" style="left:860px;top:660px;width:160px;height:160px;border-radius:50%;background:#0b0e0f;border:7px solid #1fd3ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:110px;color:#1fd3ff;transform:rotate(12deg)">?</div>
+  ${ICONS}
+  <div class="a c h sh" style="top:1620px;font-size:60px;letter-spacing:-1px">9 waters. Can you get <span style="color:#1fd3ff">9/9</span>? <span class="e">👇</span></div>
+  ${BRAND}`;
+}
+const ABG='background:radial-gradient(ellipse at 50% 45%,#3a1210 0%,#160c0c 55%,#0b0e0f 100%)';
+if(v==='africa-face'){
+  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
+  <div class="a" style="left:-120px;top:520px;opacity:.95">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#ff5a4e',base:'#2e2b2b',stroke:'#0b0e0f',sw:.18,glow:.5,only:AFR,w:900,h:925})}</div>
+  <div class="a c h sh" style="top:235px;font-size:150px;color:#ff5a4e">ALMOST<br>300 MILLION</div>
+  <div class="a c sh" style="top:520px;font-weight:800;font-size:50px">people without basic drinking water</div>
+  <img class="cut fade" src="cut-africa.png" style="left:470px;top:640px;width:700px">
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">10 AFRICAN COUNTRIES RANKED</span></div>
+  <div class="a c" style="top:1570px">${AF.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='africa-noface'){
+  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
+  <div class="a c h sh" style="top:235px;font-size:124px">WHICH AFRICAN<br>COUNTRY IS <span style="color:#ff5a4e">#1</span>?</div>
+  <div class="a" style="left:60px;top:500px">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#ff5a4e',base:'#2e2b2b',stroke:'#0b0e0f',sw:.18,glow:.6,only:AFR,w:960,h:987,
+     markers:(x,y)=>`<g transform="translate(${x},${y})"><circle r="2.1" fill="#0b0e0f" stroke="#fff" stroke-width=".45"/><text y=".85" text-anchor="middle" font-size="2.5" font-weight="900" fill="#ff5a4e" font-family="Inter">?</text></g>`})}</div>
+  <div class="a c" style="top:1470px"><span class="pill" style="background:#ff5a4e;color:#fff;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">10 COUNTRIES RANKED</span></div>
+  <div class="a c sh" style="top:1590px;font-weight:800;font-size:46px">Almost <span style="color:#ff5a4e">300 million</span> people<br>without basic drinking water</div>
+  ${BRAND}`;
+}
+if(v==='africa-hands'){
+  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
+  <div class="a" style="left:140px;top:560px;opacity:.85">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#ff5a4e',base:'#2e2b2b',stroke:'#0b0e0f',sw:.18,glow:.6,only:AFR,w:800,h:822})}</div>
+  <img class="a" src="cut-africa2.png" style="left:-40px;top:640px;width:1160px;filter:drop-shadow(0 0 30px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(#000 85%,transparent 100%)">
+  <div class="a c h sh" style="top:70px;font-size:140px;line-height:.95;color:#ff5a4e">ALMOST<br>300 MILLION</div>
+  <div class="a c sh" style="top:350px;font-weight:800;font-size:48px">people without basic drinking water</div>
+  <div class="a c" style="top:440px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:54px;padding:10px 30px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">10 AFRICAN COUNTRIES RANKED</span></div>
+  <div class="a c" style="top:560px">${AF.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  <div class="a" style="left:0;right:0;top:1700px;height:220px;background:linear-gradient(transparent,#0b0e0f 60%)"></div>
+  ${BRAND}`;
+}
+const NAMES=['DR Congo','Ethiopia','Nigeria','Tanzania','Kenya','Uganda','Sudan','Madagascar','Niger','Angola'];
+const AFS=[9,8,2,6,3,7,4,0,5,1].map(i=>AF[i]), NMS=[9,8,2,6,3,7,4,0,5,1].map(i=>NAMES[i]); // shuffled so #1 isn't obvious
+if(v==='africa-ladder'){
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <div class="a" style="left:330px;top:520px;opacity:.45">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#1fd3ff',base:'#1b2a31',stroke:'#0b0e0f',sw:.18,glow:.5,only:AFR,w:760,h:781})}</div>
+  <div class="a c h sh" style="top:200px;font-size:112px">WHICH AFRICAN<br>COUNTRY IS <span style="color:#1fd3ff">#1</span>?</div>
+  <div class="a" style="left:50px;top:520px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="row"><div class="rn" style="background:#1fd3ff;color:#0b0e0f">${n}</div><div class="rb" style="width:${n<4?330:290}px">?</div></div>`).join('')}</div>
+  <img class="cut fade" src="${IMG||'cut-africa3.png'}" style="left:400px;top:560px;width:780px">
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">NO BASIC WATER · 10 COUNTRIES</span></div>
+  <div class="a c" style="top:1570px">${AFS.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='africa-photo'){
+  R.innerHTML=`<img class="a" src="src-africa2.jpg" style="inset:0;width:1080px;height:1920px;object-fit:cover">
+  <div class="a" style="left:0;right:0;top:0;height:900px;background:linear-gradient(#0b0e0f 0%,rgba(11,14,15,.85) 55%,transparent)"></div>
+  <div class="a" style="left:0;right:0;bottom:0;height:700px;background:linear-gradient(transparent,rgba(11,14,15,.9) 45%,#0b0e0f)"></div>
+  <div class="a c" style="top:130px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:50px;padding:10px 30px">AFRICA <span class="e">🌍</span></span></div>
+  <div class="a c h sh" style="top:235px;font-size:60px;letter-spacing:0">ALMOST</div>
+  <div class="a c h sh" style="top:290px;font-size:190px;color:#ff5a4e">300M</div>
+  <div class="a c h sh" style="top:480px;font-size:70px;letter-spacing:-1px">can't get basic<br>drinking water</div>
+  <div class="a c h sh" style="top:1330px;font-size:92px;letter-spacing:-2px">10 countries ranked.</div>
+  <div class="a c" style="top:1460px"><span class="pill" style="background:#ffd43b;color:#0b0e0f;font-size:60px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">GUESS #1 <span class="e">👇</span></span></div>
+  <div class="a c" style="top:1600px">${AFS.map(e=>`<span class="flag" style="width:72px;height:72px"><span class="e" style="font-size:92px">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='africa-grid'){
+  const cell=(e,n)=>`<div style="width:190px;text-align:center"><div style="position:relative;display:inline-block"><span class="flag" style="width:160px;height:160px;border-width:6px;margin:0"><span class="e" style="font-size:205px;transform:translateY(9px)">${e}</span></span><div class="q" style="width:62px;height:62px;font-size:38px;border-color:#ff5a4e;bottom:-6px;right:-10px">?</div></div><div style="font-weight:800;font-size:30px;margin-top:14px">${n}</div></div>`;
+  R.innerHTML=`<div class="a" style="inset:0;${ABG}"></div>
+  <div class="a c h sh" style="top:190px;font-size:116px">RANK THESE<br><span style="color:#ff5a4e">10 AFRICAN</span><br>COUNTRIES</div>
+  <div class="a c sh" style="top:560px;font-weight:800;font-size:44px;color:rgba(255,255,255,.85)">by people without basic drinking water</div>
+  <div class="a" style="left:50px;right:50px;top:690px;display:flex;flex-wrap:wrap;justify-content:center;row-gap:46px">${AFS.map((e,i)=>cell(e,NMS[i])).join('')}</div>
+  <div class="a c h sh" style="top:1330px;font-size:64px;letter-spacing:-1px">#1 has <span style="color:#ff5a4e">70 million</span><br>people without basic water.</div>
+  <div class="a c" style="top:1520px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:58px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">CAN YOU GUESS IT? <span class="e">👇</span></span></div>
+  ${BRAND}`;
+}
+if(v==='tier'){
+  const TC={S:'#ff6b6b',A:'#ffa94d',B:'#ffd43b',C:'#c0eb75',D:'#74c0fc',F:'#4dabf7'};
+  const RW={S:[],A:[['🕳️','Well']],B:[['🏺','Filter'],['💊','Chlorine']],C:[['☀️','Sunlight'],['🔥','Boiling']],D:[['🧴','Bottled'],['🚚','Truck']],F:[['🏞️','River']]};
+  const chip=([e,l])=>`<span style="display:inline-flex;align-items:center;gap:8px;height:68px;padding:0 18px 0 12px;border-radius:12px;background:#fff;color:#0b0e0f;font-weight:800;font-size:30px;margin-right:10px"><span class="e" style="font-size:40px">${e}</span>${l}</span>`;
+  const rows=Object.keys(TC).map(t=>`<div style="display:flex;height:84px;margin-bottom:8px;border-radius:14px;overflow:hidden;background:rgba(11,14,15,.85)"><div style="width:84px;background:${TC[t]};color:#0b0e0f;font-weight:900;font-size:50px;display:flex;align-items:center;justify-content:center">${t}</div><div style="display:flex;align-items:center;padding-left:12px">${t==='S'?`<span style="display:inline-flex;align-items:center;justify-content:center;height:68px;width:200px;border-radius:12px;border:4px dashed #1fd3ff;color:#1fd3ff;font-weight:900;font-size:48px;box-shadow:0 0 30px rgba(31,211,255,.5)">???</span>`:RW[t].map(chip).join('')}</div></div>`).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut" src="${IMG||'cut-tier.png'}" style="left:90px;top:290px;width:900px;-webkit-mask-image:linear-gradient(#000 80%,transparent 98%)">
+  <div class="a c h sh" style="top:120px;font-size:96px;white-space:nowrap">RANKING EVERY WAY<br>TO GET <span style="color:#1fd3ff">SAFE WATER</span></div>
+  <div class="a" style="left:60px;right:60px;top:1060px">${rows}</div>
+  <div class="a c h sh" style="top:1638px;font-size:58px;letter-spacing:-1px">What's <span style="color:#1fd3ff">S tier</span>? <span class="e">👇</span></div>
+  ${BRAND}`;
+}
+if(v==='ranking-big'){
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <div class="a" style="left:-40px;top:520px;opacity:.35">${svgMap({vb:'-170 -84 360 146',hi:W10,hiCol:'#1fd3ff',base:'#1b2a31',stroke:'#0b0e0f',sw:.3,glow:1.2,w:1160,h:472})}</div>
+  <img class="cut" src="${IMG}" style="left:-10px;top:420px;width:1100px;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 84%)">
+  <div class="a c h sh" style="top:230px;font-size:112px">WHERE DOES<br><span style="color:#1fd3ff">YOUR COUNTRY</span> RANK?</div>
+  <div class="a" style="left:800px;top:640px;width:190px;height:190px;border-radius:50%;background:#1fd3ff;color:#0b0e0f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:92px;transform:rotate(10deg);box-shadow:0 14px 40px rgba(0,0,0,.5)">#?</div>
+  <div class="a c" style="top:1420px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">SAFE WATER · 10 COUNTRIES</span></div>
+  <div class="a c" style="top:1560px">${WF.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='africa-big'){
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <div class="a" style="left:160px;top:470px;opacity:.4">${svgMap({vb:'-19 -38 72 74',hi:A10,hiCol:'#1fd3ff',base:'#1b2a31',stroke:'#0b0e0f',sw:.18,glow:.5,only:AFR,w:760,h:781})}</div>
+  <img class="cut" src="${IMG}" style="left:-10px;top:420px;width:1100px;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 84%)">
+  <div class="a c h sh" style="top:200px;font-size:112px">WHICH AFRICAN<br>COUNTRY IS <span style="color:#1fd3ff">#1</span>?</div>
+  <div class="a c" style="top:1400px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:54px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">300M WITHOUT BASIC WATER</span></div>
+  <div class="a c" style="top:1550px">${AFS.map(e=>`<span class="flag"><span class="e">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='tier-big'){
+  const TC={S:'#ff6b6b',A:'#ffa94d',B:'#ffd43b',C:'#c0eb75',D:'#74c0fc',F:'#4dabf7'};
+  const mini=Object.keys(TC).map(t=>`<div style="display:flex;height:58px;margin-bottom:6px;border-radius:12px;overflow:hidden;background:rgba(11,14,15,.85)"><div style="width:58px;background:${TC[t]};color:#0b0e0f;font-weight:900;font-size:36px;display:flex;align-items:center;justify-content:center">${t}</div>${t==='S'?`<div style="margin:6px 10px;width:150px;border-radius:10px;border:4px dashed #1fd3ff;color:#1fd3ff;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center">???</div>`:''}</div>`).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut" src="${IMG}" style="left:120px;top:420px;width:1050px;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 86%)">
+  <div class="a" style="left:50px;top:720px;width:330px">${mini}</div>
+  <div class="a c h sh" style="top:200px;font-size:86px;white-space:nowrap">EVERY WAY TO GET<br><span style="color:#1fd3ff">SAFE WATER</span>, RANKED</div>
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:64px;padding:12px 36px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">WHAT'S S TIER? <span class="e">👇</span></span></div>
+  ${BRAND}`;
+}
+window.READY=document.fonts.ready;
+</script></body></html>
