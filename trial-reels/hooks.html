@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;font-family:"Inter","DejaVu Sans",sans-serif}
+.card{position:absolute;left:60px;right:60px;top:1040px;padding:34px 40px;border-radius:34px;text-align:center;color:#fff;font-weight:900;letter-spacing:-2px;line-height:1.02;white-space:nowrap;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.d{background:rgba(11,14,15,.88);border:5px solid #1fd3ff}.c{background:#1fd3ff;color:#0b0e0f}.w{background:#fff;color:#0b0e0f}
+b{color:#1fd3ff}.c b{color:#fff}.w b{color:#0a9cc0}.e{font-family:"Noto Color Emoji";font-weight:400}
+</style></head><body><div id="r"></div><script>
+const H=[
+['d',80,'WHERE DOES <b>YOUR</b><br>COUNTRY RANK? <span class="e">🌍</span>'],
+['c',72,'10 COUNTRIES RANKED<br>BY <b>SAFE WATER</b> AT HOME'],
+['w',54,'TOURISTS LOVE THESE COUNTRIES.<br><b>LOCALS CAN\'T TRUST THE TAP.</b>'],
+['d',74,'CAN YOU DRINK<br>THE <b>TAP WATER</b> HERE?'],
+['c',86,'GUESS WHICH<br>COUNTRY IS <b>#1</b> <span class="e">👇</span>'],
+['w',72,'I RANKED 10 COUNTRIES<br>BY THEIR <b>WATER</b> <span class="e">💧</span>']];
+const i=+new URLSearchParams(location.search).get('h');const [s,f,t]=H[i];
+document.getElementById('r').innerHTML=`<div class="card ${s}" style="font-size:${f}px">${t}</div>`;window.READY=document.fonts.ready;
+</script></body></html>
