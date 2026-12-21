@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;background:#0b0e0f;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif;padding:36px 36px 30px}
+h1{font-size:46px;font-weight:900;letter-spacing:-1px}h1 span{color:#1fd3ff}
+.sub{color:rgba(255,255,255,.6);font-size:20px;margin:6px 0 18px}
+.leg{display:flex;gap:22px;font-size:18px;margin-bottom:16px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.h{font-weight:800;color:#1fd3ff;font-size:18px;text-align:center;padding:4px}
+.d{background:#151b1e;border-radius:14px;min-height:178px;padding:10px;border:2px solid transparent}
+.d.off{opacity:.35}.d.today{border-color:#1fd3ff}
+.n{font-weight:900;font-size:22px;margin-bottom:6px}.n small{font-size:14px;color:rgba(255,255,255,.5);font-weight:600;margin-left:6px}
+.p{font-size:14.5px;line-height:1.25;border-radius:8px;padding:5px 7px;margin-bottom:5px;display:flex;gap:6px}
+.p b{white-space:nowrap}
+.ig{background:#1d2a30}.tt{background:#232323}
+.star{background:#1fd3ff;color:#0b0e0f;font-weight:700}
+.star.tt{background:#9beeff}
+.dr{background:transparent;border:1px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.65)}
+.tag{font-weight:900;font-size:12px;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.25);height:fit-content}
+.sw{display:inline-block;width:22px;height:16px;border-radius:4px;margin-right:6px;vertical-align:middle}
+</style></head><body>
+<h1>Calendario <span>AquaCore</span> · 21 dic – 23 ene</h1>
+<div class="sub">Hora de California (PT) · IG = Instagram @aquacoreglobal (colab con @garcess6 en tus vídeos) · TT = TikTok · B = con gancho · A = sin gancho</div>
+<div class="leg"><span><i class="sw" style="background:#1fd3ff"></i>Tus vídeos (IG)</span><span><i class="sw" style="background:#9beeff"></i>Tus vídeos (TikTok)</span><span><i class="sw" style="background:#1d2a30"></i>Otros IG</span><span><i class="sw" style="background:#232323"></i>Otros TikTok</span><span><i class="sw" style="border:1px dashed #888"></i>Borrador IA (no se publica solo)</span></div>
+<div class="grid" id="g"></div>
+<script>
+const days=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+const D={
+'2026-12-21':[['dr','IG','01:00','Del río al grifo'],['dr','IG','09:00','Quiz 4/4'],['star','IG','10:00','Ranking 10 países (B)'],['tt','TT','10:00','Del río al grifo'],['tt','TT','14:00','Laboratorio']],
+'2026-12-22':[['dr','IG','01:00','4 formas'],['dr','IG','09:00','Cólera'],['ig','IG','10:00','Cómo funciona AquaCore'],['tt','TT','10:00','4 formas'],['tt','TT','14:00','25 litros']],
+'2026-12-23':[['dr','IG','01:00','La abuela'],['dr','IG','09:00','La hoja'],['tt','TT','10:00','Inundación']],
+'2026-12-24':[['dr','IG','01:00','Amina'],['dr','IG','09:00','3 preguntas']],
+'2026-12-25':[['dr','IG','01:00','Embotellada']],
+'2026-12-26':[['star','IG','10:00','Drink it or not'],['tt','TT','10:00','Embotellada'],['star tt','TT','14:00','Drink it or not']],
+'2026-12-27':[['tt','TT','18:00','Musa']],
+'2026-12-28':[['tt','TT','10:00','Mito o realidad'],['tt','TT','18:00','Cólera']],
+'2026-12-29':[['tt','TT','18:00','Quiz 4/4']],
+'2026-12-30':[['star','IG','10:00','África (B)'],['star tt','TT','10:00','África (B)']],
+'2027-01-02':[['star','IG','10:00','Arroyo de montaña (B)'],['star tt','TT','10:00','Arroyo de montaña (B)']],
+'2027-01-05':[['star','IG','10:00','Tier list (B)'],['star tt','TT','10:00','Tier list (B)']],
+'2027-01-13':[['star','IG','10:00','Ranking 10 países (A)']],
+'2027-01-16':[['star','IG','10:00','África (A)'],['star tt','TT','10:00','África (A)']],
+'2027-01-19':[['star','IG','10:00','Tier list (A)'],['star tt','TT','10:00','Tier list (A)']],
+'2027-01-22':[['star','IG','10:00','Arroyo de montaña (A)'],['star tt','TT','10:00','Arroyo de montaña (A)']],
+};
+const g=document.getElementById('g');days.forEach(d=>g.innerHTML+=`<div class="h">${d}</div>`);
+const mon=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let t=new Date(Date.UTC(2026,11,20));
+for(let i=0;i<35;i++){const k=t.toISOString().slice(0,10);const off=k<'2026-12-21'||k>'2027-01-23';
+  const items=(D[k]||[]).map(([c,n,h,txt])=>`<div class="p ${c} ${n==='TT'&&c==='star'?'tt':''} ${c==='tt'?'tt':(c==='ig'?'ig':'')}"><span class="tag">${n}</span><span><b>${h}</b> ${txt}</span></div>`).join('');
+  g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-21'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
+  t.setUTCDate(t.getUTCDate()+1);}
+</script></body></html>
