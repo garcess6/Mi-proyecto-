@@ -229,5 +229,36 @@ if(v==='tier-big'){
   <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:64px;padding:12px 36px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">WHAT'S S TIER? <span class="e">👇</span></span></div>
   ${BRAND}`;
 }
+const TCC={S:'#ff6b6b',A:'#ffa94d',B:'#ffd43b',C:'#c0eb75',D:'#74c0fc',F:'#4dabf7'};
+const PHOTO=()=>`<img class="cut fade" src="${IMG}" style="left:400px;top:540px;width:800px">`;
+if(v==='tier-c'){ // boiling only C tier
+  const RW2={S:null,A:[['🕳️','Well']],B:[['🏺','Filter']],C:[['🔥','Boiling']],D:[['🧴','Bottled']],F:[['🏞️','River']]};
+  const rows=Object.keys(TCC).map(t=>{const hot=t==='C';return `<div style="display:flex;align-items:center;height:${hot?92:64}px;margin-bottom:10px;border-radius:14px;overflow:hidden;background:rgba(11,14,15,.85);${hot?'box-shadow:0 0 0 5px #1fd3ff,0 0 40px rgba(31,211,255,.6)':''}"><div style="width:${hot?92:64}px;height:100%;background:${TCC[t]};color:#0b0e0f;font-weight:900;font-size:${hot?54:38}px;display:flex;align-items:center;justify-content:center">${t}</div><div style="padding-left:10px">${t==='S'?`<span style="display:inline-flex;align-items:center;justify-content:center;height:48px;width:130px;border-radius:10px;border:4px dashed #1fd3ff;color:#1fd3ff;font-weight:900;font-size:32px">???</span>`:RW2[t].map(([e,l])=>`<span style="display:inline-flex;align-items:center;gap:6px;height:${hot?70:48}px;padding:0 14px 0 8px;border-radius:10px;background:#fff;color:#0b0e0f;font-weight:800;font-size:${hot?36:24}px"><span class="e" style="font-size:${hot?44:30}px">${e}</span>${l}</span>`).join('')}</div></div>`}).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>${PHOTO()}
+  <div class="a c h sh" style="top:220px;font-size:118px">BOILING WATER?<br>ONLY <span style="color:#1fd3ff">C TIER</span></div>
+  <div class="a" style="left:50px;top:640px;width:360px">${rows}</div>
+  <div class="a c" style="top:1450px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">SAFE WATER TIER LIST</span></div>
+  <div class="a c h sh" style="top:1580px;font-size:54px;letter-spacing:-1px">Do you agree? <span class="e">👇</span></div>
+  ${BRAND}`;
+}
+if(v==='tier-method'){ // where does your method rank
+  const rows=Object.keys(TCC).map(t=>`<div class="row" style="height:70px;margin-bottom:12px"><div class="rn" style="width:70px;height:70px;background:${TCC[t]};font-size:40px">${t}</div><div class="rb" style="width:300px;height:70px">?</div></div>`).join('');
+  const IC=['🔥','🧴','🕳️','🏺','☀️','🏞️'];
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>${PHOTO()}
+  <div class="a c h sh" style="top:220px;font-size:118px">WHERE DOES<br><span style="color:#1fd3ff">YOUR METHOD</span><br>RANK?</div>
+  <div class="a" style="left:50px;top:660px">${rows}</div>
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">EVERY WAY TO GET SAFE WATER</span></div>
+  <div class="a c" style="top:1570px">${IC.map(e=>`<span class="flag"><span class="e" style="font-size:56px;transform:none">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='tier-9'){ // 9 ways ranked
+  const L=[['🏞️','River'],['🧴','Bottled'],['🕳️','Well'],['🏺','Filter'],['💊','Chlorine'],['🚚','Truck'],['☀️','Sunlight'],['🔥','Boiling'],['💧','???']];
+  const rows=L.map(([e,l],i)=>`<div style="display:flex;align-items:center;height:62px;margin-bottom:10px"><span style="display:inline-flex;align-items:center;gap:8px;height:62px;padding:0 18px 0 10px;border-radius:12px;background:${l==='???'?'transparent':'#fff'};${l==='???'?'border:4px dashed #1fd3ff;color:#1fd3ff':'color:#0b0e0f'};font-weight:900;font-size:30px"><span class="e" style="font-size:38px">${e}</span>${l}</span><span style="margin-left:12px;width:52px;height:52px;border-radius:10px;background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.4);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:rgba(255,255,255,.7)">?</span></div>`).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>${PHOTO()}
+  <div class="a c h sh" style="top:220px;font-size:96px;white-space:nowrap">I RANKED <span style="color:#1fd3ff">9 WAYS</span><br>TO GET SAFE WATER</div>
+  <div class="a" style="left:50px;top:540px">${rows}</div>
+  <div class="a c" style="top:1500px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:58px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">WHICH ONE IS S TIER? <span class="e">👇</span></span></div>
+  ${BRAND}`;
+}
 window.READY=document.fonts.ready;
 </script></body></html>
