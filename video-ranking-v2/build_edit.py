@@ -1,0 +1,71 @@
+# Builds the edit decision list from word-level transcripts.
+# usage: build_edit.py <transcripts.json> <raw_dir> <clips.json> <tts_dir> [--cold FILE:START:END]
+# Country takes start with a gap where the AI voice (tts_dir/<key>.wav) says the country name.
+# --cold puts a 2-4 s "podcast-style" teaser from later in the video at the very start.
+import json, sys, re, subprocess, numpy as np
+def voiced(path):
+    a=subprocess.run(['ffmpeg','-loglevel','error','-i',path,'-af','pan=mono|c0=c0,highpass=f=120','-ar','16000','-f','s16le','-'],capture_output=True).stdout
+    x=np.frombuffer(a,'<i2').astype(float); hop=160; n=len(x)//hop
+    r=20*np.log10(np.sqrt((x[:n*hop].reshape(n,hop)**2).mean(1))+1); return r>np.percentile(r,95)-22
+def refine(W,v):
+    out=[]
+    for w in W:
+        a,b=int(w['s']*100),int(w['e']*100); idx=np.where(v[a:b])[0]
+        if b-a>45 and len(idx): w=dict(w,s=round((a+idx[0])/100,2),e=round((a+idx[-1])/100+0.04,2))
+        out.append(w)
+    return out
+tr=json.load(open(sys.argv[1])); RAW=sys.argv[2]; CLIPS=json.load(open(sys.argv[3])); TTS=sys.argv[4]
+DUR=json.load(open(f'{TTS}/dur.json'))
+cold=None
+if '--cold' in sys.argv: f,a,b=sys.argv[sys.argv.index('--cold')+1].split(':'); cold=(f,float(a),float(b))
+norm=lambda w: re.sub(r'[^a-z0-9%]','',w.lower())
+FIXW={'waters':'water',"don't@cta":"shouldn't"}
+GAP_MAX=0.3; PAD_IN=0.05; PAD_OUT=0.15; KEEP_GAP=0.08
+segs=[]; events=[]; caps=[]; tts=[]; T=0.0
+def words(f): return refine(tr[f]['words'],voiced(f'{RAW}/{f}'))
+if cold:
+    f,a,b=cold; W=[w for w in words(f) if a-0.05<=w['s']<b]
+    i0=W[0]['s']-0.05; i1=W[-1]['e']+0.12; i1=i0+round((i1-i0)*30)/30
+    segs.append({'file':f,'in':round(i0,3),'out':round(i1,3),'zoom':1.14,'T':0.0})
+    for w in W: caps.append({'w':w['w'].strip(),'s':round(w['s']-i0,3),'e':round(w['e']-i0,3),'clip':-1})
+    T=i1-i0; events.append({'type':'cold','s':0,'e':round(T,3)})
+OFF=T
+for ci,cfg in enumerate(CLIPS):
+    f=cfg['file']; role=cfg['role']; d=cfg.get('data')
+    W=words(f)
+    runs=[[W[0]]]
+    for a,b in zip(W,W[1:]): (runs[-1].append(b) if b['s']-a['e']<=GAP_MAX else runs.append([b]))
+    clip_start_T=T
+    pre=(DUR[cfg['tts']]+0.3) if cfg.get('tts') else 0
+    for ri,r in enumerate(runs):
+        if ri==0: i0=max(0,r[0]['s']-PAD_IN-pre)
+        else: i0=max(0,r[0]['s']-KEEP_GAP)
+        i1=r[-1]['e']+((PAD_OUT+cfg.get('tail',0)) if ri==len(runs)-1 else KEEP_GAP)
+        i1=i0+round((i1-i0)*30)/30
+        zoom=1.0 if (ci+ri)%2==0 else 1.14
+        if ri==0 and cfg.get('tts'):
+            tts.append({'key':cfg['tts'],'at':round(T+0.08,3)})
+            caps.append({'w':d['name']+'?','s':round(T+0.08,3),'e':round(T+0.08+DUR[cfg['tts']],3),'clip':ci,'ai':True})
+        segs.append({'file':f,'in':round(i0,3),'out':round(i1,3),'zoom':zoom,'T':round(T,3)})
+        for w in r:
+            ww=w['w'].strip(); b=norm(ww)
+            if role=='cta' and b=='waters': ww='water'
+            if role=='cta' and b=='dont' and ww.lower().startswith("don"): ww="shouldn't"
+            caps.append({'w':ww,'s':round(T+w['s']-i0,3),'e':round(T+w['e']-i0,3),'clip':ci})
+        T+=i1-i0
+    cw=[c for c in caps if c['clip']==ci and not c.get('ai')]
+    if role=='hook':
+        rk=[c for c in cw if norm(c['w']).startswith('rank')]
+        events.append({'type':'hook','s':clip_start_T,'rank':rk[0]['s'] if rk else T-1})
+    if role=='country':
+        if cfg.get('tts'): tshow=clip_start_T+0.08
+        else:
+            nm=[c for c in cw if norm(c['w'])==d['key']]; tshow=nm[0]['s'] if nm else clip_start_T+0.1
+        nums=[i for i,c in enumerate(cw) if norm(c['w'])=='number']
+        if d.get('final'): tslot=tshow+1.0
+        elif nums and nums[-1]+1<len(cw): tslot=cw[nums[-1]+1]['e']
+        else: tslot=T-0.45
+        events.append({'type':'country',**d,'show':round(tshow,3),'slot':round(tslot,3)})
+    if role=='cta': events.append({'type':'cta','s':clip_start_T,'e':T}); ctaLine=cfg.get('line')
+json.dump({'ctaLine':globals().get('ctaLine'),'off':round(OFF,3),'total':round(T+0.6,3),'segs':segs,'events':events,'caps':caps,'tts':tts},open('edit.json','w'),indent=1,ensure_ascii=False)
+print('total',round(T,2),'segs',len(segs),'off',round(OFF,2)); [print(e) for e in events]

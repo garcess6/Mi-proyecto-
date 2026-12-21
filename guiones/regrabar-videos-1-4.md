@@ -93,7 +93,7 @@ Se usa "básica" y no "segura" porque Kenia, Sudán, Níger y Angola no tienen d
 9. MADAGASCAR — "Madagascar. 14 million. Almost half the island. Number eight."
 10. SUDAN — "Sudan. Almost 18 million people. Number seven."
 11. NÚMERO 1 — "And number one… DR Congo. 70 million people. It has one of the biggest rivers in the world… and only about 1 in 3 people have basic water."
-12. CIERRE — "Clean water shouldn't depend on where you're born. Share this so more people know."
+12. CIERRE — "Did you expect DR Congo at number one? Tell me in the comments."
 
 Datos: ver datos-africa-jmp-2024.csv.
 
