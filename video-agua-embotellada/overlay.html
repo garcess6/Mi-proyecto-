@@ -84,10 +84,16 @@ function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;con
   let px=540-tw/2;const y=1262;
   g.ws.forEach((w,i)=>{const act=t>=w.s-0.03&&t<(g.ws[i+1]?g.ws[i+1].s:g.e);x.save();x.globalAlpha=k;x.translate(px+ws[i]/2,y+(1-k)*16);const sc=act?1.06:1;x.scale(sc,sc);
     ST(clean(w.w).toUpperCase(),0,0,fs,act?C.cyan:'#fff',900,'center',14);x.restore();px+=ws[i]+sp;});}
-function hook(t){const h=E.events.find(e=>e.type==='hook');if(!h||t<h.s||t>h.e+0.3)return;const k=easeOut(cl((t-h.s)/0.35))*cl((h.e+0.3-t)/0.3);x.save();x.globalAlpha=k;
-  ST('BOTTLED WATER',540,168,72,C.cyan,900);ST('TIER LIST 💧',540,246,54,'#fff',900);x.restore();}
-function cold(t){const c=E.events.find(e=>e.type==='cold');if(!c||t>c.e+0.15)return;const k=easeOut(cl(t/0.25))*cl((c.e-t)/0.2);
-  if(k>0){x.save();x.globalAlpha=k;x.fillStyle='rgba(11,14,15,0.8)';rr(540-150,140,300,56,28);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();T('COMING UP',540,169,30,C.cyan,900);x.restore();}
+// Fiji card above the head: the brand people know, so the hook names it on screen
+function fijiCard(k,sub,subCol){const im=IMG.fiji;if(!im)return;x.save();x.globalAlpha=cl(k);x.translate(TOP.x,TOP.y);const sk=0.6+0.4*back(cl(k));x.scale(sk,sk);x.rotate(-0.02);
+  x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;const ph=262,pw=im.width*ph/im.height;x.font=`900 76px ${F}`;const tw=x.measureText('FIJI WATER').width;const w=tw+pw+100;
+  x.fillStyle='#fff';rr(-w/2,-142,w,284,34);x.fill();x.shadowBlur=0;x.drawImage(im,-w/2+24,-ph/2,pw,ph);
+  const tx=-w/2+24+pw+30;T('FIJI WATER',tx+tw/2,-28,76,C.ink,900);x.font=`900 34px ${F}`;const sw=x.measureText(sub).width+44;
+  x.fillStyle=subCol;rr(tx,26,sw,58,29);x.fill();T(sub,tx+sw/2,56,34,C.ink,900);x.restore();}
+function hook(t){const h=E.events.find(e=>e.type==='hook');if(!h||t<h.s||t>h.e+0.3)return;const a=t-h.s;const k=cl(a/0.35)*cl((h.e+0.3-t)/0.3);
+  fijiCard(k,'C TIER?!',TCOL.C);}
+function cold(t){const c=E.events.find(e=>e.type==='cold');if(!c||t>c.e+0.15)return;const k=cl(t/0.35)*cl((c.e-t)/0.2);
+  if(k>0)fijiCard(k,'2024 RECALL','#ff6b6b');
   const f=t-c.e;if(f>-0.05&&f<0.15){x.fillStyle=`rgba(255,255,255,${0.75*(1-Math.abs(f-0.05)/0.1)})`;x.fillRect(0,0,W,H);}}
 function endcard(t){if(!close)return;const a=t-close.s;if(a<0)return;const k=easeOut(cl(a/0.5));x.save();x.globalAlpha=k;
   x.fillStyle='rgba(11,14,15,0.85)';rr(390,1040,300,160,30);x.fill();logo(540,1092,66);T('@aquacoreglobal',540,1164,26,C.cyan,800);x.restore();
