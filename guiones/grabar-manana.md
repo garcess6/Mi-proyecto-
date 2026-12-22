@@ -17,7 +17,7 @@ Rellenan el hueco entre el 5 y el 13 de enero y los días libres posteriores:
 
 | Fecha | Vídeo |
 |---|---|
-| Jue 7 ene | 9 · ¿Se puede beber el agua del grifo allí? (viajes) |
+| Jue 7 ene | 9 · Safari: ¿se puede beber el agua del grifo? |
 | Sáb 9 ene | Mitos · 5 cosas que la gente cree del agua |
 | Lun 11 ene | 6 · Lo que el cloro mata y lo que no |
 | Jue 14 ene | 11 · 5 errores al guardar agua en casa |
@@ -35,7 +35,7 @@ Haz el gesto despacio y amplio, con la mano dentro del encuadre. Deja 1 segundo 
 
 | Vídeo | Gesto al grabar | Efecto en la edición |
 |---|---|---|
-| 9 · Viajes | Vaso de agua del grifo en la mano: lo acercas de golpe a la cámara hasta casi taparla y lo apartas | Blanco y negro → negro al taparla → color, con «CAN YOU DRINK THE TAP WATER THERE?» entrando con zoom |
+| 9 · Safari | Vaso de agua del grifo en la mano: lo acercas de golpe a la cámara hasta casi taparla y lo apartas | Blanco y negro → negro al taparla → color, con «SAFARI TRIP? CAN YOU DRINK THE TAP?» entrando con zoom |
 | Mitos | Gesto de lanzar algo hacia la cámara | El sello «FALSE» sale de tu mano y crece |
 | 6 · Cloro | Pasas la mano por delante de la cámara | Entra «WHAT CHLORINE CAN'T KILL» |
 | 11 · Almacenaje | Apuntas a la cámara con el dedo | De blanco y negro a color, y «5 STORAGE MISTAKES» |
@@ -94,10 +94,23 @@ En pantalla hay dos columnas: ✅ KILLS IT y ⚠️ STRUGGLES. Cada germen vuela
 
 ---
 
-## 9 · «Can you drink the tap water there?» (viajes, sin IA)
+## 9 · «Safari trip? Can you drink the tap water?» (sin IA, versión 2)
 
 | Toma | Lo que dices | En pantalla |
 |---|---|---|
+| 1 · Gancho visual | (Vaso de agua del grifo contra la cámara.) "Going on safari? Most people forget the one thing that ruins the trip: the water." | SAFARI TRIP? CAN YOU DRINK THE TAP? |
+| 2 | "I work in water purification. Here are 4 top safari countries, and where you can drink the tap." | 4 SAFARI COUNTRIES |
+| 3 | "South Africa, the most popular safari country. In big cities, tap water has usually been fine. But at lodges and in rural areas, stick to bottled or treated water." | 🇿🇦 ⚠️ CAREFUL |
+| 4 | "Tanzania. Don't drink the tap. Sealed bottles or treated water only. And that includes the ice." | 🇹🇿 ❌ DON'T |
+| 5 | "Kenya. Same rule. Don't drink the tap, and brush your teeth with bottled water too." | 🇰🇪 ❌ DON'T |
+| 6 | "And Botswana is the surprise. The government says tap water there is generally safe. On long drives, carry your own." | 🇧🇼 ✅ GENERALLY SAFE |
+| 7 · Cierre | "Wherever you go, the ice is what gets most people. Where's your next safari? Tell me in the comments." | Where are you going? 👇 |
+
+- **B-roll:** jeep de safari, botella precintada, cubitos en un vaso, cepillo de dientes, lodge.
+- **Fuentes:** CDC Yellow Book (Sudáfrica; normas de agua y comida para viajeros) · Botswana Tourism y Ministerio de Salud de Botsuana · Go2Africa State of Safari (Sudáfrica, el país de safari más pedido).
+- **Lo que no decimos:** no damos porcentajes por país ni decimos que el agua de Sudáfrica sea segura hoy: el CDC de 2026 dice «en el pasado era segura en la mayoría de las grandes ciudades».
+
+---|---|---|
 | 1 · Gancho | "Traveling soon? Most people forget the one thing that ruins the trip: the water." | CAN YOU DRINK THE TAP WATER THERE? |
 | 2 | "I work in water purification. Here's what I do anywhere the tap water isn't safe." | — |
 | 3 | "One: drink sealed bottled water. Check the cap hasn't been opened." | 1. Sealed bottles only |
