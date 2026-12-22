@@ -56,15 +56,18 @@ function bottle(label,cx,cy,h){const b=BOT[label];if(!b){x.font=`${h*0.7}px ${FE
   const ly=cy-h*0.02,lh=h*0.3;x.fillStyle=b.lab;rr(cx-w/2+2,ly,w-4,lh,3);x.fill();
   if(b.dot){x.fillStyle=b.dot;x.beginPath();x.arc(cx,ly+lh/2,lh*0.22,0,7);x.fill();}
   x.fillStyle='rgba(255,255,255,0.55)';rr(cx-w/2+5,top+capH+neck,4,h*0.55,2);x.fill();x.restore();}
-const TOP={x:540,y:250};   // above his head, inside the safe zone
+const TOP={x:540,y:268};
+const IMG={},SRC=/*IMGS*/{},KEY={Fiji:'fiji',Evian:'evian',Voss:'voss','Good & Gather':'goodgather',Arrowhead:'arrowhead'};
+const imgLoad=Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=r;i.src=v;IMG[k]=i;})));   // above his head, inside the safe zone
 function cardFly(t){for(const it of items){if(t<it.show||t>=it.slot+GL)continue;
   const sk=back(cl((t-it.show)/0.35)),gk=easeIO(cl((t-it.slot)/GL));
   if(gk<=0){x.save();x.translate(TOP.x,TOP.y);x.rotate(-0.02);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
-    const fs=it.label.length>10?50:62;x.font=`900 ${fs}px ${F}`;const tw=x.measureText(it.label.toUpperCase()).width;const w=Math.max(460,tw+230);
-    x.fillStyle=it.tier==='S'?C.cyan:'#fff';rr(-w/2,-86,w,172,32);x.fill();x.shadowBlur=0;
-    bottle(it.label,-w/2+80,0,140);
-    T(it.label.toUpperCase(),-w/2+150+tw/2,-20,fs,C.ink,900);
-    x.fillStyle=TCOL[it.tier];rr(-w/2+150,22,150,44,22);x.fill();T(it.tier+' TIER',-w/2+225,45,27,C.ink,900);x.restore();}
+    const fs=it.label.length>10?58:76;x.font=`900 ${fs}px ${F}`;const tw=x.measureText(it.label.toUpperCase()).width;
+    const im=IMG[KEY[it.label]],ph=262,pw=im?Math.min(240,im.width*ph/im.height):150;const w=Math.max(540,tw+pw+100);
+    x.fillStyle=it.tier==='S'?C.cyan:'#fff';rr(-w/2,-142,w,284,34);x.fill();x.shadowBlur=0;
+    if(im)x.drawImage(im,-w/2+24+(200-pw)/2*0,-ph/2,pw,ph);else bottle(it.label,-w/2+24+pw/2,0,150);
+    const tx=-w/2+24+pw+30;T(it.label.toUpperCase(),tx+tw/2,-28,fs,C.ink,900);
+    x.fillStyle=TCOL[it.tier];rr(tx,26,170,54,27);x.fill();T(it.tier+' TIER',tx+85,54,32,C.ink,900);x.restore();}
   else{chip(it,lerp(TOP.x,it.cx,gk),lerp(TOP.y,it.cy,gk),lerp(2.4,1,gk));}}}
 function stat(t){for(const s of stats){const a=t-s.s;if(a<0||t>s.e)continue;const k=back(cl(a/0.35)),o=cl((s.e-t)/0.2);
   x.save();x.globalAlpha=o;x.translate(CARD.x,CARD.y);x.scale(k*0.84,k*0.84);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=36;
@@ -91,5 +94,5 @@ function endcard(t){if(!close)return;const a=t-close.s;if(a<0)return;const k=eas
   const sk=easeOut(cl((a-0.4)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,180);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
     x.fillStyle=C.cyan;rr(-300,-42,600,84,42);x.fill();T('WORST TASTE?',-24,2,42,C.ink,900);x.font=`38px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('👇',220,4);x.restore();}}
 window.renderAt=(t)=>{x.clearRect(0,0,W,H);hook(t);board(t);stat(t);cardFly(t);captions(t);endcard(t);cold(t);};
-window.READY=document.fonts.ready;
+window.READY=Promise.all([document.fonts.ready,imgLoad]);
 </script></body></html>

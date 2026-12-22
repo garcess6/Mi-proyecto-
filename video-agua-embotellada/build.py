@@ -22,7 +22,7 @@ def refine(W, v):
 # on-screen spelling (accent / Whisper); key = (file, word) or word
 FIX = {'VD.':'Fiji.','-tier,':'tier,','-tier':'tier','Avian':'Evian','Bos,':'Voss,','subwater':'tap water','recalls,':'recalls,',
        ('IMG_3494.mov','V'):'B',('IMG_3496.mov','Eight'):'A',('IMG_3496.mov','years,'):'tier,',('IMG_3499.mov','An'):'And',
-       ('IMG_3488.mov','run',2):'rank',('IMG_3492.mov','bottles'):'bottles.'}
+       ('IMG_3488.mov','run',2):'rank',('IMG_3492.mov','bottles'):'bottles.',('IMG_3489.mov','the',1):'The'}
 def merge(W):   # "1" ".9" -> "1.9", "93" "%" -> "93%"
     out=[]
     for w in W:
@@ -42,7 +42,8 @@ def words(f, drop=None):
 TAKES = [  # file, role, extra
  ('IMG_3487.mov','hook',{}),
  ('IMG_3488.mov','talk',{}),
- ('IMG_3489.mov','talk',{'stat':('93%','of bottles tested had microplastics','Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','microplastics.')}),
+ # "First," at the start belongs to an earlier attempt (with its tail) -> cut, starts on "the bad news"
+ ('IMG_3489.mov','talk',{'drop':(0,2.6),'stat':('93%','of bottles tested had microplastics','Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','microplastics.')}),
  # "So that's not what separates them." is cut (looks down while saying it)
  ('IMG_3490.mov','talk',{'drop':(1.5,4.6),'items':[('Fiji.','Fiji','C')]}),
  # "for magnesium and bacteria. The FDA recalled it low risk." is cut (it was manganese); the right facts go on screen

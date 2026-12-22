@@ -5,7 +5,8 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn,execF
   const a=process.argv.slice(2);const stills=a[0]==='--stills'?a[1].split(',').map(Number):null;
   const base=stills?a[2]:a[0],out=a[1],audio=a[2];
   const edit=fs.readFileSync(__dirname+'/edit.json','utf8');
-  const html=fs.readFileSync(__dirname+'/overlay.html','utf8').replace('/*EDIT*/null',edit);
+  const html=fs.readFileSync(__dirname+'/overlay.html','utf8').replace('/*EDIT*/null',edit).replace('/*IMGS*/{}',JSON.stringify(Object.fromEntries(
+    fs.readdirSync(__dirname+'/botellas').filter(f=>f.endsWith('.png')).map(f=>[f.replace('.png',''),'data:image/png;base64,'+fs.readFileSync(__dirname+'/botellas/'+f).toString('base64')]))));
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
   await p.setContent(html);await p.evaluate(()=>window.READY);
   const grab=async t=>Buffer.from((await p.evaluate(t=>{renderAt(t);return document.getElementById('c').toDataURL('image/png');},t)).split(',')[1],'base64');
