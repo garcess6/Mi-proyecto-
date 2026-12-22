@@ -43,7 +43,8 @@ TAKES = [  # file, role, extra
  ('IMG_3487.mov','hook',{}),
  ('IMG_3488.mov','talk',{}),
  ('IMG_3489.mov','talk',{'stat':('93%','of bottles tested had microplastics','Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','microplastics.')}),
- ('IMG_3490.mov','talk',{'items':[('Fiji.','Fiji','C')]}),
+ # "So that's not what separates them." is cut (looks down while saying it)
+ ('IMG_3490.mov','talk',{'drop':(1.5,4.6),'items':[('Fiji.','Fiji','C')]}),
  # "for magnesium and bacteria. The FDA recalled it low risk." is cut (it was manganese); the right facts go on screen
  ('IMG_3492.mov','talk',{'drop':(4.85,11.3),'stat':('1.9M','bottles recalled: manganese + bacteria','FDA Class III recall (lowest risk), 2024','bottles')}),
  ('IMG_3494.mov','talk',{'items':[('Evian','Evian','B'),('Voss,','Voss','B')]}),
@@ -87,10 +88,14 @@ for k,(f,role,x) in enumerate(TAKES):
     if 'stat' in x:
         big,txt,src,key=x['stat']; c=next(c for c in P if c['w'].startswith(key))
         events.append({'type':'stat','big':big,'text':txt,'src':src,'s':round(c['e']-0.1,3),'e':round(T,3)})
+# brand card stays up ~1.3 s (until the next brand appears)
+its=[e for e in events if e['type']=='item']
+for a,b in zip(its,its[1:]+[None]):
+    a['slot']=round(min(a['show']+1.6, b['show']-0.5) if b else a['show']+1.6,3)
 # a stat stays at least 2.8 s (into the next take), but leaves before the next brand card
 for i,e in enumerate(events):
     if e['type']=='stat':
-        nxt=[x['show'] for x in events if x['type']=='item' and x['show']>e['s']]
+        nxt=[x['s'] for x in events if x['type']=='stat' and x['s']>e['s']]   # brand cards sit above the head now, so only the next stat limits it
         e['e']=round(min(max(e['e'],e['s']+2.8), (min(nxt)-0.15) if nxt else 1e9),3)
 json.dump({'total':round(T,3),'off':round(off,3),'segs':segs,'caps':caps,'events':events,'qs':[]},open('edit.json','w'),indent=1,ensure_ascii=False)
 print('total',round(T,2),'off',round(off,2))
