@@ -28,6 +28,22 @@ Las versiones A (sin gancho) irían más adelante, como hemos hecho con las otra
 
 ---
 
+## Ganchos visuales (nuevo, idea del reel de referencia)
+
+Tú haces un gesto al empezar la toma del gancho y yo pongo el efecto en la edición. Sigues diciendo tu frase de gancho; el efecto se suma a ella.
+Haz el gesto despacio y amplio, con la mano dentro del encuadre. Deja 1 segundo en silencio antes de hablar. Graba el gancho 2 o 3 veces.
+
+| Vídeo | Gesto al grabar | Efecto en la edición |
+|---|---|---|
+| 9 · Viajes | Vaso de agua del grifo en la mano: lo acercas de golpe a la cámara hasta casi taparla y lo apartas | Blanco y negro → negro al taparla → color, con «CAN YOU DRINK THE TAP WATER THERE?» entrando con zoom |
+| Mitos | Gesto de lanzar algo hacia la cámara | El sello «FALSE» sale de tu mano y crece |
+| 6 · Cloro | Pasas la mano por delante de la cámara | Entra «WHAT CHLORINE CAN'T KILL» |
+| 11 · Almacenaje | Apuntas a la cámara con el dedo | De blanco y negro a color, y «5 STORAGE MISTAKES» |
+| 8 · Lo que pagas | Tapas la cámara con la mano | Al apartarla, «STOP PAYING FOR THESE» |
+| 10 · 1 de cada 4 | Gesto de lanzar algo hacia la cámara | «1 IN 4» sale de tu mano |
+
+---
+
 ## 0 · Toma suelta: gancho nuevo para la Tier list (opcional)
 
 Solo si quieres cambiar el gancho de la versión B del 5 de enero. Es una toma:
