@@ -1,6 +1,6 @@
-# Grabación de mañana: 6 vídeos y 1 toma suelta
+# Guiones que faltan por grabar: 6 vídeos y 1 toma suelta
 
-Ya hecho: Ranking, África, Tier list y Arroyo de montaña (el antiguo «vídeo 7»).
+Ya hecho: Ranking, África, Tier list, Arroyo de montaña y Agua embotellada (sale el 2 de enero).
 
 ## Reglas de grabación (como siempre)
 
@@ -133,7 +133,7 @@ En pantalla hay dos columnas: ✅ KILLS IT y ⚠️ STRUGGLES. Cada germen vuela
 | Toma | Lo que dices | En pantalla |
 |---|---|---|
 | 1 · Gancho | "1 in 4 people on Earth can't trust the water they drink." | 1 IN 4 PEOPLE ON EARTH |
-| 2 | "That's over 2 billion people. Not in history books. Today." | 2.2 BILLION · TODAY |
+| 2 | "That's over 2 billion people. Not in history books. Today." | 2.1 BILLION · TODAY |
 | 3 | "Unsafe water and poor sanitation still kill over 1,000 children under five every single day." | 1,000+ kids a day |
 | 4 | "And most of those deaths are preventable." | Preventable |
 | 5 | "That's why I work at AquaCore. One tablet treats 25 liters of water in 30 minutes." | 1 tablet · 25 L · 30 min |
@@ -141,4 +141,4 @@ En pantalla hay dos columnas: ✅ KILLS IT y ⚠️ STRUGGLES. Cada germen vuela
 
 - **B-roll:** pozo o bidones en una aldea, niños con agua, mapa, la pastilla en el vaso (del vídeo «Cómo funciona»).
 - **Toma 5:** dice «why I work at AquaCore». Si eres fundador, dímelo y lo cambio a «why I started».
-- **Fuentes:** WHO/UNICEF JMP 2024 (2.200 millones sin agua gestionada de forma segura) · UNICEF (más de 1.000 menores de 5 años al día, por agua, saneamiento e higiene).
+- **Fuentes:** WHO/UNICEF JMP 2025, datos de 2024 (2.100 millones sin agua gestionada de forma segura) · UNICEF (más de 1.000 menores de 5 años al día, por agua, saneamiento e higiene).
