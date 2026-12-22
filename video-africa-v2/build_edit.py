@@ -32,7 +32,12 @@ if cold:
     f,a,b=cold; W=[w for w in words(f) if a-0.05<=w['s']<b]
     i0=W[0]['s']-0.05; i1=W[-1]['e']+0.12; i1=i0+round((i1-i0)*30)/30
     segs.append({'file':f,'in':round(i0,3),'out':round(i1,3),'zoom':1.14,'T':0.0})
-    for w in W: caps.append({'w':w['w'].strip(),'s':round(w['s']-i0,3),'e':round(w['e']-i0,3),'clip':-1})
+    FX={}
+    for c in CLIPS:
+        if c['file']==f: FX=c.get('fix',{})
+    for w in W:
+        ww=w['w'].strip(); core=ww.rstrip('.,?!'); ww=FX.get(core,core)+ww[len(core):]
+        caps.append({'w':ww,'s':round(w['s']-i0,3),'e':round(w['e']-i0,3),'clip':-1})
     T=i1-i0; events.append({'type':'cold','s':0,'e':round(T,3)})
 OFF=T
 for ci,cfg in enumerate(CLIPS):
