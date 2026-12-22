@@ -6,12 +6,12 @@
 // a glowing card above the head that stays blank until the rank is said, small italic captions word by word.
 const E=/*EDIT*/null;
 const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
-const Y='#ffd21f', CY='#1fd3ff', INK='#0b0e0f';
+const Y='#1fd3ff', CY='#1fd3ff', INK='#0b0e0f';
 const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
 const IX=650, IY=1395, IS=240;      // the emoji "held" above the hands
 const LY=1545; const LTOP=470,LGAP=100,NX=150,LX=250,GL=0.55;                       // its yellow label
 const CAPY=1195;                     // captions on the chest
-const CARDY=228;                     // glowing card above the head
+const CARDY=228, CARDX=290;                     // glowing card above the head
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
 const easeOut=k=>1-Math.pow(1-k,3);
 const back=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
@@ -41,10 +41,10 @@ function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;
 
 // ---------- the glowing card above the head ----------
 function card(t,label,revealAt,big){const a=t;const gk=0.75+0.25*Math.sin(t*5);
-  const w=big?300:250,h=104,cx=540,cy=CARDY;
+  const w=big?220:180,h=92,cx=CARDX,cy=CARDY;
   x.save();x.shadowColor=Y;x.shadowBlur=40*gk;x.fillStyle=Y;rr(cx-w/2,cy-h/2,w,h,22);x.fill();x.restore();
   if(t>=revealAt){const k=back(cl((t-revealAt)/0.35));x.save();x.translate(cx,cy);x.scale(k,k);
-    x.font=`900 72px ${F}`;x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.fillText(label,0,4);x.restore();
+    x.font=`900 ${big?52:64}px ${F}`;x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.fillText(label,0,4);x.restore();
     const fk=cl((t-revealAt)/0.45);if(fk<1){x.save();x.globalAlpha=1-fk;x.strokeStyle='#fff';x.lineWidth=8;rr(cx-w/2-fk*40,cy-h/2-fk*40,w+fk*80,h+fk*80,30);x.stroke();x.restore();}}}
 
 // ---------- the held emoji + label ----------
@@ -59,7 +59,7 @@ function held(t,show,end,em,label,sub,glide){const a=t-show;if(a<0||t>end)return
 
 const countries=E.events.filter(e=>e.type==='country');
 function ladder(t){x.save();const hk=easeOut(cl((t-OFF-0.1)/0.4));x.globalAlpha=hk;x.font=`900 30px ${F}`;
-  ST('NO BASIC WATER',NX+105,LTOP-72,30,Y,900);x.restore();
+  x.restore();
   for(let i=0;i<10;i++){const cy=LTOP+i*LGAP,k=easeOut(cl((t-OFF-0.25-i*0.06)/0.35));if(k<=0)continue;
     x.save();x.globalAlpha=k;x.translate(-(1-k)*120,0);
     ST(String(i+1),NX,cy,i===0?58:48,Y,900,FS,true,0.12);
@@ -79,7 +79,7 @@ const OFF=E.off||0, coldEv=E.events.find(e=>e.type==='cold');
 // cold open: big question in the reference style, flags of the three biggest, then a white flash
 function cold(t){const k=back(cl((t-0.25)/0.4));if(k<=0)return;
   x.save();x.translate(540,250);x.scale(k,k);ST('WHICH COUNTRY',0,-40,84,'#fff',900);ST('IS NUMBER 1?',0,52,96,Y,900);x.restore();
-  const fl=['🇨🇩','🇪🇹','🇳🇬'];fl.forEach((f,i)=>{const fk=back(cl((t-0.6-i*0.15)/0.35));if(fk>0){x.save();x.translate(540+(i-1)*230,IY);x.scale(fk,fk);emoji(f,0,0,190,(i-1)*0.08);x.restore();}});
+  const fl=['🇨🇩','🇪🇹','🇳🇬','🇹🇿','🇰🇪','🇺🇬','🇸🇩','🇲🇬','🇳🇪','🇦🇴'];fl.forEach((f,i)=>{const fk=back(cl((t-0.5-i*0.07)/0.3));if(fk>0){const r=Math.floor(i/5),c=i%5;x.save();x.translate(540+(c-2)*172,1340+r*150);x.scale(fk,fk);emoji(f,0,0,122,((i*37)%7-3)*0.03);x.restore();}});
 }
 function flash(t){const a=t-OFF;if(!coldEv||a<-0.12||a>0.35)return;x.save();x.globalAlpha=a<0?cl(1+a/0.12):cl(1-a/0.35);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore();}
 
@@ -92,6 +92,10 @@ function endcard(t){if(!cta)return;const a=t-cta.s;if(a<0)return;const k=easeOut
     logo(-140,0,64);x.font=`900 34px ${F}`;x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';x.fillText('AquaCore',-92,-14);
     x.font=`700 24px ${F}`;x.fillStyle=CY;x.fillText('@aquacoreglobal',-92,20);x.restore();}}
 
+function header(t){const k=easeOut(cl(t/0.5));x.save();x.globalAlpha=k;x.translate((1-k)*80,0);
+  x.save();x.font=`italic 500 46px ${FS}`;x.textAlign='right';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,0.55)';x.strokeText('Africa',955,160);x.fillStyle='#fff';x.fillText('Africa',955,160);
+  x.font=`900 56px ${F}`;x.strokeText('NO BASIC WATER',955,216);x.fillStyle=Y;x.fillText('NO BASIC WATER',955,216);
+  x.font=`700 28px ${F}`;x.strokeText('10 countries ranked',955,264);x.fillStyle='#fff';x.fillText('10 countries ranked',955,264);x.restore();x.restore();}
 window.renderAt=(t)=>{x.clearRect(0,0,W,H);
   if(coldEv&&t<OFF){cold(t);captions(t);flash(t);return;}
   const first=countries[0];
@@ -102,6 +106,6 @@ window.renderAt=(t)=>{x.clearRect(0,0,W,H);
     held(t,c.show,Math.min(end,c.slot+GL+0.01),c.em,c.name,c.v+'M people · '+c.note.replace(' of the country',''),{at:c.slot,y:LTOP+(c.rank-1)*LGAP});
     card(t,'#'+c.rank,c.slot-0.1,c.rank<10?false:true);
     if(c.final){const a=t-c.slot;if(a>0&&a<1.2){x.save();x.globalAlpha=1-a/1.2;x.strokeStyle=Y;x.lineWidth=12;x.shadowColor=Y;x.shadowBlur=40;x.beginPath();x.arc(LX,LTOP,60+a*160,0,7);x.stroke();x.restore();}}}
-  ladder(t);endcard(t);captions(t);if(!cta||t<cta.s)source();flash(t);};
+  header(t-OFF);ladder(t);endcard(t);captions(t);if(!cta||t<cta.s)source();flash(t);};
 window.READY=document.fonts.ready;
 </script></body></html>

@@ -1,0 +1,178 @@
+[
+ {
+  "file": "IMG_3398.mov",
+  "role": "hook"
+ },
+ {
+  "file": "IMG_3409.mov",
+  "role": "country",
+  "data": {
+   "name": "Sudan",
+   "em": "🇸🇩",
+   "v": "17.7",
+   "rank": 7,
+   "good": false,
+   "key": "sudan",
+   "note": "35% of the country"
+  },
+  "tts": "sudan",
+  "fix": {
+   "80": "18"
+  }
+ },
+ {
+  "file": "IMG_3400.mov",
+  "role": "country",
+  "data": {
+   "name": "Nigeria",
+   "em": "🇳🇬",
+   "v": "41.4",
+   "rank": 3,
+   "good": false,
+   "key": "nigeria",
+   "note": "18% of the country"
+  },
+  "tts": "nigeria",
+  "fix": {
+   "400": "40"
+  }
+ },
+ {
+  "file": "IMG_3402.mov",
+  "role": "country",
+  "data": {
+   "name": "Angola",
+   "em": "🇦🇴",
+   "v": "12.1",
+   "rank": 10,
+   "good": false,
+   "key": "angola",
+   "note": "32% of the country"
+  },
+  "tts": "angola"
+ },
+ {
+  "file": "IMG_3401.mov",
+  "role": "country",
+  "data": {
+   "name": "Kenya",
+   "em": "🇰🇪",
+   "v": "19.4",
+   "rank": 5,
+   "good": false,
+   "key": "kenya",
+   "note": "34% of the country"
+  },
+  "tts": "kenya",
+  "fix": {
+   "90": "19"
+  }
+ },
+ {
+  "file": "IMG_3408b.mov",
+  "role": "country",
+  "data": {
+   "name": "Madagascar",
+   "em": "🇲🇬",
+   "v": "14.3",
+   "rank": 8,
+   "good": false,
+   "key": "madagascar",
+   "note": "45% of the country"
+  },
+  "tts": "madagascar",
+  "fix": {
+   "40": "14",
+   "Iceland": "island"
+  }
+ },
+ {
+  "file": "IMG_3407.mov",
+  "role": "country",
+  "data": {
+   "name": "Tanzania",
+   "em": "🇹🇿",
+   "v": "24.3",
+   "rank": 4,
+   "good": false,
+   "key": "tanzania",
+   "note": "35% of the country"
+  },
+  "tts": "tanzania"
+ },
+ {
+  "file": "IMG_3404b.mov",
+  "role": "country",
+  "data": {
+   "name": "Niger",
+   "em": "🇳🇪",
+   "v": "12.6",
+   "rank": 9,
+   "good": false,
+   "key": "niger",
+   "note": "47% of the country"
+  },
+  "tts": "niger",
+  "fix": {
+   "30": "13"
+  }
+ },
+ {
+  "file": "IMG_3405.mov",
+  "role": "country",
+  "data": {
+   "name": "Uganda",
+   "em": "🇺🇬",
+   "v": "18.5",
+   "rank": 6,
+   "good": false,
+   "key": "uganda",
+   "note": "37% of the country"
+  },
+  "tts": "uganda"
+ },
+ {
+  "file": "IMG_3403.mov",
+  "role": "country",
+  "data": {
+   "name": "Ethiopia",
+   "em": "🇪🇹",
+   "v": "58.6",
+   "rank": 2,
+   "good": false,
+   "key": "ethiopia",
+   "note": "44% of the country"
+  },
+  "tts": "ethiopia"
+ },
+ {
+  "file": "IMG_3410b.mov",
+  "role": "country",
+  "data": {
+   "name": "DR Congo",
+   "em": "🇨🇩",
+   "v": "70.3",
+   "rank": 1,
+   "good": false,
+   "key": "congo",
+   "note": "64% of the country",
+   "final": true
+  },
+  "tail": 0.3,
+  "fix": {
+   "El": "the"
+  }
+ },
+ {
+  "file": "IMG_3411.mov",
+  "role": "cta",
+  "tail": 0.6,
+  "line": [
+   "Did you expect DR Congo",
+   "at number one? 👇"
+  ],
+  "fix": {
+   "El": "the"
+  }
+ }
+]
