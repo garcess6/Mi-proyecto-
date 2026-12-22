@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// "Drink it / Don't drink it" split-screen overlay. renderAt(t) draws the transparent graphics layer.
+const E=/*EDIT*/null;
+const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
+const C={green:'#2ee59d',red:'#ff5a4e',cyan:'#1fd3ff',white:'#fff',ink:'#0b0e0f'};
+const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const easeOut=k=>1-Math.pow(1-k,3), easeIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const back=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function T(s,px,py,size,col,w=800,al='center',font=F){x.font=`${w} ${size}px ${font}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,px,py);}
+function ST(s,px,py,size,col,w=800,al='center',blur=16){x.save();x.shadowColor='rgba(0,0,0,0.85)';x.shadowBlur=blur;x.lineWidth=size*0.14;x.strokeStyle='rgba(0,0,0,0.55)';x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';x.strokeText(s,px,py);x.restore();x.save();x.shadowColor='rgba(0,0,0,0.6)';x.shadowBlur=blur;T(s,px,py,size,col,w,al);x.restore();}
+function logo(cx,cy,s){x.save();x.fillStyle=C.cyan;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fill();x.fillStyle=C.ink;x.beginPath();const r=s*0.22,top=cy-s*0.32,by=cy+s*0.1;x.moveTo(cx,top);x.bezierCurveTo(cx+r*0.4,top+s*0.12,cx+r,by-r*0.6,cx+r,by);x.arc(cx,by,r,0,Math.PI);x.bezierCurveTo(cx-r,by-r*0.6,cx-r*0.4,top+s*0.12,cx,top);x.fill();x.restore();}
+function bottle(cx,cy,s){x.save();x.translate(cx,cy);x.scale(s/100,s/100);
+  x.fillStyle='#bfe9ff';rr(-26,-30,52,98,16);x.fill();x.fillStyle='#7fd0ff';rr(-26,5,52,40,6);x.fill();
+  x.fillStyle='#bfe9ff';x.beginPath();x.moveTo(-26,-28);x.quadraticCurveTo(-24,-52,-12,-58);x.lineTo(12,-58);x.quadraticCurveTo(24,-52,26,-28);x.fill();
+  x.fillStyle='#1f6fff';rr(-14,-78,28,22,5);x.fill();x.fillStyle='#fff';x.font=`900 16px ${F}`;x.textAlign='center';x.textBaseline='middle';x.fillText('H₂O',0,25);x.restore();}
+// draws an item's icon inside a white disc of radius r
+function icon(ev,cx,cy,r,ring){
+  x.save();x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=r*0.35;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.restore();
+  if(ring){x.save();x.strokeStyle=ring;x.lineWidth=Math.max(4,r*0.09);x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();x.restore();}
+  if(ev.icon==='LOGO')logo(cx,cy,r*1.15);
+  else if(ev.icon==='BOTTLE')bottle(cx,cy+r*0.08,r*1.3);
+  else{x.font=`${r*1.2}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ev.icon,cx,cy+r*0.08);}
+  if(ev.badge){x.save();x.beginPath();x.arc(cx+r*0.68,cy+r*0.62,r*0.36,0,7);x.clip();x.font=`${r*1.05}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ev.badge,cx+r*0.69,cy+r*0.66);x.restore();
+    x.save();x.strokeStyle='#fff';x.lineWidth=r*0.06;x.beginPath();x.arc(cx+r*0.68,cy+r*0.62,r*0.36,0,7);x.stroke();x.restore();}}
+
+
+const items=E.events.filter(e=>e.type==='item'), hook=E.events.find(e=>e.type==='hook'), cta=E.events.find(e=>e.type==='cta');
+const COL={dont:{x:150,c:C.red,t:"DON'T",m:'✕'},drink:{x:930,c:C.green,t:'DRINK IT',m:'✓'}};
+const ROW0=330,RGAP=160,CX=540,CY=1270,CS=230,CARDY=430,CAPY=1545;
+items.forEach(ev=>{ev.row=items.filter(o=>o.v===ev.v&&o.s<ev.s).length;});
+const GL=0.5, H0=hook?hook.e:0;
+function ST(s,px,py,size,col,w=900,font=F,italic=false,stroke=0.16){x.save();x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.textAlign='center';x.textBaseline='middle';
+  x.lineJoin='round';x.lineWidth=size*stroke;x.strokeStyle='rgba(0,0,0,0.8)';x.strokeText(s,px,py);x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=12;x.fillStyle=col;x.fillText(s,px,py);x.restore();}
+function bare(ev,cx,cy,size,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);
+  if(ev.icon==='LOGO'){logo(0,0,size*0.8);}else if(ev.icon==='BOTTLE'){bottle(0,size*0.05,size*1.0);}
+  else{x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=size*0.18;x.shadowOffsetY=size*0.06;x.font=`${size}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ev.icon,0,size*0.05);
+    if(ev.badge){x.shadowBlur=0;x.font=`${size*0.42}px ${FE}`;x.fillText(ev.badge,size*0.36,size*0.34);}}
+  x.restore();}
+// ---- cold open: blur-in, big question + all 9 emojis ----
+function cold(t){if(t>H0+0.2)return;const out=cl((H0+0.2-t)/0.25);const k=back(cl((t-0.2)/0.4))*out;if(k<=0)return;
+  x.save();x.translate(540,300);x.scale(k,k);ST('DRINK IT',0,-62,104,'#fff');ST('OR NOT?',0,52,104,C.cyan);x.restore();
+  items.forEach((ev,i)=>{const fk=back(cl((t-0.45-i*0.07)/0.3))*out;if(fk<=0)return;const r=i<5?0:1,c=i<5?i:i-5,n=i<5?5:4;
+    x.save();x.translate(540+(c-(n-1)/2)*170,1170+r*160);x.scale(fk,fk);bare(ev,0,0,118,((i*37)%7-3)*0.04);x.restore();});}
+function headers(t){const k=easeOut(cl((t-H0+0.1)/0.45));if(k<=0)return;
+  for(const key of ['dont','drink']){const c=COL[key];const dir=key==='dont'?-1:1;
+    x.save();x.globalAlpha=k;x.translate(dir*(1-k)*200,0);
+    x.fillStyle='rgba(0,0,0,0.5)';rr(c.x-135,95,270,100,26);x.fill();
+    x.strokeStyle=c.c;x.lineWidth=5;rr(c.x-135,95,270,100,26);x.stroke();
+    T(c.m,c.x-100,145,46,c.c,900);T(c.t,c.x+22,147,key==='dont'?46:40,c.c,900);x.restore();}
+  const done=items.filter(e=>t>=e.verdict).length;
+  if(!(cta&&t>=cta.s)){x.save();x.globalAlpha=k;ST(`${done}/${items.length}`,540,148,44,C.cyan,900);x.restore();}}
+function column(t){for(const ev of items){if(t<ev.fly+GL)continue;const c=COL[ev.v];const y=ROW0+ev.row*RGAP;
+    const k=cl((t-ev.fly-GL)/0.35);icon(ev,c.x,y,52,c.c);
+    x.save();x.fillStyle='rgba(0,0,0,0.6)';x.font=`800 23px ${F}`;const w=Math.min(250,x.measureText(ev.label).width+22);rr(c.x-w/2,y+60,w,36,18);x.fill();x.restore();
+    T(ev.label,c.x,y+79,ev.label.length>18?19:23,'#fff',800);
+    if(k<1){x.save();x.globalAlpha=1-k;x.strokeStyle=c.c;x.lineWidth=7;x.beginPath();x.arc(c.x,y,52+k*40,0,7);x.stroke();x.restore();}}}
+// ---- glowing card above the head: "?" until the verdict ----
+function card(t){const ev=items.find(e=>t>=e.s-0.05&&t<e.fly+GL*0.6);if(!ev)return;
+  const a=t-ev.s,ik=back(cl(a/0.35));const dec=t>=ev.verdict,c=COL[ev.v];const col=dec?c.c:C.cyan;const gk=0.75+0.25*Math.sin(t*5);
+  const w=dec?300:150,h=96;x.save();x.translate(540,CARDY);x.scale(ik,ik);
+  x.save();x.shadowColor=col;x.shadowBlur=42*gk;x.fillStyle=col;rr(-w/2,-h/2,w,h,24);x.fill();x.restore();
+  if(dec){const k=back(cl((t-ev.verdict)/0.35));x.scale(k,k);T(c.m+' '+c.t,0,4,52,ev.v==='drink'?C.ink:'#fff',900);}
+  else T('?',0,4,70,C.ink,900);x.restore();
+  if(dec){const fk=cl((t-ev.verdict)/0.45);if(fk<1){x.save();x.globalAlpha=1-fk;x.strokeStyle='#fff';x.lineWidth=8;rr(540-w/2-fk*40,CARDY-h/2-fk*40,w+fk*80,h+fk*80,30);x.stroke();x.restore();}}}
+// ---- the item held at chest height, then it flies to its column ----
+function current(t){for(const ev of items){if(t<ev.s-0.05||t>=ev.fly+GL)continue;
+    const a=t-ev.s,gk=easeIO(cl((t-ev.fly)/GL)),c=COL[ev.v];const ty=ROW0+ev.row*RGAP;
+    const bob=Math.sin(a*2.6)*8*(1-gk);const px=lerp(CX,c.x,gk),py=lerp(CY+bob,ty,gk);
+    const sz=lerp(CS,104,gk)*Math.max(0,back(cl(a/0.4)));
+    if(gk>0.02)icon(ev,px,py,sz/2,c.c);else if(sz>1)bare(ev,px,py,sz);
+    const lk=easeOut(cl((a-0.1)/0.3))*(1-cl(gk*3));
+    if(lk>0){x.save();x.globalAlpha=lk;ST(ev.label.toUpperCase(),CX,CY+CS/2+38,ev.label.length>18?46:56,C.cyan,900);x.restore();}}}
+// ---- captions: Valentina's question in a bubble; answers in small italic serif, 2 words, key words cyan ----
+const KEY=/^(drink|don'?t|safe|treated|tested|boil|minute|seal|tablet|aquacore|never|bacteria|germs|right|9|30|25|one)/i;
+const words=E.caps.map(c=>({w:c.w,s:c.s,e:c.e,clip:c.clip,q:!!c.q}));
+const groups=[];let g=null;
+for(let i=0;i<words.length;i++){const w=words[i],p=words[i-1];
+  if(!g||(!w.q&&g.ws.length>=2)||(p&&p.q!==w.q)||(p&&!w.q&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.3)||(p&&p.clip!==w.clip)){g={ws:[],q:w.q};groups.push(g);}g.ws.push(w);}
+groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+(g.q?0.25:0.35),n?n.s:1e9);});
+const clean=w=>w.replace(/[.,!]+$/,'');
+function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;const k=easeOut(cl((t-g.s)/0.1));
+  if(g.q){const s=g.ws.map(w=>w.w).join(' ');let fs=44;x.font=`700 ${fs}px ${F}`;while(x.measureText(s).width>860&&fs>30){fs-=2;x.font=`700 ${fs}px ${F}`;}
+    const w=x.measureText(s).width,Y0=CAPY-40;x.save();x.globalAlpha=k;x.translate(0,(1-k)*20);
+    x.shadowColor='rgba(0,0,0,0.4)';x.shadowBlur=20;x.fillStyle='rgba(255,255,255,0.96)';rr(540-w/2-34,Y0,w+68,92,46);x.fill();x.shadowBlur=0;
+    x.fillStyle=C.cyan;rr(540-w/2-20,Y0-24,190,40,20);x.fill();T('VALENTINA',540-w/2+75,Y0-3,22,C.ink,900);
+    T(s,540,Y0+48,fs,C.ink,700);x.restore();return;}
+  const fs=60;x.font=`italic 700 ${fs}px ${FS}`;const sp=fs*0.3;const ws=g.ws.map(w=>x.measureText(clean(w.w)).width);const tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);
+  let px=540-tw/2;x.save();x.globalAlpha=k;
+  g.ws.forEach((w,i)=>{const hot=KEY.test(clean(w.w));ST(clean(w.w),px+ws[i]/2,CAPY+30+(1-k)*14,fs,hot?C.cyan:'#fff',700,FS,true,0.12);px+=ws[i]+sp;});x.restore();}
+function endcard(t){if(!cta)return;const a=t-cta.s;if(a<0)return;const k=easeOut(cl(a/0.5));
+  x.save();x.globalAlpha=k;x.translate(0,(1-k)*40);
+  x.fillStyle='rgba(11,14,15,0.8)';rr(540-260,1150,520,150,36);x.fill();
+  logo(540-170,1225,84);T('AquaCore',540+40,1200,44,'#fff',900);T('@aquacoreglobal',540+40,1252,30,C.cyan,700);x.restore();
+  const sk=easeOut(cl((a-0.8)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,1375);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
+    x.fillStyle=C.cyan;rr(-250,-42,500,84,42);x.fill();T('YOUR SCORE? ___ / 9 👇',0,2,34,C.ink,900);x.restore();}}
+function source(){x.save();x.fillStyle='rgba(0,0,0,0.45)';x.font=`600 22px ${F}`;const s='Sources: WHO · US CDC';const w=x.measureText(s).width+40;rr(540-w/2,1665,w,40,20);x.fill();T(s,540,1685,22,'rgba(255,255,255,0.9)',600);x.restore();}
+window.renderAt=(t)=>{x.clearRect(0,0,W,H);cold(t);headers(t);column(t);card(t);current(t);endcard(t);captions(t);if(t>H0)source();};
+window.READY=document.fonts.ready;
+</script></body></html>
