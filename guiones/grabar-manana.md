@@ -105,7 +105,7 @@ En pantalla hay dos columnas: ✅ KILLS IT y ⚠️ STRUGGLES. Cada germen vuela
 | 5 | "Kenya. Same rule. Don't drink the tap, and brush your teeth with bottled water too." | 🇰🇪 ❌ DON'T |
 | 6 | "India, for the tigers. Same rule: bottled, boiled or filtered water only. No ice." | 🇮🇳 ❌ DON'T |
 | 7 | "And Botswana is the surprise. The government says tap water there is generally safe. On long drives, carry your own." | 🇧🇼 ✅ GENERALLY SAFE |
-| 8 · Cierre | "Wherever you go, the ice is what gets most people. Where's your next safari? Tell me in the comments." | Where are you going? 👇 |
+| 8 · Cierre | "You go on safari to see the wildlife. Don't let the water be what you remember. Check it before you drink it, wherever you go." | Check the water first 💧 |
 
 - **B-roll:** jeep de safari, botella precintada, cubitos en un vaso, cepillo de dientes, lodge.
 - **Fuentes:** CDC Yellow Book (Sudáfrica; India; normas de agua y comida para viajeros) · Botswana Tourism y Ministerio de Salud de Botsuana · Go2Africa State of Safari (Sudáfrica, el país de safari más pedido).
