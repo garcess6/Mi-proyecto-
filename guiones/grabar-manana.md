@@ -99,15 +99,16 @@ En pantalla hay dos columnas: ✅ KILLS IT y ⚠️ STRUGGLES. Cada germen vuela
 | Toma | Lo que dices | En pantalla |
 |---|---|---|
 | 1 · Gancho visual | (Vaso de agua del grifo contra la cámara.) "Going on safari? Most people forget the one thing that ruins the trip: the water." | SAFARI TRIP? CAN YOU DRINK THE TAP? |
-| 2 | "I work in water purification. Here are 4 top safari countries, and where you can drink the tap." | 4 SAFARI COUNTRIES |
+| 2 | "I work in water purification. Here are 5 top safari countries, and where you can drink the tap." | 5 SAFARI COUNTRIES |
 | 3 | "South Africa, the most popular safari country. In big cities, tap water has usually been fine. But at lodges and in rural areas, stick to bottled or treated water." | 🇿🇦 ⚠️ CAREFUL |
 | 4 | "Tanzania. Don't drink the tap. Sealed bottles or treated water only. And that includes the ice." | 🇹🇿 ❌ DON'T |
 | 5 | "Kenya. Same rule. Don't drink the tap, and brush your teeth with bottled water too." | 🇰🇪 ❌ DON'T |
-| 6 | "And Botswana is the surprise. The government says tap water there is generally safe. On long drives, carry your own." | 🇧🇼 ✅ GENERALLY SAFE |
-| 7 · Cierre | "Wherever you go, the ice is what gets most people. Where's your next safari? Tell me in the comments." | Where are you going? 👇 |
+| 6 | "India, for the tigers. Same rule: bottled, boiled or filtered water only. No ice." | 🇮🇳 ❌ DON'T |
+| 7 | "And Botswana is the surprise. The government says tap water there is generally safe. On long drives, carry your own." | 🇧🇼 ✅ GENERALLY SAFE |
+| 8 · Cierre | "Wherever you go, the ice is what gets most people. Where's your next safari? Tell me in the comments." | Where are you going? 👇 |
 
 - **B-roll:** jeep de safari, botella precintada, cubitos en un vaso, cepillo de dientes, lodge.
-- **Fuentes:** CDC Yellow Book (Sudáfrica; normas de agua y comida para viajeros) · Botswana Tourism y Ministerio de Salud de Botsuana · Go2Africa State of Safari (Sudáfrica, el país de safari más pedido).
+- **Fuentes:** CDC Yellow Book (Sudáfrica; India; normas de agua y comida para viajeros) · Botswana Tourism y Ministerio de Salud de Botsuana · Go2Africa State of Safari (Sudáfrica, el país de safari más pedido).
 - **Lo que no decimos:** no damos porcentajes por país ni decimos que el agua de Sudáfrica sea segura hoy: el CDC de 2026 dice «en el pasado era segura en la mayoría de las grandes ciudades».
 
 ---|---|---|
