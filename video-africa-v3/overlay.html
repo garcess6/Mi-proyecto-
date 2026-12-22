@@ -19,6 +19,7 @@ function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py
 function ST(s,px,py,size,col,w=900,font=F,italic=false,stroke=0.16){x.save();x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.textAlign='center';x.textBaseline='middle';
   x.lineJoin='round';x.shadowColor='rgba(0,0,0,0.7)';x.shadowBlur=18;x.lineWidth=size*stroke;x.strokeStyle='rgba(0,0,0,0.85)';x.strokeText(s,px,py);
   x.shadowBlur=0;x.fillStyle=col;x.fillText(s,px,py);x.restore();}
+function ST2(s,px,py,size){x.save();x.font=`900 ${size}px ${F}`;x.textAlign='left';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*0.16;x.strokeStyle='rgba(0,0,0,0.85)';x.strokeText(s,px,py);x.fillStyle='#fff';x.fillText(s,px,py);x.restore();}
 function emoji(em,cx,cy,size,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=size*0.18;x.shadowOffsetY=size*0.06;
   x.font=`${size}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(em,0,size*0.05);x.restore();}
 function logo(cx,cy,s){x.save();x.fillStyle=CY;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fill();x.fillStyle=INK;x.beginPath();const r=s*0.22,top=cy-s*0.32,by=cy+s*0.1;x.moveTo(cx,top);x.bezierCurveTo(cx+r*0.4,top+s*0.12,cx+r,by-r*0.6,cx+r,by);x.arc(cx,by,r,0,Math.PI);x.bezierCurveTo(cx-r,by-r*0.6,cx-r*0.4,top+s*0.12,cx,top);x.fill();x.restore();}
@@ -65,7 +66,7 @@ function ladder(t){x.save();const hk=easeOut(cl((t-OFF-0.1)/0.4));x.globalAlpha=
     const c=countries.find(c=>c.rank===i+1);const filled=c&&t>=c.slot+GL;
     if(filled){const fk=cl((t-c.slot-GL)/0.4);const sk=back(cl((t-c.slot-GL)/0.3));
       x.save();x.translate(LX,cy);x.scale(sk,sk);emoji(c.em,0,0,86);x.restore();
-      ST(c.v+'M',LX+58,cy,34,'#fff',900,F,false,0.16);
+      x.save();x.textAlign='left';ST2(c.v+'M',LX+60,cy,34);x.restore();
       if(fk<1){x.save();x.globalAlpha=1-fk;x.strokeStyle=Y;x.lineWidth=7;x.beginPath();x.arc(LX,cy,46+fk*40,0,7);x.stroke();x.restore();}}
     else{const pulse=hook&&t>hook.rank&&t<hook.rank+0.8?1+0.15*Math.sin((t-hook.rank)/0.8*Math.PI):1;
       x.save();x.fillStyle='rgba(0,0,0,0.35)';x.beginPath();x.arc(LX,cy,40*pulse,0,7);x.fill();x.setLineDash([9,8]);x.strokeStyle=Y;x.lineWidth=4;x.stroke();x.restore();
