@@ -270,5 +270,15 @@ if(v==='arroyo'){ // clear stream != safe water
   <div class="a c h sh" style="top:1570px;font-size:58px;letter-spacing:-1px">Would you drink it? <span class="e">👇</span></div>
   ${BRAND}`;
 }
+if(v==='agua'){ // bottled water ranked, Fiji C tier
+  const B='../video-agua-embotellada/botellas/';
+  const rows=['S','A','B','C'].map(t=>{const hot=t==='C';return `<div style="display:flex;align-items:center;height:${hot?150:86}px;margin-bottom:12px;border-radius:16px;overflow:hidden;background:rgba(11,14,15,.88);${hot?'box-shadow:0 0 0 6px #1fd3ff,0 0 44px rgba(31,211,255,.6)':''}"><div style="width:${hot?110:86}px;height:100%;background:${TCC[t]};color:#0b0e0f;font-weight:900;font-size:${hot?66:46}px;display:flex;align-items:center;justify-content:center">${t}</div><div style="padding-left:14px;display:flex;align-items:center;gap:12px">${hot?`<img src="${B}fiji.png" style="height:126px;border-radius:12px;background:#fff"><span style="font-weight:900;font-size:44px;letter-spacing:-1px">FIJI</span>`:`<span style="display:inline-flex;align-items:center;justify-content:center;height:58px;width:120px;border-radius:12px;border:4px dashed rgba(255,255,255,.45);color:rgba(255,255,255,.75);font-weight:900;font-size:34px">?</span>`}</div></div>`}).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div><img class="cut fade" src="${IMG}" style="left:420px;top:560px;width:760px">
+  <div class="a c h sh" style="top:200px;font-size:124px">FIJI WATER?<br>ONLY <span style="color:#1fd3ff">C TIER</span></div>
+  <div class="a" style="left:50px;top:600px;width:420px">${rows}</div>
+  <div class="a c" style="top:1450px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:54px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">BOTTLED WATER, RANKED</span></div>
+  <div class="a c h sh" style="top:1580px;font-size:54px;letter-spacing:-1px">Lab tests &amp; recalls · Agree? <span class="e">👇</span></div>
+  ${BRAND}`;
+}
 window.READY=document.fonts.ready;
 </script></body></html>
