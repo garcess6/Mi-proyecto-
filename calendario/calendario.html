@@ -14,21 +14,22 @@ h1{font-size:46px;font-weight:900;letter-spacing:-1px}h1 span{color:#1fd3ff}
 .ig{background:#1d2a30}.tt{background:#232323}
 .star{background:#1fd3ff;color:#0b0e0f;font-weight:700}
 .star.tt{background:#9beeff}
+.trial{background:transparent;border:2px solid #1fd3ff;color:#1fd3ff}
 .dr{background:transparent;border:1px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.65)}
 .tag{font-weight:900;font-size:12px;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.25);height:fit-content}
 .sw{display:inline-block;width:22px;height:16px;border-radius:4px;margin-right:6px;vertical-align:middle}
 </style></head><body>
 <h1>Calendario <span>AquaCore</span> · 21 dic – 23 ene</h1>
-<div class="sub">Hora de California (PT) · IG = Instagram @aquacoreglobal (colab con @garcess6 en tus vídeos) · TT = TikTok · B = con gancho · A = sin gancho</div>
-<div class="leg"><span><i class="sw" style="background:#1fd3ff"></i>Tus vídeos (IG)</span><span><i class="sw" style="background:#9beeff"></i>Tus vídeos (TikTok)</span><span><i class="sw" style="background:#1d2a30"></i>Otros IG</span><span><i class="sw" style="background:#232323"></i>Otros TikTok</span><span><i class="sw" style="border:1px dashed #888"></i>Borrador IA (no se publica solo)</span></div>
+<div class="sub">Hora de California (PT) · IG = Instagram @aquacoreglobal (sin colab: la añades tú después) · TT = TikTok · B = con gancho · A = sin gancho</div>
+<div class="leg"><span><i class="sw" style="background:#1fd3ff"></i>Tus vídeos (IG)</span><span><i class="sw" style="background:#9beeff"></i>Tus vídeos (TikTok)</span><span><i class="sw" style="background:#1d2a30"></i>Otros IG</span><span><i class="sw" style="background:#232323"></i>Otros TikTok</span><span><i class="sw" style="border:1px dashed #888"></i>Borrador IA (no se publica solo)</span><span><i class="sw" style="border:2px solid #1fd3ff"></i>Trial Reel (solo no seguidores)</span></div>
 <div class="grid" id="g"></div>
 <script>
 const days=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
 const D={
 '2026-12-21':[['dr','IG','01:00','Del río al grifo'],['dr','IG','09:00','Quiz 4/4'],['star','IG','10:00','Ranking 10 países (B)'],['tt','TT','10:00','Del río al grifo'],['tt','TT','14:00','Laboratorio']],
-'2026-12-22':[['dr','IG','01:00','4 formas'],['dr','IG','09:00','Cólera'],['ig','IG','10:00','Cómo funciona AquaCore'],['tt','TT','10:00','4 formas'],['tt','TT','14:00','25 litros']],
-'2026-12-23':[['dr','IG','01:00','La abuela'],['dr','IG','09:00','La hoja'],['tt','TT','10:00','Inundación']],
-'2026-12-24':[['dr','IG','01:00','Amina'],['dr','IG','09:00','3 preguntas']],
+'2026-12-22':[['dr','IG','01:00','4 formas'],['dr','IG','09:00','Cólera'],['ig','IG','10:00','Cómo funciona AquaCore'],['tt','TT','10:00','4 formas'],['tt','TT','14:00','25 litros'],['trial','IG','12:00','Test África 1'],['trial','IG','18:00','Test África 2']],
+'2026-12-23':[['dr','IG','01:00','La abuela'],['dr','IG','09:00','La hoja'],['tt','TT','10:00','Inundación'],['trial','IG','12:00','Test África 3'],['trial','IG','18:00','Test África 4']],
+'2026-12-24':[['dr','IG','01:00','Amina'],['dr','IG','09:00','3 preguntas'],['trial','IG','12:00','Test África 5']],
 '2026-12-25':[['dr','IG','01:00','Embotellada']],
 '2026-12-26':[['star','IG','10:00','Drink it or not'],['tt','TT','10:00','Embotellada'],['star tt','TT','14:00','Drink it or not']],
 '2026-12-27':[['tt','TT','18:00','Musa']],
@@ -47,6 +48,6 @@ const mon=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 let t=new Date(Date.UTC(2026,11,20));
 for(let i=0;i<35;i++){const k=t.toISOString().slice(0,10);const off=k<'2026-12-21'||k>'2027-01-23';
   const items=(D[k]||[]).map(([c,n,h,txt])=>`<div class="p ${c} ${n==='TT'&&c==='star'?'tt':''} ${c==='tt'?'tt':(c==='ig'?'ig':'')}"><span class="tag">${n}</span><span><b>${h}</b> ${txt}</span></div>`).join('');
-  g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-21'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
+  g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-22'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
   t.setUTCDate(t.getUTCDate()+1);}
 </script></body></html>
