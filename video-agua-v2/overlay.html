@@ -71,9 +71,11 @@ function drawCard(it,t,sk){x.save();x.rotate(-0.02);x.scale(sk,sk);x.shadowColor
     x.fillStyle=TCOL[it.tier];rr(tx,26,170,54,27);x.fill();T(it.tier+' TIER',tx+85,54,32,C.ink,900);sticker(TEM[it.tier],w/2-14,-130,96,t-it.show-0.25);x.restore();}
 // one big card above the head, like the C tier; for the B tier the second brand joins the same card
 function groupCard(list,t,sk){x.save();x.rotate(-0.02);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
-  const lead=list[0],name=list.map(i=>i.label.toUpperCase()).join(' + ');const fs=list.length>1?66:76;x.font=`900 ${fs}px ${F}`;const tw=x.measureText(name).width;
+  const lead=list[0],name=list.map(i=>i.label.toUpperCase()).join(' + ');let fs=list.length>1?66:76;
   const ph=262,pics=list.map(i=>{const im=IMG[KEY[i.label]];return {i,im,pw:im?Math.min(240,im.width*ph/im.height):150};});
-  const pwT=pics.reduce((a,p)=>a+p.pw,0)+(pics.length-1)*14;const w=Math.max(540,tw+pwT+100);
+  const pwT=pics.reduce((a,p)=>a+p.pw,0)+(pics.length-1)*14;x.font=`900 ${fs}px ${F}`;let tw=x.measureText(name).width;
+  while(tw+pwT+100>940&&fs>44){fs-=2;x.font=`900 ${fs}px ${F}`;tw=x.measureText(name).width;}
+  const w=Math.max(540,tw+pwT+100);const fit=Math.min(1,960/w);x.scale(fit,fit);
   x.fillStyle='#fff';rr(-w/2,-142,w,284,34);x.fill();x.shadowBlur=0;
   let px=-w/2+24;pics.forEach((p,j)=>{const pk=j?back(cl((t-p.i.show)/0.35)):1;x.save();x.translate(px+p.pw/2,0);x.scale(pk,pk);
     if(p.im)x.drawImage(p.im,-p.pw/2,-ph/2,p.pw,ph);else bottle(p.i.label,0,0,150);x.restore();px+=p.pw+14;});
