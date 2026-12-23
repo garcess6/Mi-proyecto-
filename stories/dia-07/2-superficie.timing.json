@@ -1,0 +1,94 @@
+{
+ "series": "SURFACE WATER",
+ "beats": [
+  {
+   "say": "Surface water means drinking straight from a river, lake or pond.",
+   "cap": "Surface water means drinking straight from a river, lake or pond.",
+   "hi": [
+    "river",
+    "lake",
+    "pond"
+   ],
+   "art": [
+    {
+     "t": "pond",
+     "x": 540,
+     "y": 880,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.85
+  },
+  {
+   "say": "In DR Congo, about one in thirteen people still drink surface water.",
+   "cap": "In DR Congo, about 1 in 13 people still drink surface water.",
+   "hi": [
+    "DR",
+    "Congo",
+    "1",
+    "13"
+   ],
+   "art": [
+    {
+     "t": "big",
+     "x": 540,
+     "y": 820,
+     "s": 1.0,
+     "at": 0,
+     "label": "7.7%"
+    }
+   ],
+   "tags": [
+    {
+     "text": "DR CONGO",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ],
+   "num": 1,
+   "src": "Source: WHO/UNICEF JMP 2024 data",
+   "s": 4.3,
+   "e": 8.422
+  },
+  {
+   "say": "Treating it at home, like with a tablet, makes it safer to drink.",
+   "cap": "Treating it at home, like with a tablet, makes it safer to drink.",
+   "hi": [
+    "Treating",
+    "tablet",
+    "safer"
+   ],
+   "art": [
+    {
+     "t": "jug",
+     "x": 420,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "label": "25 L",
+     "drop": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "TREAT IT",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "num": 2,
+   "s": 8.872,
+   "e": 12.112
+  }
+ ],
+ "total": 13.462
+}

@@ -1,0 +1,142 @@
+{
+ "series": "WHAT IS SAFE WATER?",
+ "steps": [
+  "AT HOME",
+  "WHEN NEEDED",
+  "CLEAN"
+ ],
+ "beats": [
+  {
+   "say": "What counts as safe drinking water? The WHO and UNICEF check three things.",
+   "cap": "What counts as safe drinking water? WHO and UNICEF check 3 things.",
+   "hi": [
+    "safe",
+    "3"
+   ],
+   "art": [
+    {
+     "t": "jug",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "label": "?"
+    }
+   ],
+   "tags": [],
+   "src": "Source: WHO/UNICEF JMP 2025",
+   "s": 0.5,
+   "e": 4.27
+  },
+  {
+   "say": "One: it's at home, or on your property.",
+   "cap": "1: it's at home, or on your property.",
+   "hi": [
+    "home",
+    "property"
+   ],
+   "art": [
+    {
+     "t": "house",
+     "x": 540,
+     "y": 870,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "AT HOME",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ],
+   "num": 1,
+   "step": 0,
+   "s": 4.72,
+   "e": 6.796
+  },
+  {
+   "say": "Two: it's there when you need it.",
+   "cap": "2: it's there when you need it.",
+   "hi": [
+    "need"
+   ],
+   "art": [
+    {
+     "t": "faucet",
+     "x": 420,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "clock",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8,
+     "label": ""
+    }
+   ],
+   "tags": [
+    {
+     "text": "WHEN NEEDED",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ],
+   "num": 2,
+   "step": 1,
+   "s": 7.246,
+   "e": 8.616
+  },
+  {
+   "say": "Three: it's free from contamination.",
+   "cap": "3: it's free from contamination.",
+   "hi": [
+    "free",
+    "contamination"
+   ],
+   "art": [
+    {
+     "t": "jug",
+     "x": 400,
+     "y": 840,
+     "s": 1.0,
+     "at": 0,
+     "label": ""
+    },
+    {
+     "t": "check",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8
+    }
+   ],
+   "tags": [
+    {
+     "text": "CLEAN \u2713",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.2
+    }
+   ],
+   "num": 3,
+   "src": "Source: WHO/UNICEF JMP 2025",
+   "step": 2,
+   "s": 9.066,
+   "e": 10.904
+  }
+ ],
+ "total": 12.254
+}

@@ -1,0 +1,100 @@
+{
+ "series": "GOOD NEWS",
+ "beats": [
+  {
+   "say": "Some good news about safe water.",
+   "cap": "Some good news about safe water.",
+   "hi": [
+    "good",
+    "news"
+   ],
+   "art": [
+    {
+     "t": "globe",
+     "x": 540,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "From 2015 to 2024, safe drinking water coverage went from 68 to 74 percent.",
+   "cap": "From 2015 to 2024, safe drinking water coverage went from 68% to 74%.",
+   "hi": [
+    "68%",
+    "74%"
+   ],
+   "art": [
+    {
+     "t": "bars",
+     "x": 540,
+     "y": 820,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: WHO/UNICEF JMP 2025"
+  },
+  {
+   "say": "That's 961 million more people with safe water.",
+   "cap": "That's 961 million more people with safe water.",
+   "hi": [
+    "961",
+    "million"
+   ],
+   "art": [
+    {
+     "t": "big",
+     "x": 540,
+     "y": 820,
+     "s": 1.0,
+     "at": 0,
+     "label": "+961M"
+    }
+   ],
+   "tags": [
+    {
+     "text": "MORE PEOPLE",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.4
+    }
+   ],
+   "num": 2,
+   "src": "Source: WHO/UNICEF JMP 2025"
+  },
+  {
+   "say": "Still not enough. Let's keep going.",
+   "cap": "Still not enough. Let's keep going.",
+   "hi": [
+    "keep",
+    "going"
+   ],
+   "art": [
+    {
+     "t": "drop",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "FOLLOW",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

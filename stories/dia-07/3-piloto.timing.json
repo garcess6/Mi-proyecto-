@@ -1,0 +1,110 @@
+{
+ "series": "PILOT PROGRAM",
+ "beats": [
+  {
+   "say": "Working on water access in your region?",
+   "cap": "Working on water access in your region?",
+   "hi": [
+    "water",
+    "region"
+   ],
+   "art": [
+    {
+     "t": "pin",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 2.506
+  },
+  {
+   "say": "We run pilot programs: tablets, local lab tests, and a plan to scale.",
+   "cap": "We run pilot programs: tablets, local lab tests, and a plan to scale.",
+   "hi": [
+    "pilot",
+    "programs",
+    "scale"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 300,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "arrow",
+     "x": 540,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8
+    },
+    {
+     "t": "bars",
+     "x": 760,
+     "y": 860,
+     "s": 0.6,
+     "at": 1.2,
+     "v": [
+      30,
+      60,
+      90
+     ],
+     "lb": [
+      "",
+      "",
+      ""
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "5 STEPS",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.4
+    }
+   ],
+   "s": 2.956,
+   "e": 7.003
+  },
+  {
+   "say": "Check our Pilot Program highlight, or send us a message.",
+   "cap": "Check our Pilot Program highlight, or send us a message.",
+   "hi": [
+    "Pilot",
+    "Program",
+    "message"
+   ],
+   "art": [
+    {
+     "t": "question",
+     "x": 540,
+     "y": 840,
+     "s": 1.5,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "DM US",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.4
+    }
+   ],
+   "s": 7.453,
+   "e": 10.508
+  }
+ ],
+ "total": 11.858
+}

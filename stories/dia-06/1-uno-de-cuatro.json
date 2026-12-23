@@ -1,0 +1,82 @@
+{
+ "series": "1 IN 4",
+ "beats": [
+  {
+   "say": "How many people in the world don't have safe drinking water?",
+   "cap": "How many people in the world don't have safe drinking water?",
+   "hi": [
+    "safe",
+    "drinking"
+   ],
+   "art": [
+    {
+     "t": "globe",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "One in four. That's two point one billion people.",
+   "cap": "1 in 4. That's 2.1 billion people.",
+   "hi": [
+    "1",
+    "4",
+    "2.1",
+    "billion"
+   ],
+   "art": [
+    {
+     "t": "four",
+     "x": 540,
+     "y": 860,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "2.1 BILLION",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "src": "Source: WHO/UNICEF JMP 2025"
+  },
+  {
+   "say": "And a hundred and six million drink straight from rivers, lakes and ponds.",
+   "cap": "And 106 million drink straight from rivers, lakes and ponds.",
+   "hi": [
+    "106",
+    "million",
+    "rivers"
+   ],
+   "art": [
+    {
+     "t": "pond",
+     "x": 540,
+     "y": 880,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "106 MILLION",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "src": "Source: WHO/UNICEF JMP 2025"
+  }
+ ]
+}

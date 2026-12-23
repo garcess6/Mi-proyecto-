@@ -23,3 +23,11 @@ Fuente: Nunito (SIL Open Font License, fonts/OFL.txt).
 - dia-03 (5 ene, tier list): clear ≠ safe · filter or tablet? · chlorine or chlorine dioxide? — CDC, Minnesota Dept. of Health
 - dia-04 (7 ene, safari): ice abroad · brush safe · pack it — CDC, CDC Yellow Book
 - dia-05 (8 ene, arroyo): meet Giardia · higher up? boil longer · ask us — CDC, Minnesota Dept. of Health
+
+## Días 6–9 (enero)
+- dia-06 (13 ene, ranking): 1 in 4 · what is safe water? · good news — WHO/UNICEF JMP 2025
+- dia-07 (16 ene, África): what is basic water? · surface water (DR Congo 7,7 %) · pilot program — JMP
+- dia-08 (19 ene, tier list A): boiling ≠ clean · cold tap only · boil water advisory — CDC, EPA
+- dia-09 (22 ene, arroyo A): meet Crypto · 45 min vs 10 días · save this (3 reglas) — CDC
+
+Regla: 3 stories (10:00, 10:01, 10:02) solo los días de vídeos en los que sale Vicente hablando.

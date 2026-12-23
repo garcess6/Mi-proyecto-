@@ -1,0 +1,88 @@
+{
+ "series": "WHAT IS BASIC WATER?",
+ "beats": [
+  {
+   "say": "In the Africa ranking, we counted people without basic water. What does basic mean?",
+   "cap": "In the Africa ranking, we counted people without basic water. What does basic mean?",
+   "hi": [
+    "basic",
+    "mean"
+   ],
+   "art": [
+    {
+     "t": "pin",
+     "x": 540,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 5.376
+  },
+  {
+   "say": "A protected source, like a borehole or a public tap, within thirty minutes there and back.",
+   "cap": "A protected source, like a borehole or public tap, within 30 minutes there and back.",
+   "hi": [
+    "protected",
+    "30",
+    "minutes"
+   ],
+   "art": [
+    {
+     "t": "walk",
+     "x": 540,
+     "y": 860,
+     "s": 1.0,
+     "at": 0,
+     "label": "30"
+    }
+   ],
+   "tags": [
+    {
+     "text": "30 MIN ROUND TRIP",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.8
+    }
+   ],
+   "num": 1,
+   "src": "Source: WHO/UNICEF JMP 2025",
+   "s": 5.826,
+   "e": 10.585
+  },
+  {
+   "say": "If it takes longer, or the source isn't protected, it doesn't count.",
+   "cap": "If it takes longer, or the source isn't protected, it doesn't count.",
+   "hi": [
+    "longer",
+    "protected"
+   ],
+   "art": [
+    {
+     "t": "pond",
+     "x": 540,
+     "y": 880,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "cross",
+     "x": 540,
+     "y": 780,
+     "s": 1.3,
+     "at": 1.5
+    }
+   ],
+   "tags": [],
+   "num": 2,
+   "src": "Source: WHO/UNICEF JMP 2025",
+   "s": 11.035,
+   "e": 14.528
+  }
+ ],
+ "total": 15.878
+}

@@ -1,0 +1,101 @@
+{
+ "series": "BOILING \u2260 CLEAN",
+ "beats": [
+  {
+   "say": "Boiling kills germs. But it doesn't remove chemicals.",
+   "cap": "Boiling kills germs. But it doesn't remove chemicals.",
+   "hi": [
+    "germs",
+    "chemicals"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0,
+     "boil": true
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.583
+  },
+  {
+   "say": "The CDC says boiling does not remove chemicals. And the EPA says it doesn't remove lead.",
+   "cap": "The CDC: boiling does NOT remove chemicals. The EPA: it doesn't remove lead.",
+   "hi": [
+    "NOT",
+    "chemicals",
+    "lead"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 0,
+     "boil": true
+    },
+    {
+     "t": "big",
+     "x": 780,
+     "y": 820,
+     "s": 1.0,
+     "at": 1.6,
+     "label": "Pb",
+     "col": "red",
+     "size": 150
+    }
+   ],
+   "tags": [
+    {
+     "text": "STILL THERE",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 3.0
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC \u00b7 EPA",
+   "s": 4.033,
+   "e": 9.792
+  },
+  {
+   "say": "Worried about lead? Use a filter certified to remove it.",
+   "cap": "Worried about lead? Use a filter certified to remove it.",
+   "hi": [
+    "lead",
+    "certified"
+   ],
+   "art": [
+    {
+     "t": "funnel",
+     "x": 540,
+     "y": 860,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "CERTIFIED FILTER",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "num": 2,
+   "src": "Source: EPA",
+   "s": 10.242,
+   "e": 13.363
+  }
+ ],
+ "total": 14.713
+}

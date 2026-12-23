@@ -1,0 +1,106 @@
+{
+ "series": "SAVE THIS",
+ "steps": [
+  "BOIL",
+  "FILTER + TREAT",
+  "IN DOUBT"
+ ],
+ "beats": [
+  {
+   "say": "Out on the trail? Save these three rules.",
+   "cap": "Out on the trail? Save these 3 rules.",
+   "hi": [
+    "Save",
+    "3"
+   ],
+   "art": [
+    {
+     "t": "mountain",
+     "x": 540,
+     "y": 860,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "One: boil it. One minute, three above six thousand five hundred feet.",
+   "cap": "1: boil it. 1 minute, 3 above 6,500 ft.",
+   "hi": [
+    "boil",
+    "1",
+    "3"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0,
+     "boil": true
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC",
+   "step": 0
+  },
+  {
+   "say": "Two: can't boil? Filter it, then disinfect it.",
+   "cap": "2: can't boil? Filter it, then disinfect it.",
+   "hi": [
+    "Filter",
+    "disinfect"
+   ],
+   "art": [
+    {
+     "t": "funnel",
+     "x": 320,
+     "y": 840,
+     "s": 0.9,
+     "at": 0
+    },
+    {
+     "t": "arrow",
+     "x": 560,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.6
+    },
+    {
+     "t": "tablet",
+     "x": 800,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.0
+    }
+   ],
+   "tags": [],
+   "num": 2,
+   "src": "Source: CDC",
+   "step": 1
+  },
+  {
+   "say": "Three: in doubt? Don't drink it.",
+   "cap": "3: in doubt? Don't drink it.",
+   "hi": [
+    "doubt",
+    "Don't"
+   ],
+   "art": [
+    {
+     "t": "cross",
+     "x": 540,
+     "y": 840,
+     "s": 1.4,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "num": 3,
+   "step": 2
+  }
+ ]
+}

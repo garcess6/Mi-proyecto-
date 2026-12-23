@@ -1,0 +1,81 @@
+{
+ "series": "MEET CRYPTO",
+ "beats": [
+  {
+   "say": "Meet Cryptosporidium, Crypto for short.",
+   "cap": "Meet Cryptosporidium. Crypto for short.",
+   "hi": [
+    "Cryptosporidium",
+    "Crypto"
+   ],
+   "art": [
+    {
+     "t": "parasite",
+     "x": 540,
+     "y": 840,
+     "s": 1.3,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.0
+  },
+  {
+   "say": "It has a tough outer shell that protects it from chlorine.",
+   "cap": "It has a tough outer shell that protects it from chlorine.",
+   "hi": [
+    "tough",
+    "shell",
+    "chlorine"
+   ],
+   "art": [
+    {
+     "t": "shield",
+     "x": 540,
+     "y": 840,
+     "s": 1.3,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC",
+   "s": 3.45,
+   "e": 6.221
+  },
+  {
+   "say": "The CDC says it can survive more than seven days, even in properly chlorinated pools.",
+   "cap": "The CDC says it can survive 7+ days, even in properly chlorinated pools.",
+   "hi": [
+    "7+",
+    "days",
+    "chlorinated"
+   ],
+   "art": [
+    {
+     "t": "pool",
+     "x": 540,
+     "y": 880,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "7+ DAYS",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 2.4
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC",
+   "s": 6.671,
+   "e": 11.926
+  }
+ ],
+ "total": 13.276
+}

@@ -1,0 +1,116 @@
+{
+ "series": "45 MINUTES VS 10 DAYS",
+ "beats": [
+  {
+   "say": "Same chlorine level, two parasites. Very different results.",
+   "cap": "Same chlorine level, 2 parasites. Very different results.",
+   "hi": [
+    "2",
+    "different"
+   ],
+   "art": [
+    {
+     "t": "parasite",
+     "x": 330,
+     "y": 840,
+     "s": 0.8,
+     "at": 0
+    },
+    {
+     "t": "vs",
+     "x": 540,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.5
+    },
+    {
+     "t": "parasite",
+     "x": 750,
+     "y": 840,
+     "s": 0.8,
+     "at": 0.9
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "Giardia: about forty-five minutes.",
+   "cap": "Giardia: about 45 minutes.",
+   "hi": [
+    "Giardia",
+    "45"
+   ],
+   "art": [
+    {
+     "t": "clock",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "label": "45"
+    }
+   ],
+   "tags": [
+    {
+     "text": "GIARDIA",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 0.4
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC \u00b7 1 ppm free chlorine"
+  },
+  {
+   "say": "Crypto: about ten and a half days.",
+   "cap": "Crypto: about 10.6 days.",
+   "hi": [
+    "Crypto",
+    "10.6",
+    "days"
+   ],
+   "art": [
+    {
+     "t": "calendar",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "label": "10.6"
+    }
+   ],
+   "tags": [
+    {
+     "text": "CRYPTO",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 0.4
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC \u00b7 1 ppm free chlorine"
+  },
+  {
+   "say": "That's why the type of disinfectant matters.",
+   "cap": "That's why the type of disinfectant matters.",
+   "hi": [
+    "type",
+    "matters"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": []
+  }
+ ]
+}

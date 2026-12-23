@@ -1,0 +1,97 @@
+{
+ "series": "COLD TAP ONLY",
+ "beats": [
+  {
+   "say": "Cooking or making baby formula? Use the cold tap.",
+   "cap": "Cooking or making baby formula? Use the cold tap.",
+   "hi": [
+    "formula",
+    "cold"
+   ],
+   "art": [
+    {
+     "t": "faucet",
+     "x": 540,
+     "y": 840,
+     "s": 1.3,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "The EPA says hot water dissolves lead faster, so it can carry more of it.",
+   "cap": "The EPA says hot water dissolves lead faster, so it can carry more of it.",
+   "hi": [
+    "hot",
+    "lead",
+    "faster"
+   ],
+   "art": [
+    {
+     "t": "hottap",
+     "x": 380,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "big",
+     "x": 780,
+     "y": 820,
+     "s": 1.0,
+     "at": 2.0,
+     "label": "Pb",
+     "col": "red",
+     "size": 150
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: EPA"
+  },
+  {
+   "say": "Need hot water? Take it from the cold tap and heat it up.",
+   "cap": "Need hot water? Take it from the cold tap and heat it up.",
+   "hi": [
+    "cold",
+    "heat"
+   ],
+   "art": [
+    {
+     "t": "faucet",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "arrow",
+     "x": 580,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8
+    },
+    {
+     "t": "pot",
+     "x": 800,
+     "y": 840,
+     "s": 0.8,
+     "at": 1.2
+    }
+   ],
+   "tags": [
+    {
+     "text": "COLD \u2192 HEAT",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "num": 2,
+   "src": "Source: EPA"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "series": "BOIL WATER ADVISORY",
+ "beats": [
+  {
+   "say": "Your town issued a boil water advisory. What now?",
+   "cap": "Your town issued a boil water advisory. What now?",
+   "hi": [
+    "boil",
+    "advisory"
+   ],
+   "art": [
+    {
+     "t": "megaphone",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "The CDC says: use boiled or bottled water for drinking, cooking, and brushing your teeth.",
+   "cap": "The CDC says: use boiled or bottled water for drinking, cooking and brushing your teeth.",
+   "hi": [
+    "boiled",
+    "bottled",
+    "teeth"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 300,
+     "y": 840,
+     "s": 0.8,
+     "at": 0,
+     "boil": true
+    },
+    {
+     "t": "bottle",
+     "x": 560,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8
+    },
+    {
+     "t": "toothbrush",
+     "x": 820,
+     "y": 860,
+     "s": 0.7,
+     "at": 1.6
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC"
+  },
+  {
+   "say": "And for baby formula too. Until the advisory is lifted.",
+   "cap": "And for baby formula too. Until the advisory is lifted.",
+   "hi": [
+    "formula",
+    "lifted"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "UNTIL IT'S LIFTED",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC"
+  }
+ ]
+}
