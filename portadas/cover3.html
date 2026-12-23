@@ -292,5 +292,36 @@ if(v==='safari'){ // safari: can you drink the tap?
   <div class="a c h sh" style="top:1580px;font-size:54px;letter-spacing:-1px">Which one is safe? <span class="e">👀</span></div>
   ${BRAND}`;
 }
+if(v==='safari2'){ // big question + flags row + glowing tap
+  const SF=['🇿🇦','🇹🇿','🇰🇪','🇮🇳','🇧🇼'];
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut" src="${IMG}" style="left:40px;top:600px;width:1000px;-webkit-mask-image:linear-gradient(180deg,#000 64%,transparent 84%)">
+  <div class="a c h sh" style="top:260px;font-size:104px">CAN YOU DRINK<br>THE <span style="color:#1fd3ff">TAP WATER</span><br>ON SAFARI?</div>
+  <div class="a" style="left:810px;top:700px;width:190px;height:190px;border-radius:50%;background:#1fd3ff;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 0 50px rgba(31,211,255,.7),0 14px 40px rgba(0,0,0,.5)"><span class="e" style="font-size:120px">🚰</span></div>
+  <div class="a c" style="top:1400px"><span class="pill" style="background:#fff;color:#0b0e0f;font-size:56px;padding:12px 32px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">5 SAFARI COUNTRIES <span class="e">🦁</span></span></div>
+  <div class="a c" style="top:1530px">${SF.map(e=>`<span class="flag" style="width:110px;height:110px"><span class="e" style="font-size:138px">${e}</span></span>`).join('')}</div>
+  ${BRAND}`;
+}
+if(v==='safari3'){ // yes / no board on the left, only one tick
+  const SF=[['🇿🇦','South Africa'],['🇹🇿','Tanzania'],['🇰🇪','Kenya'],['🇮🇳','India'],['🇧🇼','Botswana']];
+  const rows=SF.map(([e,n])=>`<div style="display:flex;align-items:center;height:96px;margin-bottom:16px"><span class="flag" style="width:92px;height:92px;margin:0"><span class="e" style="font-size:116px">${e}</span></span><div style="margin-left:14px;width:96px;height:80px;border-radius:16px;background:rgba(255,255,255,.1);border:3px dashed #1fd3ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:46px;color:#1fd3ff">?</div></div>`).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut fade" src="${IMG}" style="left:300px;top:520px;width:900px">
+  <div class="a c h sh" style="top:260px;font-size:108px">SAFARI TAP WATER<br><span class="e" style="font-size:96px">✅</span> OR <span class="e" style="font-size:96px">❌</span>?</div>
+  <div class="a" style="left:56px;top:620px">${rows}</div>
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:58px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">ONLY ONE GETS A <span class="e">✅</span></span></div>
+  <div class="a c h sh" style="top:1570px;font-size:54px;letter-spacing:-1px">Guess which one <span class="e">👇</span></div>
+  ${BRAND}`;
+}
+if(v==='safari4'){ // the glass of tap water held up, the question on it
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut" src="${IMG}" style="left:160px;top:500px;width:1000px;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 86%)">
+  <div class="a" style="left:10px;top:760px;transform:rotate(-8deg) scale(.82);transform-origin:top left">${glass}</div>
+  <div class="a c h sh" style="top:260px;font-size:132px">SAFARI TRIP?</div>
+  <div class="a c h sh" style="top:405px;font-size:82px;letter-spacing:-2px">DON'T DRINK <span style="color:#1fd3ff">THIS</span> <span class="e">🚫</span></div>
+  <div class="a c" style="top:1430px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:48px;padding:12px 30px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">TAP WATER IN 5 SAFARI COUNTRIES</span></div>
+  <div class="a c h sh" style="top:1560px;font-size:54px;letter-spacing:-1px">One is the exception <span class="e">👀</span></div>
+  ${BRAND}`;
+}
 window.READY=document.fonts.ready;
 </script></body></html>
