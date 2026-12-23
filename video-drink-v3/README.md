@@ -4,3 +4,9 @@ Clips: IMG_3598–3608 (Drive "Aquacore video 8"); se usa el último intento de 
 En la pastilla se corta en "25 liters" (no se dice "30 minutos": para Cryptosporidium hace falta más tiempo).
 Sin gancho ni cierre grabados: el gancho y la pregunta final los hace la voz IA.
 Pasos: build.py <raw> <transcripts.json> <tts_dir> → base.py <raw> <tts_dir> base.mov → audio.py base.mov mix.wav → node render.js base.mov out.mp4 mix.wav
+
+## v3.1
+- A (sin gancho) y B (con gancho de voz IA + título). `./make.sh A` / `./make.sh B`.
+- Las preguntas se ponen solo sobre tramos en los que Vicente está quieto, callado y mirando a cámara
+  (motion.json: diferencia media entre fotogramas a 10 fps; margen de ±0,2 s sin movimiento).
+  Si en una toma no hay bastante, se usa un plano quieto de otra toma (POOL).
