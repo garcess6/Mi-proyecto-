@@ -1,0 +1,84 @@
+{
+ "series": "DRINK IT OR NOT?",
+ "beats": [
+  {
+   "say": "Did you play our Drink it or not quiz?",
+   "cap": "Did you play our Drink it or not quiz?",
+   "hi": [
+    "Drink",
+    "quiz"
+   ],
+   "art": [
+    {
+     "t": "question",
+     "x": 540,
+     "y": 840,
+     "s": 1.5,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 2.397
+  },
+  {
+   "say": "Nine questions. What was your score?",
+   "cap": "9 questions. What was your score?",
+   "hi": [
+    "9",
+    "score"
+   ],
+   "art": [
+    {
+     "t": "big",
+     "x": 540,
+     "y": 820,
+     "s": 1.0,
+     "at": 0,
+     "label": "__ / 9"
+    }
+   ],
+   "tags": [
+    {
+     "text": "YOUR SCORE?",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ],
+   "s": 2.847,
+   "e": 4.793
+  },
+  {
+   "say": "Send it to someone who's about to travel.",
+   "cap": "Send it to someone who's about to travel.",
+   "hi": [
+    "travel"
+   ],
+   "art": [
+    {
+     "t": "suitcase",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "SHARE IT",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.2
+    }
+   ],
+   "s": 5.243,
+   "e": 7.289
+  }
+ ],
+ "total": 8.639
+}

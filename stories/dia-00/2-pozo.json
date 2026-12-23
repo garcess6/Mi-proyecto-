@@ -1,0 +1,92 @@
+{
+ "series": "GOT A WELL?",
+ "beats": [
+  {
+   "say": "Does your home get water from a private well?",
+   "cap": "Does your home get water from a private well?",
+   "hi": [
+    "private",
+    "well"
+   ],
+   "art": [
+    {
+     "t": "well",
+     "x": 540,
+     "y": 870,
+     "s": 1.0,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "The CDC says to test it at least once a year, for bacteria, nitrates, dissolved solids and pH.",
+   "cap": "CDC: test it at least once a year: bacteria, nitrates, dissolved solids and pH.",
+   "hi": [
+    "once",
+    "year"
+   ],
+   "art": [
+    {
+     "t": "well",
+     "x": 360,
+     "y": 880,
+     "s": 0.8,
+     "at": 0
+    },
+    {
+     "t": "calendar",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8,
+     "label": "1\u00d7",
+     "unit": "YEAR"
+    }
+   ],
+   "tags": [
+    {
+     "text": "EVERY YEAR",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC"
+  },
+  {
+   "say": "And test sooner if the taste, smell or color changes.",
+   "cap": "Test sooner if the taste, smell or color changes.",
+   "hi": [
+    "sooner",
+    "taste",
+    "smell",
+    "color"
+   ],
+   "art": [
+    {
+     "t": "cloudyjug",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "CHANGED? TEST IT",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 1.4
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC"
+  }
+ ]
+}

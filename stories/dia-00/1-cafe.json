@@ -1,0 +1,96 @@
+{
+ "series": "COFFEE ABROAD",
+ "beats": [
+  {
+   "say": "Traveling where the tap water isn't safe? What about your morning coffee?",
+   "cap": "Traveling where the tap water isn't safe? What about your coffee?",
+   "hi": [
+    "coffee"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "boil": true
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "The CDC says drinks made with water that was just boiled, like tea or coffee, are generally safe.",
+   "cap": "CDC: drinks made with just-boiled water, like tea or coffee, are generally safe.",
+   "hi": [
+    "just-boiled",
+    "safe"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 360,
+     "y": 840,
+     "s": 0.9,
+     "at": 0,
+     "boil": true
+    },
+    {
+     "t": "check",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.2
+    }
+   ],
+   "tags": [
+    {
+     "text": "HOT \u2713",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC Yellow Book"
+  },
+  {
+   "say": "But iced coffee? The ice can be made with tap water.",
+   "cap": "But iced coffee? The ice can be made with tap water.",
+   "hi": [
+    "ice",
+    "tap"
+   ],
+   "art": [
+    {
+     "t": "ice",
+     "x": 380,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "cross",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "SKIP THE ICE",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 1.4
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC Yellow Book"
+  }
+ ]
+}

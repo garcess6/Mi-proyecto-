@@ -31,3 +31,4 @@ Fuente: Nunito (SIL Open Font License, fonts/OFL.txt).
 - dia-09 (22 ene, arroyo A): meet Crypto · 45 min vs 10 días · save this (3 reglas) — CDC
 
 Regla: 3 stories (10:00, 10:01, 10:02) solo los días de vídeos en los que sale Vicente hablando.
+- dia-00 (30 dic, Drink it or not): coffee abroad (CDC Yellow Book) · got a well? (CDC well testing) · your score / 9
