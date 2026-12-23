@@ -30,14 +30,14 @@ En la edición pongo la pregunta de IA en cada hueco, el dibujo y la columna ✅
    **TÚ:** "Don't. Use bottled or treated water, even for your teeth."
 8. *(IA: "Water from a village well?")* · 3 s
    **TÚ:** "Don't, unless it's tested or treated. Wells can look clean and still carry germs."
-9. *(IA: "Water treated with a purification tablet?")* · 3 s
-   **TÚ:** "Drink it. One AquaCore tablet treats 25 liters. Just wait 30 minutes."
+9. *(IA: "Water treated with a chlorine dioxide tablet?")* · 3 s
+   **TÚ:** "Drink it. Chlorine dioxide works on more germs than regular chlorine, even parasites like Cryptosporidium. One AquaCore tablet treats 25 liters."
 
 **CIERRE (TÚ):** "How many did you get right? Tell me in the comments, and send this to someone who's about to travel."
 
 ## Cambios respecto a la versión con Valentina
 - España: "tested every single day" → "**regularly tested**" (no podemos asegurar que sea a diario en todas partes).
-- Pastilla: "up to 25 liters in less than 30 minutes" → "**treats 25 liters. Just wait 30 minutes**" (el mensaje de marca: 1 pastilla, 25 L, 30 min).
+- Pastilla: la pregunta dice "**chlorine dioxide tablet**", no "purification tablet" (muchas pastillas son de cloro normal). La respuesta explica la diferencia: según los CDC, el dióxido de cloro funciona mejor que el cloro contra parásitos como Giardia y Cryptosporidium. No digo "30 minutos" aquí porque para Cryptosporidium hace falta más tiempo (hasta 4 horas).
 - Lo demás queda igual.
 
 Fuentes: OMS · CDC (agua para viajeros; hervir 1 minuto; el hielo y la congelación no matan los gérmenes).
