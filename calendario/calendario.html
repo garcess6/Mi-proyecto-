@@ -37,6 +37,7 @@ const D={
 '2026-12-29':[['tt','TT','18:00','Quiz 4/4']],
 '2026-12-30':[['star','IG','10:00','Drink it or not (rehacer)'],['star tt','TT','10:00','Drink it or not (rehacer)']],
 '2027-01-02':[['star','IG','10:00','Agua embotellada (B)'],['star tt','TT','10:00','Agua embotellada (B)']],
+'2027-01-07':[['star','IG','10:00','Safari: 5 países (B) · propuesta'],['star tt','TT','10:00','Safari: 5 países (B) · propuesta']],
 '2027-01-08':[['star','IG','10:00','Arroyo de montaña (B)'],['star tt','TT','10:00','Arroyo de montaña (B)']],
 '2027-01-05':[['star','IG','10:00','Tier list (B)'],['star tt','TT','10:00','Tier list (B)']],
 '2027-01-13':[['star','IG','10:00','Ranking 10 países (A)']],
@@ -49,6 +50,6 @@ const mon=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 let t=new Date(Date.UTC(2026,11,20));
 for(let i=0;i<35;i++){const k=t.toISOString().slice(0,10);const off=k<'2026-12-21'||k>'2027-01-23';
   const items=(D[k]||[]).map(([c,n,h,txt])=>`<div class="p ${c} ${n==='TT'&&c==='star'?'tt':''} ${c==='tt'?'tt':(c==='ig'?'ig':'')}"><span class="tag">${n}</span><span><b>${h}</b> ${txt}</span></div>`).join('');
-  g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-21'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
+  g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-22'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
   t.setUTCDate(t.getUTCDate()+1);}
 </script></body></html>
