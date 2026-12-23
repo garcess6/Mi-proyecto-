@@ -57,5 +57,5 @@ Tema: "4 waters ranked: which one would you drink?"
 Formato: lista-abierta
 Duración objetivo: 40 s
 Fuente(s): WHO drinking-water fact sheet; CDC household water treatment
-CTA: "Which drink would you never touch again? Comment below." (palabra clave SAFE: a partir del vídeo 20)
+CTA: "Which one would you drink? Comment the number." (palabra clave SAFE: a partir del vídeo 20)
 ```
