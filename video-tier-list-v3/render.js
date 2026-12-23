@@ -17,7 +17,7 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn,execF
   const n=Math.round(dur*30);
   const args=['-loglevel','error','-y','-i',base,'-f','image2pipe','-framerate','30','-i','-'];
   if(audio)args.push('-i',audio);
-  args.push('-filter_complex',"[0:v]boxblur=luma_radius=30:luma_power=2:enable='lt(t,0.18)',boxblur=luma_radius=12:enable='between(t,0.18,0.36)'[b];[b][1:v]overlay=0:0:shortest=1[v]",'-map','[v]','-map',audio?'2:a':'0:a',
+  args.push('-filter_complex','[0:v][1:v]overlay=0:0:shortest=1[v]','-map','[v]','-map',audio?'2:a':'0:a',
     '-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out);
   const ff=spawn('ffmpeg',args,{stdio:['pipe','inherit','inherit']});
   for(let i=0;i<n;i++){const buf=await grab(i/30);if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if(i%300===0)console.log('frame',i,'/',n);}
