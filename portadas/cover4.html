@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0e0f}
+body{font-family:"Inter","DejaVu Sans",sans-serif;position:relative}
+.a{position:absolute}.e{font-family:"Noto Color Emoji";font-weight:400}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.lab{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:#0b0e0f;font-weight:800;text-align:center;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* grid-safe zone: Instagram's profile grid shows the middle 1080x1440 (y 240-1680) */
+</style></head><body><div id="r"></div><script>
+const v=new URLSearchParams(location.search).get('v');const R=document.getElementById('r');
+const LOGO=`<span style="display:inline-flex;width:46px;height:46px;border-radius:11px;background:#1fd3ff;align-items:center;justify-content:center;vertical-align:middle"><svg width="28" height="31" viewBox="0 0 40 44"><path d="M20 2 C24 12 34 22 34 30 A14 14 0 0 1 6 30 C6 22 16 12 20 2Z" fill="#0b0e0f"/></svg></span>`;
+if(v==='label'){ // @drethankellum: real frame + one clean white label at chest height
+  R.innerHTML=`<div class="bg" style="background-image:url(bg8-smile.jpg)"></div>
+  <div class="lab" style="top:1130px;width:860px;padding:26px 30px;font-size:64px;line-height:1.08;letter-spacing:-1px">Can You Drink the Tap<br>on a Safari? <span class="e">🦁</span></div>`;
+}
+if(v==='series'){ // @drtheodorehenderson: series header bar + item in a circle on the chest
+  const fl=['🇿🇦','🇹🇿','🇰🇪','🇮🇳','🇧🇼'];
+  R.innerHTML=`<div class="bg" style="background-image:url(bg8-soft.jpg)"></div>
+  <div class="a" style="left:50%;top:380px;transform:translateX(-50%);background:#0b2a36;border:4px solid #1fd3ff;border-radius:24px;padding:20px 38px;color:#fff;text-align:center;font-weight:900;font-size:58px;line-height:1.05;letter-spacing:-1px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)">SAFARI TAP WATER<br><span style="color:#1fd3ff">RATED BY COUNTRY</span></div>
+  <div class="lab" style="top:1050px;padding:12px 34px;font-size:46px;font-weight:900">5 countries</div>
+  <div class="a" style="left:50%;top:1140px;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;background:#fff;border:8px solid #1fd3ff;box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:4px 14px;padding:40px">
+   ${fl.map(f=>`<span class="e" style="font-size:96px;line-height:1">${f}</span>`).join('')}</div>`;
+}
+if(v==='object'){ // @doctorsoood / @doctormyro: the object in frame + a short question
+  R.innerHTML=`<div class="bg" style="background-image:url(bg8-glass.jpg)"></div>
+  <div class="a" style="left:0;right:0;top:400px;text-align:center;color:#fff;font-weight:900;font-size:96px;line-height:1;letter-spacing:-2px;text-shadow:0 4px 0 #0b0e0f,0 0 24px rgba(0,0,0,.7);-webkit-text-stroke:3px #0b0e0f">SAFARI TRIP?</div>
+  <div class="lab" style="top:525px;padding:14px 30px;font-size:52px;font-weight:900;background:#1fd3ff;white-space:nowrap">Would you drink this? <span class="e">🚰</span></div>
+  <div class="a" style="left:80px;top:1240px;background:#fff;color:#0b0e0f;border-radius:18px;padding:12px 22px;font-weight:900;font-size:40px;transform:rotate(-4deg);box-shadow:0 8px 24px rgba(0,0,0,.4)">Tap water <span class="e">👀</span></div>`;
+}
+window.READY=document.fonts.ready;
+</script></body></html>
