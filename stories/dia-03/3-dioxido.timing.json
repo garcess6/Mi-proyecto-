@@ -1,0 +1,151 @@
+{
+ "series": "CHLORINE OR CHLORINE DIOXIDE?",
+ "beats": [
+  {
+   "say": "Chlorine and chlorine dioxide are not the same thing.",
+   "cap": "Chlorine and chlorine dioxide are not the same thing.",
+   "hi": [
+    "not",
+    "same"
+   ],
+   "art": [
+    {
+     "t": "vs",
+     "x": 540,
+     "y": 850,
+     "s": 1.0,
+     "at": 0.6
+    }
+   ],
+   "tags": [
+    {
+     "text": "CHLORINE",
+     "x": 540,
+     "y": 700,
+     "c": "outline",
+     "r": 0,
+     "at": 0.2
+    },
+    {
+     "text": "CHLORINE DIOXIDE",
+     "x": 540,
+     "y": 1000,
+     "c": "blue",
+     "r": 0,
+     "at": 1.2
+    }
+   ],
+   "s": 0.5,
+   "e": 3.502
+  },
+  {
+   "say": "The CDC says regular chlorine is not effective against Cryptosporidium, a tough parasite.",
+   "cap": "The CDC says regular chlorine is not effective against Cryptosporidium, a tough parasite.",
+   "hi": [
+    "not",
+    "Cryptosporidium"
+   ],
+   "art": [
+    {
+     "t": "parasite",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "CHLORINE \u2717",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC",
+   "s": 3.952,
+   "e": 9.521
+  },
+  {
+   "say": "Chlorine dioxide is highly effective against parasites like Giardia. For Cryptosporidium, give it up to four hours.",
+   "cap": "Chlorine dioxide is highly effective against Giardia. For Cryptosporidium, give it up to 4 hours.",
+   "hi": [
+    "Giardia",
+    "4",
+    "hours"
+   ],
+   "art": [
+    {
+     "t": "parasite",
+     "x": 360,
+     "y": 840,
+     "s": 0.9,
+     "at": 0
+    },
+    {
+     "t": "check",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.6
+    },
+    {
+     "t": "clock",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 3.5,
+     "label": "4 h"
+    }
+   ],
+   "tags": [],
+   "num": 2,
+   "src": "Source: CDC \u00b7 Minnesota Dept. of Health",
+   "s": 9.971,
+   "e": 17.348
+  },
+  {
+   "say": "AquaCore is chlorine dioxide. One tablet, twenty-five liters.",
+   "cap": "AquaCore is chlorine dioxide. 1 tablet, 25 liters.",
+   "hi": [
+    "chlorine",
+    "dioxide",
+    "25"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 330,
+     "y": 860,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "jug",
+     "x": 760,
+     "y": 860,
+     "s": 0.9,
+     "at": 0.8,
+     "label": "25 L"
+    }
+   ],
+   "tags": [
+    {
+     "text": "AQUACORE",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "num": 3,
+   "s": 17.798,
+   "e": 21.993
+  }
+ ],
+ "total": 23.343
+}

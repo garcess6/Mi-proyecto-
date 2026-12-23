@@ -1,0 +1,104 @@
+{
+ "series": "ICE ABROAD",
+ "beats": [
+  {
+   "say": "Where the tap water isn't safe, watch out for the ice too.",
+   "cap": "Where the tap water isn't safe, watch out for the ice too.",
+   "hi": [
+    "tap",
+    "ice"
+   ],
+   "art": [
+    {
+     "t": "ice",
+     "x": 540,
+     "y": 840,
+     "s": 1.4,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.467
+  },
+  {
+   "say": "Ice is just frozen tap water. And freezing doesn't kill germs.",
+   "cap": "Ice is just frozen tap water. And freezing doesn't kill germs.",
+   "hi": [
+    "frozen",
+    "freezing",
+    "germs"
+   ],
+   "art": [
+    {
+     "t": "ice",
+     "x": 380,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    },
+    {
+     "t": "germs",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.8
+    }
+   ],
+   "tags": [
+    {
+     "text": "STILL THERE",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 2.6
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC",
+   "s": 3.917,
+   "e": 7.641
+  },
+  {
+   "say": "Ask for drinks with no ice, unless it's made with safe water.",
+   "cap": "Ask for drinks with no ice, unless it's made with safe water.",
+   "hi": [
+    "no",
+    "ice",
+    "safe"
+   ],
+   "art": [
+    {
+     "t": "ice",
+     "x": 400,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "cross",
+     "x": 400,
+     "y": 840,
+     "s": 1.4,
+     "at": 0.8
+    }
+   ],
+   "tags": [
+    {
+     "text": "NO ICE, PLEASE",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.5
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC",
+   "s": 8.091,
+   "e": 11.423
+  }
+ ],
+ "total": 12.773
+}

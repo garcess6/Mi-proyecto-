@@ -1,0 +1,152 @@
+{
+ "series": "FILTER OR TABLET?",
+ "beats": [
+  {
+   "say": "Water filter or tablet? They do different jobs.",
+   "cap": "Water filter or tablet? They do different jobs.",
+   "hi": [
+    "filter",
+    "tablet",
+    "different"
+   ],
+   "art": [
+    {
+     "t": "funnel",
+     "x": 280,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "vs",
+     "x": 540,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.5
+    },
+    {
+     "t": "tablet",
+     "x": 800,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.9
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "Filters can remove parasites. But the CDC says filters don't remove viruses.",
+   "cap": "Filters can remove parasites. But the CDC says filters don't remove viruses.",
+   "hi": [
+    "parasites",
+    "viruses"
+   ],
+   "art": [
+    {
+     "t": "funnel",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "virus",
+     "x": 760,
+     "y": 820,
+     "s": 1.3,
+     "at": 2.0
+    }
+   ],
+   "tags": [
+    {
+     "text": "VIRUSES GET THROUGH",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 3.0
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC"
+  },
+  {
+   "say": "Disinfectants like chlorine dioxide are highly effective against bacteria and viruses.",
+   "cap": "Disinfectants like chlorine dioxide are highly effective against bacteria and viruses.",
+   "hi": [
+    "chlorine",
+    "dioxide",
+    "viruses"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "virus",
+     "x": 760,
+     "y": 820,
+     "s": 1.2,
+     "at": 1.5
+    },
+    {
+     "t": "cross",
+     "x": 760,
+     "y": 820,
+     "s": 1.1,
+     "at": 2.8
+    }
+   ],
+   "tags": [],
+   "num": 2,
+   "src": "Source: CDC"
+  },
+  {
+   "say": "Can't boil? The CDC's best combo: filter first, then disinfect.",
+   "cap": "Can't boil? The CDC's best combo: filter first, then disinfect.",
+   "hi": [
+    "filter",
+    "disinfect"
+   ],
+   "art": [
+    {
+     "t": "funnel",
+     "x": 300,
+     "y": 840,
+     "s": 0.9,
+     "at": 0
+    },
+    {
+     "t": "arrow",
+     "x": 540,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8
+    },
+    {
+     "t": "tablet",
+     "x": 790,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.2
+    }
+   ],
+   "tags": [
+    {
+     "text": "FILTER + DISINFECT",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.4
+    }
+   ],
+   "num": 3,
+   "src": "Source: CDC"
+  }
+ ]
+}

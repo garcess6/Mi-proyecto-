@@ -1,0 +1,93 @@
+{
+ "series": "BRUSH SAFE",
+ "beats": [
+  {
+   "say": "Brushing your teeth abroad? Think about the water.",
+   "cap": "Brushing your teeth abroad? Think about the water.",
+   "hi": [
+    "teeth",
+    "water"
+   ],
+   "art": [
+    {
+     "t": "toothbrush",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 2.893
+  },
+  {
+   "say": "Where tap water isn't safe, the CDC says use bottled or disinfected water to brush your teeth.",
+   "cap": "Where tap water isn't safe, the CDC says: use bottled or disinfected water to brush your teeth.",
+   "hi": [
+    "bottled",
+    "disinfected",
+    "teeth"
+   ],
+   "art": [
+    {
+     "t": "toothbrush",
+     "x": 380,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "bottle",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 2.0
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC Yellow Book",
+   "s": 3.343,
+   "e": 9.097
+  },
+  {
+   "say": "Easy fix: keep a treated bottle by the sink.",
+   "cap": "Easy fix: keep a treated bottle by the sink.",
+   "hi": [
+    "treated",
+    "sink"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 400,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "tablet",
+     "x": 740,
+     "y": 880,
+     "s": 0.8,
+     "at": 0.6
+    }
+   ],
+   "tags": [
+    {
+     "text": "BY THE SINK",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "num": 2,
+   "s": 9.547,
+   "e": 12.094
+  }
+ ],
+ "total": 13.444
+}

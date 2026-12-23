@@ -1,0 +1,116 @@
+{
+ "series": "MEET GIARDIA",
+ "beats": [
+  {
+   "say": "Meet Giardia, a parasite that can live in streams and lakes.",
+   "cap": "Meet Giardia: a parasite that can live in streams and lakes.",
+   "hi": [
+    "Giardia",
+    "streams",
+    "lakes"
+   ],
+   "art": [
+    {
+     "t": "parasite",
+     "x": 540,
+     "y": 840,
+     "s": 1.3,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "It spreads through water contaminated with poop from infected people or animals.",
+   "cap": "It spreads through water contaminated with poop from infected people or animals.",
+   "hi": [
+    "poop",
+    "animals"
+   ],
+   "art": [
+    {
+     "t": "mountain",
+     "x": 540,
+     "y": 760,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "parasite",
+     "x": 540,
+     "y": 1000,
+     "s": 0.6,
+     "at": 1.5
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC"
+  },
+  {
+   "say": "It can cause diarrhea, stomach cramps and nausea.",
+   "cap": "It can cause diarrhea, stomach cramps and nausea.",
+   "hi": [
+    "diarrhea",
+    "cramps",
+    "nausea"
+   ],
+   "art": [
+    {
+     "t": "person",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "SYMPTOMS",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC"
+  },
+  {
+   "say": "Chlorine dioxide is highly effective against Giardia.",
+   "cap": "Chlorine dioxide is highly effective against Giardia.",
+   "hi": [
+    "Chlorine",
+    "dioxide",
+    "Giardia"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "parasite",
+     "x": 760,
+     "y": 840,
+     "s": 0.8,
+     "at": 0.5
+    },
+    {
+     "t": "cross",
+     "x": 760,
+     "y": 840,
+     "s": 1.2,
+     "at": 1.6
+    }
+   ],
+   "tags": [],
+   "num": 3,
+   "src": "Source: Minnesota Dept. of Health"
+  }
+ ]
+}

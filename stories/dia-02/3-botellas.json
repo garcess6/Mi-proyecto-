@@ -1,0 +1,123 @@
+{
+ "series": "NO BOTTLES LEFT?",
+ "beats": [
+  {
+   "say": "Out of bottled water? Let's do the math.",
+   "cap": "Out of bottled water? Let's do the math.",
+   "hi": [
+    "math"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    },
+    {
+     "t": "question",
+     "x": 820,
+     "y": 620,
+     "s": 1.0,
+     "at": 0.8
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "One AquaCore tablet treats twenty-five liters.",
+   "cap": "1 AquaCore tablet treats 25 liters.",
+   "hi": [
+    "25",
+    "liters"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 330,
+     "y": 860,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "arrow",
+     "x": 560,
+     "y": 860,
+     "s": 1.0,
+     "at": 0.6
+    },
+    {
+     "t": "jug",
+     "x": 780,
+     "y": 860,
+     "s": 0.9,
+     "at": 1.0,
+     "label": "25 L"
+    }
+   ],
+   "tags": [],
+   "num": 1
+  },
+  {
+   "say": "That's the same as fifty half-liter bottles.",
+   "cap": "That's the same as 50 half-liter bottles.",
+   "hi": [
+    "50",
+    "bottles"
+   ],
+   "art": [
+    {
+     "t": "bottles",
+     "x": 540,
+     "y": 820,
+     "s": 1.0,
+     "at": 0,
+     "n": 50
+    }
+   ],
+   "tags": [
+    {
+     "text": "50 BOTTLES",
+     "x": 540,
+     "y": 1170,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.4
+    }
+   ],
+   "num": 2,
+   "src": "25 L \u00f7 0.5 L = 50"
+  },
+  {
+   "say": "Any clean container works. Fill it, drop it in, and wait thirty minutes.",
+   "cap": "Any clean container works. Fill it, drop it in, wait 30 minutes.",
+   "hi": [
+    "container",
+    "drop",
+    "30"
+   ],
+   "art": [
+    {
+     "t": "jug",
+     "x": 420,
+     "y": 860,
+     "s": 1.1,
+     "at": 0,
+     "label": "25 L",
+     "drop": true
+    },
+    {
+     "t": "clock",
+     "x": 780,
+     "y": 860,
+     "s": 0.9,
+     "at": 2.6,
+     "label": "30"
+    }
+   ],
+   "tags": [],
+   "num": 3
+  }
+ ]
+}

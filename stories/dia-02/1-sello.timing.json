@@ -1,0 +1,127 @@
+{
+ "series": "CHECK THE SEAL",
+ "beats": [
+  {
+   "say": "Buying bottled water abroad? Check the seal first.",
+   "cap": "Buying bottled water abroad? Check the seal first.",
+   "hi": [
+    "bottled",
+    "seal"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "CHECK THE SEAL",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.4
+    }
+   ],
+   "s": 0.5,
+   "e": 3.311
+  },
+  {
+   "say": "The CDC warns that some sellers refill bottles with tap water, and even glue the cap back on.",
+   "cap": "The CDC warns some sellers refill bottles with tap water, and even glue the cap back on.",
+   "hi": [
+    "refill",
+    "tap",
+    "glue"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 380,
+     "y": 840,
+     "s": 1.0,
+     "at": 0,
+     "broken": true
+    },
+    {
+     "t": "warn",
+     "x": 720,
+     "y": 840,
+     "s": 0.9,
+     "at": 1.8
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC Yellow Book",
+   "s": 3.761,
+   "e": 9.334
+  },
+  {
+   "say": "Sparkling water is a good sign. The bubbles show it was sealed at the factory.",
+   "cap": "Sparkling water is a good sign. The bubbles show it was sealed at the factory.",
+   "hi": [
+    "Sparkling",
+    "bubbles",
+    "factory"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0,
+     "fizz": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "SEALED \u2713",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.6
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC Yellow Book",
+   "s": 9.784,
+   "e": 13.883
+  },
+  {
+   "say": "Seal broken? Don't drink it, or treat it first.",
+   "cap": "Seal broken? Don't drink it, or treat it first.",
+   "hi": [
+    "broken",
+    "treat"
+   ],
+   "art": [
+    {
+     "t": "cross",
+     "x": 360,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    },
+    {
+     "t": "tablet",
+     "x": 720,
+     "y": 840,
+     "s": 1.0,
+     "at": 1.4
+    }
+   ],
+   "tags": [],
+   "num": 3,
+   "s": 14.333,
+   "e": 16.737
+  }
+ ],
+ "total": 18.087
+}

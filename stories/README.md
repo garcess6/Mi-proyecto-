@@ -17,3 +17,9 @@ Iconos disponibles: ver `ART` en story.html.
 3. Boil or tablet? — CDC: hervir 1 min (3 min por encima de 2.000 m)
 
 Fuente: Nunito (SIL Open Font License, fonts/OFL.txt).
+
+## Días 2–5 (enero)
+- dia-02 (2 ene, agua embotellada): check the seal · store it right · no bottles left? — CDC Yellow Book, CDC, Ready.gov
+- dia-03 (5 ene, tier list): clear ≠ safe · filter or tablet? · chlorine or chlorine dioxide? — CDC, Minnesota Dept. of Health
+- dia-04 (7 ene, safari): ice abroad · brush safe · pack it — CDC, CDC Yellow Book
+- dia-05 (8 ene, arroyo): meet Giardia · higher up? boil longer · ask us — CDC, Minnesota Dept. of Health

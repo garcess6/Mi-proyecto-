@@ -1,0 +1,121 @@
+{
+ "series": "PACK IT",
+ "steps": [
+  "BOTTLE",
+  "TABLETS",
+  "SEALED"
+ ],
+ "beats": [
+  {
+   "say": "Going on a trip? Here's the water kit to pack.",
+   "cap": "Going on a trip? Here's the water kit to pack.",
+   "hi": [
+    "trip",
+    "kit"
+   ],
+   "art": [
+    {
+     "t": "backpack",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "One: a refillable bottle.",
+   "cap": "1: a refillable bottle.",
+   "hi": [
+    "refillable"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "REFILLABLE BOTTLE",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ],
+   "num": 1,
+   "step": 0
+  },
+  {
+   "say": "Two: water treatment tablets.",
+   "cap": "2: water treatment tablets.",
+   "hi": [
+    "treatment",
+    "tablets"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "TABLETS",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.0
+    }
+   ],
+   "num": 2,
+   "step": 1
+  },
+  {
+   "say": "Three: a couple of sealed bottles for your first day.",
+   "cap": "3: a couple of sealed bottles for your first day.",
+   "hi": [
+    "sealed",
+    "first"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 400,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "bottle",
+     "x": 680,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.3
+    }
+   ],
+   "tags": [
+    {
+     "text": "SEALED \u2713",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "num": 3,
+   "step": 2
+  }
+ ]
+}

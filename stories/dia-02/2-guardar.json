@@ -1,0 +1,170 @@
+{
+ "series": "STORE IT RIGHT",
+ "steps": [
+  "COOL",
+  "DARK",
+  "SAFE SPOT",
+  "FRESH"
+ ],
+ "beats": [
+  {
+   "say": "Keeping bottled water for emergencies? Store it right.",
+   "cap": "Keeping bottled water for emergencies? Store it right.",
+   "hi": [
+    "emergencies",
+    "right"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 400,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "bottle",
+     "x": 680,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.4
+    }
+   ],
+   "tags": [
+    {
+     "text": "STORE IT RIGHT",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Somewhere cool. The CDC says fifty to seventy degrees Fahrenheit.",
+   "cap": "Somewhere cool: 50\u201370\u00b0F (10\u201321\u00b0C), says the CDC.",
+   "hi": [
+    "cool",
+    "50\u201370\u00b0F"
+   ],
+   "art": [
+    {
+     "t": "thermo",
+     "x": 540,
+     "y": 800,
+     "s": 1.0,
+     "at": 0,
+     "label": "50\u201370\u00b0F"
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC",
+   "step": 0
+  },
+  {
+   "say": "Away from direct sunlight.",
+   "cap": "Away from direct sunlight.",
+   "hi": [
+    "sunlight"
+   ],
+   "art": [
+    {
+     "t": "sun",
+     "x": 360,
+     "y": 780,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "bottle",
+     "x": 720,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.5
+    },
+    {
+     "t": "cross",
+     "x": 360,
+     "y": 780,
+     "s": 1.3,
+     "at": 1.0
+    }
+   ],
+   "tags": [],
+   "num": 2,
+   "step": 1
+  },
+  {
+   "say": "And away from gasoline or pesticides.",
+   "cap": "And away from gasoline or pesticides.",
+   "hi": [
+    "gasoline",
+    "pesticides"
+   ],
+   "art": [
+    {
+     "t": "gascan",
+     "x": 380,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "bottle",
+     "x": 720,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.6
+    }
+   ],
+   "tags": [
+    {
+     "text": "NO CHEMICALS NEARBY",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 1.4
+    }
+   ],
+   "num": 3,
+   "src": "Source: CDC",
+   "step": 2
+  },
+  {
+   "say": "Store-bought water: follow the expiration date. Water you bottle yourself: replace it every six months.",
+   "cap": "Store-bought: follow the expiration date. Bottled at home: replace every 6 months.",
+   "hi": [
+    "expiration",
+    "6",
+    "months"
+   ],
+   "art": [
+    {
+     "t": "calendar",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "label": "6",
+     "unit": "MONTHS"
+    }
+   ],
+   "tags": [
+    {
+     "text": "EVERY 6 MONTHS",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 4.0
+    }
+   ],
+   "num": 4,
+   "src": "Source: CDC \u00b7 Ready.gov",
+   "step": 3
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "series": "ASK US",
+ "beats": [
+  {
+   "say": "Heading outdoors and not sure about the water?",
+   "cap": "Heading outdoors and not sure about the water?",
+   "hi": [
+    "outdoors",
+    "water"
+   ],
+   "art": [
+    {
+     "t": "hiker",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0
+    },
+    {
+     "t": "question",
+     "x": 820,
+     "y": 620,
+     "s": 1.0,
+     "at": 0.8
+    }
+   ],
+   "tags": []
+  },
+  {
+   "say": "Send us your question in a message.",
+   "cap": "Send us your question in a message.",
+   "hi": [
+    "question",
+    "message"
+   ],
+   "art": [
+    {
+     "t": "question",
+     "x": 540,
+     "y": 840,
+     "s": 1.6,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "DM US",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "One tablet. Twenty-five liters. Thirty minutes.",
+   "cap": "1 tablet. 25 liters. 30 minutes.",
+   "hi": [
+    "tablet",
+    "liters",
+    "minutes"
+   ],
+   "art": [
+    {
+     "t": "tablet",
+     "x": 260,
+     "y": 860,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "jug",
+     "x": 540,
+     "y": 860,
+     "s": 0.9,
+     "at": 0.9,
+     "label": "25 L"
+    },
+    {
+     "t": "clock",
+     "x": 820,
+     "y": 860,
+     "s": 0.9,
+     "at": 1.8,
+     "label": "30"
+    }
+   ],
+   "tags": [
+    {
+     "text": "AQUACORE",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.4
+    }
+   ]
+  }
+ ]
+}
