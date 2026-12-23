@@ -12,7 +12,7 @@ CL=[ # file, from(s), to(s), role, data
  ('IMG_3561.mov',0.0,11.4,'country',dict(tts='southafrica',name='South Africa',em='🇿🇦',v='careful',sub='Cities: usually OK · Rural: bottled')),
  ('IMG_3563.mov',5.0,14.8,'country',dict(tts='tanzania',name='Tanzania',em='🇹🇿',v='dont',sub='Sealed bottles only · No ice')),
  ('IMG_3564.mov',0.0,7.7,'country',dict(tts='kenya',name='Kenya',em='🇰🇪',v='dont',sub='Brush your teeth with bottled water')),
- ('IMG_3568.mov',0.5,12.45,'country',dict(tts='india',name='India',em='🇮🇳',v='dont',sub='Bottled, boiled or filtered · No ice')),
+ ('IMG_3568.mov',4.6,12.45,'country',dict(tts='india',name='India',em='🇮🇳',v='dont',sub='Bottled, boiled or filtered · No ice')),
  ('IMG_3566.mov',1.75,9.95,'country',dict(name='Botswana',em='🇧🇼',v='safe',sub='Long drives: carry your own')),
  ('IMG_3571.mov',1.1,6.1,'close',None)]
 FIX={'CO':'Sealed','top':'tap','Most':'Most'}

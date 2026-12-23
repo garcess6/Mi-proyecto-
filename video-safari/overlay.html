@@ -38,7 +38,7 @@ function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;
   g.ws.forEach((w,i)=>{const hot=w.ai||KEY.test(clean(w.w));ST(clean(w.w),px+ws[i]/2,CAPY+(1-k)*14,fs,hot?CY:'#fff',700,FS,true,0.12);px+=ws[i]+sp;});x.restore();}
 
 // ---------- keyword stickers (right of the head, never on the face) ----------
-const SK={tap:'🚰',ice:'🧊',teeth:'🪥',bottled:'💧',bottles:'💧',tigers:'🐅',drives:'🚙',surprise:'😮',government:'🏛️',cities:'🏙️',rural:'🛖',safari:'🦁',wildlife:'🦒',ruin:'😩',water:'💧'};
+const SK={'india?':'🐅',tap:'🚰',ice:'🧊',teeth:'🪥',bottled:'💧',bottles:'💧',tigers:'🐅',drives:'🚙',surprise:'😮',government:'🏛️',cities:'🏙️',rural:'🛖',safari:'🦁',wildlife:'🦒',ruin:'😩',water:'💧'};
 const stk=[];let lastS=-9;
 for(const w of words){const k=clean(w.w).toLowerCase();if(SK[k]&&w.s-lastS>1.0){stk.push({em:SK[k],s:w.s});lastS=w.s;}}
 function stickers(t){const s=[...stk].reverse().find(s=>t>=s.s);if(!s)return;sticker(s.em,900,700,150,t-s.s,1.0);}
