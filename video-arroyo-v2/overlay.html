@@ -76,7 +76,17 @@ function frame(t){for(const e of E.events){if(!['cold','hook','intro','tiny','an
   x.save();x.globalAlpha=k;x.font=`900 32px ${F}, ${FE}`;const w=x.measureText(L).width+48;x.translate(540,WY+WH);x.scale(lk,lk);
   x.fillStyle=e.type==='doubt'?C.cyan:'#fff';x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=18;rr(-w/2,-30,w,60,30);x.fill();x.shadowBlur=0;
   x.fillStyle=C.ink;x.textAlign='center';x.textBaseline='middle';x.fillText(L,0,2);x.restore();}}
+
+// keyword emoji stickers next to the head (safari style)
+function sticker(em,px,py,size,a,dur){if(a<0||a>dur)return;const k=back(cl(a/0.3))*cl((dur-a)/0.2);const bob=Math.sin(a*5)*6;
+  x.save();x.globalAlpha=cl((dur-a)/0.2);x.translate(px,py+bob);x.rotate(Math.sin(a*3)*0.08);x.scale(k,k);
+  x.shadowColor='rgba(0,0,0,0.45)';x.shadowBlur=22;x.fillStyle='#fff';x.beginPath();x.arc(0,0,size*0.62,0,7);x.fill();x.shadowBlur=0;
+  x.strokeStyle=C.cyan;x.lineWidth=6;x.stroke();EM(em,0,6,size*0.78);x.restore();}
+const SK={bacteria:'🦠',parasites:'🪱',small:'🔬',crystal:'💎',mountain:'🏔️',stream:'🏞️',company:'💧',mistakes:'⚠️',animals:'🐄',upstream:'🐄',boil:'🔥',minute:'⏱️',filter:'🫗',doubt:'🤔',drunk:'🥤',option:'🤷'};
+const stk=[];{let lastS=-9;for(const w of E.caps){const k=clean(w.w).toLowerCase();if(SK[k]&&w.s-lastS>1.1){stk.push({em:SK[k],s:w.s});lastS=w.s;}}}
+window.STK=stk;
+function stickers(t){const s=[...stk].reverse().find(s=>t>=s.s);if(!s)return;sticker(s.em,880,760,140,t-s.s,1.0);}
 window.renderAt=(t)=>{x.clearRect(0,0,W,H);frame(t);hook(t);intro(t);
-  rules(t);captions(t);endcard(t);cold(t);};
+  rules(t);stickers(t);captions(t);endcard(t);cold(t);};
 window.READY=document.fonts.ready;
 </script></body></html>

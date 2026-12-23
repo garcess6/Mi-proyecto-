@@ -52,6 +52,12 @@ for ev in E['events']:
     if ev['type']=='hook' and 't' in ev: add(ev['t']+0.05,pop())
     if ev['type']=='close': add(ev['s'],whoosh(0.5)*0.5)
     if ev['type']=='cold': add(ev['e']-0.35,whoosh(0.5)); add(ev['e'],pop())
+# pop for each keyword sticker (same rule as overlay.html)
+SKW={'bacteria','parasites','small','crystal','mountain','stream','company','mistakes','animals','upstream','boil','minute','filter','doubt','drunk','option'}
+_l=-9
+for c in E['caps']:
+    k=c['w'].lower().rstrip('.,!?')
+    if k in SKW and c['s']-_l>1.1: add(c['s']+0.02,pop()*0.55); _l=c['s']
 def w(path,x):
     x=np.clip(x,-1,1); d=(x*32767).astype('<i2')
     with wave.open(path,'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes(d.tobytes())
