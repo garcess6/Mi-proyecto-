@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Safari: "can you drink the tap?" 5 countries. AquaCore cyan, emoji stickers, italic serif captions,
+// big card above the head per country, a 5-row board on the left that fills as each verdict lands.
+const E=/*EDIT*/null;
+const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
+const CY='#1fd3ff', INK='#0b0e0f', RED='#ff4d5e', AMB='#ffc93c';
+const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
+const CAPY=1290, CARDX=540, CARDY=245, LTOP=590, LGAP=108, NX=58, LX=135, VX=212, GL=0.55;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const easeOut=k=>1-Math.pow(1-k,3);
+const back=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function ST(s,px,py,size,col,w=900,font=F,italic=false,stroke=0.16,align='center'){x.save();x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.textAlign=align;x.textBaseline='middle';
+  x.lineJoin='round';x.shadowColor='rgba(0,0,0,0.7)';x.shadowBlur=18;x.lineWidth=size*stroke;x.strokeStyle='rgba(0,0,0,0.85)';x.strokeText(s,px,py);
+  x.shadowBlur=0;x.fillStyle=col;x.fillText(s,px,py);x.restore();}
+function emoji(em,cx,cy,size,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=size*0.18;x.shadowOffsetY=size*0.06;
+  x.font=`${size}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(em,0,size*0.05);x.restore();}
+function sticker(em,px,py,size,a,dur=1.3){if(a<0||a>dur)return;const k=back(cl(a/0.3))*cl((dur-a)/0.2);const bob=Math.sin(a*5)*6;
+  x.save();x.translate(px,py+bob);x.scale(k,k);emoji(em,0,0,size,Math.sin(a*3)*0.12);x.restore();}
+function logo(cx,cy,s){x.save();x.fillStyle=CY;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fill();x.fillStyle=INK;x.beginPath();const r=s*0.22,top=cy-s*0.32,by=cy+s*0.1;x.moveTo(cx,top);x.bezierCurveTo(cx+r*0.4,top+s*0.12,cx+r,by-r*0.6,cx+r,by);x.arc(cx,by,r,0,Math.PI);x.bezierCurveTo(cx-r,by-r*0.6,cx-r*0.4,top+s*0.12,cx,top);x.fill();x.restore();}
+const VD={safe:{em:'✅',t:'GENERALLY SAFE',bg:CY,fg:INK},careful:{em:'⚠️',t:'BE CAREFUL',bg:AMB,fg:INK},dont:{em:'❌',t:"DON'T DRINK IT",bg:RED,fg:'#fff'}};
+
+// ---------- captions ----------
+const words=E.caps.map(c=>({w:c.w.trim(),s:c.s,e:c.e,clip:c.clip}));
+const KEY=/^(tap|bottled|bottles|bottle|treated|ice|teeth|safe|surprise|safaris?|water|tigers|boiled|filtered|wildlife|sealed|rural|cities|government|remember|ruin)$/i;
+const groups=[];let g=null;
+for(let i=0;i<words.length;i++){const w=words[i],p=words[i-1];
+  if(!g||g.ws.length>=2||(p&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.3)||(p&&p.clip!==w.clip)){g={ws:[]};groups.push(g);}g.ws.push(w);}
+groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+0.35,n?n.s:1e9);});
+const clean=w=>w.replace(/[.,!?]+$/,'');
+function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;
+  const k=easeOut(cl((t-g.s)/0.1));const fs=60;x.font=`italic 700 ${fs}px ${FS}`;
+  const sp=fs*0.3;const ws=g.ws.map(w=>x.measureText(clean(w.w)).width);const tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);
+  let px=560-tw/2;x.save();x.globalAlpha=k;
+  g.ws.forEach((w,i)=>{const hot=KEY.test(clean(w.w));ST(clean(w.w),px+ws[i]/2,CAPY+(1-k)*14,fs,hot?CY:'#fff',700,FS,true,0.12);px+=ws[i]+sp;});x.restore();}
+
+// ---------- keyword stickers (right of the head, never on the face) ----------
+const SK={tap:'🚰',ice:'🧊',teeth:'🪥',bottled:'💧',bottles:'💧',tigers:'🐅',drives:'🚙',surprise:'😮',government:'🏛️',cities:'🏙️',rural:'🛖',safari:'🦁',wildlife:'🦒',ruin:'😩',water:'💧'};
+const stk=[];let lastS=-9;
+for(const w of words){const k=clean(w.w).toLowerCase();if(SK[k]&&w.s-lastS>1.0){stk.push({em:SK[k],s:w.s});lastS=w.s;}}
+function stickers(t){const s=[...stk].reverse().find(s=>t>=s.s);if(!s)return;sticker(s.em,900,700,150,t-s.s,1.0);}
+
+// ---------- hook: glass covers the lens -> black -> colour + title ----------
+const hook=E.events.find(e=>e.type==='hook');const countries=E.events.filter(e=>e.type==='country');const close=E.events.find(e=>e.type==='close');
+const COVER=0.85, REVEAL=1.4;
+function hookFx(t){
+  const dk=t<COVER?cl((t-COVER+0.25)/0.25):cl(1-(t-REVEAL)/0.2);   // fade to black while the glass hides the lens
+  if(dk>0){x.save();x.globalAlpha=dk;x.fillStyle='#000';x.fillRect(0,0,W,H);x.restore();}
+  if(t<REVEAL||t>hook.jump+0.3)return;const a=t-REVEAL;const out=cl((hook.jump+0.3-t)/0.3);
+  const k=back(cl(a/0.45));const z=1+0.04*Math.sin(a*2);
+  x.save();x.globalAlpha=out;x.translate(540,250);x.scale(k*z,k*z);ST('SAFARI TRIP?',0,-48,92,'#fff',900);ST('CAN YOU DRINK THE TAP?',0,44,62,CY,900);x.restore();
+  const fl=['🇿🇦','🇹🇿','🇰🇪','🇮🇳','🇧🇼'];fl.forEach((f,i)=>{const fk=back(cl((a-0.4-i*0.08)/0.3))*out;if(fk>0){x.save();x.translate(540+(i-2)*150,390);x.scale(fk,fk);emoji(f,0,0,96,((i*37)%7-3)*0.04);x.restore();}});}
+
+// ---------- the board on the left ----------
+function board(t){if(!hook||t<hook.jump)return;
+  const hk=easeOut(cl((t-hook.jump)/0.4));x.save();x.globalAlpha=hk;
+  x.font=`900 30px ${F}`;x.fillStyle='rgba(11,14,15,0.55)';rr(28,LTOP-112,238,62,18);x.fill();ST('5 SAFARI',147,LTOP-92,26,'#fff',900,F,false,0.1);ST('COUNTRIES',147,LTOP-64,26,CY,900,F,false,0.1);x.restore();
+  for(let i=0;i<5;i++){const cy=LTOP+i*LGAP,k=easeOut(cl((t-hook.jump-0.15-i*0.07)/0.35));if(k<=0)continue;
+    x.save();x.globalAlpha=k;x.translate(-(1-k)*120,0);
+    ST(String(i+1),NX,cy,46,CY,900,FS,true,0.12);
+    const c=countries[i];const filled=t>=c.slot+GL;
+    if(filled){const fk=cl((t-c.slot-GL)/0.4);const sk=back(cl((t-c.slot-GL)/0.3));
+      x.save();x.translate(LX,cy);x.scale(sk,sk);emoji(c.em,0,0,74);x.restore();
+      const vk=back(cl((t-c.slot-GL-0.15)/0.3));if(vk>0){x.save();x.translate(VX,cy);x.scale(vk,vk);emoji(VD[c.v].em,0,0,48);x.restore();}
+      if(fk<1){x.save();x.globalAlpha=1-fk;x.strokeStyle=CY;x.lineWidth=7;x.beginPath();x.arc(LX,cy,42+fk*40,0,7);x.stroke();x.restore();}}
+    else{const on=t>=c.show&&t<c.e;x.save();x.fillStyle='rgba(0,0,0,0.35)';x.beginPath();x.arc(LX,cy,36*(on?1+0.08*Math.sin(t*8):1),0,7);x.fill();x.setLineDash([9,8]);x.strokeStyle=on?'#fff':CY;x.lineWidth=4;x.stroke();x.restore();
+      ST('?',LX,cy+2,32,'rgba(255,255,255,0.85)',900);}
+    x.restore();}}
+
+// ---------- the big card above the head ----------
+function bigCard(t,c){const a=t-c.show;if(a<0||t>c.slot+GL)return;
+  const k=back(cl(a/0.35));
+  // the flag flies to its board row at c.slot
+  const fk=easeOut(cl((t-c.slot)/GL));const cardOut=1-cl((t-c.slot)/0.25);
+  const w=700,h=180,cx=CARDX,cy=CARDY;
+  if(cardOut>0){x.save();x.globalAlpha=cardOut;x.translate(cx,cy);x.scale(k,k);
+    x.shadowColor='rgba(0,0,0,0.45)';x.shadowBlur=30;x.fillStyle='#fff';rr(-w/2,-h/2,w,h,34);x.fill();x.shadowBlur=0;
+    x.font=`900 64px ${F}`;x.fillStyle=INK;x.textAlign='left';x.textBaseline='middle';x.fillText(c.name.toUpperCase(),-w/2+190,-28);
+    const vd=VD[c.v];const vt=a>0.5?vd.t:'';if(vt){const pk=back(cl((a-0.5)/0.3));x.save();x.translate(-w/2+190,40);x.scale(pk,pk);x.font=`900 34px ${F}`;const pw=x.measureText(vt).width+36;
+      x.fillStyle=vd.bg;rr(0,-26,pw,52,26);x.fill();x.fillStyle=vd.fg;x.textAlign='left';x.fillText(vt,18,2);x.restore();
+      emoji(vd.em,w/2-10,-h/2+8,84*pk,0.15);}
+    x.restore();
+    const sk=easeOut(cl((a-0.9)/0.3))*cardOut;if(sk>0){x.save();x.globalAlpha=sk;ST(c.sub,cx,cy+h/2+44,36,'#fff',800,F,false,0.18);x.restore();}}
+  const fx=lerp(cx-w/2+95,LX,fk),fy=lerp(cy,LTOP+(c.rank-1)*LGAP,fk),fs=lerp(120,74,fk);
+  if(t<c.slot+GL){x.save();x.translate(fx,fy);x.scale(k,k);emoji(c.em,0,0,fs,-0.06*(1-fk));x.restore();}}
+
+function endcard(t){if(!close)return;const a=t-close.s;if(a<0)return;const k=easeOut(cl(a/0.45));
+  x.save();x.globalAlpha=k;ST('Check the water',560,1470,58,'#fff',900);ST('before you drink it 💧',560,1534,52,CY,900);x.restore();
+  const lk=back(cl((a-0.6)/0.4));if(lk>0){x.save();x.translate(560,1640);x.scale(lk,lk);x.font=`900 34px ${F}`;const tw=Math.max(x.measureText('AquaCore').width,(x.font=`700 26px ${F}`,x.measureText('@aquacoreglobal').width));
+    const bw=tw+140;x.fillStyle='rgba(11,14,15,0.85)';rr(-bw/2,-50,bw,100,30);x.fill();
+    logo(-bw/2+56,0,64);x.font=`900 34px ${F}`;x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';x.fillText('AquaCore',-bw/2+100,-14);
+    x.font=`700 26px ${F}`;x.fillStyle=CY;x.fillText('@aquacoreglobal',-bw/2+100,20);x.restore();}}
+function source(t){if(t<hook.jump||(close&&t>=close.s))return;x.save();x.globalAlpha=0.85;x.font=`600 22px ${F}`;const s='Sources: CDC Travelers\u2019 Health · Botswana Ministry of Health';const w=x.measureText(s).width+40;
+  x.fillStyle='rgba(0,0,0,0.45)';rr(560-w/2,1600,w,40,20);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(s,560,1621);x.restore();}
+
+window.renderAt=(t)=>{x.clearRect(0,0,W,H);
+  board(t);for(const c of countries)bigCard(t,c);
+  if(t<hook.e+0.3)hookFx(t);
+  stickers(t);endcard(t);source(t);captions(t);};
+window.READY=document.fonts.ready;
+</script></body></html>
