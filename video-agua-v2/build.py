@@ -75,9 +75,11 @@ def speak(f, W, k, zoom0, tail=0.35):
         for w in r:
             c={'w':w['w'],'s':round(m(w['s']),3),'e':round(max(m(w['e']),m(w['s'])+0.08),3),'clip':k}; caps.append(c); placed.append(c)
     return placed
-if COLD:   # podcast-style cold open: the recall line first
-    f='IMG_3492.mov'; W=[w for w in words(f) if w['s']<4.85]
-    speak(f, W, -1, 1.0); events.append({'type':'cold','s':0,'e':round(T,3)}); off=T
+if COLD:   # podcast-style cold open: the microplastics line first
+    f='IMG_3489.mov'; W=words(f,(0,2.6)); i0=next(i for i,w in enumerate(W) if w['w']=='In'); i1=next(i for i,w in enumerate(W) if w['w'].startswith('microplastics'))
+    P=speak(f, W[i0:i1+1], -1, 1.0); events.append({'type':'cold','s':0,'e':round(T,3)}); off=T
+    c=next(c for c in P if c['w'].startswith('93'))
+    events.append({'type':'stat','big':'93%','text':'of bottles tested had microplastics','src':'Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','s':round(c['s'],3),'e':round(T,3),'cold':1})
 for k,(f,role,x) in enumerate(TAKES):
     W=words(f, x.get('drop'))
     t0=T; P=speak(f, W, k, 1.0 if k%2==0 else 1.06, tail=0.5 if role=='close' else 0.35)
@@ -98,6 +100,17 @@ for i,e in enumerate(events):
     if e['type']=='stat':
         nxt=[x['s'] for x in events if x['type']=='stat' and x['s']>e['s']]   # brand cards sit above the head now, so only the next stat limits it
         e['e']=round(min(max(e['e'],e['s']+2.8), (min(nxt)-0.15) if nxt else 1e9),3)
+# hold the brand cards above the head while the reasons are explained
+def cw(k): return [c for c in caps if c['clip']==k]
+for e in events:
+    if e['type']!='item': continue
+    if e['tier']=='C': e['slot']=round(cw(5)[0]['s']+0.2,3)
+    if e['tier']=='B': e['slot']=round(cw(5)[-1]['e']+0.1,3)
+    if e['tier']=='A': e['slot']=round(next(c for c in cw(6) if c['w'].startswith('detected'))['s']+0.05,3)
+b1=cw(1); i=next(j for j,c in enumerate(b1) if c['w']=='I' and b1[j+1]['w']=='run')
+events.append({'type':'brand','s':b1[i]['s'],'e':round(next(c for c in b1 if c['w'].startswith('taste'))['e']+0.15,3)})
+for e in events:
+    if e['type']=='stat' and e.get('cold'): e['e']=off
 json.dump({'total':round(T,3),'off':round(off,3),'segs':segs,'caps':caps,'events':events,'qs':[]},open('edit.json','w'),indent=1,ensure_ascii=False)
 print('total',round(T,2),'off',round(off,2))
 for e in events: print(e)
