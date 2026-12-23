@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Bottled-water tier list overlay: renderAt(t) draws the transparent graphics layer at time t.
+const E=/*EDIT*/null;
+const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
+const C={cyan:'#1fd3ff',ink:'#0b0e0f',white:'#fff'};
+const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
+const TEM={S:'🏆',A:'💰',B:'💸',C:'😬'};
+const TIERS=['S','A','B','C'], TCOL={S:'#ff6b6b',A:'#ffa94d',B:'#ffd43b',C:'#c0eb75'};
+const TL=1372,LX=110,LW=860,ROW0=TL+50,RH=48,RG=5,LAB=60,CH=38;
+const CARD={x:540,y:1100};
+const OFF=E.off||0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const easeOut=k=>1-Math.pow(1-k,3), easeIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const back=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function sticker(em,px,py,size,a){if(a<0)return;const k=back(cl(a/0.35));if(k<=0)return;x.save();x.translate(px,py);x.rotate(Math.sin(a*3)*0.12);x.scale(k,k);
+  x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=size*0.2;x.shadowOffsetY=size*0.06;x.font=`${size}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(em,0,size*0.05);x.restore();}
+function T(s,px,py,size,col,w=800,al='center'){x.font=`${w} ${size}px ${F}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,px,py);}
+function ST(s,px,py,size,col,w=800,al='center',blur=16){x.save();x.shadowColor='rgba(0,0,0,0.85)';x.shadowBlur=blur;x.lineWidth=size*0.14;x.strokeStyle='rgba(0,0,0,0.55)';x.font=`${w} ${size}px ${F}`;x.textAlign=al;x.textBaseline='middle';x.strokeText(s,px,py);x.restore();x.save();x.shadowColor='rgba(0,0,0,0.6)';x.shadowBlur=blur;T(s,px,py,size,col,w,al);x.restore();}
+function logo(cx,cy,s){x.save();x.fillStyle=C.cyan;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fill();x.fillStyle=C.ink;x.beginPath();const r=s*0.22,top=cy-s*0.32,by=cy+s*0.1;x.moveTo(cx,top);x.bezierCurveTo(cx+r*0.4,top+s*0.12,cx+r,by-r*0.6,cx+r,by);x.arc(cx,by,r,0,Math.PI);x.bezierCurveTo(cx-r,by-r*0.6,cx-r*0.4,top+s*0.12,cx,top);x.fill();x.restore();}
+const items=E.events.filter(e=>e.type==='item'), stats=E.events.filter(e=>e.type==='stat'), close=E.events.find(e=>e.type==='close');
+x.font=`800 23px ${F}`;
+const rowFill={};for(const it of items){const r=TIERS.indexOf(it.tier);const w=Math.ceil(x.measureText(it.label).width)+(it.tier==='S'?62:34);
+  const px=rowFill[r]||LX+LAB+10;it.cw=w;it.cx=px+w/2;it.cy=ROW0+r*(RH+RG)+RH/2;rowFill[r]=px+w+12;}
+const GL=0.45;
+function chip(it,cx,cy,sc=1){x.save();x.translate(cx,cy);x.scale(sc,sc);const w=it.cw,s=it.tier==='S';
+  x.shadowColor='rgba(0,0,0,0.35)';x.shadowBlur=8;x.fillStyle=s?C.cyan:'#fff';rr(-w/2,-CH/2,w,CH,15);x.fill();x.shadowBlur=0;
+  if(s){x.font=`24px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🚰',-w/2+22,2);T(it.label,-w/2+40,1,23,C.ink,900,'left');}
+  else T(it.label,0,1,23,C.ink,900);x.restore();}
+function board(t){if(t<OFF)return;const k=easeOut(cl((t-OFF)/0.5));x.save();x.globalAlpha=k;x.translate(0,(1-k)*60);
+  x.fillStyle='rgba(11,14,15,0.55)';rr(LX-6,TL-6,LW+12,50+4*(RH+RG)+8,18);x.fill();
+  x.fillStyle='#fff';rr(LX,TL,LW,44,10);x.fill();T('Bottled water, ranked by lab tests & recalls',540,TL+23,25,C.ink,900);
+  const sIt=items.find(it=>it.tier==='S');
+  TIERS.forEach((tr,i)=>{const y=ROW0+i*(RH+RG);x.fillStyle='rgba(11,14,15,0.75)';rr(LX,y,LW,RH,9);x.fill();
+    let glow=0;if(tr==='S'&&sIt){const a=t-(sIt.slot+GL);if(a>0&&a<2)glow=1-a/2;}
+    x.save();if(glow>0){x.shadowColor=TCOL[tr];x.shadowBlur=40*glow;}x.fillStyle=TCOL[tr];rr(LX,y,LAB,RH,9);x.fill();x.restore();
+    T(tr,LX+LAB/2,y+RH/2+2,32,C.ink,900);x.font=`32px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(TEM[tr],LX+LW-30,y+RH/2+2);
+    if(tr==='S'&&(!sIt||t<sIt.slot+GL)){const p=0.7+0.3*Math.sin(t*4);x.save();x.globalAlpha=p;x.setLineDash([10,8]);x.strokeStyle=TCOL.S;x.lineWidth=4;rr(LX+LAB+10,y+5,120,CH,10);x.stroke();x.restore();T('?',LX+LAB+10+60,y+RH/2+2,30,TCOL.S,900);}
+  });
+  for(const it of items)if(t>=it.slot+GL){const a=t-it.slot-GL;chip(it,it.cx,it.cy,a<0.25?1+0.15*Math.sin(a/0.25*Math.PI):1);}
+  x.restore();}
+// stylised bottle drawings (no logos): shape + cap colour per brand
+const BOT={Fiji:{w:.46,cap:'#2f7fd1',body:'rgba(170,220,255,0.9)',lab:'#e8f6ff',dot:'#ff6fa8',sq:1},
+  Evian:{w:.36,cap:'#e83e8c',body:'rgba(200,235,255,0.9)',lab:'#fff',dot:'#e83e8c'},
+  Voss:{w:.34,cap:'#9aa3ad',body:'rgba(225,240,250,0.95)',lab:'#ffffff',glass:1},
+  'Good & Gather':{w:.36,cap:'#f2f2f2',body:'rgba(190,225,255,0.9)',lab:'#fff',dot:'#cc0000'},
+  Arrowhead:{w:.36,cap:'#1f7a3a',body:'rgba(190,230,255,0.9)',lab:'#2e9e4f',dot:'#fff'}};
+function bottle(label,cx,cy,h){const b=BOT[label];if(!b){x.font=`${h*0.7}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🚰',cx,cy);return;}
+  const w=h*b.w,top=cy-h/2,neck=h*0.2,capH=h*0.1;x.save();
+  x.fillStyle=b.cap;rr(cx-w*0.22,top,w*0.44,capH,4);x.fill();
+  x.fillStyle=b.body;x.beginPath();x.moveTo(cx-w*0.18,top+capH);x.lineTo(cx+w*0.18,top+capH);
+  if(b.glass){x.lineTo(cx+w*0.18,top+capH+neck*0.4);x.lineTo(cx+w/2,top+capH+neck*0.6);}else{x.quadraticCurveTo(cx+w/2,top+capH+neck*0.4,cx+w/2,top+capH+neck);}
+  x.lineTo(cx+w/2,cy+h/2-8);x.quadraticCurveTo(cx+w/2,cy+h/2,cx+w/2-8,cy+h/2);x.lineTo(cx-w/2+8,cy+h/2);x.quadraticCurveTo(cx-w/2,cy+h/2,cx-w/2,cy+h/2-8);
+  if(b.glass){x.lineTo(cx-w/2,top+capH+neck*0.6);x.lineTo(cx-w*0.18,top+capH+neck*0.4);}else{x.lineTo(cx-w/2,top+capH+neck);x.quadraticCurveTo(cx-w/2,top+capH+neck*0.4,cx-w*0.18,top+capH);}
+  x.closePath();x.fill();x.strokeStyle='rgba(11,14,15,0.35)';x.lineWidth=2;x.stroke();
+  const ly=cy-h*0.02,lh=h*0.3;x.fillStyle=b.lab;rr(cx-w/2+2,ly,w-4,lh,3);x.fill();
+  if(b.dot){x.fillStyle=b.dot;x.beginPath();x.arc(cx,ly+lh/2,lh*0.22,0,7);x.fill();}
+  x.fillStyle='rgba(255,255,255,0.55)';rr(cx-w/2+5,top+capH+neck,4,h*0.55,2);x.fill();x.restore();}
+const TOP={x:540,y:268};
+const IMG={},SRC=/*IMGS*/{},KEY={Fiji:'fiji',Evian:'evian',Voss:'voss','Good & Gather':'goodgather',Arrowhead:'arrowhead'};
+const imgLoad=Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=r;i.src=v;IMG[k]=i;})));   // above his head, inside the safe zone
+function cardFly(t){for(const it of items){if(t<it.show||t>=it.slot+GL)continue;
+  const sk=back(cl((t-it.show)/0.35)),gk=easeIO(cl((t-it.slot)/GL));
+  if(gk<=0){x.save();x.translate(TOP.x,TOP.y);x.rotate(-0.02);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
+    const fs=it.label.length>10?58:76;x.font=`900 ${fs}px ${F}`;const tw=x.measureText(it.label.toUpperCase()).width;
+    const im=IMG[KEY[it.label]],ph=262,pw=im?Math.min(240,im.width*ph/im.height):150;const w=Math.max(540,tw+pw+100);
+    x.fillStyle=it.tier==='S'?C.cyan:'#fff';rr(-w/2,-142,w,284,34);x.fill();x.shadowBlur=0;
+    if(im)x.drawImage(im,-w/2+24+(200-pw)/2*0,-ph/2,pw,ph);else bottle(it.label,-w/2+24+pw/2,0,150);
+    const tx=-w/2+24+pw+30;T(it.label.toUpperCase(),tx+tw/2,-28,fs,C.ink,900);
+    x.fillStyle=TCOL[it.tier];rr(tx,26,170,54,27);x.fill();T(it.tier+' TIER',tx+85,54,32,C.ink,900);sticker(TEM[it.tier],w/2-14,-130,96,t-it.show-0.25);x.restore();}
+  else{chip(it,lerp(TOP.x,it.cx,gk),lerp(TOP.y,it.cy,gk),lerp(2.4,1,gk));}}}
+function stat(t){for(const s of stats){const a=t-s.s;if(a<0||t>s.e)continue;const k=back(cl(a/0.35)),o=cl((s.e-t)/0.2);
+  x.save();x.globalAlpha=o;x.translate(CARD.x,CARD.y);x.scale(k*0.84,k*0.84);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=36;
+  x.fillStyle='rgba(11,14,15,0.88)';rr(-400,-120,800,240,34);x.fill();x.shadowBlur=0;x.strokeStyle=C.cyan;x.lineWidth=4;rr(-400,-120,800,240,34);x.stroke();
+  T(s.big,0,-42,118,C.cyan,900);sticker(s.em||'⚠️',-330,-70,92,a-0.15);sticker(s.em||'⚠️',330,-70,92,a-0.25);let fs=40;x.font=`800 ${fs}px ${F}`;while(x.measureText(s.text.toUpperCase()).width>740&&fs>26){fs-=2;x.font=`800 ${fs}px ${F}`;}
+  T(s.text.toUpperCase(),0,50,fs,'#fff',800);T('Source: '+s.src,0,96,19,'rgba(255,255,255,0.75)',600);x.restore();}}
+const KEYW=/^(\d|fiji|evian|voss|target|good|gather|arrowhead|tap|filter|tier|recall|microplastics|forever|chemicals|marketing|cheap|brand|lab|worst|taste|premium|bottles|million|surprisingly|promised)/i;
+const groups=[];let g=null;
+for(let i=0;i<E.caps.length;i++){const w=E.caps[i],p=E.caps[i-1];
+  if(!g||g.ws.length>=2||(p&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.3)||(p&&p.clip!==w.clip)){g={ws:[]};groups.push(g);}g.ws.push(w);}
+groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+0.35,n?n.s:1e9);});
+const clean=w=>w.replace(/[.,!?]+$/,'');
+function SI(s,px,py,size,col){x.save();x.font=`italic 700 ${size}px ${FS}`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*0.12;x.strokeStyle='rgba(0,0,0,0.8)';x.strokeText(s,px,py);x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=12;x.fillStyle=col;x.fillText(s,px,py);x.restore();}
+function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;const k=easeOut(cl((t-g.s)/0.1));const fs=60;
+  x.font=`italic 700 ${fs}px ${FS}`;const sp=fs*0.3;const ws=g.ws.map(w=>x.measureText(clean(w.w)).width);const tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);
+  let px=540-tw/2;x.save();x.globalAlpha=k;g.ws.forEach((w,i)=>{SI(clean(w.w),px+ws[i]/2,1262+(1-k)*14,fs,KEYW.test(clean(w.w))?C.cyan:'#fff');px+=ws[i]+sp;});x.restore();}
+// Fiji card above the head: the brand people know, so the hook names it on screen
+function fijiCard(k,sub,subCol,em,ea){const im=IMG.fiji;if(!im)return;x.save();x.globalAlpha=cl(k);x.translate(TOP.x,TOP.y);const sk=0.6+0.4*back(cl(k));x.scale(sk,sk);x.rotate(-0.02);
+  x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;const ph=262,pw=im.width*ph/im.height;x.font=`900 76px ${F}`;const tw=x.measureText('FIJI WATER').width;const w=tw+pw+100;
+  x.fillStyle='#fff';rr(-w/2,-142,w,284,34);x.fill();x.shadowBlur=0;x.drawImage(im,-w/2+24,-ph/2,pw,ph);
+  const tx=-w/2+24+pw+30;T('FIJI WATER',tx+tw/2,-28,76,C.ink,900);x.font=`900 34px ${F}`;const sw=x.measureText(sub).width+44;
+  x.fillStyle=subCol;rr(tx,26,sw,58,29);x.fill();T(sub,tx+sw/2,56,34,C.ink,900);if(em)sticker(em,w/2-14,-130,96,ea);x.restore();}
+function hook(t){const h=E.events.find(e=>e.type==='hook');if(!h||t<h.s||t>h.e+0.3)return;const a=t-h.s;const k=cl(a/0.35)*cl((h.e+0.3-t)/0.3);
+  fijiCard(k,'C TIER?!',TCOL.C,'🤔',a-0.3);}
+function cold(t){const c=E.events.find(e=>e.type==='cold');if(!c||t>c.e+0.15)return;const k=cl(t/0.35)*cl((c.e-t)/0.2);
+  if(k>0)fijiCard(k,'2024 RECALL','#ff6b6b','⚠️',t-0.5);
+  const f=t-c.e;if(f>-0.05&&f<0.15){x.fillStyle=`rgba(255,255,255,${0.75*(1-Math.abs(f-0.05)/0.1)})`;x.fillRect(0,0,W,H);}}
+function endcard(t){if(!close)return;const a=t-close.s;if(a<0)return;const k=easeOut(cl(a/0.5));x.save();x.globalAlpha=k;
+  x.fillStyle='rgba(11,14,15,0.85)';rr(390,1040,300,160,30);x.fill();logo(540,1092,66);T('@aquacoreglobal',540,1164,26,C.cyan,800);x.restore();
+  const sk=easeOut(cl((a-0.4)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,180);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
+    x.fillStyle=C.cyan;rr(-300,-42,600,84,42);x.fill();T('WORST TASTE?',-24,2,42,C.ink,900);x.font=`38px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('👇',220,4);x.restore();sticker('🤢',300,-60,90,a-0.7);}}
+window.renderAt=(t)=>{x.clearRect(0,0,W,H);hook(t);board(t);stat(t);cardFly(t);captions(t);endcard(t);cold(t);};
+window.READY=Promise.all([document.fonts.ready,imgLoad]);
+</script></body></html>
