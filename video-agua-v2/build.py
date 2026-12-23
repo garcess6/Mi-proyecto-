@@ -43,7 +43,7 @@ TAKES = [  # file, role, extra
  ('IMG_3487.mov','hook',{}),
  ('IMG_3488.mov','talk',{}),
  # "First," at the start belongs to an earlier attempt (with its tail) -> cut, starts on "the bad news"
- ('IMG_3489.mov','talk',{'drop':(0,2.6),'stat':('93%','of bottles tested had microplastics','Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','microplastics.')}),
+ ('IMG_3489.mov','talk',{'drop':(0,2.6),'stat':('93%','of bottles tested had microplastics','Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','93')}),
  # "So that's not what separates them." is cut (looks down while saying it)
  ('IMG_3490.mov','talk',{'drop':(1.5,4.6),'items':[('Fiji.','Fiji','C')]}),
  # "for magnesium and bacteria. The FDA recalled it low risk." is cut (it was manganese); the right facts go on screen
@@ -76,7 +76,7 @@ def speak(f, W, k, zoom0, tail=0.35):
             c={'w':w['w'],'s':round(m(w['s']),3),'e':round(max(m(w['e']),m(w['s'])+0.08),3),'clip':k}; caps.append(c); placed.append(c)
     return placed
 if COLD:   # podcast-style cold open: the microplastics line first
-    f='IMG_3489.mov'; W=words(f,(0,2.6)); i0=next(i for i,w in enumerate(W) if w['w']=='In'); i1=next(i for i,w in enumerate(W) if w['w'].startswith('microplastics'))
+    f='IMG_3489.mov'; W=words(f,(0,2.6)); i0=next(i for i,w in enumerate(W) if w['w'].startswith('93')); i1=next(i for i,w in enumerate(W) if w['w'].startswith('microplastics'))
     P=speak(f, W[i0:i1+1], -1, 1.0); events.append({'type':'cold','s':0,'e':round(T,3)}); off=T
     c=next(c for c in P if c['w'].startswith('93'))
     events.append({'type':'stat','big':'93%','text':'of bottles tested had microplastics','src':'Orb Media / SUNY Fredonia, 2018 · 259 bottles, 11 brands','s':round(c['s'],3),'e':round(T,3),'cold':1})
@@ -90,7 +90,7 @@ for k,(f,role,x) in enumerate(TAKES):
         events.append({'type':'item','label':label,'tier':tier,'show':round(c['s'],3),'slot':round(c['e']+0.35,3),'end':round(T,3)})
     if 'stat' in x:
         big,txt,src,key=x['stat']; c=next(c for c in P if c['w'].startswith(key))
-        events.append({'type':'stat','big':big,'text':txt,'src':src,'s':round(c['e']-0.1,3),'e':round(T,3)})
+        events.append({'type':'stat','big':big,'text':txt,'src':src,'s':round((c['s'] if key=='93' else c['e']-0.1),3),'e':round(T,3)})
 # brand card stays up ~1.3 s (until the next brand appears)
 its=[e for e in events if e['type']=='item']
 for a,b in zip(its,its[1:]+[None]):
@@ -111,6 +111,9 @@ b1=cw(1); i=next(j for j,c in enumerate(b1) if c['w']=='I' and b1[j+1]['w']=='ru
 events.append({'type':'brand','s':b1[i]['s'],'e':round(next(c for c in b1 if c['w'].startswith('taste'))['e']+0.15,3)})
 for e in events:
     if e['type']=='stat' and e.get('cold'): e['e']=off
+    if e['type']=='stat' and e['big']=='93%' and not e.get('cold'): e['e']=round(cw(3)[0]['s']-0.15,3)   # gone before "C tier, Fiji"
+    if e['type']=='stat' and e.get('cold'): e['s']=0.05
+    if e['type']=='stat': e['em']={'93%':'🧪','1.9M':'⚠️','0':'✅'}.get(e['big'])
 json.dump({'total':round(T,3),'off':round(off,3),'segs':segs,'caps':caps,'events':events,'qs':[]},open('edit.json','w'),indent=1,ensure_ascii=False)
 print('total',round(T,2),'off',round(off,2))
 for e in events: print(e)
