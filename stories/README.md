@@ -1,0 +1,19 @@
+# Stories diarias (estilo highlights: blanco, iconos de línea negro + azul)
+
+Sin créditos: animación por código + voz Kokoro (af_heart).
+
+    python3 tts.py dia-01/1-cuando.json      # voz + tiempos  (.voice.wav, .timing.json)
+    python3 mix.py dia-01/1-cuando           # voz + música + pops  (.mix.wav)
+    node render.js dia-01/1-cuando           # vídeo 1080x1920 (.mp4)
+    node render.js dia-01/1-cuando --stills 2,6   # capturas para revisar
+
+Cada story es un JSON con `series` (pastilla de arriba), `steps` (barra opcional) y `beats`
+(frase hablada `say`, subtítulo `cap`, palabras en azul `hi`, iconos `art`, etiquetas `tags`, fuente `src`).
+Iconos disponibles: ver `ART` en story.html.
+
+## Día 1
+1. When to use it (4 momentos) — fuente CDC (agua tras inundaciones)
+2. How many tablets? — CDC / Ready.gov: 1 galón (3,8 L) por persona y día, reserva de 2 semanas
+3. Boil or tablet? — CDC: hervir 1 min (3 min por encima de 2.000 m)
+
+Fuente: Nunito (SIL Open Font License, fonts/OFL.txt).

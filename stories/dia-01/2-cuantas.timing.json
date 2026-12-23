@@ -1,0 +1,196 @@
+{
+ "series": "HOW MANY TABLETS?",
+ "beats": [
+  {
+   "say": "How many tablets does your family need in an emergency?",
+   "cap": "How many tablets does your family need in an emergency?",
+   "hi": [
+    "tablets",
+    "family"
+   ],
+   "art": [
+    {
+     "t": "family",
+     "x": 540,
+     "y": 840,
+     "s": 1.0
+    },
+    {
+     "t": "question",
+     "x": 860,
+     "y": 620,
+     "s": 1.0,
+     "at": 1.2
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.175
+  },
+  {
+   "say": "The CDC says: store at least one gallon of water per person, per day.",
+   "cap": "The CDC says: at least 1 gallon (3.8 L) of water per person, per day.",
+   "hi": [
+    "CDC",
+    "1",
+    "gallon",
+    "day"
+   ],
+   "num": 1,
+   "art": [
+    {
+     "t": "person",
+     "x": 380,
+     "y": 850,
+     "s": 1.0
+    },
+    {
+     "t": "jug",
+     "x": 700,
+     "y": 860,
+     "s": 0.85,
+     "at": 1.0,
+     "label": "3.8 L"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 GALLON / DAY",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.0
+    }
+   ],
+   "src": "Source: CDC \u00b7 Ready.gov",
+   "s": 3.625,
+   "e": 7.706
+  },
+  {
+   "say": "A family of four needs about fifteen liters a day.",
+   "cap": "A family of 4 needs about 15 liters a day.",
+   "hi": [
+    "4",
+    "15",
+    "liters"
+   ],
+   "num": 2,
+   "art": [
+    {
+     "t": "family",
+     "x": 360,
+     "y": 850,
+     "s": 0.8
+    },
+    {
+     "t": "arrow",
+     "x": 600,
+     "y": 850,
+     "s": 1.0,
+     "at": 0.8
+    },
+    {
+     "t": "jug",
+     "x": 810,
+     "y": 860,
+     "s": 0.85,
+     "at": 1.2,
+     "label": "15 L"
+    }
+   ],
+   "tags": [
+    {
+     "text": "15 L / DAY",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "src": "4 \u00d7 3.8 L \u2248 15 L",
+   "s": 8.156,
+   "e": 10.769
+  },
+  {
+   "say": "One AquaCore tablet treats twenty-five liters. So one tablet a day covers it.",
+   "cap": "1 AquaCore tablet treats 25 liters. So 1 tablet a day covers it.",
+   "hi": [
+    "25",
+    "liters",
+    "covers"
+   ],
+   "num": 3,
+   "art": [
+    {
+     "t": "tablet",
+     "x": 330,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "t": "arrow",
+     "x": 560,
+     "y": 860,
+     "s": 1.0,
+     "at": 0.8
+    },
+    {
+     "t": "jug",
+     "x": 780,
+     "y": 860,
+     "s": 0.9,
+     "at": 1.2,
+     "label": "25 L"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1 TABLET / DAY",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.8
+    }
+   ],
+   "s": 11.219,
+   "e": 15.923
+  },
+  {
+   "say": "The CDC suggests a two-week supply if you can. That's fourteen tablets.",
+   "cap": "The CDC suggests a 2-week supply if you can. That's 14 tablets.",
+   "hi": [
+    "2-week",
+    "supply",
+    "14",
+    "tablets"
+   ],
+   "num": 4,
+   "art": [
+    {
+     "t": "calendar",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "label": "14"
+    }
+   ],
+   "tags": [
+    {
+     "text": "14 TABLETS",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.8
+    }
+   ],
+   "src": "Source: CDC \u00b7 Ready.gov",
+   "s": 16.373,
+   "e": 20.929
+  }
+ ],
+ "total": 22.279
+}

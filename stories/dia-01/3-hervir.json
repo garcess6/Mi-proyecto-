@@ -1,0 +1,13 @@
+{"series":"BOIL OR TABLET?","beats":[
+ {"say":"Boiling or a tablet: which one should you use?","cap":"Boiling or a tablet: which one should you use?","hi":["Boiling","tablet"],
+  "art":[{"t":"pot","x":260,"y":850,"s":0.85},{"t":"vs","x":540,"y":850,"s":1.0,"at":0.6},{"t":"tablet","x":820,"y":860,"s":1.0,"at":1.0}],"tags":[]},
+ {"say":"Boiling works. The CDC says: a rolling boil for one minute.","cap":"Boiling works. The CDC says: a rolling boil for 1 minute.","hi":["works","rolling","1","minute"],"num":1,
+  "art":[{"t":"pot","x":540,"y":820,"s":1.4,"boil":true}],"tags":[{"text":"1 MIN BOIL","x":540,"y":1150,"c":"blue","r":-0.03,"at":2.2}],"src":"Source: CDC · 3 min above 6,500 ft (2,000 m)"},
+ {"say":"But you need fuel, a pot, and time for it to cool down.","cap":"But you need fuel, a pot, and time for it to cool down.","hi":["fuel","pot","cool"],"num":2,
+  "art":[{"t":"flame","x":260,"y":850,"s":1.0},{"t":"pot","x":540,"y":850,"s":0.9,"at":0.8},{"t":"clock","x":820,"y":850,"s":0.9,"at":1.6,"label":""}],
+  "tags":[{"text":"FUEL","x":260,"y":1080,"c":"outline","r":0,"at":0.4},{"text":"POT","x":540,"y":1080,"c":"outline","r":0,"at":1.2},{"text":"COOL DOWN","x":820,"y":1080,"c":"outline","r":0,"at":2.0}]},
+ {"say":"A tablet needs no power. Drop it in and wait thirty minutes.","cap":"A tablet needs no power. Drop it in and wait 30 minutes.","hi":["no","power","30","minutes"],"num":3,
+  "art":[{"t":"jug","x":420,"y":860,"s":1.1,"label":"25 L","drop":true},{"t":"clock","x":780,"y":860,"s":0.9,"at":2.2,"label":"30"}],"tags":[{"text":"NO POWER","x":540,"y":1150,"c":"blue","r":-0.03,"at":1.0}]},
+ {"say":"Both work. Choose the one that fits your situation.","cap":"Both work. Choose the one that fits your situation.","hi":["Both","work","fits"],
+  "art":[{"t":"pot","x":360,"y":850,"s":0.9},{"t":"tablet","x":720,"y":860,"s":1.0,"at":0.3}],"tags":[{"text":"WORKS ✓","x":360,"y":1080,"c":"blue","r":-0.03,"at":0.8},{"text":"WORKS ✓","x":720,"y":1080,"c":"blue","r":-0.03,"at":1.1}]}
+]}
