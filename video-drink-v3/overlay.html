@@ -81,7 +81,7 @@ const words=E.caps.map(c=>({w:c.w,s:c.s,e:c.e,clip:c.clip,q:!!c.q,whole:!!c.whol
 const groups=[];let g=null;
 for(let i=0;i<words.length;i++){const w=words[i],p=words[i-1];
   if(!g||w.whole||(p&&p.whole)||(!w.q&&g.ws.length>=2)||(p&&p.q!==w.q)||(p&&!w.q&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.3)||(p&&p.clip!==w.clip)){g={ws:[],q:w.q};groups.push(g);}g.ws.push(w);}
-groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+(g.q?0.25:0.35),n?n.s:1e9);});
+groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1],last=g.ws[g.ws.length-1];g.e=Math.min(last.e+(g.q?0.25:(n&&n.ws[0].clip!==last.clip?0.05:0.35)),n?n.s:1e9);});
 const clean=w=>w.replace(/[.,!]+$/,'');
 function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;const k=easeOut(cl((t-g.s)/0.1));
   if(g.q){const s=g.ws.map(w=>w.w).join(' ');let fs=44;x.font=`700 ${fs}px ${F}`;let L=[s];

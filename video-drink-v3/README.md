@@ -5,8 +5,8 @@ En la pastilla se corta en "25 liters" (no se dice "30 minutos": para Cryptospor
 Sin gancho ni cierre grabados: el gancho y la pregunta final los hace la voz IA.
 Pasos: build.py <raw> <transcripts.json> <tts_dir> → base.py <raw> <tts_dir> base.mov → audio.py base.mov mix.wav → node render.js base.mov out.mp4 mix.wav
 
-## v3.1
+## v3.2
 - A (sin gancho) y B (con gancho de voz IA + título). `./make.sh A` / `./make.sh B`.
-- Las preguntas se ponen solo sobre tramos en los que Vicente está quieto, callado y mirando a cámara
-  (motion.json: diferencia media entre fotogramas a 10 fps; margen de ±0,2 s sin movimiento).
-  Si en una toma no hay bastante, se usa un plano quieto de otra toma (POOL).
+- Cada pregunta + respuesta es un solo plano seguido de la misma toma (el tramo quieto mirando a cámara justo antes de
+  responder), sin zoom ni planos prestados. Algunas preguntas de la IA se acortaron para caber en ese silencio.
+- B: el gancho va sobre un plano quieto de IMG_3605. Cierre: último plano de IMG_3608 congelado bajo la tarjeta final.

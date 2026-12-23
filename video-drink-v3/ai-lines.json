@@ -1,11 +1,13 @@
-{"hook":"Drink it, or don't drink it? Let's see how many you get right.",
-"q1":"Tap water in Spain?",
-"q2":"A crystal-clear mountain stream?",
-"q3":"Ice cubes, in a country where you can't drink the tap water?",
-"q4":"Water you boiled for one minute?",
-"q5":"Rainwater from the roof?",
-"q6":"A sealed bottle of water?",
-"q7":"Brushing your teeth with hotel tap water, where the tap isn't safe?",
-"q8":"Water from a village well?",
-"q9":"Water treated with a chlorine dioxide tablet?",
-"cta":"How many did you get right? Tell us in the comments."}
+{
+ "hook": "Drink it, or don't drink it? Let's see how many you get right.",
+ "q1": "Tap water in Spain?",
+ "q2": "A crystal-clear stream?",
+ "q3": "Ice cubes, where you can't drink the tap water?",
+ "q4": "Water boiled for one minute?",
+ "q5": "Rainwater from the roof?",
+ "q6": "A sealed bottle of water?",
+ "q7": "Brushing your teeth with hotel tap water, where the tap isn't safe?",
+ "q8": "Water from a village well?",
+ "q9": "Water treated with a chlorine dioxide tablet?",
+ "cta": "How many did you get right? Tell us in the comments."
+}
