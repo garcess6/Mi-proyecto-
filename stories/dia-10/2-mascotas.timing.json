@@ -1,0 +1,102 @@
+{
+ "series": "EMERGENCY WATER",
+ "beats": [
+  {
+   "say": "Making an emergency water supply? Don't forget everyone at home.",
+   "cap": "Making an emergency water supply? Don't forget everyone at home.",
+   "hi": [
+    "everyone"
+   ],
+   "art": [
+    {
+     "t": "tank",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 4.052
+  },
+  {
+   "say": "The CDC says to store more water for pets, for pregnant women, and for people who are sick.",
+   "cap": "CDC: store more water for pets, pregnant women, and people who are sick.",
+   "hi": [
+    "pets",
+    "pregnant",
+    "sick"
+   ],
+   "art": [
+    {
+     "t": "paw",
+     "x": 360,
+     "y": 840,
+     "s": 0.9,
+     "at": 0
+    },
+    {
+     "t": "family",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8
+    }
+   ],
+   "tags": [
+    {
+     "text": "STORE MORE",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.4
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC",
+   "s": 4.502,
+   "e": 9.964
+  },
+  {
+   "say": "And more if you live in a hot climate.",
+   "cap": "And more if you live in a hot climate.",
+   "hi": [
+    "hot",
+    "climate"
+   ],
+   "art": [
+    {
+     "t": "sun",
+     "x": 380,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "thermo",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.6
+    }
+   ],
+   "tags": [
+    {
+     "text": "HOT? STORE MORE",
+     "x": 540,
+     "y": 1150,
+     "c": "red",
+     "r": -0.03,
+     "at": 1.2
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC",
+   "s": 10.414,
+   "e": 12.157
+  }
+ ],
+ "total": 13.507
+}

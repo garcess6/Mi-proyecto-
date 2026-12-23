@@ -1,0 +1,97 @@
+{
+ "series": "CLEAN HANDS",
+ "beats": [
+  {
+   "say": "Safe water isn't just for drinking. It's for your hands too.",
+   "cap": "Safe water isn't just for drinking. It's for your hands too.",
+   "hi": [
+    "hands"
+   ],
+   "art": [
+    {
+     "t": "faucet",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.638
+  },
+  {
+   "say": "The CDC says: clean, running water, and scrub for at least twenty seconds.",
+   "cap": "CDC: clean, running water, and scrub for at least 20 seconds.",
+   "hi": [
+    "running",
+    "20",
+    "seconds"
+   ],
+   "art": [
+    {
+     "t": "faucet",
+     "x": 360,
+     "y": 840,
+     "s": 1.0,
+     "at": 0
+    },
+    {
+     "t": "clock",
+     "x": 760,
+     "y": 840,
+     "s": 1.0,
+     "at": 0.8,
+     "label": "20"
+    }
+   ],
+   "tags": [
+    {
+     "text": "20 SECONDS",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 2.2
+    }
+   ],
+   "num": 1,
+   "src": "Source: CDC",
+   "s": 4.088,
+   "e": 8.5
+  },
+  {
+   "say": "No clean water? Use a hand sanitizer with at least sixty percent alcohol.",
+   "cap": "No clean water? Use hand sanitizer with at least 60% alcohol.",
+   "hi": [
+    "sanitizer",
+    "60%"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 540,
+     "y": 840,
+     "s": 1.1,
+     "at": 0,
+     "label": "60%"
+    }
+   ],
+   "tags": [
+    {
+     "text": "60%+ ALCOHOL",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.8
+    }
+   ],
+   "num": 2,
+   "src": "Source: CDC",
+   "s": 8.95,
+   "e": 13.287
+  }
+ ],
+ "total": 14.637
+}

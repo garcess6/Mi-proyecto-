@@ -1,0 +1,116 @@
+{
+ "series": "UNSAFE TAP?",
+ "beats": [
+  {
+   "say": "Where the tap water isn't safe, it's not only about drinking it.",
+   "cap": "Where the tap water isn't safe, it's not only about drinking it.",
+   "hi": [
+    "not",
+    "only"
+   ],
+   "art": [
+    {
+     "t": "faucet",
+     "x": 540,
+     "y": 840,
+     "s": 1.2,
+     "at": 0
+    },
+    {
+     "t": "cross",
+     "x": 780,
+     "y": 760,
+     "s": 0.7,
+     "at": 1.2
+    }
+   ],
+   "tags": [],
+   "s": 0.5,
+   "e": 3.675
+  },
+  {
+   "say": "The CDC also warns about cooking, making ice, and brushing your teeth with it.",
+   "cap": "CDC: also watch cooking, making ice, and brushing your teeth.",
+   "hi": [
+    "cooking",
+    "ice",
+    "teeth"
+   ],
+   "art": [
+    {
+     "t": "pot",
+     "x": 280,
+     "y": 840,
+     "s": 0.75,
+     "at": 0
+    },
+    {
+     "t": "ice",
+     "x": 540,
+     "y": 840,
+     "s": 0.8,
+     "at": 0.6
+    },
+    {
+     "t": "toothbrush",
+     "x": 800,
+     "y": 860,
+     "s": 0.6,
+     "at": 1.2
+    }
+   ],
+   "tags": [],
+   "num": 1,
+   "src": "Source: CDC Yellow Book",
+   "s": 4.125,
+   "e": 8.701
+  },
+  {
+   "say": "Use bottled, boiled or treated water for all of them.",
+   "cap": "Use bottled, boiled or treated water for all of them.",
+   "hi": [
+    "bottled",
+    "boiled",
+    "treated"
+   ],
+   "art": [
+    {
+     "t": "bottle",
+     "x": 300,
+     "y": 840,
+     "s": 0.8,
+     "at": 0
+    },
+    {
+     "t": "pot",
+     "x": 540,
+     "y": 840,
+     "s": 0.7,
+     "at": 0.4,
+     "boil": true
+    },
+    {
+     "t": "tablet",
+     "x": 800,
+     "y": 840,
+     "s": 0.6,
+     "at": 0.8
+    }
+   ],
+   "tags": [
+    {
+     "text": "ALL OF THEM",
+     "x": 540,
+     "y": 1150,
+     "c": "blue",
+     "r": -0.03,
+     "at": 1.6
+    }
+   ],
+   "num": 2,
+   "s": 9.151,
+   "e": 11.943
+  }
+ ],
+ "total": 13.293
+}
