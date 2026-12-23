@@ -43,7 +43,7 @@ function tierlist(t){if(t<OFF)return;const k=easeOut(cl((t-OFF)/0.5));x.save();x
   for(const it of items)if(t>=it.slot+GL){const a=t-it.slot-GL;chip(it,it.cx,it.cy,a<0.25?1+0.15*Math.sin(a/0.25*Math.PI):1);}
   x.restore();}
 const HK=E.events.find(e=>e.type==='hook');
-items.forEach((it,i)=>{if(HK&&it.show<HK.e)it.show=HK.e;it.slot=Math.max(it.show+1.2,it.end-0.55);});
+
 function cardFly(t){for(const it of items){if(t<it.show||t>=it.slot+GL)continue;
   const a=t-it.show,sk=back(cl(a/0.4)),gk=easeIO(cl((t-it.slot)/GL));
   if(gk<=0){const bob=Math.sin(a*2.4)*5;x.save();x.translate(TOP.x,TOP.y+bob);x.rotate(-0.02);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
@@ -83,9 +83,9 @@ function endcard(t){if(!close)return;const a=t-(close.e-4.2);if(a<0)return;const
   x.fillStyle='rgba(11,14,15,0.85)';rr(115,330,250,190,30);x.fill();logo(240,395,76);T('AquaCore',240,462,34,'#fff',900);T('@aquacoreglobal',240,497,21,C.cyan,700);x.restore();
   const sk=easeOut(cl((a-0.6)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,172);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
     x.fillStyle=C.cyan;rr(-300,-40,600,80,40);x.fill();T('DEFEND YOUR METHOD',-22,2,38,C.ink,900);x.font=`36px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('👇',250,4);x.restore();}}
-const BR=new Set(['River','Bottled','Well','Chlorine','Truck','Sunlight','Boiling','AquaCore']);
-function brollFrame(t){for(const it of items){if(!BR.has(it.label))continue;const a=t-(it.slot-0.15);if(a<0||a>2.4)continue;
-  const k=cl(a/0.2)*cl((2.4-a)/0.25);x.save();x.globalAlpha=k;x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=30;x.strokeStyle=it.tier==='S'?C.cyan:'#fff';x.lineWidth=6;rr(115,330,250,390,26);x.stroke();x.restore();}}
+const WINS=[...items.filter(it=>it.b_s!=null).map(it=>({x:115,s:it.b_s,d:it.b_d,col:it.tier==='S'?C.cyan:'#fff'})),...E.events.filter(e=>e.type==='ctab').map(e=>({x:e.x,s:e.s,d:e.d,col:'#fff'}))];
+function brollFrame(t){for(const w of WINS){const a=t-w.s;if(a<0||a>w.d)continue;
+  const k=cl(a/0.2)*cl((w.d-a)/0.25);x.save();x.globalAlpha=k;x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=30;x.strokeStyle=w.col;x.lineWidth=6;rr(w.x,330,250,390,26);x.stroke();x.restore();}}
 window.renderAt=(t)=>{x.clearRect(0,0,W,H);hook(t);brollFrame(t);tierlist(t);cardFly(t);question(t);captions(t);source(t);stat(t);endcard(t);cold(t);};
 window.READY=document.fonts.ready;
 </script></body></html>

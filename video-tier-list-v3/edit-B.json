@@ -2003,9 +2003,13 @@
    "label": "River",
    "em": "🏞️",
    "tier": "F",
-   "show": 3.317,
-   "slot": 4.657,
-   "end": 9.4
+   "show": 5.867,
+   "slot": 8.85,
+   "end": 9.4,
+   "show0": 3.317,
+   "slot0": 4.657,
+   "b_s": 6.067,
+   "b_d": 2.833
   },
   {
    "type": "item",
@@ -2013,8 +2017,12 @@
    "em": "🧴",
    "tier": "D",
    "show": 9.464,
-   "slot": 11.013,
-   "end": 17.733
+   "slot": 17.183,
+   "end": 17.733,
+   "show0": 9.464,
+   "slot0": 11.013,
+   "b_s": 9.664,
+   "b_d": 5.0
   },
   {
    "type": "item",
@@ -2022,9 +2030,13 @@
    "em": "🪣",
    "tier": "A",
    "show": 17.767,
-   "slot": 19.153,
+   "slot": 26.883,
    "end": 27.433,
-   "src": "Broken hand pumps: Foster et al. 2020 · sub-Saharan Africa"
+   "src": "Broken hand pumps: Foster et al. 2020 · sub-Saharan Africa",
+   "show0": 17.767,
+   "slot0": 19.153,
+   "b_s": 17.967,
+   "b_d": 5.0
   },
   {
    "type": "item",
@@ -2032,8 +2044,10 @@
    "em": "🏺",
    "tier": "B",
    "show": 27.441,
-   "slot": 29.007,
-   "end": 34.3
+   "slot": 33.75,
+   "end": 34.3,
+   "show0": 27.441,
+   "slot0": 29.007
   },
   {
    "type": "item",
@@ -2041,8 +2055,12 @@
    "em": "💊",
    "tier": "B",
    "show": 34.063,
-   "slot": 35.603,
-   "end": 42.533
+   "slot": 41.983,
+   "end": 42.533,
+   "show0": 34.063,
+   "slot0": 35.603,
+   "b_s": 34.263,
+   "b_d": 5.0
   },
   {
    "type": "item",
@@ -2050,8 +2068,12 @@
    "em": "🚚",
    "tier": "D",
    "show": 42.57,
-   "slot": 44.21,
-   "end": 49.7
+   "slot": 49.15,
+   "end": 49.7,
+   "show0": 42.57,
+   "slot0": 44.21,
+   "b_s": 42.77,
+   "b_d": 5.0
   },
   {
    "type": "item",
@@ -2059,8 +2081,12 @@
    "em": "☀️",
    "tier": "C",
    "show": 49.744,
-   "slot": 51.247,
-   "end": 57.867
+   "slot": 57.317,
+   "end": 57.867,
+   "show0": 49.744,
+   "slot0": 51.247,
+   "b_s": 49.944,
+   "b_d": 5.0
   },
   {
    "type": "item",
@@ -2068,8 +2094,12 @@
    "em": "🔥",
    "tier": "C",
    "show": 57.911,
-   "slot": 59.257,
-   "end": 64.7
+   "slot": 64.15,
+   "end": 64.7,
+   "show0": 57.911,
+   "slot0": 59.257,
+   "b_s": 58.111,
+   "b_d": 2.63
   },
   {
    "type": "item",
@@ -2077,16 +2107,36 @@
    "em": "💧",
    "tier": "S",
    "show": 64.495,
-   "slot": 66.713,
+   "slot": 73.65,
    "end": 74.2,
    "src": "Lab tests: LANSPEX (Niger) · Centre Pasteur du Cameroun",
    "stat": "1 tablet · 25 L · 30 min",
-   "stat_t": 71.697
+   "stat_t": 71.697,
+   "show0": 64.495,
+   "slot0": 66.713,
+   "b_s": 64.695,
+   "b_d": 5.0
   },
   {
    "type": "close",
    "s": 74.2,
    "e": 83.6
+  },
+  {
+   "type": "ctab",
+   "file": "well.mp4",
+   "ss": 3.0,
+   "x": 115,
+   "s": 75.1,
+   "d": 4.2
+  },
+  {
+   "type": "ctab",
+   "file": "@aq",
+   "ss": 11.0,
+   "x": 715,
+   "s": 76.493,
+   "d": 2.807
   }
  ],
  "qs": [
