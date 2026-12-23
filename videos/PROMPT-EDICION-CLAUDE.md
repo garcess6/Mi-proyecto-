@@ -1,7 +1,10 @@
 # Prompt de edición y guion para Claude (AquaCore reels/TikTok)
 
 Pega este bloque al pedir un vídeo nuevo, rellenando lo que está entre [corchetes].
-Claude lo usa junto a `videos/GUIA-ESTILO.md` y `videos/TECNICAS-VENTA-EDICION.md`.
+Claude lo usa junto a `videos/GUIA-ESTILO.md`, `videos/TECNICAS-VENTA-EDICION.md`,
+`videos/PLANTILLAS-FORMATO.md` (estructuras y tiempos por formato) y `videos/PILARES-CONTENIDO.md` (temas).
+Tras cada edición, Claude suma el vídeo en `videos/CONTADOR-VIDEOS.md` (a los 20: recordar CTA con palabra clave).
+Mientras tanto, CTA = pregunta para comentar o "save/share this".
 
 ---
 
@@ -9,11 +12,11 @@ Claude lo usa junto a `videos/GUIA-ESTILO.md` y `videos/TECNICAS-VENTA-EDICION.m
 VÍDEO NUEVO — AquaCore (@aquacoreglobal)
 
 Tema: [ej. "Is spring water safe to drink?"]
-Formato: [lista-abierta | mito-vs-realidad | contraste-verde-rojo | historia-personaje | quiz-4/4]
+Formato: [A lista-abierta | B contraste-verde-rojo | C mito-o-realidad | D qué-le-pasa-a-tu-cuerpo | E historia-personaje]  (ver PLANTILLAS-FORMATO.md)
 Duración objetivo: [30–45 s]  (más de 45 s solo con lista abierta)
 Red: [Instagram + TikTok]
 Fuente(s) obligatoria(s): [OMS / CDC / UNICEF / JMP + año]
-CTA: [palabra clave "SAFE" + guía gratis | pregunta para comentar | compartir]
+CTA: [pregunta para comentar | guardar/compartir]  (palabra clave "SAFE" solo cuando el contador llegue a 20)
 
 REGLAS DE GUION
 - Segundo 0–2: el gancho se DICE y se ESCRIBE a la vez. Es un mito, una pregunta o una
