@@ -280,5 +280,17 @@ if(v==='agua'){ // bottled water ranked, Fiji C tier
   <div class="a c h sh" style="top:1580px;font-size:54px;letter-spacing:-1px">Lab tests &amp; recalls · Agree? <span class="e">👇</span></div>
   ${BRAND}`;
 }
+if(v==='safari'){ // safari: can you drink the tap?
+  const SF=['🇿🇦','🇹🇿','🇰🇪','🇮🇳','🇧🇼'];
+  const col=SF.map(e=>`<div style="position:relative;width:118px;height:118px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:visible"><span class="e" style="font-size:84px;line-height:1">${e}</span><div class="q">?</div></div>`).join('');
+  R.innerHTML=`<div class="a" style="inset:0;${BG}"></div>
+  <img class="cut" src="${IMG}" style="left:130px;top:470px;width:1050px;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 86%)">
+  <div class="a" style="left:56px;top:640px">${col}</div>
+  <div class="a c h sh" style="top:190px;font-size:128px">SAFARI TRIP?</div>
+  <div class="a c h sh" style="top:330px;font-size:74px;letter-spacing:-2px">CAN YOU DRINK <span style="color:#1fd3ff">THE TAP</span>?</div>
+  <div class="a c" style="top:1440px"><span class="pill" style="background:#1fd3ff;color:#0b0e0f;font-size:58px;padding:12px 34px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)">5 SAFARI COUNTRIES <span class="e">🦁</span></span></div>
+  <div class="a c h sh" style="top:1580px;font-size:54px;letter-spacing:-1px">Which one is safe? <span class="e">👀</span></div>
+  ${BRAND}`;
+}
 window.READY=document.fonts.ready;
 </script></body></html>
