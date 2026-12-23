@@ -62,16 +62,22 @@ function bottle(label,cx,cy,h){const b=BOT[label];if(!b){x.font=`${h*0.7}px ${FE
 const TOP={x:540,y:268};
 const IMG={},SRC=/*IMGS*/{},KEY={Fiji:'fiji',Evian:'evian',Voss:'voss','Good & Gather':'goodgather',Arrowhead:'arrowhead'};
 const imgLoad=Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=r;i.src=v;IMG[k]=i;})));   // above his head, inside the safe zone
-function cardFly(t){for(const it of items){if(t<it.show||t>=it.slot+GL)continue;
-  const sk=back(cl((t-it.show)/0.35)),gk=easeIO(cl((t-it.slot)/GL));
-  if(gk<=0){x.save();x.translate(TOP.x,TOP.y);x.rotate(-0.02);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
+function drawCard(it,t,sk){x.save();x.rotate(-0.02);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
     const fs=it.label.length>10?58:76;x.font=`900 ${fs}px ${F}`;const tw=x.measureText(it.label.toUpperCase()).width;
     const im=IMG[KEY[it.label]],ph=262,pw=im?Math.min(240,im.width*ph/im.height):150;const w=Math.max(540,tw+pw+100);
     x.fillStyle=it.tier==='S'?C.cyan:'#fff';rr(-w/2,-142,w,284,34);x.fill();x.shadowBlur=0;
-    if(im)x.drawImage(im,-w/2+24+(200-pw)/2*0,-ph/2,pw,ph);else bottle(it.label,-w/2+24+pw/2,0,150);
+    if(im)x.drawImage(im,-w/2+24,-ph/2,pw,ph);else bottle(it.label,-w/2+24+pw/2,0,150);
     const tx=-w/2+24+pw+30;T(it.label.toUpperCase(),tx+tw/2,-28,fs,C.ink,900);
     x.fillStyle=TCOL[it.tier];rr(tx,26,170,54,27);x.fill();T(it.tier+' TIER',tx+85,54,32,C.ink,900);sticker(TEM[it.tier],w/2-14,-130,96,t-it.show-0.25);x.restore();}
-  else{chip(it,lerp(TOP.x,it.cx,gk),lerp(TOP.y,it.cy,gk),lerp(2.4,1,gk));}}}
+// cards stay above the head while the reasons are explained; two brands of the same tier sit side by side
+function cardFly(t){for(const it of items){if(t<it.show||t>=it.slot+GL)continue;
+  const sk=back(cl((t-it.show)/0.35)),gk=easeIO(cl((t-it.slot)/GL));
+  const mates=items.filter(o=>o.tier===it.tier&&o!==it&&o.show<it.slot+GL&&it.show<o.slot+GL);
+  let px=TOP.x,py=TOP.y,sc=1;
+  if(mates.length){const m=mates[0],first=it.show<m.show,later=first?m:it;const pk=easeIO(cl((t-later.show)/0.4));
+    if(first){px=lerp(TOP.x,285,pk);sc=lerp(1,0.6,pk);}else{px=795;sc=0.6;}py=TOP.y-10*pk;}
+  if(gk<=0){x.save();x.translate(px,py);drawCard(it,t,sk*sc);x.restore();}
+  else{chip(it,lerp(px,it.cx,gk),lerp(py,it.cy,gk),lerp(2.4,1,gk));}}}
 function stat(t){for(const s of stats){const a=t-s.s;if(a<0||t>s.e)continue;const k=back(cl(a/0.35)),o=cl((s.e-t)/0.2);
   x.save();x.globalAlpha=o;x.translate(CARD.x,CARD.y);x.scale(k*0.84,k*0.84);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=36;
   x.fillStyle='rgba(11,14,15,0.88)';rr(-400,-120,800,240,34);x.fill();x.shadowBlur=0;x.strokeStyle=C.cyan;x.lineWidth=4;rr(-400,-120,800,240,34);x.stroke();
