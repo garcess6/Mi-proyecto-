@@ -57,5 +57,5 @@ Tema: "4 waters ranked: which one would you drink?"
 Formato: lista-abierta
 Duración objetivo: 40 s
 Fuente(s): WHO drinking-water fact sheet; CDC household water treatment
-CTA: comenta "SAFE" y te mando la guía de 1 página para hacer el agua segura en casa
+CTA: "Which drink would you never touch again? Comment below." (palabra clave SAFE: a partir del vídeo 20)
 ```
