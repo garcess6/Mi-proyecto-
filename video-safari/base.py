@@ -20,7 +20,7 @@ subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i'
 inp=['-i',cat]; fc=[]; labs=[]
 for j,t in enumerate(E.get('tts',[])):
     inp+=['-i',f"{TTS}/{t['key']}.wav"]; ms=int(t['at']*1000)
-    fc.append(f"[{j+1}:a]aresample=48000,pan=mono|c0=c0,loudnorm=I=-15:TP=-1.5,adelay={ms}[t{j}]"); labs.append(f'[t{j}]')
+    fc.append(f"[{j+1}:a]aresample=48000,pan=mono|c0=c0,loudnorm=I=-19:TP=-3,adelay={ms}[t{j}]"); labs.append(f'[t{j}]')
 if labs:
     fc.append(f"[0:a]{''.join(labs)}amix=inputs={len(labs)+1}:normalize=0:duration=first[a]")
     subprocess.run(['ffmpeg','-loglevel','error','-y',*inp,'-filter_complex',';'.join(fc),'-map','0:v','-map','[a]','-c:v','copy','-c:a','pcm_s16le','-ar','48000',OUT],check=True)

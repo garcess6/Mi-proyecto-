@@ -24,18 +24,18 @@ function logo(cx,cy,s){x.save();x.fillStyle=CY;rr(cx-s/2,cy-s/2,s,s,s*0.2);x.fil
 const VD={safe:{em:'✅',t:'GENERALLY SAFE',bg:CY,fg:INK},careful:{em:'⚠️',t:'BE CAREFUL',bg:AMB,fg:INK},dont:{em:'❌',t:"DON'T DRINK IT",bg:RED,fg:'#fff'}};
 
 // ---------- captions ----------
-const words=E.caps.map(c=>({w:c.w.trim(),s:c.s,e:c.e,clip:c.clip}));
+const words=E.caps.map(c=>({w:c.w.trim(),s:c.s,e:c.e,clip:c.clip,ai:c.ai}));
 const KEY=/^(tap|bottled|bottles|bottle|treated|ice|teeth|safe|surprise|safaris?|water|tigers|boiled|filtered|wildlife|sealed|rural|cities|government|remember|ruin)$/i;
 const groups=[];let g=null;
 for(let i=0;i<words.length;i++){const w=words[i],p=words[i-1];
-  if(!g||g.ws.length>=2||(p&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.3)||(p&&p.clip!==w.clip)){g={ws:[]};groups.push(g);}g.ws.push(w);}
+  if(!g||g.ws.length>=2||(p&&/[.,!?]$/.test(p.w))||(p&&w.s-p.e>0.3)||(p&&p.clip!==w.clip)||w.ai||(p&&p.ai)){g={ws:[]};groups.push(g);}g.ws.push(w);}
 groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+0.35,n?n.s:1e9);});
-const clean=w=>w.replace(/[.,!?]+$/,'');
+const clean=w=>w.replace(/[.,!]+$/,'');
 function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;
   const k=easeOut(cl((t-g.s)/0.1));const fs=60;x.font=`italic 700 ${fs}px ${FS}`;
   const sp=fs*0.3;const ws=g.ws.map(w=>x.measureText(clean(w.w)).width);const tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);
   let px=560-tw/2;x.save();x.globalAlpha=k;
-  g.ws.forEach((w,i)=>{const hot=KEY.test(clean(w.w));ST(clean(w.w),px+ws[i]/2,CAPY+(1-k)*14,fs,hot?CY:'#fff',700,FS,true,0.12);px+=ws[i]+sp;});x.restore();}
+  g.ws.forEach((w,i)=>{const hot=w.ai||KEY.test(clean(w.w));ST(clean(w.w),px+ws[i]/2,CAPY+(1-k)*14,fs,hot?CY:'#fff',700,FS,true,0.12);px+=ws[i]+sp;});x.restore();}
 
 // ---------- keyword stickers (right of the head, never on the face) ----------
 const SK={tap:'🚰',ice:'🧊',teeth:'🪥',bottled:'💧',bottles:'💧',tigers:'🐅',drives:'🚙',surprise:'😮',government:'🏛️',cities:'🏙️',rural:'🛖',safari:'🦁',wildlife:'🦒',ruin:'😩',water:'💧'};
