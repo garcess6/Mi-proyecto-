@@ -28,6 +28,7 @@ for ci,(f,a,on,b,v,label,icon,badge) in enumerate(IT):
     q='q%d'%(ci+1); room=on-a; lead=max(0.05,min(0.15,room-TD[q]-0.25))
     assert room>=TD[q]+0.25, (f,room,TD[q])
     t0=T; say(q,T+lead,ci); lay(f,a,b)
+    if f=='IMG_3608.mov': segs[-1]['mute']=[(1.5,2.15)]   # a quick sound of his before the question
     prevw=''
     for w in tr[f]['words']:
         if not (on-0.8<=w['s']<b-0.1) or (f=='IMG_3599.mov' and w['s']>16.0): continue
