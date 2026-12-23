@@ -6,7 +6,7 @@ base,BD,out=sys.argv[1:4]; E=json.load(open('edit.json'))
 X,Y,WW,HH,D=115,330,250,390,2.4
 # label -> (file, start second, crop filter before scaling)
 SRC={'River':('river.mp4',2.0,''),'Bottled':('bottled.mp4',3.0,''),'Well':('well.mp4',0.5,''),
-     'Chlorine':('chlorine.mp4',0.3,''),'Truck':('truck.mp4',2.0,''),'Sunlight':('sun.mp4',0.5,''),
+     'Chlorine':('chlorine.mp4',0.3,''),'Truck':('watertruck.mp4',0.0,'crop=692:1080:380:0,'),'Sunlight':('sun.mp4',0.5,''),
      'Boiling':('boil.mp4',6.5,''),'AquaCore':('@aq',11.4,'')}
 mask=f'{BD}/mask.png'; m=Image.new('L',(WW,HH),0); ImageDraw.Draw(m).rounded_rectangle((0,0,WW-1,HH-1),26,fill=255); m.save(mask)
 ins=['-i',base]; fc=[]; last='0:v'; n=1
