@@ -20,7 +20,7 @@ h1{font-size:46px;font-weight:900;letter-spacing:-1px}h1 span{color:#1fd3ff}
 .tag{font-weight:900;font-size:12px;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.25);height:fit-content}
 .sw{display:inline-block;width:22px;height:16px;border-radius:4px;margin-right:6px;vertical-align:middle}
 </style></head><body>
-<h1>Calendario <span>AquaCore</span> · 21 dic – 23 ene</h1>
+<h1>Calendario <span>AquaCore</span> · 21 dic – 31 ene</h1>
 <div class="sub">Hora de California (PT) · IG = Instagram @aquacoreglobal (sin colab: la añades tú después) · TT = TikTok · B = con gancho · A = sin gancho</div>
 <div class="leg"><span><i class="sw" style="background:#1fd3ff"></i>Tus vídeos (IG)</span><span><i class="sw" style="background:#9beeff"></i>Tus vídeos (TikTok)</span><span><i class="sw" style="background:#fff;border:1px solid #2f80d6"></i>3 stories (IG)</span><span><i class="sw" style="background:#1d2a30"></i>Otros IG</span><span><i class="sw" style="background:#232323"></i>Otros TikTok</span><span><i class="sw" style="border:1px dashed #888"></i>Borrador IA (no se publica solo)</span><span><i class="sw" style="border:2px solid #1fd3ff"></i>Trial Reel (solo no seguidores)</span></div>
 <div class="grid" id="g"></div>
@@ -36,7 +36,7 @@ const D={
 '2026-12-27':[['tt','TT','18:00','Musa']],
 '2026-12-28':[['tt','TT','10:00','Mito o realidad'],['tt','TT','18:00','Cólera']],
 '2026-12-29':[['tt','TT','18:00','Quiz 4/4']],
-'2026-12-30':[['star','IG','10:00','Drink it or not (IA)'],['st','IG','10:00','3 stories: café · pozo · puntuación'],['star tt','TT','10:00','Drink it or not (IA)']],
+'2026-12-30':[['star','IG','10:00','Drink it or not (B)'],['st','IG','10:00','3 stories: café · pozo · puntuación'],['star tt','TT','10:00','Drink it or not (B)']],
 '2027-01-02':[['star','IG','10:00','Agua embotellada (B)'],['st','IG','10:00','3 stories: sello · guardar · botellas'],['star tt','TT','10:00','Agua embotellada (B)']],
 '2027-01-07':[['star','IG','10:00','Safari: 5 países (B)'],['st','IG','10:00','3 stories: hielo · dientes · maleta'],['star tt','TT','10:00','Safari: 5 países (B)']],
 '2027-01-08':[['star','IG','10:00','Arroyo de montaña (B)'],['st','IG','10:00','3 stories: Giardia · altura · pregunta'],['star tt','TT','10:00','Arroyo de montaña (B)']],
@@ -50,7 +50,7 @@ const D={
 const g=document.getElementById('g');days.forEach(d=>g.innerHTML+=`<div class="h">${d}</div>`);
 const mon=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 let t=new Date(Date.UTC(2026,11,20));
-for(let i=0;i<35;i++){const k=t.toISOString().slice(0,10);const off=k<'2026-12-21'||k>'2027-01-23';
+for(let i=0;i<49;i++){const k=t.toISOString().slice(0,10);const off=k<'2026-12-21'||k>'2027-01-31';
   const items=(D[k]||[]).map(([c,n,h,txt])=>`<div class="p ${c} ${n==='TT'&&c==='star'?'tt':''} ${c==='tt'?'tt':(c==='ig'?'ig':'')}"><span class="tag">${n}</span><span><b>${h}</b> ${txt}</span></div>`).join('');
   g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-23'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
   t.setUTCDate(t.getUTCDate()+1);}
