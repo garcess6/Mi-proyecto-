@@ -38,9 +38,9 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 - Se hacen con código y gratis en `stories/` (ver `stories/README.md`). Color azul `#2f80d6`.
 
 ## Reels ilustrados «What's inside your water?»
-- Los días **sin** vídeo de Vicente: 1 reel ilustrado a las 10:00 (Instagram + TikTok), sin stories.
+- **2 por semana** (más 2 vídeos de Vicente hablando), a las 10:00, en días sin vídeo de Vicente (preferencia martes y sábado). Instagram + TikTok, sin stories.
 - Estilo @thebesecrets (ver `ideas-ilustrados/README.md`), hecho gratis con el motor de `video-dentro-agua/`.
-- Tarea programada «AquaCore: reels ilustrados semanales» (domingos): los hace y los propone; no programa sin un sí.
+- Tarea programada «AquaCore: reels ilustrados semanales» (domingos): los hace y **los programa sola** en Metricool (Vicente lo pidió así); él borra en Planner lo que no le guste.
 
 ## Calendario
 - `calendario/calendario.html` → se renderiza a `calendario.png/jpg`. Solo lo que se publica solo:
