@@ -62,3 +62,181 @@ Sources: WHO Diarrhoeal disease fact sheet (2024) · WHO The treatment of diarrh
 ```
 #SafeWater #ORS #PublicHealth #LearnOnTikTok #AquaCore
 ```
+
+## Enero 2027 (semanas del 4 al 31)
+Vicente pidió programar el mes entero. Todos a las 10:00 (California), en Instagram y TikTok. TikTok lleva además #LearnOnTikTok.
+
+### «The worm inside a leg» — miércoles 6 ene
+- **Estado:** programado (IG 487118979 · TT 487118990)
+- **Vídeo:** `video-dentro-gusano/reel.mp4` (fuentes en su README)
+
+```
+This worm can grow up to 1 meter long. Inside a human leg. 🪱💧
+
+It starts with a drink from a pond. No vaccine. No cure.
+
+And still:
+📍 Mid-1980s: about 3.5 million cases
+📍 2025: 10 cases
+
+How? Clean wells, people on watch, and a piece of cloth that filters the water.
+
+Had you ever heard of it? 👇
+📤 Send this to someone who loves good news.
+
+Sources: WHO Dracunculiasis fact sheet · WHO Weekly Epidemiological Record, May 2026 · AI voice
+
+#SafeWater #GuineaWorm #GlobalHealth #GoodNews #AquaCore
+```
+
+### «What boiling really does» — sábado 9 ene
+- **Estado:** programado (IG 487119026 · TT 487119041)
+- **Vídeo:** `video-dentro-hervir/reel.mp4` (fuentes en su README)
+
+```
+It's not the bubbles that make water safe. 🔥💧
+
+✅ Above 65 °C, 90% of bacteria die in less than a minute
+✅ A rolling boil is the sign you can see. No thermometer
+❌ It doesn't take out mud
+❌ Boil it too long and nitrate gets more concentrated
+⚠️ Once it's cool, nothing protects it
+
+Take it off the heat. Let it cool. Keep it covered. No ice.
+
+Do you cover your boiled water? 👇
+📤 Send this to someone who boils their water.
+
+Sources: WHO Boil Water technical brief · WHO Guidelines for Drinking-water Quality · AI voice
+
+#SafeWater #BoilWater #WaterFacts #WaterTips #AquaCore
+```
+
+### «The map that found the water» — martes 12 ene
+- **Estado:** programado (IG 487119057 · TT 487119069)
+- **Vídeo:** `video-dentro-snow/reel.mp4` (fuentes en su README)
+
+```
+London, 1854. 500 people die of cholera within 250 yards. 🗺️💧
+
+Many blamed the air. One doctor asked a different question: where does your water come from?
+
+His name was John Snow (yes, really). And his map pointed to one pump, on Broad Street.
+
+The germ was isolated about 30 years later.
+
+Did you know this story? 👇
+📤 Send this to someone who loves history.
+
+Sources: WHO Assessing Microbial Safety of Drinking Water · WHO Basic Epidemiology · AI voice
+
+#SafeWater #History #JohnSnow #Cholera #AquaCore
+```
+
+### «Look under the well» — viernes 15 ene
+- **Estado:** programado (IG 487119095 · TT 487119112)
+- **Vídeo:** `video-dentro-pozo/reel.mp4` (fuentes en su README)
+
+```
+This well looks fine. Now look under the ground. 🕳️💧
+
+📏 At least 30 meters between a well and a latrine
+📏 At least 1.5 meters between the bottom of the pit and the groundwater
+🐄 30 meters from where cattle gather too
+
+And even that is not a guarantee. Sand, gravel and cracked rock need more space.
+
+Clear water doesn't mean safe water. Have you ever drunk from a well? 👇
+📤 Send this to someone with a well at home.
+
+Sources: WHO Linking technology choice with operation and maintenance · WHO WASH standards for schools · WHO WASH and waste management for COVID-19 · AI voice
+
+#SafeWater #WaterWell #Groundwater #WASH #AquaCore
+```
+
+### «Cholera, step by step» — miércoles 20 ene
+- **Estado:** programado (IG 487119146 · TT 487119163)
+- **Vídeo:** `video-dentro-colera/reel.mp4` (fuentes en su README)
+
+```
+Cholera can kill in hours. And it can start with a glass of water. 🦠💧
+
+⏱️ Symptoms: 12 hours to 5 days later
+😶 Most people feel nothing, but can still spread it
+❌ Without treatment, as many as half of the patients may die
+✅ With treatment, less than 1%
+
+Water, salt and sugar. And a drip and antibiotics in severe cases.
+
+Safe water shouldn't depend on where you're born. Did you expect that difference? 👇
+📤 Send this so more people know.
+
+Sources: WHO Cholera fact sheet (2026) · WHO Vibrio cholerae background document · Educational, not medical advice · AI voice
+
+#SafeWater #Cholera #PublicHealth #WASH #AquaCore
+```
+
+### «The route of rainwater» — sábado 23 ene
+- **Estado:** programado (IG 487119201 · TT 487119227)
+- **Vídeo:** `video-dentro-lluvia/reel.mp4` (fuentes en su README)
+
+```
+Rainwater looks clean. Look at the route it takes. 🌧️🏠
+
+1️⃣ Roof: bird droppings, insects, dust, leaves
+2️⃣ First rain: let the first 20–25 liters go
+3️⃣ Mesh: stops leaves, not bacteria
+4️⃣ Tank: cover it, or mosquitoes move in
+5️⃣ Bucket: one dirty bucket ruins all the work
+
+Going to drink it? Disinfect it first.
+
+Would you drink rainwater? 👇
+📤 Send this to someone who collects rain.
+
+Sources: WHO Guidelines for Drinking-water Quality · WHO Compendium of drinking-water systems and technologies · AI voice
+
+#SafeWater #Rainwater #RainwaterHarvesting #WaterTips #AquaCore
+```
+
+### «It's in the pipe» — jueves 28 ene
+- **Estado:** programado (IG 487119252 · TT 487119279)
+- **Vídeo:** `video-dentro-plomo/reel.mp4` (fuentes en su README)
+
+```
+Your water can be clean at the plant and pick up lead on the way to your kitchen. 🚰
+
+⚠️ It can come from old pipes, solder and taps
+⏱️ The longer water sits in the pipe, the more it can take
+👶 Young children can absorb 4–5 times more than adults
+📏 WHO guideline: 10 micrograms per liter. As low as possible is better
+
+No level of lead is known to be safe. The real fix is taking out the pipe.
+
+Do you know what your pipes are made of? 👇
+📤 Send this to someone in an old building.
+
+Sources: WHO Lead poisoning fact sheet (2026) · WHO Guidelines for Drinking-water Quality · AI voice
+
+#SafeWater #Lead #TapWater #WaterQuality #AquaCore
+```
+
+### «Nobody checks the ice» — sábado 30 ene
+- **Estado:** programado (IG 487119315 · TT 487119331)
+- **Vídeo:** `video-dentro-hielo/reel.mp4` (fuentes en su README)
+
+```
+You ordered sealed bottled water. And then they added ice. 🧊✈️
+
+❌ Freezing doesn't kill everything. For many bacteria, it's a pause button
+✅ Ice only if it was made from safe water
+🪥 Don't trust the water? Don't brush your teeth with it
+🔥 Boiled water? Let it cool on its own, without ice
+
+Do you ask for your drink without ice when you travel? 👇
+📤 Send this to your travel buddy.
+
+Sources: WHO Guidelines for Drinking-water Quality (travellers) · WHO Basic Food Safety for Health Workers · AI voice
+
+#SafeWater #TravelTips #TravelHealth #Ice #AquaCore
+```
