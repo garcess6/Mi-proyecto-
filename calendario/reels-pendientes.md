@@ -1,13 +1,12 @@
-# Reels ilustrados pendientes de aprobación
+# Reels ilustrados: aprobación de Vicente
 
-**No están programados en Metricool.** Se programan cuando Vicente dé el visto bueno.
-No aparecen en `calendario.html` porque todavía no se publican solos.
+Cada reel se programa en Metricool cuando Vicente da el visto bueno; entonces pasa a `calendario.html`.
 
 ## Semana del 28 dic 2026 al 3 ene 2027
 Días elegidos: libres de vídeo de Vicente (30 dic y 2 ene) y de otros posts (hay TikToks el 28 y el 29).
 
 ### 1. «6 hours in the sun» — jueves 31 dic, 10:00 (California)
-- **Estado:** pendiente de aprobación
+- **Estado:** aprobado y programado (IG 487075769 · TT 487075790)
 - **Vídeo:** `video-dentro-sol/reel.mp4`
 - **Fuentes:** WHO (Compendium of drinking-water systems, ficha H.9 · Household water treatment after emergencies · Managing Water in the Home)
 
@@ -36,7 +35,7 @@ Sources: WHO Compendium of drinking-water systems and technologies · WHO Househ
 ```
 
 ### 2. «Sugar, salt and clean water» — domingo 3 ene, 10:00 (California)
-- **Estado:** pendiente de aprobación
+- **Estado:** aprobado y programado (IG 487075834 · TT 487075854)
 - **Vídeo:** `video-dentro-suero/reel.mp4`
 - **Fuentes:** WHO (Production of the new ORS · The treatment of diarrhoea · ficha Diarrhoeal disease)
 
