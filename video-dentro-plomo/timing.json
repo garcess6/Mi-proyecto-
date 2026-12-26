@@ -1,0 +1,51 @@
+{
+ "beats": [
+  {
+   "scene": "tap",
+   "say": "Did you know your water can be clean at the plant, and pick up a toxic metal on the way to your kitchen?",
+   "s": 0.35,
+   "e": 5.817
+  },
+  {
+   "scene": "pipe",
+   "say": "It's lead. It's in some old pipes, in solder, and in some taps. And water slowly dissolves it.",
+   "s": 6.217,
+   "e": 11.949
+  },
+  {
+   "scene": "tea",
+   "say": "The longer the water sits in the pipe, the more it can take. Like a tea bag you forgot in the cup.",
+   "s": 12.349,
+   "e": 17.896
+  },
+  {
+   "scene": "body",
+   "say": "Inside your body, it goes to the brain, the liver and the kidneys. And it stays in your teeth and bones.",
+   "s": 18.296,
+   "e": 24.444
+  },
+  {
+   "scene": "kids",
+   "say": "Young children can absorb four to five times more than adults.",
+   "tag": "4–5×",
+   "tagAt": 1.4,
+   "s": 24.844,
+   "e": 28.402
+  },
+  {
+   "scene": "level",
+   "say": "The W.H.O. says no level of lead is known to be safe. Its guideline for water is ten micrograms per liter. As low as possible is better.",
+   "tag": "10 µg/L",
+   "tagAt": 5.2,
+   "s": 28.802,
+   "e": 38.714
+  },
+  {
+   "scene": "end",
+   "say": "So the real fix isn't in the glass. It's in the wall. Take out the pipe.",
+   "s": 39.114,
+   "e": 43.558
+  }
+ ],
+ "total": 44.958
+}

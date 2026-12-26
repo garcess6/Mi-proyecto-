@@ -1,0 +1,10 @@
+{"beats":[
+{"scene": "pot", "say": "Boiling water. You think it's the bubbles that make it safe. It's not what you think."},
+{"scene": "thermo", "say": "Bacteria don't need a hundred degrees. Above sixty-five, ninety percent of them die in less than a minute.", "tag": "> 65 °C", "tagAt": 2.6},
+{"scene": "egg", "say": "Think of an egg in a hot pan. The heat changes it, and there's no way back."},
+{"scene": "roll", "say": "So why wait for a rolling boil? Because you can see it. No thermometer needed.", "tag": "100 °C"},
+{"scene": "notdo", "say": "But boiling doesn't take out the mud. And if you boil it too long, chemicals like nitrate get more concentrated."},
+{"scene": "cup", "say": "Then comes the real mistake. Once it cools down, nothing protects it. One dirty cup, and germs are back."},
+{"scene": "lid", "say": "So take it off the heat, let it cool on its own, and keep it covered. No ice."},
+{"scene": "end", "say": "The fire makes it safe once. The lid keeps it safe."}
+]}

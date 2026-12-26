@@ -1,0 +1,10 @@
+{"beats":[
+{"scene": "well", "say": "This well looks perfectly fine. Now look under the ground."},
+{"scene": "under", "say": "A few steps away, there's a latrine. Up here, they're two different places. Down there, they're neighbors."},
+{"scene": "coffee", "say": "Think of the soil as a coffee filter. The less soil in between, the more gets through."},
+{"scene": "dist", "say": "So how far is far enough? W.H.O. guides say at least thirty meters.", "tag": "30 m", "tagAt": 3.0},
+{"scene": "depth", "say": "And the bottom of the pit should stay at least one and a half meters above the groundwater.", "tag": "1.5 m", "tagAt": 2.2},
+{"scene": "cows", "say": "Same for animals. A place where cattle gather can contaminate a well too. Thirty meters again.", "tag": "30 m", "tagAt": 4.6},
+{"scene": "crack", "say": "And even that is not a guarantee. In coarse sand, gravel or cracked rock, you need more space."},
+{"scene": "end", "say": "The water looks the same. It tastes the same. It just has a neighbor you can't see."}
+]}

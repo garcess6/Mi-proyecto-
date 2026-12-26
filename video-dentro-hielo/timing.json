@@ -1,0 +1,55 @@
+{
+ "beats": [
+  {
+   "scene": "glass",
+   "say": "You're traveling. You order sealed bottled water. And then, they add ice.",
+   "s": 0.35,
+   "e": 4.587
+  },
+  {
+   "scene": "cube",
+   "say": "Look inside the cube. If the water was bad, the ice is bad too. It looks clean. So did the water.",
+   "s": 4.987,
+   "e": 11.259
+  },
+  {
+   "scene": "pause",
+   "say": "Because freezing doesn't kill everything. The cold only stops them from growing. For many bacteria, it's just a pause button.",
+   "tag": "0 °C",
+   "tagAt": 0.4,
+   "s": 11.659,
+   "e": 19.473
+  },
+  {
+   "scene": "melt",
+   "say": "Then the ice melts in your drink. And someone presses play.",
+   "s": 19.873,
+   "e": 23.264
+  },
+  {
+   "scene": "rule",
+   "say": "The W.H.O. advice is simple. No ice, unless it was made from safe water.",
+   "s": 23.664,
+   "e": 29.252
+  },
+  {
+   "scene": "brush",
+   "say": "Same with your toothbrush. If you don't trust the water, don't brush your teeth with it.",
+   "s": 29.652,
+   "e": 34.09
+  },
+  {
+   "scene": "boil",
+   "say": "And if you boil your water, let it cool down on its own. Don't add ice to go faster.",
+   "s": 34.49,
+   "e": 39.629
+  },
+  {
+   "scene": "end",
+   "say": "You checked the bottle. You checked the seal. Nobody checks the ice.",
+   "s": 40.029,
+   "e": 43.905
+  }
+ ],
+ "total": 45.305
+}

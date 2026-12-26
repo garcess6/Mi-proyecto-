@@ -1,0 +1,59 @@
+{
+ "beats": [
+  {
+   "scene": "well",
+   "say": "This well looks perfectly fine. Now look under the ground.",
+   "s": 0.35,
+   "e": 3.657
+  },
+  {
+   "scene": "under",
+   "say": "A few steps away, there's a latrine. Up here, they're two different places. Down there, they're neighbors.",
+   "s": 4.057,
+   "e": 10.027
+  },
+  {
+   "scene": "coffee",
+   "say": "Think of the soil as a coffee filter. The less soil in between, the more gets through.",
+   "s": 10.427,
+   "e": 15.197
+  },
+  {
+   "scene": "dist",
+   "say": "So how far is far enough? W.H.O. guides say at least thirty meters.",
+   "tag": "30 m",
+   "tagAt": 3.0,
+   "s": 15.597,
+   "e": 20.459
+  },
+  {
+   "scene": "depth",
+   "say": "And the bottom of the pit should stay at least one and a half meters above the groundwater.",
+   "tag": "1.5 m",
+   "tagAt": 2.2,
+   "s": 20.859,
+   "e": 25.392
+  },
+  {
+   "scene": "cows",
+   "say": "Same for animals. A place where cattle gather can contaminate a well too. Thirty meters again.",
+   "tag": "30 m",
+   "tagAt": 4.6,
+   "s": 25.792,
+   "e": 31.948
+  },
+  {
+   "scene": "crack",
+   "say": "And even that is not a guarantee. In coarse sand, gravel or cracked rock, you need more space.",
+   "s": 32.348,
+   "e": 38.425
+  },
+  {
+   "scene": "end",
+   "say": "The water looks the same. It tastes the same. It just has a neighbor you can't see.",
+   "s": 38.825,
+   "e": 43.851
+  }
+ ],
+ "total": 45.251
+}

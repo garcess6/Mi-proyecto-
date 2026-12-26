@@ -1,0 +1,9 @@
+{"beats":[
+{"scene": "leg", "say": "This worm can grow up to one meter long. Inside a human leg.", "tag": "60–100 cm", "tagAt": 1.2},
+{"scene": "pond", "say": "It starts with a drink from a pond. The water hides tiny fleas. And the fleas carry the larvae."},
+{"scene": "leg", "say": "About a year later, the worm comes out. Slowly. Through a burning blister.", "tag": "10–14 months"},
+{"scene": "loop", "say": "People put the leg in water to calm the pain. That's the trap. The worm releases thousands of larvae, and it all starts again."},
+{"scene": "cloth", "say": "There's no vaccine, and no cure. So how do you stop it? With clean wells, people on watch, and a piece of cloth. The water goes through. The fleas don't."},
+{"scene": "count", "say": "In the mid eighties, there were about three and a half million cases. In twenty twenty-five, there were ten.", "tag": "≈ 3,500,000", "tag2": "10", "tag2At": 5.0},
+{"scene": "end", "say": "Not ten million. Ten people. And a piece of cloth helped do that."}
+]}
