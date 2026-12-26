@@ -1,0 +1,150 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#041218;font-family:Inter,system-ui,sans-serif}
+#cap{position:absolute;left:0;right:0;top:1330px;text-align:center;color:#fff;font-weight:800;font-size:84px;letter-spacing:-1px;text-shadow:0 4px 22px #000c,0 0 2px #000}
+#tag{position:absolute;left:50%;top:250px;transform:translateX(-50%);background:#0b2630ee;border:3px solid #1fd3ff;color:#fff;border-radius:22px;padding:16px 34px;font:800 70px Inter,sans-serif;white-space:nowrap;box-shadow:0 0 40px #1fd3ff55;opacity:0}
+#handle{position:absolute;left:0;right:0;top:1450px;text-align:center;color:#1fd3ff;font:800 60px Inter,sans-serif;opacity:0}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#14424d"/><stop offset=".6" stop-color="#0a2a33"/><stop offset="1" stop-color="#041218"/></radialGradient>
+ <linearGradient id="ray" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient>
+ <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#bfefff" stop-opacity=".35"/><stop offset=".15" stop-color="#bfefff" stop-opacity=".08"/><stop offset=".85" stop-color="#bfefff" stop-opacity=".06"/><stop offset="1" stop-color="#bfefff" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcf0" stop-opacity=".55"/><stop offset="1" stop-color="#1b7d97" stop-opacity=".78"/></linearGradient>
+ <radialGradient id="lens" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#1d5d6b"/><stop offset="1" stop-color="#0b2c35"/></radialGradient>
+ <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d2b"/><stop offset="1" stop-color="#2c1d15"/></linearGradient>
+ <linearGradient id="aq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fae"/><stop offset="1" stop-color="#145a70"/></linearGradient>
+ <radialGradient id="plume"><stop offset="0" stop-color="#7a5a1e" stop-opacity=".95"/><stop offset="1" stop-color="#7a5a1e" stop-opacity="0"/></radialGradient>
+ <radialGradient id="agar" cx="45%" cy="40%"><stop offset="0" stop-color="#f6e3b0"/><stop offset="1" stop-color="#d9b977"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+ <g id="bact"><rect x="-55" y="-20" width="110" height="40" rx="20" fill="#7fe3c4" stroke="#c9fff0" stroke-width="3"/><path d="M55 0 q22 -14 40 0 t38 0" stroke="#c9fff0" stroke-width="3" fill="none"/><ellipse cx="-20" cy="-6" rx="18" ry="5" fill="#fff" opacity=".35"/></g>
+ <g id="glassG">
+  <ellipse cx="0" cy="590" rx="175" ry="26" fill="#000" opacity=".45"/>
+  <path d="M-180 0 L-145 570 Q0 610 145 570 L180 0 Z" fill="url(#glass)" stroke="#d8f6ff" stroke-opacity=".6" stroke-width="4"/>
+  <path d="M-166 200 L-145 570 Q0 610 145 570 L166 200 Q0 228 -166 200Z" fill="url(#water)"/>
+  <ellipse cx="0" cy="202" rx="166" ry="22" fill="#bff3ff" opacity=".55"/>
+  <path d="M-152 30 L-122 550" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="0" cy="0" rx="180" ry="26" fill="none" stroke="#d8f6ff" stroke-opacity=".7" stroke-width="4"/>
+ </g>
+ <g id="person"><circle cx="0" cy="-34" r="16"/><path d="M-22 30 v-28 a22 22 0 0 1 44 0 v28z"/></g>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<g id="rays"><polygon points="1080,0 860,0 240,1300 520,1300" fill="url(#ray)"/><polygon points="1080,120 1080,0 700,1100 850,1100" fill="url(#ray)" opacity=".6"/><ellipse cx="1000" cy="80" rx="160" ry="120" fill="#ffe7b0" opacity=".35" filter="url(#soft)"/></g>
+<g id="table"><rect x="0" y="1250" width="1080" height="700" fill="#05141a"/><rect x="0" y="1246" width="1080" height="6" fill="#1fd3ff" opacity=".25"/></g>
+
+<g class="sc" id="sc-glass"><g class="cam"><use href="#glassG" x="540" y="660"/><circle id="g-dot" cx="600" cy="1050" r="0" fill="none" stroke="#1fd3ff" stroke-width="5" filter="url(#glow)"/></g></g>
+
+<g class="sc" id="sc-lens"><g class="cam">
+ <use href="#glassG" transform="translate(300 760) scale(.8)"/>
+ <circle cx="390" cy="1060" r="34" fill="none" stroke="#1fd3ff" stroke-width="4" filter="url(#glow)"/>
+ <line x1="410" y1="1032" x2="560" y2="840" stroke="#1fd3ff" stroke-width="3" stroke-dasharray="10 10"/>
+ <g id="lensg"><circle cx="680" cy="640" r="300" fill="url(#lens)"/>
+  <clipPath id="lc"><circle cx="680" cy="640" r="300"/></clipPath>
+  <g clip-path="url(#lc)" id="bacts"></g>
+  <circle cx="680" cy="640" r="300" fill="none" stroke="#1fd3ff" stroke-width="9" filter="url(#glow)"/>
+  <path d="M480 470 A260 260 0 0 1 640 360" stroke="#fff" stroke-opacity=".45" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+</g></g>
+
+<g class="sc" id="sc-ground"><g class="cam">
+ <rect x="0" y="560" width="1080" height="700" fill="url(#soil)"/>
+ <rect x="0" y="540" width="1080" height="26" fill="#3f6b3a"/>
+ <rect x="0" y="1010" width="1080" height="910" fill="url(#aq)"/>
+ <path d="M0 1010 Q270 995 540 1010 T1080 1010" fill="none" stroke="#9fe6ff" stroke-width="4" opacity=".7"/>
+ <!-- latrine -->
+ <path d="M120 540 v-190 h170 v190z" fill="#8a6a4a" stroke="#3a2a1d" stroke-width="5"/><path d="M100 350 l105 -70 l105 70z" fill="#6b4f36" stroke="#3a2a1d" stroke-width="5"/><rect x="180" y="420" width="50" height="120" fill="#3a2a1d"/>
+ <rect x="150" y="566" width="110" height="200" fill="#2a1a10" stroke="#1a100a" stroke-width="4"/>
+ <ellipse id="pl" cx="205" cy="760" rx="10" ry="10" fill="url(#plume)"/>
+ <!-- cow-ish animal -->
+ <g transform="translate(470 470)" fill="#d9cbb5" stroke="#3a2a1d" stroke-width="4"><rect x="-60" y="-30" width="120" height="60" rx="26"/><rect x="50" y="-48" width="46" height="40" rx="14"/><rect x="-50" y="26" width="14" height="44"/><rect x="34" y="26" width="14" height="44"/><circle cx="-20" cy="-4" r="10" fill="#3a2a1d"/></g>
+ <!-- well -->
+ <rect x="800" y="440" width="140" height="100" fill="#8c8c8c" stroke="#444" stroke-width="5"/><line x1="790" y1="380" x2="950" y2="380" stroke="#555" stroke-width="10"/><line x1="800" y1="380" x2="800" y2="440" stroke="#555" stroke-width="8"/><line x1="940" y1="380" x2="940" y2="440" stroke="#555" stroke-width="8"/>
+ <rect x="830" y="566" width="80" height="560" fill="#0d1f26" stroke="#6b6b6b" stroke-width="6"/>
+ <rect x="830" y="1010" width="80" height="116" fill="#2a8fae" opacity=".8"/>
+ <g id="flow"></g>
+ <path id="arr" d="M300 900 Q560 980 800 1040" fill="none" stroke="#ffcf6b" stroke-width="7" stroke-dasharray="18 14" opacity="0"/>
+</g></g>
+
+<g class="sc" id="sc-lab"><g class="cam">
+ <!-- funnel + flask -->
+ <path d="M300 420 h300 l-110 220 v40 h-80 v-40z" fill="#bfefff22" stroke="#d8f6ff" stroke-width="5"/>
+ <rect x="330" y="440" width="240" height="20" rx="6" fill="#f4f4f4" opacity=".85"/>
+ <path id="lab-water" d="M310 425 h280 l-10 20 h-260z" fill="#7fdcf0" opacity=".7"/>
+ <path d="M380 680 v60 l-110 260 q-10 40 30 40 h300 q40 0 30 -40 l-110 -260 v-60" fill="#bfefff18" stroke="#d8f6ff" stroke-width="5"/>
+ <path id="flask-w" d="M290 960 q-6 40 20 40 h280 q26 0 20 -40z" fill="#7fdcf0" opacity=".6"/>
+ <circle id="drop" cx="450" cy="700" r="10" fill="#7fdcf0"/>
+ <!-- incubator -->
+ <g id="incu" opacity="0"><rect x="640" y="600" width="330" height="400" rx="26" fill="#13343e" stroke="#1fd3ff" stroke-width="5"/><rect x="670" y="650" width="270" height="200" rx="14" fill="#0b2028"/>
+  <ellipse cx="805" cy="790" rx="95" ry="26" fill="url(#agar)" stroke="#fff" stroke-width="3"/>
+  <text x="805" y="940" fill="#ffcf6b" font-size="56" font-weight="800" text-anchor="middle">35 °C</text></g>
+</g></g>
+
+<g class="sc" id="sc-dish"><g class="cam">
+ <g transform="translate(300 760)"><circle r="190" fill="#ffffff22" stroke="#e8fbff" stroke-width="6"/><circle r="170" fill="url(#agar)"/><text y="270" fill="#9fdcec" font-size="46" font-weight="700" text-anchor="middle">safe</text></g>
+ <g transform="translate(780 760)"><circle r="190" fill="#ffffff22" stroke="#e8fbff" stroke-width="6"/><circle r="170" fill="url(#agar)"/><g id="cols"></g><text y="270" fill="#ffb36b" font-size="46" font-weight="700" text-anchor="middle">contaminated</text></g>
+</g></g>
+
+<g class="sc" id="sc-sick"><g class="cam"><use href="#glassG" x="540" y="560"/>
+ <g id="dz" font-size="54" font-weight="800" text-anchor="middle">
+  <g transform="translate(250 470)"><rect x="-150" y="-50" width="300" height="80" rx="40" fill="#3a1414e6" stroke="#ff7a6b" stroke-width="4"/><text y="12" fill="#fff">diarrhea</text></g>
+  <g transform="translate(830 640)"><rect x="-140" y="-50" width="280" height="80" rx="40" fill="#3a1414e6" stroke="#ff7a6b" stroke-width="4"/><text y="12" fill="#fff">cholera</text></g>
+  <g transform="translate(260 880)"><rect x="-140" y="-50" width="280" height="80" rx="40" fill="#3a1414e6" stroke="#ff7a6b" stroke-width="4"/><text y="12" fill="#fff">typhoid</text></g>
+ </g>
+</g></g>
+
+<g class="sc" id="sc-people"><g class="cam"><g id="ppl"></g></g></g>
+
+<g class="sc" id="sc-end"><g class="cam"><use href="#glassG" x="540" y="660"/></g></g>
+</svg>
+<div id="tag"></div><div id="cap"></div><div id="handle">Clear isn't clean.</div>
+<script>
+const T=/*TIMING*/null, W=/*WORDS*/null, NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id), el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// words: merge "E." + "coli", fix "1 .7"
+let words=[];W.forEach(w=>{let x=w.w;const pv=words[words.length-1];if(pv&&(pv.w==='E.'||/^\.\d/.test(x))){pv.w+=(pv.w==='E.'?' ':'')+x;pv.e=w.e;return}words.push({...w})});
+words.forEach(w=>w.w=w.w.replace(/[,.:]+$/,'').replace(/^WHO$/,'WHO'));
+// bacteria
+const B=[[560,560,-25],[720,470,30],[650,700,8],[820,640,-50],[540,760,60],[740,820,-15],[880,500,70]];
+const bs=B.map(([x,y,r])=>el('use',{href:'#bact'},$('bacts')));
+// colonies
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+const C=[...Array(38)].map(()=>{const a=rnd()*6.28,r=Math.sqrt(rnd())*150;return[Math.cos(a)*r,Math.sin(a)*r,6+rnd()*10,rnd()]});
+const cs=C.map(([x,y,r])=>el('circle',{cx:x,cy:y,r,fill:'#1f6fd6',stroke:'#0b3a7a','stroke-width':2},$('cols')));
+// flow bacteria (ground)
+const fl=[...Array(9)].map(()=>el('circle',{r:9,fill:'#7fe3c4',stroke:'#c9fff0','stroke-width':2},$('flow')));
+// people grid 5 cols x 10 rows
+const P=[];for(let r=0;r<10;r++)for(let c=0;c<5;c++){P.push(el('use',{href:'#person',x:230+c*155,y:330+r*95,fill:'#4c6a73'},$('ppl')))}
+const hiIdx=[2,8,11,19,23,27,34,36,42,48];
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const scenes=['glass','lens','ground','lab','dish','sick','people','end'];
+function render(t){
+ const bi=Math.max(0,T.beats.findLastIndex(b=>b.s<=t+0.15)), b=T.beats[bi], sc=b.scene;
+ let s0=bi;while(s0>0&&T.beats[s0-1].scene===sc)s0--; const st=T.beats[s0].s-0.15, lt=t-st;
+ let se=bi;while(se<T.beats.length-1&&T.beats[se+1].scene===sc)se++; const dur=(se<T.beats.length-1?T.beats[se+1].s:T.total)-st;
+ const prev=s0>0?T.beats[s0-1].scene:null, fade=ease(lt/0.45);
+ scenes.forEach(n=>{const g=$('sc-'+n);g.style.opacity=n===sc?fade:(n===prev?1-fade:0)});
+ // camera push-in (slow, around center)
+ document.querySelectorAll('#sc-'+sc+' .cam').forEach(c=>{const k=1+0.06*Math.min(1,lt/dur);c.setAttribute('transform',`translate(540 760) scale(${k}) translate(-540 -760)`)});
+ $('table').style.opacity=['glass','sick','end'].includes(sc)?1:(sc==='lens'?1:0);
+ $('rays').style.opacity=sc==='ground'?.35:1;
+ // per-scene
+ if(sc==='glass'){$('g-dot').setAttribute('r',Math.max(0,(lt-dur+1.2)/0.5)*30>30?30:Math.max(0,(lt-dur+1.2)/0.5)*30)}
+ if(sc==='lens'){const k=ease(lt/0.7);$('lensg').setAttribute('transform',`translate(680 640) scale(${k}) translate(-680 -640)`);
+  bs.forEach((u,i)=>{const [x,y,r]=B[i];const w=Math.sin(t*2+i)*6;u.setAttribute('transform',`translate(${x+Math.sin(t*.7+i)*14} ${y+Math.cos(t*.6+i*2)*12}) rotate(${r+w})`)})}
+ if(sc==='ground'){const k=ease((lt-0.8)/3);$('pl').setAttribute('rx',10+300*k);$('pl').setAttribute('ry',10+170*k);$('pl').setAttribute('cx',205+150*k);$('pl').setAttribute('cy',760+140*k);
+  $('arr').style.opacity=ease((lt-3.5)/0.6);$('arr').setAttribute('stroke-dashoffset',-t*40);
+  fl.forEach((c,i)=>{const p=((lt-3.5)*0.18+i/9)%1;const on=lt>3.5;const x=300+500*p,y=900+140*p-Math.sin(p*3.14)*40;c.setAttribute('cx',x);c.setAttribute('cy',y);c.style.opacity=on?1:0})}
+ if(sc==='lab'){const p=(lt*1.6)%1;$('drop').setAttribute('cy',690+p*260);$('drop').style.opacity=lt<dur-3?1:0;
+  $('lab-water').style.opacity=.7*(1-Math.min(1,lt/8));$('flask-w').setAttribute('transform',`translate(0 ${-0})`);
+  $('incu').style.opacity=ease((lt-(T.beats[s0+1].s-st)-2.2)/0.6)}
+ if(sc==='dish'){cs.forEach((c,i)=>{const a=ease((lt-0.6-C[i][3]*2.2)/0.4);c.setAttribute('r',C[i][2]*a)})}
+ if(sc==='sick'){[...$('dz').children].forEach((g,i)=>{const a=ease((lt-1.2-i*0.7)/0.35);g.style.opacity=a})}
+ if(sc==='people'){P.forEach((u,i)=>{const h=hiIdx.indexOf(i);const on=h>=0&&lt>0.8+h*0.18;u.setAttribute('fill',on?'#1fd3ff':'#4c6a73')})}
+ // tag
+ const tg=$('tag');if(b.tag){const a=ease((t-b.s-0.25)/0.3);tg.textContent=b.tag;tg.style.opacity=a;tg.style.transform=`translateX(-50%) scale(${0.85+0.15*a})`;tg.style.top=(sc==='people'?'160px':'190px')}else tg.style.opacity=0;
+ // caption: one word
+ const w=words.findLast(w=>w.s<=t+0.05);$('cap').textContent=(w&&t<w.e+0.35)?w.w:'';
+ $('handle').style.opacity=sc==='end'?ease((t-(T.total-3.2))/0.5):0;
+}
+window.render=render;window.READY=true;
+</script></body></html>

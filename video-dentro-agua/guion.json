@@ -1,0 +1,12 @@
+{"beats":[
+{"scene":"glass","say":"This glass of water looks perfectly clean. And that's exactly the problem."},
+{"scene":"lens","say":"Zoom in a thousand times, and you might find this."},
+{"scene":"lens","say":"E. coli. One to two thousandths of a millimeter long. You can't see it, smell it, or taste it.","tag":"1–2 µm"},
+{"scene":"ground","say":"It lives in the gut of people and animals. So when it's in water, it means one thing: feces got in."},
+{"scene":"lab","say":"That's why labs don't hunt for every germ. They look for E. coli."},
+{"scene":"lab","say":"They pass a hundred milliliters through a filter that bacteria can't get through, and keep it warm for about a day.","tag":"100 mL · 24 h"},
+{"scene":"dish","say":"Every dot that grows is a colony. The W.H.O. rule for drinking water: zero E. coli in any hundred milliliters.","tag":"0 / 100 mL"},
+{"scene":"sick","say":"Because water like this can carry diarrhea, cholera and typhoid."},
+{"scene":"people","say":"At least one point seven billion people drink from a source contaminated with feces.","tag":"1.7 billion"},
+{"scene":"end","say":"And almost all of them see exactly what you see. Water that looks perfectly clean."}
+]}
