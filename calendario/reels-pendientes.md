@@ -64,12 +64,12 @@ Sources: WHO Diarrhoeal disease fact sheet (2024) · WHO The treatment of diarrh
 ```
 
 ## Enero 2027 (semanas del 4 al 31)
-**OJO: los 8 están YA PROGRAMADOS en Metricool, pero Vicente aún no los ha aprobado después de verlos.** Pidió programar el mes entero antes de que estuvieran hechos, y se programaron sin esperar a que los viera (la regla de «Aprobación» de CLAUDE.md pide lo contrario). El primero sale el 6 ene. Falta su visto bueno, vídeo a vídeo. El 26 dic respondió «sii» a dejar programados los 8 o pasarlos a borrador, y a poner las portadas: se dejaron programados, pero no dijo cuál de las dos opciones ni confirmó haberlos visto. Las 10 portadas (`portadas/ilustrados/`) las aprobó y ya están puestas en Instagram y TikTok, también en los dos reels de arriba.
+**Aprobados por Vicente el 26 dic 2026, los 8, después de recibirlos.** Programados en Metricool y con portada (`portadas/ilustrados/`) en Instagram y TikTok, igual que los dos reels de arriba.
 
 Detalles: Todos a las 10:00 (California), en Instagram y TikTok. TikTok lleva además #LearnOnTikTok.
 
 ### «The worm inside a leg» — miércoles 6 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171083 · TT 487171105)
+- **Estado:** aprobado y programado (IG 487171083 · TT 487171105)
 - **Vídeo:** `video-dentro-gusano/reel.mp4` (fuentes en su README)
 
 ```
@@ -92,7 +92,7 @@ Sources: WHO Dracunculiasis fact sheet · WHO Weekly Epidemiological Record, May
 ```
 
 ### «What boiling really does» — sábado 9 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171129 · TT 487171143)
+- **Estado:** aprobado y programado (IG 487171129 · TT 487171143)
 - **Vídeo:** `video-dentro-hervir/reel.mp4` (fuentes en su README)
 
 ```
@@ -115,7 +115,7 @@ Sources: WHO Boil Water technical brief · WHO Guidelines for Drinking-water Qua
 ```
 
 ### «The map that found the water» — martes 12 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171159 · TT 487171176)
+- **Estado:** aprobado y programado (IG 487171159 · TT 487171176)
 - **Vídeo:** `video-dentro-snow/reel.mp4` (fuentes en su README)
 
 ```
@@ -136,7 +136,7 @@ Sources: WHO Assessing Microbial Safety of Drinking Water · WHO Basic Epidemiol
 ```
 
 ### «Look under the well» — viernes 15 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171198 · TT 487171217)
+- **Estado:** aprobado y programado (IG 487171198 · TT 487171217)
 - **Vídeo:** `video-dentro-pozo/reel.mp4` (fuentes en su README)
 
 ```
@@ -157,7 +157,7 @@ Sources: WHO Linking technology choice with operation and maintenance · WHO WAS
 ```
 
 ### «Cholera, step by step» — miércoles 20 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171237 · TT 487171252)
+- **Estado:** aprobado y programado (IG 487171237 · TT 487171252)
 - **Vídeo:** `video-dentro-colera/reel.mp4` (fuentes en su README)
 
 ```
@@ -179,7 +179,7 @@ Sources: WHO Cholera fact sheet (2026) · WHO Vibrio cholerae background documen
 ```
 
 ### «The route of rainwater» — sábado 23 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171280 · TT 487171290)
+- **Estado:** aprobado y programado (IG 487171280 · TT 487171290)
 - **Vídeo:** `video-dentro-lluvia/reel.mp4` (fuentes en su README)
 
 ```
@@ -202,7 +202,7 @@ Sources: WHO Guidelines for Drinking-water Quality · WHO Compendium of drinking
 ```
 
 ### «It's in the pipe» — jueves 28 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171308 · TT 487171324)
+- **Estado:** aprobado y programado (IG 487171308 · TT 487171324)
 - **Vídeo:** `video-dentro-plomo/reel.mp4` (fuentes en su README)
 
 ```
@@ -224,7 +224,7 @@ Sources: WHO Lead poisoning fact sheet (2026) · WHO Guidelines for Drinking-wat
 ```
 
 ### «Nobody checks the ice» — sábado 30 ene
-- **Estado:** programado, pendiente de aprobación (IG 487171345 · TT 487171372)
+- **Estado:** aprobado y programado (IG 487171345 · TT 487171372)
 - **Vídeo:** `video-dentro-hielo/reel.mp4` (fuentes en su README)
 
 ```
