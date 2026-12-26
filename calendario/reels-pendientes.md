@@ -6,7 +6,7 @@ Cada reel se programa en Metricool cuando Vicente da el visto bueno; entonces pa
 Días elegidos: libres de vídeo de Vicente (30 dic y 2 ene) y de otros posts (hay TikToks el 28 y el 29).
 
 ### 1. «6 hours in the sun» — jueves 31 dic, 10:00 (California)
-- **Estado:** aprobado y programado (IG 487075769 · TT 487075790)
+- **Estado:** aprobado y programado (IG 487169517 · TT 487169527)
 - **Vídeo:** `video-dentro-sol/reel.mp4`
 - **Fuentes:** WHO (Compendium of drinking-water systems, ficha H.9 · Household water treatment after emergencies · Managing Water in the Home)
 
@@ -35,7 +35,7 @@ Sources: WHO Compendium of drinking-water systems and technologies · WHO Househ
 ```
 
 ### 2. «Sugar, salt and clean water» — domingo 3 ene, 10:00 (California)
-- **Estado:** aprobado y programado (IG 487075834 · TT 487075854)
+- **Estado:** aprobado y programado (IG 487171051 · TT 487171064)
 - **Vídeo:** `video-dentro-suero/reel.mp4`
 - **Fuentes:** WHO (Production of the new ORS · The treatment of diarrhoea · ficha Diarrhoeal disease)
 
@@ -64,12 +64,12 @@ Sources: WHO Diarrhoeal disease fact sheet (2024) · WHO The treatment of diarrh
 ```
 
 ## Enero 2027 (semanas del 4 al 31)
-**OJO: los 8 están YA PROGRAMADOS en Metricool, pero Vicente aún no los ha aprobado después de verlos.** Pidió programar el mes entero antes de que estuvieran hechos, y se programaron sin esperar a que los viera (la regla de «Aprobación» de CLAUDE.md pide lo contrario). El primero sale el 6 ene. Falta su visto bueno, vídeo a vídeo. Las portadas propuestas están en `portadas/ilustrados/` y tampoco están puestas.
+**OJO: los 8 están YA PROGRAMADOS en Metricool, pero Vicente aún no los ha aprobado después de verlos.** Pidió programar el mes entero antes de que estuvieran hechos, y se programaron sin esperar a que los viera (la regla de «Aprobación» de CLAUDE.md pide lo contrario). El primero sale el 6 ene. Falta su visto bueno, vídeo a vídeo. El 26 dic respondió «sii» a dejar programados los 8 o pasarlos a borrador, y a poner las portadas: se dejaron programados, pero no dijo cuál de las dos opciones ni confirmó haberlos visto. Las 10 portadas (`portadas/ilustrados/`) las aprobó y ya están puestas en Instagram y TikTok, también en los dos reels de arriba.
 
 Detalles: Todos a las 10:00 (California), en Instagram y TikTok. TikTok lleva además #LearnOnTikTok.
 
 ### «The worm inside a leg» — miércoles 6 ene
-- **Estado:** programado, pendiente de aprobación (IG 487118979 · TT 487118990)
+- **Estado:** programado, pendiente de aprobación (IG 487171083 · TT 487171105)
 - **Vídeo:** `video-dentro-gusano/reel.mp4` (fuentes en su README)
 
 ```
@@ -92,7 +92,7 @@ Sources: WHO Dracunculiasis fact sheet · WHO Weekly Epidemiological Record, May
 ```
 
 ### «What boiling really does» — sábado 9 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119026 · TT 487119041)
+- **Estado:** programado, pendiente de aprobación (IG 487171129 · TT 487171143)
 - **Vídeo:** `video-dentro-hervir/reel.mp4` (fuentes en su README)
 
 ```
@@ -115,7 +115,7 @@ Sources: WHO Boil Water technical brief · WHO Guidelines for Drinking-water Qua
 ```
 
 ### «The map that found the water» — martes 12 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119057 · TT 487119069)
+- **Estado:** programado, pendiente de aprobación (IG 487171159 · TT 487171176)
 - **Vídeo:** `video-dentro-snow/reel.mp4` (fuentes en su README)
 
 ```
@@ -136,7 +136,7 @@ Sources: WHO Assessing Microbial Safety of Drinking Water · WHO Basic Epidemiol
 ```
 
 ### «Look under the well» — viernes 15 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119095 · TT 487119112)
+- **Estado:** programado, pendiente de aprobación (IG 487171198 · TT 487171217)
 - **Vídeo:** `video-dentro-pozo/reel.mp4` (fuentes en su README)
 
 ```
@@ -157,7 +157,7 @@ Sources: WHO Linking technology choice with operation and maintenance · WHO WAS
 ```
 
 ### «Cholera, step by step» — miércoles 20 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119146 · TT 487119163)
+- **Estado:** programado, pendiente de aprobación (IG 487171237 · TT 487171252)
 - **Vídeo:** `video-dentro-colera/reel.mp4` (fuentes en su README)
 
 ```
@@ -179,7 +179,7 @@ Sources: WHO Cholera fact sheet (2026) · WHO Vibrio cholerae background documen
 ```
 
 ### «The route of rainwater» — sábado 23 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119201 · TT 487119227)
+- **Estado:** programado, pendiente de aprobación (IG 487171280 · TT 487171290)
 - **Vídeo:** `video-dentro-lluvia/reel.mp4` (fuentes en su README)
 
 ```
@@ -202,7 +202,7 @@ Sources: WHO Guidelines for Drinking-water Quality · WHO Compendium of drinking
 ```
 
 ### «It's in the pipe» — jueves 28 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119252 · TT 487119279)
+- **Estado:** programado, pendiente de aprobación (IG 487171308 · TT 487171324)
 - **Vídeo:** `video-dentro-plomo/reel.mp4` (fuentes en su README)
 
 ```
@@ -224,7 +224,7 @@ Sources: WHO Lead poisoning fact sheet (2026) · WHO Guidelines for Drinking-wat
 ```
 
 ### «Nobody checks the ice» — sábado 30 ene
-- **Estado:** programado, pendiente de aprobación (IG 487119315 · TT 487119331)
+- **Estado:** programado, pendiente de aprobación (IG 487171345 · TT 487171372)
 - **Vídeo:** `video-dentro-hielo/reel.mp4` (fuentes en su README)
 
 ```
