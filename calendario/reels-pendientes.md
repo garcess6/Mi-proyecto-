@@ -5,8 +5,8 @@ Cada reel se programa en Metricool cuando Vicente da el visto bueno; entonces pa
 ## Semana del 28 dic 2026 al 3 ene 2027
 Días elegidos: libres de vídeo de Vicente (30 dic y 2 ene) y de otros posts (hay TikToks el 28 y el 29).
 
-### 1. «6 hours in the sun» — lunes 28 dic, 10:00 (California), movido desde el 31 dic a petición de Vicente
-- **Estado:** aprobado y programado (IG 487193661 · TT 487193674)
+### 1. «6 hours in the sun» — lunes 28 dic, Instagram 10:00 y TikTok 14:00 (California), movido desde el 31 dic a petición de Vicente
+- **Estado:** aprobado y programado (IG 487193661 · TT 487195840)
 - **Vídeo:** `video-dentro-sol/reel.mp4`
 - **Fuentes:** WHO (Compendium of drinking-water systems, ficha H.9 · Household water treatment after emergencies · Managing Water in the Home)
 
