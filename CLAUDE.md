@@ -20,3 +20,6 @@ Reglas fijas:
 - Precio público 0,50 €/persona/mes; el precio para inversores nunca aparece en contenido público. Sin comparar precios ni marcas de tratamiento de agua.
 - Bebidas de marca: datos solo de etiqueta oficial u organismos (EFSA, OMS, FDA); sin burlas.
 - No hacer público este repo (contiene datos internos). No clonar voces de terceros; la voz del propio usuario solo con su permiso explícito.
+- **Voz de los vídeos (decisión del usuario, 26 dic 2026):** vídeos hechos con IA (voz en off, stock, animación) → voz clonada del usuario
+  (en `vidiq_voiceover_list_voices` aparece con `isCustom: true`). Vídeos grabados por el usuario → su voz real, sin IA.
+  Mientras no exista la voz clonada, avisar al usuario antes de usar otra voz (antes: Jessica). Marcar siempre esos vídeos como contenido IA al publicar.

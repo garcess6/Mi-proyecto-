@@ -53,6 +53,8 @@ de hablar a cámara. Cuando grabe sus primeros vídeos, añadir aquí 1–2 tran
 - **Tacos:** no.
 - **Emojis en captions:** sí, como marcadores (banderas, números, ✅⚠️❌, 👇, 📤), no decorativos.
 - **Cara en cámara:** sí, a cámara (formato Borja); voz en off solo en vídeos de stock.
+- **Voz en los vídeos con IA:** mi propia voz clonada (vidIQ, `isCustom: true`). En los que grabo yo, mi voz real.
+  Estado (26 dic 2026): voz clonada **pendiente de crear**.
 - **Ritmo:** 160 palabras/minuto (ajustar cuando grabe el primero).
 
 ## Mis posturas (de aquí salen los mejores reels)
