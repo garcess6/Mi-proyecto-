@@ -40,7 +40,11 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 ## Reels ilustrados «What's inside your water?»
 - **2 por semana** (más 2 vídeos de Vicente hablando), a las 10:00, en días sin vídeo de Vicente (preferencia martes y sábado). Instagram + TikTok, sin stories.
 - Estilo @thebesecrets (ver `ideas-ilustrados/README.md`), hecho gratis con el motor de `video-dentro-agua/`.
-- Tarea programada «AquaCore: reels ilustrados semanales» (domingos): los hace y **los programa sola** en Metricool (Vicente lo pidió así); él borra en Planner lo que no le guste.
+- Tarea programada «AquaCore: reels ilustrados semanales» (domingos): los hace, los sube y los anota en `calendario/reels-pendientes.md`, pero **NO los programa**.
+
+## Aprobación (Vicente, 26 dic 2026)
+- **Todo vídeo hecho con IA lo aprueba Vicente antes de programarse o publicarse.** Que no conteste no es una aprobación. Los vídeos donde sale él y que ya están programados no necesitan otra aprobación.
+- Vicente trabaja desde el móvil y no puede abrir las conversaciones de las tareas programadas. Todo lo relevante (vídeos, guiones, dudas, fallos) se envía a su **conversación central**, `session_01C2WTza1QKeKdSJ3EgvyQKR`, con `send_message`. Allí aprueba y desde allí se programa.
 
 ## Calendario
 - `calendario/calendario.html` → se renderiza a `calendario.png/jpg`. Solo lo que se publica solo:
