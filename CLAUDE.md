@@ -1,0 +1,53 @@
+# Instrucciones para Claude: AquaCore Global (contenido de Vicente)
+
+Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para potabilizar agua
+(**1 pastilla · 25 litros · 30 minutos**). Habla en español; el contenido se publica en **inglés**.
+
+## Cuentas y herramientas
+- Instagram **@aquacoreglobal** y TikTok **@aquacoreglobal**, siempre por **Metricool** (blogId / brandId `8452746`).
+- Metricool muestra las horas en Africa/Lagos (+9 h respecto a California). Al programar, usa siempre
+  `timezone: America/Los_Angeles`. **Todas las horas que se le dicen a Vicente son de California.**
+- `updateScheduledPost` necesita `id` + `uuid` y la info completa; el `id` cambia en cada cambio, el `uuid` no.
+- No hay herramienta para borrar posts programados: Vicente los borra en Metricool → Planner → papelera (Delete).
+- Medios para Metricool: enlaces `raw.githubusercontent.com/garcess6/Mi-proyecto-/<commit completo>/...`.
+- Instagram y Drive están bloqueados en la red: para traer un vídeo, `vidiq_video_upload` con el enlace
+  (gratis) y luego `curl` del enlace de storage.googleapis.com.
+- **vidIQ de pago:** di antes el coste en créditos y espera un "sí". `vidiq_video_upload` y `vidiq_job_poll` son gratis.
+
+## Reglas de contenido (no negociables)
+- **Nada falso.** Cada cifra con fuente verificada (WHO/UNICEF JMP, CDC, EPA, EFSA…) y fuente en el texto.
+- AquaCore solo se presenta contra bacterias. No decir nada de Giardia/Crypto, agua turbia, "100 % seguro" ni
+  "elimina todo". Sin comparar marcas ni precios de tratamiento de agua.
+- Bebidas de marca (Red Bull, Monster…): solo datos de la etiqueta oficial u organismos; sin burlas.
+  El ensayo JAHA 2019 no fue con ninguna marca.
+- Contenido con IA: Instagram `isAiGenerated: true`, TikTok `isAigc: true`. Texto "AI voice for the questions" si la hay.
+- Los posts de Instagram van **sin colaborador** (Vicente lo añade después). Rutas de la app de IG en inglés.
+
+## Vídeos donde sale Vicente hablando
+- Siempre **dos versiones**: **B con gancho** (sale primero) y **A sin gancho** (unas 2 semanas después).
+  Las dos a Instagram + TikTok, a las 10:00.
+- Edición: última toma de cada bloque · su voz más alta que la de IA · sin fundido/blur al empezar ·
+  textos en la zona segura sin taparle la cara · **pocos cambios de plano** (que parezca una sola grabación,
+  sin zooms ni planos prestados) · fuera los momentos en que toca el móvil o hace ruidos.
+- Color de marca de los reels: cian `#1fd3ff`. Portadas en `portadas/` (Vicente elige entre 3 opciones).
+- Avisa con PushNotification cuando los vídeos estén listos.
+
+## Stories
+- **Solo los días con vídeo de Vicente hablando** (no los vídeos hechos con IA): 3 stories a las 10:00, 10:01 y 10:02.
+- Instagram STORY, `isAiGenerated: true`, sin texto. No repiten el reel: dan información extra con fuente.
+- Se hacen con código y gratis en `stories/` (ver `stories/README.md`). Color azul `#2f80d6`.
+
+## Calendario
+- `calendario/calendario.html` → se renderiza a `calendario.png/jpg`. Solo lo que se publica solo:
+  **los borradores no aparecen** (Vicente cree que se van a publicar).
+- Después de programar o mover algo, actualiza el calendario y vuelve a renderizarlo.
+
+## Dónde está cada cosa
+- `guiones/`: guiones por grabar (`grabar-4-videos.md` es la tanda actual) y `PENDIENTES.md`.
+- `guiones/noticias/`: propuestas diarias de guion a partir de noticias (tarea programada).
+- `panel/`: panel de métricas de Instagram y TikTok (`panel/index.html`, datos en `panel/datos.json`).
+- `video-*/`: un proyecto por vídeo (build + render). `stories/`, `portadas/`, `calendario/`.
+
+## Git y sesión
+- Trabajar en la rama `claude/jolly-fermat-1z0rxz`; hacer commit y push de todo. Sin PR si no lo pide.
+- Sin identificadores de modelo en commits. Recordar a Vicente volver a poner en "Restringido" las carpetas de Drive.

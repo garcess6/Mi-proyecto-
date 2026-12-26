@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel AquaCore</title>
+<style>
+:root{--bg:#0b0e0f;--card:#141a1d;--ink:#eef3f5;--mut:#8a979d;--grid:#26313a;--c:#1fd3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:28px;max-width:1240px;margin:auto}
+h1{font-size:30px;margin:0}h1 span{color:var(--c)}.sub{color:var(--mut);margin:4px 0 22px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.tile{background:var(--card);border-radius:14px;padding:16px}.tile b{display:block;font-size:34px;font-weight:800}.tile small{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.card{background:var(--card);border-radius:14px;padding:18px}.card h2{font-size:16px;margin:0 0 4px}.card p{color:var(--mut);margin:0 0 12px;font-size:13px}
+.bar{display:grid;grid-template-columns:230px 1fr 56px;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .tr{height:14px;background:#1b2328;border-radius:4px}
+.bar .f{height:14px;background:var(--c);border-radius:0 4px 4px 0}.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.bar:hover .f{filter:brightness(1.2)}#igtop a,#tttop a{color:inherit;text-decoration:none}td{white-space:nowrap}td:nth-child(2){white-space:normal}
+.ins li{margin:6px 0}.ins b{color:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{color:var(--mut);cursor:pointer;font-weight:600}td a{color:var(--ink)}
+svg text{fill:var(--mut);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:#000;color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;display:none}
+</style></head><body>
+<h1>Panel <span>AquaCore</span></h1>
+<div class="sub" id="sub"></div>
+<div class="tiles" id="tiles"></div>
+<div class="row"><div class="card"><h2>Top 6 · Instagram Reels</h2><p>Vistas por reel</p><div id="igtop"></div></div>
+<div class="card"><h2>Top 6 · TikTok</h2><p>Vistas por vídeo</p><div id="tttop"></div></div></div>
+<div class="row"><div class="card"><h2>Seguidores de Instagram</h2><p>Evolución diaria</p><div id="igf"></div></div>
+<div class="card ins"><h2>Qué está funcionando</h2><p>Lectura de los datos</p><ul id="ins"></ul></div></div>
+<div class="card"><h2>Todos los vídeos</h2><p>Pulsa una columna para ordenar</p>
+<div class="row" style="margin:0"><div><table id="tig"></table></div><div><table id="ttt"></table></div></div></div>
+<div id="tip"></div>
+<script>
+const D=/*DATA*/;
+const fmt=n=>n==null?'–':n.toLocaleString('es-ES');
+document.getElementById('sub').textContent=`${D.periodo} · actualizado ${D.actualizado} · ${D.fuente}`;
+const last=o=>{const k=Object.keys(o);return o[k[k.length-1]]}, first=o=>o[Object.keys(o)[0]];
+const sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
+const T=[[last(D.seguidores.instagram),'Seguidores Instagram',`+${last(D.seguidores.instagram)-first(D.seguidores.instagram)} en el periodo`],
+ [last(D.seguidores.tiktok),'Seguidores TikTok',`${last(D.seguidores.tiktok)-first(D.seguidores.tiktok)>=0?'+':''}${last(D.seguidores.tiktok)-first(D.seguidores.tiktok)} en el periodo`],
+ [sum(D.instagram,'vistas'),'Vistas de reels (IG)',`${D.instagram.length} reels`],[sum(D.tiktok,'vistas'),'Vistas en TikTok',`${D.tiktok.length} vídeos`]];
+document.getElementById('tiles').innerHTML=T.map(([v,l,s])=>`<div class="tile"><small>${l}</small><b>${fmt(v)}</b><small>${s}</small></div>`).join('');
+const tip=document.getElementById('tip');const show=(e,h)=>{tip.innerHTML=h;tip.style.display='block';tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY+12+'px'};const hide=()=>tip.style.display='none';
+function topList(id,arr,extra){const s=[...arr].sort((a,b)=>b.vistas-a.vistas).slice(0,6),m=s[0].vistas;const el=document.getElementById(id);
+ el.innerHTML=s.map((x,i)=>`<a href="${x.url}" target="_blank"><div class="bar" data-i="${i}"><span class="t">${x.titulo}</span><span class="tr"><div class="f" style="width:${x.vistas/m*100}%"></div></span><span class="v">${fmt(x.vistas)}</span></div></a>`).join('');
+ el.querySelectorAll('.bar').forEach(b=>{const x=s[b.dataset.i];b.onmousemove=e=>show(e,`<b>${x.titulo}</b><br>${x.fecha}<br>${fmt(x.vistas)} vistas · ${fmt(x.likes)} likes · ${fmt(x.comentarios)} coment. · ${fmt(x.compartidos)} compartidos${extra?extra(x):''}`);b.onmouseleave=hide;});}
+topList('igtop',D.instagram,x=>`<br>Saltan en 3 s: ${x.salto}%`);topList('tttop',D.tiktok);
+(function(){const f=D.seguidores.instagram,k=Object.keys(f),W=560,H=200,p=30,mx=Math.max(...k.map(x=>f[x]))*1.15;
+ const t0=new Date(k[0]),t1=new Date(k[k.length-1]),X=d=>p+(new Date(d)-t0)/(t1-t0)*(W-2*p),Y=v=>H-p-v/mx*(H-2*p);
+ const pts=k.map(d=>`${X(d)},${Y(f[d])}`).join(' ');
+ let g='';[0,10,20,30].forEach(v=>{g+=`<line x1="${p}" x2="${W-p}" y1="${Y(v)}" y2="${Y(v)}" stroke="#26313a"/><text x="4" y="${Y(v)+4}">${v}</text>`});
+ g+=`<text x="${p}" y="${H-8}">${k[0].slice(5)}</text><text x="${W-p-30}" y="${H-8}">${k[k.length-1].slice(5)}</text>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="#1fd3ff" stroke-width="2"/>`+k.map(d=>`<circle cx="${X(d)}" cy="${Y(f[d])}" r="9" fill="transparent" data-d="${d}"/><circle cx="${X(d)}" cy="${Y(f[d])}" r="3" fill="#1fd3ff" pointer-events="none"/>`).join('');
+ const el=document.getElementById('igf');el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+ el.querySelectorAll('circle[data-d]').forEach(c=>{c.onmousemove=e=>show(e,`${c.dataset.d}: <b>${f[c.dataset.d]}</b> seguidores`);c.onmouseleave=hide;});})();
+document.getElementById('ins').innerHTML=D.insights.map(x=>`<li>${x}</li>`).join('');
+function table(id,arr,cols){const el=document.getElementById(id);let key='vistas',dir=-1;
+ const draw=()=>{const s=[...arr].sort((a,b)=>((a[key]??-1)>(b[key]??-1)?1:-1)*dir);
+  el.innerHTML='<tr>'+cols.map(([k,l])=>`<th data-k="${k}">${l}${k==key?(dir<0?' ↓':' ↑'):''}</th>`).join('')+'</tr>'+s.map(x=>'<tr>'+cols.map(([k])=>`<td>${k=='titulo'?`<a href="${x.url}" target="_blank">${x.titulo}</a>`:k=='fecha'?x.fecha.slice(5):fmt(x[k])}</td>`).join('')+'</tr>').join('');
+  el.querySelectorAll('th').forEach(th=>th.onclick=()=>{if(key==th.dataset.k)dir=-dir;else{key=th.dataset.k;dir=-1}draw()});};draw();}
+table('tig',D.instagram,[['fecha','IG'],['titulo','Reel'],['vistas','Vistas'],['likes','Likes'],['compartidos','Comp.'],['salto','Salto %']]);
+table('ttt',D.tiktok,[['fecha','TT'],['titulo','Vídeo'],['vistas','Vistas'],['likes','Likes'],['comentarios','Com.'],['compartidos','Comp.']]);
+</script></body></html>
