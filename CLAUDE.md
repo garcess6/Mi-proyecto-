@@ -49,6 +49,9 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 ## Calendario
 - `calendario/calendario.html` → se renderiza a `calendario.png/jpg`. Solo lo que se publica solo:
   **los borradores no aparecen** (Vicente cree que se van a publicar).
+- **Los vídeos hechos con IA (sin Vicente) van en violeta**, para distinguirlos de los suyos (cian): violeta fuerte `#9333ea` en
+  Instagram (clase `ig`), que es la red que más le importa ahora, y violeta apagado en TikTok (clase `tt`). Vale para cualquier calendario.
+  Un vídeo de Vicente con voz de IA solo en las preguntas sigue siendo suyo (cian).
 - Después de programar o mover algo, actualiza el calendario y vuelve a renderizarlo.
 
 ## Dónde está cada cosa
