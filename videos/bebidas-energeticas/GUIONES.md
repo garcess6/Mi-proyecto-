@@ -15,6 +15,18 @@ Duración: 35–45 s cada uno (unas 95–110 palabras).
 
 Leyenda de edición: **ZOOM** = acercamiento 105–110 % · **POP / WHOOSH / THUD** = efecto de sonido · **[casillas]** = lista que se va rellenando.
 
+## Ganchos puntuados (herramienta hookscore de la skill ig-reel, 26 dic)
+
+| Vídeo | Gancho final | Nota |
+|---|---|---|
+| Monster | "Your Monster has 160 mg of caffeine. That's two espressos before lunch." | 79 FUERTE |
+| Energy vs coffee | "Your coffee isn't the problem. Your energy drink's sugar is." | 62 OK |
+| 5 myths | "Five myths about energy drinks. Most people get number four wrong." | 61 OK |
+| Red Bull | "27 grams of sugar. That's what you drink in one Red Bull." | 58 OK |
+| Ranking | "Number one has 160 mg of caffeine, and it isn't your coffee." | 55 OK |
+
+Alternativa Monster (78): "If you drink a Monster after 4pm, this is why you can't sleep." Por debajo de 50 = no grabar ese gancho.
+
 ## Datos y estudios usados (todos verificados el 23 dic 2026)
 
 | Dato | Fuente |
@@ -39,7 +51,7 @@ Formato: lista de 3 que se rellena (open loop). ~40 s.
 
 | s | Dices (EN) | Traducción | Plano / gesto | Edición |
 |---|---|---|---|---|
-| 0–2 | "This is what's really inside one can of Red Bull." | Esto es lo que hay de verdad en una lata de Red Bull. | Lata en la mano, a la altura de la cara | Título grande "1 CAN · 250 ml" + icono lata 3D · POP |
+| 0–2 | "27 grams of sugar. That's what you drink in one Red Bull." | 27 gramos de azúcar. Eso es lo que te bebes en un Red Bull. | Lata en la mano, a la altura de la cara | Título grande "1 CAN · 250 ml" + icono lata 3D · POP |
 | 2–4 | "Three numbers. The third one is the one nobody talks about." | Tres números. El tercero es del que nadie habla. | Levantas 3 dedos | [3 casillas vacías] a la izquierda · riser |
 | 4–11 | "Number one: caffeine. Eighty milligrams. That's about the same as an espresso." | Uno: cafeína. 80 mg. Más o menos lo mismo que un espresso. | Dejas la lata, manos juntas | ZOOM · "80 mg = ☕ espresso" · fuente EFSA · POP ×2 · casilla 1 ✓ |
 | 11–19 | "Number two: sugar. Twenty-seven grams. That's already more than the WHO's ideal limit for a whole day." | Dos: azúcar. 27 g. Ya es más que el límite ideal de la OMS para todo el día. | Gesto de "todo el día" con la mano | Barra "25 g/día" que se llena y se pasa en rojo hasta 27 · OMS · THUD · casilla 2 ✓ |
@@ -56,9 +68,9 @@ Formato: 4 números que se revelan. ~42 s.
 
 | s | Dices (EN) | Traducción | Plano / gesto | Edición |
 |---|---|---|---|---|
-| 0–2 | "This can has twice the caffeine of a Red Bull." | Esta lata tiene el doble de cafeína que un Red Bull. | Monster (500 ml) en una mano, Red Bull (250 ml) en la otra | Título "2× CAFFEINE" · flecha entre latas · POP |
+| 0–2 | "Your Monster has 160 milligrams of caffeine. That's two espressos before lunch." | Tu Monster tiene 160 mg de cafeína. Son dos espressos antes de comer. | Monster (500 ml) en una mano, Red Bull (250 ml) en la otra | Título "2× CAFFEINE" · flecha entre latas · POP |
 | 2–4 | "Four numbers. The last one is the one that matters." | Cuatro números. El último es el que importa. | 4 dedos | [4 casillas] · riser |
-| 4–10 | "One hundred and sixty milligrams of caffeine. Two espressos, in one can." | 160 mg de cafeína. Dos espressos en una lata. | Dejas el Red Bull | ZOOM · "160 mg = ☕☕" · EFSA · POP ×2 |
+| 4–10 | "That's twice a Red Bull, in one can." | El doble que un Red Bull, en una lata. | Dejas el Red Bull | ZOOM · "160 mg = ☕☕" · EFSA · POP ×2 |
 | 10–17 | "About fifty-five grams of sugar. More than double what the WHO considers ideal for a whole day." | Unos 55 g de azúcar. Más del doble de lo que la OMS considera ideal para todo el día. | Gesto "doble" con las manos | Cubos de azúcar cayendo · "55 g vs 25 g" · OMS · THUD |
 | 17–24 | "That one can is forty percent of the daily caffeine limit for a healthy adult." | Esa lata es el 40 % del límite diario de cafeína de un adulto sano. | Señalas la lata | Barra "400 mg" con 160 rellenos (40 %) · EFSA · POP |
 | 24–34 | "And here's the one that matters: a hundred milligrams close to bedtime can already delay your sleep. This can has a hundred and sixty." | Y este es el que importa: 100 mg cerca de dormir ya pueden retrasar tu sueño. Esta lata tiene 160. | Inclinarte hacia cámara | 🌙 reloj · "100 mg → 😴 ✕" · EFSA · THUD |
@@ -73,7 +85,7 @@ Formato: contraste verde / rojo por rondas (como "Buen líder vs mal líder"). ~
 
 | s | Dices (EN) | Traducción | Plano / gesto | Edición |
 |---|---|---|---|---|
-| 0–2 | "Energy drink or coffee: which one is actually worse for you?" | Bebida energética o café: ¿cuál es peor de verdad? | Taza en una mano, lata en la otra | Pantalla partida: ☕ izquierda (luz verde) / 🥫 derecha (luz roja) · WHOOSH |
+| 0–2 | "Your coffee isn't the problem. Your energy drink's sugar is." | Tu café no es el problema. El azúcar de tu bebida energética, sí. | Taza en una mano, lata en la otra | Pantalla partida: ☕ izquierda (luz verde) / 🥫 derecha (luz roja) · WHOOSH |
 | 2–4 | "Three rounds." | Tres rondas. | 3 dedos | "ROUND 1 / 2 / 3" |
 | 4–11 | "Round one, caffeine. An espresso: eighty milligrams. A small energy drink: eighty. It's a tie." | Ronda uno, cafeína. Un espresso: 80 mg. Una bebida energética pequeña: 80. Empate. | Levantas una y otra | "80 = 80 · TIE" · EFSA · POP ×2 |
 | 11–18 | "Round two, sugar. Black coffee: zero. A small can: twenty-seven grams." | Ronda dos, azúcar. Café solo: cero. Una lata pequeña: 27 g. | Bajas la lata con cara de "uff" | "0 g" verde / "27 g" rojo · redbull.com · THUD |
@@ -107,7 +119,7 @@ Formato: ranking que se rellena **fuera de orden** (como "5 estados" de Borja). 
 
 | s | Dices (EN) | Traducción | Plano / gesto | Edición |
 |---|---|---|---|---|
-| 0–2 | "Six drinks ranked by caffeine. Number one isn't coffee." | Seis bebidas ordenadas por cafeína. La número uno no es el café. | Varias bebidas en la mesa | [6 casillas vacías] · POP |
+| 0–2 | "Number one has 160 milligrams of caffeine, and it isn't your coffee." | La número uno tiene 160 mg de cafeína, y no es tu café. | Varias bebidas en la mesa | [6 casillas vacías] · POP |
 | 2–8 | "Let's start with a can of cola. Forty milligrams. Number six." | Empezamos con una lata de cola. 40 mg. Número seis. | Señalas la cola | 🥤 "40 mg" → casilla #6 · EFSA · THUD |
 | 8–13 | "A cup of black tea. Fifty. Number five." | Una taza de té negro. 50. Número cinco. | | 🍵 "50" → #5 · THUD |
 | 13–20 | "A Red Bull and an espresso. Both eighty. Tied at three and four." | Un Red Bull y un espresso. Los dos 80. Empatados en tres y cuatro. | Las dos en la mano | 🥫☕ "80" → #4 y #3 · THUD ×2 |
