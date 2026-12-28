@@ -48,6 +48,11 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 - **Todo vídeo hecho con IA lo aprueba Vicente antes de programarse o publicarse.** Que no conteste no es una aprobación. Los vídeos donde sale él y que ya están programados no necesitan otra aprobación.
 - Vicente trabaja desde el móvil y no puede abrir las conversaciones de las tareas programadas. Todo lo relevante (vídeos, guiones, dudas, fallos) se envía a su **conversación central**, `session_01C2WTza1QKeKdSJ3EgvyQKR`, con `send_message`. Allí aprueba y desde allí se programa.
 
+## Cambios en lo ya programado
+- **Nunca cambiar un post ya programado en Metricool (vídeo, texto, hora…) sin que Vicente lo apruebe antes.**
+  Primero se le enseña una comparativa ANTES / AHORA (capturas con la zona segura) y se espera su "sí" para cada vídeo.
+  Que pida "analízalos y cámbialos" no basta: se preparan los cambios, se enseñan y se espera.
+
 ## Calendario
 - `calendario/calendario.html` → se renderiza a `calendario.png/jpg`. Solo lo que se publica solo:
   **los borradores no aparecen** (Vicente cree que se van a publicar).
