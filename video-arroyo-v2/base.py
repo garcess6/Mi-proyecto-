@@ -19,7 +19,7 @@ for i,s in enumerate(E['segs']):
     af=f"atrim=0:{d:.4f},pan=mono|c0=c0,volume={take_gain(s['file'])}dB,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={max(0,d-0.03):.3f}:d=0.03,adelay={int(p*1000)},apad=whole_dur={tot:.4f}"
     if s.get('mute'): af=f"atrim=0:{d:.4f},pan=mono|c0=c0,aresample=48000,volume=0,apad=whole_dur={tot:.4f}"
     o=f"{tmp}/s{i:02d}.mov"; parts.append(o)
-    subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(s['in']),'-t',f'{d+0.2:.3f}','-i',f"{RAW}/{s['file']}",
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(s['in']),'-t',f'{(d if h>0 else d+0.2):.3f}','-i',f"{RAW}/{s['file']}",
       '-vf',vf,'-af',af,'-frames:v',str(round(tot*30)),'-t',f'{round(tot*30)/30:.4f}','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-c:a','pcm_s16le','-ar','48000',o],check=True)
 open(f'{tmp}/list.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',f'{tmp}/list.txt',

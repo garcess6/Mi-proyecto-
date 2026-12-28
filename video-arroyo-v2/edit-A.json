@@ -15,12 +15,13 @@
   {
    "file": "IMG_3427b.mov",
    "in": 3.08,
-   "out": 4.113,
+   "out": 3.95,
    "pad": 0,
    "speed": 1,
    "mute": false,
    "zoom": 1.06,
-   "T": 2.033
+   "T": 2.033,
+   "hold": 0.163
   },
   {
    "file": "IMG_3428.mov",
