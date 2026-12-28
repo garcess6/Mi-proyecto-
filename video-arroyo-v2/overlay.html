@@ -24,33 +24,33 @@ for(let i=0;i<E.caps.length;i++){const w=E.caps[i],p=E.caps[i-1];
 groups.forEach(g=>g.s=g.ws[0].s);groups.forEach((g,i)=>{const n=groups[i+1];g.e=Math.min(g.ws[g.ws.length-1].e+0.4,n?n.s:1e9);});
 const clean=w=>w.replace(/[.,!?]+$/,'');
 function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;const k=easeOut(cl((t-g.s)/0.12));let fs=62,ws,tw,sp;
-  do{x.font=`900 ${fs}px ${F}`;sp=fs*0.4;ws=g.ws.map(w=>x.measureText(clean(w.w).toUpperCase()).width);tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);fs-=2;}while(tw>740&&fs>34);fs+=2;
-  let px=540-tw/2;const y=1115;
+  do{x.font=`900 ${fs}px ${F}`;sp=fs*0.4;ws=g.ws.map(w=>x.measureText(clean(w.w).toUpperCase()).width);tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);fs-=2;}while(tw>850&&fs>36);fs+=2;
+  let px=540-tw/2;const y=1250;
   g.ws.forEach((w,i)=>{const act=t>=w.s-0.03&&t<(g.ws[i+1]?g.ws[i+1].s:g.e);x.save();x.globalAlpha=k;x.translate(px+ws[i]/2,y+(1-k)*16);const sc=act?1.06:1;x.scale(sc,sc);
     ST(clean(w.w).toUpperCase(),0,0,fs,act?C.cyan:'#fff',900,'center',14);x.restore();px+=ws[i]+sp;});}
 
 // hook: "clear mountain stream" ≠ "safe"
 function hook(t){const h=ev('hook');if(!h||t<h.s||t>h.e+0.3)return;const k=easeOut(cl((t-h.s)/0.3))*cl((h.e+0.3-t)/0.25);
-  x.save();x.globalAlpha=k;ST('CLEAR MOUNTAIN STREAM',540,200,48,'#fff',900);x.restore();
-  const a=t-h.t;if(a<0)return;const s=back(cl(a/0.35));x.save();x.globalAlpha=k;x.translate(540,470);x.rotate(-0.03);x.scale(s,s);
+  x.save();x.globalAlpha=k;ST('CLEAR MOUNTAIN STREAM',540,175,48,'#fff',900);x.restore();
+  const a=t-h.t;if(a<0)return;const s=back(cl(a/0.35));x.save();x.globalAlpha=k;x.translate(540,545);x.rotate(-0.03);x.scale(s,s);
   x.fillStyle=C.cyan;x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=24;rr(-250,-46,500,92,46);x.fill();x.shadowBlur=0;T('≠ SAFE WATER',0,3,52,C.ink,900);x.restore();}
 // intro: who is talking
 function intro(t){const i=ev('intro');if(!i)return;const a=t-i.s;if(a<0||t>i.e)return;const k=easeOut(cl(a/0.35))*cl((i.e-t)/0.25);
-  x.save();x.globalAlpha=k;x.translate(0,(1-k)*-20);x.fillStyle='rgba(11,14,15,0.8)';rr(540-280,166,560,64,32);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();
-  logo(540-240,198,40);T('AQUACORE · WATER PURIFICATION',540+22,199,26,'#fff',900);x.restore();}
+  x.save();x.globalAlpha=k;x.translate(0,(1-k)*-20);x.fillStyle='rgba(11,14,15,0.8)';rr(540-280,140,560,64,32);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();
+  logo(540-240,172,40);T('AQUACORE · WATER PURIFICATION',540+22,173,26,'#fff',900);x.restore();}
 // cards next to the face
 function card(t,role,em,l1,l2){const c=ev(role);if(!c)return;const a=t-c.s-0.15;if(a<0||t>c.e)return;const sk=back(cl(a/0.4)),f=cl((c.e-t)/0.2);
   x.save();x.globalAlpha=f;x.translate(242,540);x.rotate(-0.05);x.scale(sk,sk);x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=40;
   x.fillStyle='#fff';rr(-125,-135,250,270,30);x.fill();x.shadowBlur=0;EM(em,0,-40,104);T(l1,0,62,34,C.ink,900);T(l2,0,100,26,'#0b7fa0',800);x.restore();}
 // the 3 rules: a list that builds up while he gives them
 const RULES=[['boil','BOIL IT','rolling boil · at least 1 minute'],['filter','FILTER IT','one that removes parasites'],['doubt','IN DOUBT?',"don't drink it"]];
-const TL=1180,RH=78,RG=10;
+const TL=1350,RH=78,RG=10;
 function rules(t){const b=ev('boil'),c=ev('close');if(!b||t<b.t-0.2)return;const fade=c?cl((c.s+1.2-t)/0.3):1;if(fade<=0)return;
   x.save();x.globalAlpha=fade;
   RULES.forEach(([role,l1,l2],i)=>{const e=ev(role);if(!e||t<e.t-0.05)return;const a=t-e.t+0.05,k=easeOut(cl(a/0.35)),y=TL+i*(RH+RG);
     x.save();x.globalAlpha=fade*k;x.translate((1-k)*-60,0);
-    x.fillStyle='rgba(11,14,15,0.82)';rr(110,y,810,RH,16);x.fill();
-    const glow=cl(1-a/1.2);if(glow>0){x.save();x.shadowColor=C.cyan;x.shadowBlur=36*glow;x.strokeStyle=C.cyan;x.lineWidth=4;rr(110,y,810,RH,16);x.stroke();x.restore();}
+    x.fillStyle='rgba(11,14,15,0.82)';rr(110,y,860,RH,16);x.fill();
+    const glow=cl(1-a/1.2);if(glow>0){x.save();x.shadowColor=C.cyan;x.shadowBlur=36*glow;x.strokeStyle=C.cyan;x.lineWidth=4;rr(110,y,860,RH,16);x.stroke();x.restore();}
     x.fillStyle=C.cyan;rr(110,y,RH,RH,16);x.fill();T(String(i+1),110+RH/2,y+RH/2+2,46,C.ink,900);
     T(l1,110+RH+24,y+RH/2+2,40,'#fff',900,'left');x.font=`900 40px ${F}`;const w=x.measureText(l1).width;
     T(l2,110+RH+24+w+22,y+RH/2+3,28,'rgba(255,255,255,0.75)',700,'left');x.restore();});
@@ -59,13 +59,13 @@ function rules(t){const b=ev('boil'),c=ev('close');if(!b||t<b.t-0.2)return;const
   x.restore();}
 function endcard(t){const c=ev('close');if(!c)return;const a=t-c.s-0.2;if(a<0)return;const k=easeOut(cl(a/0.5));x.save();x.globalAlpha=k;
   x.fillStyle='rgba(11,14,15,0.85)';rr(168,243,300,60,30);x.fill();logo(200,273,40);T('@aquacoreglobal',232,274,24,'#fff',800,'left');x.restore();
-  const sk=easeOut(cl((a-0.6)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,205);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
+  const sk=easeOut(cl((a-0.6)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,172);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
     x.fillStyle=C.cyan;rr(-290,-40,580,80,40);x.fill();T('WOULD YOU DRINK IT?',-22,2,38,C.ink,900);EM('👇',245,4,36);x.restore();}}
 function cold(t){const c=ev('cold');if(!c||t>c.e+0.15)return;const k=easeOut(cl(t/0.25))*cl((c.e-t)/0.2);
-  if(k>0){x.save();x.globalAlpha=k;x.fillStyle='rgba(11,14,15,0.8)';rr(540-150,170,300,56,28);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();T('COMING UP',540,199,30,C.cyan,900);x.restore();}
+  if(k>0){x.save();x.globalAlpha=k;x.fillStyle='rgba(11,14,15,0.8)';rr(540-150,140,300,56,28);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();T('COMING UP',540,169,30,C.cyan,900);x.restore();}
   const f=t-c.e;if(f>-0.05&&f<0.15){x.fillStyle=`rgba(255,255,255,${0.75*(1-Math.abs(f-0.05)/0.1)})`;x.fillRect(0,0,W,H);}}
 // clip window above the head: frame + label on its bottom edge
-const WX=180,WY=245,WW=720,WH=250;
+const WX=150,WY=225,WW=780,WH=330;
 const LAB={cold:'🦠 BACTERIA · PARASITES',tiny:'🦠 BACTERIA · PARASITES',animals:'🐄 ANIMALS UPSTREAM',boil:'🔥 1 MIN ROLLING BOIL',filter:'💧 FILTER OUT PARASITES',doubt:"IN DOUBT? DON'T DRINK IT",close:'WOULD YOU DRINK IT?'};
 function frame(t){for(const e of E.events){if(!['cold','hook','intro','tiny','animals','boil','filter','doubt','close'].includes(e.type))continue;
   const a=t-e.s,D=e.e-e.s+0.25;if(a<0||a>D)continue;const k=cl(a/0.2)*cl((D-a)/0.2);
@@ -85,7 +85,7 @@ function sticker(em,px,py,size,a,dur){if(a<0||a>dur)return;const k=back(cl(a/0.3
 const SK={bacteria:'🦠',parasites:'🪱',small:'🔬',crystal:'💎',mountain:'🏔️',stream:'🏞️',company:'💧',mistakes:'⚠️',animals:'🐄',upstream:'🐄',boil:'🔥',minute:'⏱️',filter:'🫗',doubt:'🤔',drunk:'🥤',option:'🤷'};
 const stk=[];{let lastS=-9;for(const w of E.caps){const k=clean(w.w).toLowerCase();if(SK[k]&&w.s-lastS>1.1){stk.push({em:SK[k],s:w.s});lastS=w.s;}}}
 window.STK=stk;
-function stickers(t){const s=[...stk].reverse().find(s=>t>=s.s);if(!s)return;sticker(s.em,850,700,140,t-s.s,1.0);}
+function stickers(t){const s=[...stk].reverse().find(s=>t>=s.s);if(!s)return;sticker(s.em,880,760,140,t-s.s,1.0);}
 window.renderAt=(t)=>{x.clearRect(0,0,W,H);frame(t);hook(t);intro(t);
   rules(t);stickers(t);captions(t);endcard(t);cold(t);};
 window.READY=document.fonts.ready;

@@ -3,7 +3,7 @@
 import json, subprocess, sys
 from PIL import Image, ImageDraw
 base,BD,out=sys.argv[1:4]; E=json.load(open('edit.json'))
-X,Y,WW,HH=180,245,720,250; R=WW/HH
+X,Y,WW,HH=150,225,780,330; R=WW/HH
 AQ='../video-como-funciona/aquacore-how-it-works.mp4'
 # role -> (file, start second, vertical position of the crop 0=top 1=bottom)
 SRC={'cold':('micro.mp4',3.0,.5),'hook':('stream.mp4',0.5,.5),'intro':(AQ,12.0,.45),'tiny':('micro.mp4',3.0,.5),
