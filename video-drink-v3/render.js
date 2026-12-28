@@ -11,13 +11,13 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn,execF
   const grab=async t=>Buffer.from((await p.evaluate(t=>{renderAt(t);return document.getElementById('c').toDataURL('image/png');},t)).split(',')[1],'base64');
   if(stills){fs.mkdirSync(__dirname+'/stills',{recursive:true});
     for(const t of stills){fs.writeFileSync('/tmp/ov.png',await grab(t));
-      execFileSync('ffmpeg',['-loglevel','error','-y','-ss',String(t),'-i',base,'-i','/tmp/ov.png','-filter_complex','[0:v][1:v]overlay,scale=540:-1','-frames:v','1',`${__dirname}/stills/${t}.jpg`]);}
+      execFileSync('ffmpeg',['-loglevel','error','-y','-ss',String(t),'-i',base,'-i','/tmp/ov.png','-filter_complex','[0:v]scale=1188:2112,crop=1080:1920:54:192[b];[b][1:v]overlay,scale=540:-1','-frames:v','1',`${__dirname}/stills/${t}.jpg`]);}
     await b.close();return;}
   const dur=parseFloat(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',base]).toString());
   const n=Math.round(dur*30);
   const args=['-loglevel','error','-y','-i',base,'-f','image2pipe','-framerate','30','-i','-'];
   if(audio)args.push('-i',audio);
-  args.push('-filter_complex',"[0:v][1:v]overlay=0:0:shortest=1[v]",'-map','[v]','-map',audio?'2:a':'0:a',
+  args.push('-filter_complex',"[0:v]scale=1188:2112,crop=1080:1920:54:192[b];[b][1:v]overlay=0:0:shortest=1[v]",'-map','[v]','-map',audio?'2:a':'0:a',
     '-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out);
   const ff=spawn('ffmpeg',args,{stdio:['pipe','inherit','inherit']});
   for(let i=0;i<n;i++){const buf=await grab(i/30);if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if(i%300===0)console.log('frame',i,'/',n);}

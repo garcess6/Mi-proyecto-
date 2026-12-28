@@ -31,7 +31,7 @@ function icon(ev,cx,cy,r,ring){
 
 const items=E.events.filter(e=>e.type==='item'), hook=E.events.find(e=>e.type==='hook'), cta=E.events.find(e=>e.type==='cta');
 const COL={dont:{x:150,c:C.red,t:"DON'T",m:'✕'},drink:{x:930,c:C.green,t:'DRINK IT',m:'✓'}};
-const ROW0=330,RGAP=160,CX=540,CY=1270,CS=230,CARDY=430,CAPY=1545;
+const ROW0=380,RGAP=160,CX=540,CY=1270,CS=230,CARDY=325,CAPY=1545;
 items.forEach(ev=>{ev.row=items.filter(o=>o.v===ev.v&&o.s<ev.s).length;});
 const GL=0.5, H0=hook?hook.e:0;
 function ST(s,px,py,size,col,w=900,font=F,italic=false,stroke=0.16){x.save();x.font=`${italic?'italic ':''}${w} ${size}px ${font}`;x.textAlign='center';x.textBaseline='middle';
@@ -49,11 +49,11 @@ function cold(t){if(t>H0+0.2)return;const out=cl((H0+0.2-t)/0.25);const k=back(c
 function headers(t){const k=easeOut(cl((t-H0+0.1)/0.45));if(k<=0)return;
   for(const key of ['dont','drink']){const c=COL[key];const dir=key==='dont'?-1:1;
     x.save();x.globalAlpha=k;x.translate(dir*(1-k)*200,0);
-    x.fillStyle='rgba(0,0,0,0.5)';rr(c.x-135,95,270,100,26);x.fill();
-    x.strokeStyle=c.c;x.lineWidth=5;rr(c.x-135,95,270,100,26);x.stroke();
-    T(c.m,c.x-100,145,46,c.c,900);T(c.t,c.x+22,147,key==='dont'?46:40,c.c,900);x.restore();}
+    x.fillStyle='rgba(0,0,0,0.5)';rr(c.x-135,175,270,100,26);x.fill();
+    x.strokeStyle=c.c;x.lineWidth=5;rr(c.x-135,175,270,100,26);x.stroke();
+    T(c.m,c.x-100,225,46,c.c,900);T(c.t,c.x+22,227,key==='dont'?46:40,c.c,900);x.restore();}
   const done=items.filter(e=>t>=e.verdict).length;
-  if(!(cta&&t>=cta.s)){x.save();x.globalAlpha=k;ST(`${done}/${items.length}`,540,148,44,C.cyan,900);x.restore();}}
+  if(!(cta&&t>=cta.s)){x.save();x.globalAlpha=k;ST(`${done}/${items.length}`,540,228,44,C.cyan,900);x.restore();}}
 function column(t){for(const ev of items){if(t<ev.fly+GL)continue;const c=COL[ev.v];const y=ROW0+ev.row*RGAP;
     const k=cl((t-ev.fly-GL)/0.35);icon(ev,c.x,y,52,c.c);
     x.save();x.fillStyle='rgba(0,0,0,0.6)';x.font=`800 23px ${F}`;const w=Math.min(250,x.measureText(ev.label).width+22);rr(c.x-w/2,y+60,w,36,18);x.fill();x.restore();
