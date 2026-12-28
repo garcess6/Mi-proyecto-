@@ -75,13 +75,16 @@ def speak(f, W, k, zoom0, tail=0.35):
         for w in r:
             c={'w':w['w'],'s':round(m(w['s']),3),'e':round(max(m(w['e']),m(w['s'])+0.08),3),'clip':k}; caps.append(c); placed.append(c)
     return placed
-if COLD:   # podcast-style cold open: the recall line first
-    f='IMG_3492.mov'; W=[w for w in words(f) if w['s']<4.85]
+if COLD:   # podcast-style cold open: the 93% microplastics line first (Vicente, 28 dic)
+    f='IMG_3489.mov'; W=[w for w in words(f) if w['s']>=4.0]
     speak(f, W, -1, 1.0); events.append({'type':'cold','s':0,'e':round(T,3)}); off=T
 for k,(f,role,x) in enumerate(TAKES):
     W=words(f, x.get('drop'))
     t0=T; P=speak(f, W, k, 1.0 if k%2==0 else 1.06, tail=0.5 if role=='close' else 0.35)
-    if role=='hook': events.append({'type':'hook','s':round(t0,3),'e':round(T,3)})
+    if role=='hook':
+        tc=next(c for c in P if c['w'].lower().startswith('tier'))   # Fiji card only until "C tier"
+        cc=next(c for c in P if c['w']=='C')   # ...and only from "C tier"
+        events.append({'type':'hook','s':round(t0,3),'e':round(T,3),'cs':round(cc['s']-0.15,3),'ce':round(tc['e']+0.6,3)})
     if role=='close': events.append({'type':'close','s':round(t0,3),'e':round(T,3)})
     for key,label,tier in x.get('items',[]):
         c=next(c for c in P if c['w']==key)
@@ -98,6 +101,7 @@ for i,e in enumerate(events):
     if e['type']=='stat':
         nxt=[x['s'] for x in events if x['type']=='stat' and x['s']>e['s']]   # brand cards sit above the head now, so only the next stat limits it
         e['e']=round(min(max(e['e'],e['s']+2.8), (min(nxt)-0.15) if nxt else 1e9),3)
+        if e['big']=='93%': e['e']=round(e['s']+1.6,3)   # shorter: it covers his mouth (Vicente, 28 dic)
 json.dump({'total':round(T,3),'off':round(off,3),'segs':segs,'caps':caps,'events':events,'qs':[]},open('edit.json','w'),indent=1,ensure_ascii=False)
 print('total',round(T,2),'off',round(off,2))
 for e in events: print(e)
