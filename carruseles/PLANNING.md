@@ -1,23 +1,26 @@
 # Planning de carruseles (Instagram, 10:00 California) · hasta el 31 ene 2027
 
-Unos 2 por semana, en días sin otro post. Se hacen gratis con código (`carruseles/`) y **Vicente aprueba cada uno antes de programarlo**.
+2 de cada tipo para comparar métricas (Vicente, 28 dic). Vicente aprueba cada uno antes de programarlo.
+Carpetas: `humor-pov`, `experto-aguas`, `mitos-2`, `errores-hervir`, `guia-lluvia`, `comparativo-metodos`, `guia-pozo`, `experto-viaje`, `comparativo-acceso`, `errores-guardar` (cada una con `caption.txt`). Generador: `gen/make.py` + `specs/`.
 
 | Día | Carrusel | Tipo | Estado |
 |---|---|---|---|
-| Mié 31 dic | Christmas Day: 3,709 customers told to boil their water (Maryland) | Noticia | ✅ Programado |
-| Dom 4 ene | «Sure, I could've saved money and stayed home…» + 5 reglas del CDC | Humor de viajes | ✅ Programado |
-| Jue 8 ene | 5 water myths you probably believe | Mito vs realidad | ✅ Programado |
-| Dom 10 ene | 7 water mistakes you make every day | Lista de errores | ⚪ Por hacer |
-| Mié 14 ene | Noticia de la semana (de `guiones/noticias/`) | Noticia | ⚪ Se hace esa semana |
-| Dom 17 ene | I treat water for a living. Rating 6 ways to make it safe (0–10) | El experto puntúa | ⚪ Por hacer |
-| Jue 21 ene | Noticia de la semana | Noticia | ⚪ Se hace esa semana |
-| Dom 24 ene | Boiling vs sun vs filter: what each one does and doesn't do | Comparativo | ⚪ Por hacer |
-| Mié 27 ene | What I pack for water on every trip | Guía para guardar | ⚪ Por hacer |
-| Sáb 31 ene | Noticia de la semana | Noticia | ⚪ Se hace esa semana |
-
-Reglas: fuente en cada diapositiva · nada de marcas ni precios · AquaCore solo contra bacterias · `isAiGenerated: false` (texto y diseño con código, sin imágenes de IA).
+| Mié 31 dic | Noticia: aviso de hervir el agua en Maryland | Noticia 1 | ✅ Programado |
+| Vie 1 ene | POV: your friend works in water purification | Humor 2 | 🟡 Hecho, falta tu sí |
+| Dom 4 ene | Sure, I could've saved money… + 5 reglas del CDC | Humor 1 | ✅ Programado |
+| Jue 8 ene | 5 water myths you probably believe | Mitos 1 | ✅ Programado |
+| Dom 10 ene | Rating 6 waters that look clean (0–10) | Experto 1 | 🟡 Hecho, falta tu sí |
+| Mié 14 ene | 4 more water myths | Mitos 2 | 🟡 Hecho, falta tu sí |
+| Dom 17 ene | 5 mistakes with boiled water | Errores 1 | 🟡 Hecho, falta tu sí |
+| Lun 18 ene | Collecting rainwater? Save this | Guía 1 | 🟡 Hecho, falta tu sí |
+| Jue 21 ene | Noticia de la semana | Noticia 2 | ⚪ Se hace esa semana |
+| Dom 24 ene | Boiling vs sun vs a basic pitcher filter | Comparativo 1 | 🟡 Hecho, falta tu sí |
+| Lun 25 ene | Got a well? Check these 3 distances | Guía 2 | 🟡 Hecho, falta tu sí |
+| Mié 27 ene | Rating 5 travel water habits (0–10) | Experto 2 | 🟡 Hecho, falta tu sí |
+| Vie 29 ene | Having water ≠ having safe water (JMP 2024) | Comparativo 2 | 🟡 Hecho, falta tu sí |
+| Dom 31 ene | Emergency water: 5 storage mistakes | Errores 2 | 🟡 Hecho, falta tu sí |
 
 ## Cómo decidimos qué tipo repetir
 Cada carrusel se mide en Metricool a los 3 días de publicarse: alcance, likes, comentarios, **guardados** y **compartidos**.
 La nota principal es (guardados + compartidos) / alcance: es lo que más mueve un carrusel en Instagram.
-Tras los 3 primeros (31 dic, 4 y 8 ene) se compara y se reparte el resto de huecos hacia el tipo que mejor funcione.
+Con 2 de cada tipo (7 tipos) se compara a principios de febrero y se elige en qué tipos centrarse.

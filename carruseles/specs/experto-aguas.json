@@ -1,0 +1,65 @@
+{
+ "slides": [
+  {
+   "t": "cover",
+   "label": "I TREAT WATER FOR A LIVING",
+   "title": "Rating 6 waters<br>that <em>look</em><br>clean 💧",
+   "sub": "From 0 to 10. My ratings, the facts are from the CDC and WHO."
+  },
+  {
+   "t": "rate",
+   "label": "1/6",
+   "item": "A clear mountain stream",
+   "n": 2,
+   "why": "Animals live upstream. Bacteria are too small to see.",
+   "src": "US CDC"
+  },
+  {
+   "t": "rate",
+   "label": "2/6",
+   "item": "Rainwater straight from the roof",
+   "n": 3,
+   "why": "It picks up bird droppings, dust and insects on the way down.",
+   "src": "WHO"
+  },
+  {
+   "t": "rate",
+   "label": "3/6",
+   "item": "A well 10 m from a latrine",
+   "n": 1,
+   "why": "The minimum is 30 meters. And even that is not a guarantee.",
+   "src": "WHO"
+  },
+  {
+   "t": "rate",
+   "label": "4/6",
+   "item": "Tap water during a boil notice",
+   "n": 1,
+   "why": "Boil it first. Ice and teeth too.",
+   "src": "US CDC"
+  },
+  {
+   "t": "rate",
+   "label": "5/6",
+   "item": "A clear bottle, 6 hours in full sun",
+   "n": 7,
+   "why": "UV light damages bacteria. Only for clear water. 2 days if it's cloudy.",
+   "src": "WHO"
+  },
+  {
+   "t": "rate",
+   "label": "6/6",
+   "item": "Water at a rolling boil for 1 minute",
+   "n": 9,
+   "why": "Kills the germs. 3 minutes above 6,500 ft (2,000 m). Keep it covered after.",
+   "src": "US CDC · WHO"
+  },
+  {
+   "t": "cta",
+   "label": "YOUR TURN",
+   "title": "Which one did<br>I rate <em>wrong?</em>",
+   "sub": "Fight me in the comments 👇<br>📤 Send this to someone who trusts clear water."
+  }
+ ],
+ "caption": "I treat water for a living. Rating 6 waters that look clean. 💧\n\n🏔️ Clear mountain stream: 2/10\n🌧️ Rainwater straight from the roof: 3/10\n🕳️ Well 10 m from a latrine: 1/10\n🚰 Tap water during a boil notice: 1/10\n☀️ Clear bottle, 6 hours in full sun: 7/10\n🔥 Rolling boil, 1 minute: 9/10\n\nWhich one did I rate wrong? Fight me in the comments 👇\n📤 Send this to someone who trusts clear water.\n\nMy own ratings. Facts: US CDC · WHO\n\n#SafeWater #WaterFacts #Rating #WaterTips #AquaCore"
+}

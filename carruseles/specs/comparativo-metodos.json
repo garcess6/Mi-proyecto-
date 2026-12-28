@@ -1,0 +1,70 @@
+{
+ "slides": [
+  {
+   "t": "cover",
+   "label": "COMPARE",
+   "title": "Boiling vs sun<br>vs a basic<br><em>pitcher filter</em> 💧",
+   "sub": "What each one does, and what it doesn't."
+  },
+  {
+   "t": "table",
+   "label": "GERMS",
+   "h": "Does it deal with bacteria?",
+   "cols": [
+    "",
+    "Result"
+   ],
+   "rows": [
+    [
+     "🔥 Boiling",
+     "✅ Yes, rolling boil 1 min"
+    ],
+    [
+     "☀️ Sun (6 h)",
+     "✅ Clear water only"
+    ],
+    [
+     "🫗 Basic pitcher",
+     "❌ Most aren't designed to"
+    ]
+   ],
+   "src": "WHO · US CDC"
+  },
+  {
+   "t": "table",
+   "label": "THE CATCH",
+   "h": "What it doesn't do",
+   "cols": [
+    "",
+    "Catch"
+   ],
+   "rows": [
+    [
+     "🔥 Boiling",
+     "Doesn't remove mud or chemicals"
+    ],
+    [
+     "☀️ Sun (6 h)",
+     "2 days if it's cloudy. No muddy water"
+    ],
+    [
+     "🫗 Basic pitcher",
+     "Great for taste. Taste ≠ safe"
+    ]
+   ],
+   "src": "WHO · US CDC"
+  },
+  {
+   "t": "text",
+   "label": "THE POINT",
+   "text": "Good-tasting water and <em>safe</em> water are not the same thing.<br><br>Pick the method for the problem you have."
+  },
+  {
+   "t": "cta",
+   "label": "YOUR TURN",
+   "title": "Which one do<br>you <em>use?</em>",
+   "sub": "🔥, ☀️ or 🫗? Comment it 👇<br>📌 Save this for later."
+  }
+ ],
+ "caption": "Boiling vs sun vs a basic pitcher filter. 💧 What each one does, and what it doesn't.\n\n🔥 Boiling: kills germs with a rolling boil for 1 minute. Doesn't remove mud or chemicals\n☀️ Sun: 6 hours in a clear bottle, clear water only. 2 days if it's cloudy\n🫗 Basic pitcher: great for taste, but most aren't designed to remove bacteria\n\nGood-tasting water and safe water are not the same thing.\n\nWhich one do you use? 🔥, ☀️ or 🫗 👇\n📌 Save this for later.\n\nSources: WHO · US CDC\n\n#SafeWater #WaterFilter #BoilWater #WaterTips #AquaCore"
+}

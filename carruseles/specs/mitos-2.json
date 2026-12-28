@@ -1,0 +1,45 @@
+{
+ "slides": [
+  {
+   "t": "cover",
+   "label": "MYTH vs FACT",
+   "title": "4 more water<br>myths. <em>Number 3</em><br>surprises<br>everyone 💧",
+   "sub": "Keep score as you swipe."
+  },
+  {
+   "t": "myth",
+   "label": "MYTH 1/4",
+   "myth": "\"Bottled water is always safe.\"",
+   "fact": "In 2024, about <b>1.9 million bottles</b> of a premium bottled water were recalled over manganese and bacteria.",
+   "src": "US FDA (Class III recall, lowest risk)"
+  },
+  {
+   "t": "myth",
+   "label": "MYTH 2/4",
+   "myth": "\"Boiling removes everything.\"",
+   "fact": "Boiling kills germs. It <b>doesn't remove chemicals</b>, and it doesn't take out mud.",
+   "src": "US CDC · WHO"
+  },
+  {
+   "t": "myth",
+   "label": "MYTH 3/4",
+   "myth": "\"Cholera always makes you sick.\"",
+   "fact": "<b>Most people infected feel nothing.</b> But they can still spread it.",
+   "src": "WHO Cholera fact sheet"
+  },
+  {
+   "t": "myth",
+   "label": "MYTH 4/4",
+   "myth": "\"Clean at the plant = clean at my tap.\"",
+   "fact": "Water can pick up <b>lead from old pipes, solder and taps</b> on the way to your kitchen.",
+   "src": "WHO Lead poisoning fact sheet"
+  },
+  {
+   "t": "cta",
+   "label": "YOUR SCORE",
+   "title": "How many did<br>you <em>believe?</em>",
+   "sub": "Comment your score out of 4 👇<br>📌 Save this and test a friend."
+  }
+ ],
+ "caption": "4 more water myths. Number 3 surprises everyone. 💧\n\n❌ \"Bottled water is always safe\"\n❌ \"Boiling removes everything\"\n❌ \"Cholera always makes you sick\"\n❌ \"Clean at the plant = clean at my tap\"\n\nHow many did you believe? Comment your score out of 4 👇\n📌 Save this and test a friend.\n\nSources: US FDA (2024 recall, Class III) · US CDC · WHO Cholera fact sheet · WHO Lead poisoning fact sheet\n\n#SafeWater #MythOrFact #WaterFacts #WaterTips #AquaCore"
+}

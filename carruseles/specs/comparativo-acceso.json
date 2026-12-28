@@ -1,0 +1,59 @@
+{
+ "slides": [
+  {
+   "t": "cover",
+   "label": "COMPARE",
+   "title": "Having water<br>≠ having <em>safe</em><br>water 🌍",
+   "sub": "Look at the gap in these 3 countries."
+  },
+  {
+   "t": "table",
+   "label": "THE GAP",
+   "h": "% of people, 2024",
+   "cols": [
+    "",
+    "Basic water",
+    "Safely managed"
+   ],
+   "rows": [
+    [
+     "🇮🇳 India",
+     "95.7%",
+     "76.4%"
+    ],
+    [
+     "🇮🇩 Indonesia",
+     "89.0%",
+     "30.5%"
+    ],
+    [
+     "🇳🇬 Nigeria",
+     "82.2%",
+     "29.9%"
+    ]
+   ],
+   "src": "WHO/UNICEF JMP 2024"
+  },
+  {
+   "t": "text",
+   "label": "WHAT IT MEANS",
+   "text": "<em>Basic</em>: an improved source, within a 30-minute round trip.<br><br><em>Safely managed</em>: at home, available when needed, and free from contamination.",
+   "src": "WHO/UNICEF JMP definitions"
+  },
+  {
+   "t": "stat",
+   "label": "FOR COMPARISON",
+   "big": "97.6%",
+   "text": "of people in the USA have safely managed water.",
+   "sub": "Iceland: 100%.",
+   "src": "WHO/UNICEF JMP 2024"
+  },
+  {
+   "t": "cta",
+   "label": "YOUR TURN",
+   "title": "Did you expect<br>the <em>gap?</em>",
+   "sub": "Safe water shouldn't depend on where you're born 👇<br>📤 Send this to someone who takes their tap for granted."
+  }
+ ],
+ "caption": "Having water is not the same as having SAFE water. 🌍💧\n\nBasic water vs safely managed, 2024:\n🇮🇳 India: 95.7% vs 76.4%\n🇮🇩 Indonesia: 89.0% vs 30.5%\n🇳🇬 Nigeria: 82.2% vs 29.9%\n\nFor comparison: USA 97.6%, Iceland 100%.\n\nSafe water shouldn't depend on where you're born. Did you expect the gap? 👇\n📤 Send this to someone who takes their tap for granted.\n\nSource: WHO/UNICEF JMP 2024 estimates\n\n#SafeWater #WaterCrisis #GlobalHealth #WASH #AquaCore"
+}

@@ -1,0 +1,45 @@
+{
+ "slides": [
+  {
+   "t": "cover",
+   "label": "SAVE THIS 📌",
+   "title": "Got a <em>well?</em><br>Check these<br>3 distances 🕳️",
+   "sub": "What's under the ground matters."
+  },
+  {
+   "t": "list",
+   "label": "THE DISTANCES",
+   "rows": [
+    [
+     "📏",
+     "At least 30 m from a latrine",
+     "about 100 ft"
+    ],
+    [
+     "📏",
+     "At least 1.5 m between the bottom of the pit and the groundwater",
+     ""
+    ],
+    [
+     "🐄",
+     "30 m from where cattle gather too",
+     ""
+    ]
+   ],
+   "src": "WHO"
+  },
+  {
+   "t": "text",
+   "label": "THE CATCH",
+   "text": "And even that is <em>not a guarantee.</em><br><br>Sand, gravel and cracked rock need more space.",
+   "src": "WHO"
+  },
+  {
+   "t": "cta",
+   "label": "YOUR TURN",
+   "title": "Have you ever<br>drunk from a<br><em>well?</em>",
+   "sub": "Tell me where 👇<br>📤 Send this to someone with a well at home."
+  }
+ ],
+ "caption": "Got a well? Check these 3 distances. 🕳️💧\n\n📏 At least 30 m (about 100 ft) from a latrine\n📏 At least 1.5 m between the bottom of the pit and the groundwater\n🐄 30 m from where cattle gather too\n\nAnd even that is not a guarantee. Sand, gravel and cracked rock need more space.\n\nHave you ever drunk from a well? 👇\n📤 Send this to someone with a well at home.\n\nSources: WHO Linking technology choice with operation and maintenance · WHO WASH standards for schools\n\n#WaterWell #SafeWater #Groundwater #WASH #AquaCore"
+}
