@@ -1,0 +1,10 @@
+{"beats":[
+{"scene": "glass", "say": "This disease can kill you in hours. And it can start with a glass of water."},
+{"scene": "stomach", "say": "First stop, your stomach. The acid is your first defense. But if enough bacteria get in, some survive."},
+{"scene": "gut", "say": "They reach the small intestine, and release a toxin."},
+{"scene": "tap", "say": "The toxin works like a tap stuck open. Salt and water leave your blood, and pour out of your body."},
+{"scene": "clock", "say": "It can take twelve hours to show, or five days. Most people feel nothing. But they can still spread it.", "tag": "12 h – 5 days"},
+{"scene": "half", "say": "Without treatment, as many as half of the patients may die. With treatment, less than one percent.", "tag": "up to 50%", "tag2": "< 1%", "tag2At": 4.2},
+{"scene": "drink", "say": "The treatment? Water, salt and sugar. And in severe cases, a drip and antibiotics, fast."},
+{"scene": "end", "say": "The best treatment is fast treatment. But the best moment to stop it is before the first sip."}
+]}

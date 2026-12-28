@@ -1,0 +1,52 @@
+{
+ "beats": [
+  {
+   "scene": "map",
+   "say": "London, eighteen fifty-four. Five hundred people die of cholera, all within two hundred and fifty yards.",
+   "tag": "500 deaths",
+   "tagAt": 1.8,
+   "s": 0.35,
+   "e": 6.775
+  },
+  {
+   "scene": "air",
+   "say": "Many experts blame the air. One doctor doesn't. His name is John Snow.",
+   "s": 7.175,
+   "e": 11.971
+  },
+  {
+   "scene": "dots",
+   "say": "He marks where people died, and asks where their water came from. And everything points to one pump. On Broad Street.",
+   "s": 12.371,
+   "e": 19.324
+  },
+  {
+   "scene": "lady",
+   "say": "One woman lived in another part of the city. But she liked that water, and had it delivered. She drank it, and within two days, she was dead.",
+   "tag": "2 days",
+   "tagAt": 5.2,
+   "s": 19.724,
+   "e": 27.808
+  },
+  {
+   "scene": "under",
+   "say": "The likely cause was under the street. A cesspit, next to the well. And a house with a sick baby.",
+   "s": 28.208,
+   "e": 33.83
+  },
+  {
+   "scene": "handle",
+   "say": "They took the handle off the pump. The outbreak was already fading. But the idea stayed.",
+   "s": 34.23,
+   "e": 39.424
+  },
+  {
+   "scene": "end",
+   "say": "The germ was isolated about thirty years later. He found the source with a map.",
+   "tag": "≈ 30 years",
+   "s": 39.824,
+   "e": 44.374
+  }
+ ],
+ "total": 45.774
+}

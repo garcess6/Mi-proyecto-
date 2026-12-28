@@ -1,0 +1,11 @@
+{"beats":[
+{"scene": "bottle", "say": "Did you know the sun can make water safer to drink? All you need is a clear plastic bottle."},
+{"scene": "cell", "say": "And it's not just the heat. Think of it as a sunburn, but for bacteria."},
+{"scene": "cell", "say": "Ultraviolet light goes through the bottle, gets inside the cell, and damages its DNA. So it can't multiply.", "tag": "UV → DNA"},
+{"scene": "cell", "say": "The light also sets off oxidation, and that breaks parts of the cell."},
+{"scene": "roof", "say": "How long? Six hours in full sun. Two days if it's cloudy.", "tag": "6 hours", "tag2": "2 days", "tag2At": 2.0},
+{"scene": "depth", "say": "Size matters too. Light gets weaker as water gets deeper. So keep it under ten centimeters, and lay the bottle flat.", "tag": "max 10 cm"},
+{"scene": "mud", "say": "Now the catch. If the water is muddy, the light can't get through. And the sun doesn't remove chemicals."},
+{"scene": "rain", "say": "Raining all day? Don't use it. And drink the water within a day.", "tag": "24 hours", "tagAt": 1.9},
+{"scene": "end", "say": "The same sun that burns your skin. In an old plastic bottle, it's breaking bacteria you'll never see."}
+]}

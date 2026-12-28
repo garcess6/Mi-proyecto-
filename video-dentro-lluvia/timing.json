@@ -1,0 +1,55 @@
+{
+ "beats": [
+  {
+   "scene": "rain",
+   "say": "Rainwater looks clean. But look at the route it takes before it gets to your glass.",
+   "s": 0.35,
+   "e": 4.731
+  },
+  {
+   "scene": "roof",
+   "say": "First stop, the roof. Bird droppings, insects, dust and dead leaves. Everything that landed there since the last rain.",
+   "s": 5.131,
+   "e": 12.872
+  },
+  {
+   "scene": "wash",
+   "say": "The first rain washes all of that down. It's like rinsing a dirty plate, and drinking the rinse.",
+   "s": 13.272,
+   "e": 18.685
+  },
+  {
+   "scene": "flush",
+   "say": "That's why you let the first liters go. Around twenty to twenty-five.",
+   "tag": "20–25 L",
+   "tagAt": 2.6,
+   "s": 19.085,
+   "e": 23.027
+  },
+  {
+   "scene": "mesh",
+   "say": "Next, a mesh on the pipe. It stops leaves. It doesn't stop bacteria.",
+   "s": 23.427,
+   "e": 27.787
+  },
+  {
+   "scene": "tank",
+   "say": "Then, the tank. If it has no cover, mosquitoes move in. Some of them carry dengue.",
+   "s": 28.187,
+   "e": 33.171
+  },
+  {
+   "scene": "bucket",
+   "say": "And at the end, one dirty bucket can ruin all the work. So if you're going to drink it, disinfect it first.",
+   "s": 33.571,
+   "e": 39.915
+  },
+  {
+   "scene": "end",
+   "say": "The problem isn't the sky. It's everything between the sky and your glass.",
+   "s": 40.315,
+   "e": 44.555
+  }
+ ],
+ "total": 45.955
+}

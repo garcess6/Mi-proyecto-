@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#041218;font-family:Inter,system-ui,sans-serif}
+#cap{position:absolute;left:0;right:0;top:1330px;text-align:center;color:#fff;font-weight:800;font-size:84px;letter-spacing:-1px;text-shadow:0 4px 22px #000c,0 0 2px #000}
+#tag{position:absolute;left:50%;top:250px;transform:translateX(-50%);background:#0b2630ee;border:3px solid #1fd3ff;color:#fff;border-radius:22px;padding:16px 34px;font:800 70px Inter,sans-serif;white-space:nowrap;box-shadow:0 0 40px #1fd3ff55;opacity:0}
+#handle{position:absolute;left:0;right:0;top:1450px;text-align:center;color:#1fd3ff;font:800 60px Inter,sans-serif;opacity:0}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#14424d"/><stop offset=".6" stop-color="#0a2a33"/><stop offset="1" stop-color="#041218"/></radialGradient>
+ <linearGradient id="ray" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient>
+ <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#bfefff" stop-opacity=".35"/><stop offset=".15" stop-color="#bfefff" stop-opacity=".08"/><stop offset=".85" stop-color="#bfefff" stop-opacity=".06"/><stop offset="1" stop-color="#bfefff" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcf0" stop-opacity=".55"/><stop offset="1" stop-color="#1b7d97" stop-opacity=".78"/></linearGradient>
+ <radialGradient id="lens" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#1d5d6b"/><stop offset="1" stop-color="#0b2c35"/></radialGradient>
+ <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d2b"/><stop offset="1" stop-color="#2c1d15"/></linearGradient>
+ <linearGradient id="aq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fae"/><stop offset="1" stop-color="#145a70"/></linearGradient>
+ <radialGradient id="plume"><stop offset="0" stop-color="#7a5a1e" stop-opacity=".95"/><stop offset="1" stop-color="#7a5a1e" stop-opacity="0"/></radialGradient>
+ <radialGradient id="agar" cx="45%" cy="40%"><stop offset="0" stop-color="#f6e3b0"/><stop offset="1" stop-color="#d9b977"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+ <g id="bact"><rect x="-55" y="-20" width="110" height="40" rx="20" fill="#7fe3c4" stroke="#c9fff0" stroke-width="3"/><path d="M55 0 q22 -14 40 0 t38 0" stroke="#c9fff0" stroke-width="3" fill="none"/><ellipse cx="-20" cy="-6" rx="18" ry="5" fill="#fff" opacity=".35"/></g>
+ <g id="glassG">
+  <ellipse cx="0" cy="590" rx="175" ry="26" fill="#000" opacity=".45"/>
+  <path d="M-180 0 L-145 570 Q0 610 145 570 L180 0 Z" fill="url(#glass)" stroke="#d8f6ff" stroke-opacity=".6" stroke-width="4"/>
+  <path d="M-166 200 L-145 570 Q0 610 145 570 L166 200 Q0 228 -166 200Z" fill="url(#water)"/>
+  <ellipse cx="0" cy="202" rx="166" ry="22" fill="#bff3ff" opacity=".55"/>
+  <path d="M-152 30 L-122 550" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="0" cy="0" rx="180" ry="26" fill="none" stroke="#d8f6ff" stroke-opacity=".7" stroke-width="4"/>
+ </g>
+ <g id="person"><circle cx="0" cy="-34" r="16"/><path d="M-22 30 v-28 a22 22 0 0 1 44 0 v28z"/></g>
+
+ <linearGradient id="cloudy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cdd4"/><stop offset="1" stop-color="#6f8a94"/></linearGradient>
+ <linearGradient id="mudg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7340"/><stop offset="1" stop-color="#5d4220"/></linearGradient>
+ <radialGradient id="sung"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffcf6b"/><stop offset="1" stop-color="#ff9f43"/></radialGradient>
+ <g id="cloud"><path d="M-130 40 a60 60 0 0 1 10 -118 a90 90 0 0 1 165 -20 a70 70 0 0 1 90 138z" fill="url(#cloudy)"/></g>
+ <g id="sun"><circle r="150" fill="#ffcf6b" opacity=".25" filter="url(#soft)"/><circle r="86" fill="url(#sung)"/></g>
+ <g id="drop"><path d="M0 -30 C16 -6 24 6 24 18 a24 24 0 0 1 -48 0 C-24 6 -16 -6 0 -30z" fill="#5cd0ee" stroke="#c9f4ff" stroke-width="3"/></g>
+ <g id="bottle"><!-- upright, 0,0 = top of cap, 640 tall -->
+  <rect x="-38" y="0" width="76" height="44" rx="8" fill="#1fd3ff"/>
+  <path id="bshape" d="M-34 50 h68 v34 q0 40 56 80 q30 24 30 70 v350 q0 36 -36 36 h-168 q-36 0 -36 -36 v-350 q0 -46 30 -70 q56 -40 56 -80z" fill="url(#glass)" stroke="#d8f6ff" stroke-opacity=".75" stroke-width="5"/>
+  <path d="M-116 210 q-4 14 -4 24 v350 q0 36 36 36 h168 q36 0 36 -36 v-350 q0 -10 -4 -24 q-116 26 -232 0z" fill="url(#water)"/>
+  <path d="M-120 330 h240 M-120 440 h240" stroke="#d8f6ff" stroke-opacity=".3" stroke-width="5"/>
+  <path d="M-92 250 v320" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<g id="rays"><polygon points="1080,0 860,0 240,1300 520,1300" fill="url(#ray)"/><polygon points="1080,120 1080,0 700,1100 850,1100" fill="url(#ray)" opacity=".6"/><ellipse cx="1000" cy="80" rx="160" ry="120" fill="#ffe7b0" opacity=".35" filter="url(#soft)"/></g>
+<g id="table"><rect x="0" y="1250" width="1080" height="700" fill="#05141a"/><rect x="0" y="1246" width="1080" height="6" fill="#1fd3ff" opacity=".25"/></g>
+
+<g class="sc" id="sc-bottle"><g class="cam"><use href="#sun" id="sb" x="800" y="430"/><g id="rb"></g><use href="#bottle" x="480" y="610"/></g></g>
+<g class="sc" id="sc-cell"><g class="cam"><g id="uv"></g>
+<g transform="translate(540 800)"><rect x="-380" y="-190" width="760" height="380" rx="190" fill="#123f44" stroke="#7fe3c4" stroke-width="16" id="cw"/><rect x="-352" y="-162" width="704" height="324" rx="162" fill="#1d6a63" opacity=".55"/>
+<path d="M380 0 q50 -40 90 0 t90 0" stroke="#7fe3c4" stroke-width="10" fill="none"/><g id="dna"></g><g id="cracks" stroke="#ff7a6b" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-300 -140 l40 40 l-30 30 l50 40"/><path d="M200 185 l-20 -50 l40 -20 l-20 -50"/><path d="M330 -90 l-50 20 l0 40 l-50 10"/><path d="M-200 180 l30 -45 l-30 -25"/></g></g><g id="ox"></g><g id="lab1"><g transform="translate(540 1130)"><rect x="-260" y="-46" width="520" height="78" rx="39" fill="#0b2630" stroke="#1fd3ff" stroke-width="4"/><text y="11" fill="#fff" font-size="46" font-weight="800" text-anchor="middle">inside a bacterium</text></g></g></g></g>
+<g class="sc" id="sc-roof"><g class="cam"><g id="arc"><path d="M150 860 A390 390 0 0 1 930 860" fill="none" stroke="#ffcf6b" stroke-width="5" stroke-dasharray="6 18" opacity=".7"/></g><use href="#sun" id="sr"/><path d="M40 1120 L1040 1120 L960 1250 L120 1250z" fill="#33535c"/><g stroke="#24404a" stroke-width="8"><path d="M100 1122 L170 1248"/><path d="M188 1122 L244 1248"/><path d="M276 1122 L318 1248"/><path d="M364 1122 L392 1248"/><path d="M452 1122 L466 1248"/><path d="M540 1122 L540 1248"/><path d="M628 1122 L614 1248"/><path d="M716 1122 L688 1248"/><path d="M804 1122 L762 1248"/><path d="M892 1122 L836 1248"/><path d="M980 1122 L910 1248"/></g><g transform="translate(860 990) rotate(90)"><use href="#bottle"/></g><g id="cl"><use href="#cloud" x="330" y="560"/><use href="#cloud" x="690" y="500"/></g></g></g>
+<g class="sc" id="sc-depth"><g class="cam"><clipPath id="tk"><rect x="250" y="480" width="480" height="640"/></clipPath><rect x="250" y="480" width="480" height="640" fill="url(#water)"/><g clip-path="url(#tk)" id="beams"></g><rect x="250" y="460" width="480" height="660" fill="none" stroke="#d8f6ff" stroke-width="6" rx="10"/>
+<g id="lim"><line x1="230" y1="700" x2="770" y2="700" stroke="#1fd3ff" stroke-width="7" stroke-dasharray="20 12" filter="url(#glow)"/><path d="M800 484 v212 M784 484 h32 M784 696 h32" stroke="#fff" stroke-width="6"/><text x="830" y="608" fill="#fff" font-size="54" font-weight="800">10 cm</text></g><g id="db"></g></g></g>
+<g class="sc" id="sc-mud"><g class="cam"><g id="mr"></g><use href="#bottle" x="290" y="560"/><use href="#bottle" x="790" y="560"/><path d="M674 770 q-4 14 -4 24 v350 q0 36 36 36 h168 q36 0 36 -36 v-350 q0 -10 -4 -24 q-116 26 -232 0z" fill="url(#mudg)"/><g id="specks"></g><g font-size="150" font-weight="900" text-anchor="middle"><text x="290" y="500" fill="#7fe3c4">✓</text><text x="790" y="500" fill="#ff7a6b">✕</text></g><g id="chem"><g transform="translate(790 1000)"><rect x="-165.0" y="-46" width="330" height="78" rx="39" fill="#3a1414" stroke="#ff7a6b" stroke-width="4"/><text y="11" fill="#fff" font-size="46" font-weight="800" text-anchor="middle">chemicals</text></g></g></g></g>
+<g class="sc" id="sc-rain"><g class="cam"><g id="rn"></g><use href="#cloud" transform="translate(360 620) scale(1.4)"/><use href="#cloud" transform="translate(760 590) scale(1.3)"/><g transform="translate(860 1100) rotate(90)"><use href="#bottle"/></g></g></g>
+<g class="sc" id="sc-end"><g class="cam"><use href="#sun" id="se" x="800" y="430"/><g id="re"></g><use href="#bottle" x="480" y="610"/><g id="eb"></g></g></g>
+
+</svg>
+<div id="tag"></div><div id="cap"></div><div id="handle">Sunburn for bacteria.</div>
+<script>
+const T=/*TIMING*/null, W=/*WORDS*/null, NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id), el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// words: merge "E." + "coli", fix "1 .7"
+let words=[];W.forEach(w=>{let x=w.w;const pv=words[words.length-1];if(pv&&(pv.w==='E.'||/^([.,]\d|%)/.test(x))){pv.w+=(pv.w==='E.'?' ':'')+x;pv.e=w.e;return}words.push({...w})});
+words.forEach(w=>w.w=w.w.replace(/[,.:?]+$/,'').replace(/^WHO$/,'WHO'));
+const ray=(p,x1,y1,x2,y2,w=9)=>el('line',{x1,y1,x2,y2,stroke:'#ffdf8f','stroke-width':w,'stroke-linecap':'round','stroke-dasharray':'60 34'},p);
+const R1=[[700,500,500,840],[740,530,540,1000],[690,460,440,760]].flatMap(a=>['rb','re'].map(p=>ray($(p),...a)));
+const UV=[...Array(6)].map((_,i)=>ray($('uv'),470+i*110,330,270+i*110,790,11));UV.forEach(u=>u.setAttribute('stroke','#b48cff'));
+const D=[...Array(17)].map((_,i)=>({b:el('line',{stroke:'#ffe7b0','stroke-width':8},$('dna')),a:el('circle',{r:14,fill:'#1fd3ff'},$('dna')),c:el('circle',{r:14,fill:'#ff9fb0'},$('dna'))}));
+const OX=[...Array(10)].map(()=>{const g=el('g',{},$('ox'));el('circle',{r:26,fill:'#ff7a3d',stroke:'#ffd0b0','stroke-width':4},g);const t=el('text',{y:12,fill:'#fff','font-size':34,'font-weight':800,'text-anchor':'middle'},g);t.textContent='O';return g});
+const BM=[...Array(7)].map((_,i)=>{const g=el('g',{},$('beams'));for(let k=0;k<16;k++)el('rect',{x:276+i*64,y:480+k*40,width:34,height:40,fill:'#ffdf8f',opacity:.75*Math.pow(.76,k)},g);return g});
+const DB=[[330,960],[480,1040],[620,900],[560,1010],[380,1060]].map(([x,y])=>[el('use',{href:'#bact'},$('db')),x,y]);
+const MR=[[90,330,250,900],[210,330,330,1060],[590,330,680,780],[710,330,770,780],[830,330,860,780]].map(a=>ray($('mr'),...a));
+let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+for(let i=0;i<40;i++)el('circle',{cx:690+rn()*200,cy:830+rn()*330,r:3+rn()*7,fill:'#3d2a12'},$('specks'));
+const RN=[...Array(46)].map(()=>[el('line',{stroke:'#7fdcf0','stroke-width':6,'stroke-linecap':'round',opacity:.7},$('rn')),120+rn()*840,rn()]);
+const EB=[[430,900],[530,1010],[450,1110],[540,1160],[520,870]].map(([x,y])=>[el('use',{href:'#bact'},$('eb')),x,y]);
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const scenes=['bottle','cell','roof','depth','mud','rain','end'];
+function render(t){
+ const bi=Math.max(0,T.beats.findLastIndex(b=>b.s<=t+0.15)), b=T.beats[bi], sc=b.scene;
+ let s0=bi;while(s0>0&&T.beats[s0-1].scene===sc)s0--; const st=T.beats[s0].s-0.15, lt=t-st;
+ let se=bi;while(se<T.beats.length-1&&T.beats[se+1].scene===sc)se++; const dur=(se<T.beats.length-1?T.beats[se+1].s:T.total)-st;
+ const prev=s0>0?T.beats[s0-1].scene:null, fade=ease(lt/0.45);
+ scenes.forEach(n=>{const g=$('sc-'+n);g.style.opacity=n===sc?fade:(n===prev?1-fade:0)});
+ // camera push-in (slow, around center)
+ document.querySelectorAll('#sc-'+sc+' .cam').forEach(c=>{const k=1+0.06*Math.min(1,lt/dur);c.setAttribute('transform',`translate(540 760) scale(${k}) translate(-540 -760)`)});
+ $('table').style.opacity=['bottle','roof','mud','rain','end'].includes(sc)?1:0;
+ $('rays').style.opacity=['mud','cell'].includes(sc)?.5:(sc==='rain'?.1:1);
+ // per-scene
+ document.querySelectorAll('#rb line,#re line,#uv line,#mr line').forEach(l=>l.setAttribute('stroke-dashoffset',-t*120));
+ if(sc==='cell'){const b1=T.beats[s0+1].s-st,b2=T.beats[s0+2].s-st;$('uv').style.opacity=ease((lt-b1+.2)/.5);const h=ease((lt-b1-2.6)/1.2);
+  D.forEach((d,i)=>{const x=-256+i*32,a=i*.62+t*1.1,br=(i>=6&&i<=10)?h:0,y=Math.sin(a)*78,o=(i<8?-1:1)*0;const dy=br*(i%2?34:-34);
+   d.a.setAttribute('cx',x);d.a.setAttribute('cy',y+dy);d.c.setAttribute('cx',x+br*14);d.c.setAttribute('cy',-y-dy);d.b.setAttribute('x1',x);d.b.setAttribute('x2',x);d.b.setAttribute('y1',y);d.b.setAttribute('y2',-y);d.b.style.opacity=1-br;d.a.setAttribute('fill',br>.5?'#ff7a6b':'#1fd3ff')});
+  OX.forEach((g,i)=>{const p=ease((lt-b2-i*.12)/1.1),an=i/10*6.283+.3,r=1.9-.8*p;g.style.opacity=ease((lt-b2-i*.12)/.3);g.setAttribute('transform',`translate(${540+Math.cos(an)*380*Math.min(r,1.25)} ${800+Math.sin(an)*215*r+Math.sin(t*4+i)*6})`)});
+  $('cracks').style.opacity=ease((lt-b2-1.4)/.6);$('lab1').style.opacity=lt<b2?ease((lt-.6)/.4):1-ease((lt-b2)/.3)}
+ if(sc==='roof'){const c=ease((lt-2.1)/.6),a=Math.PI*(1-.15-.7*Math.min(1,lt/2.4));const x=540+390*Math.cos(a),y=860-390*Math.sin(a);$('sr').setAttribute('transform',`translate(${x} ${y})`);$('cl').style.opacity=c;$('cl').setAttribute('transform',`translate(${(1-c)*-160} 0)`);$('arc').style.opacity=1-c}
+ if(sc==='depth'){BM.forEach((g,i)=>g.style.opacity=ease((lt-.4-i*.1)/.8)*(.85+.15*Math.sin(t*2+i)));$('lim').style.opacity=ease((lt-3.6)/.5);DB.forEach(([u,x,y],i)=>u.setAttribute('transform',`translate(${x+Math.sin(t+i)*14} ${y+Math.cos(t*.8+i)*10}) rotate(${i*40}) scale(.7)`))}
+ if(sc==='mud')$('chem').style.opacity=ease((lt-3.9)/.4);
+ if(sc==='rain')RN.forEach(([l,x,p])=>{const y=680+((p+t*1.1)%1)*480;l.setAttribute('x1',x);l.setAttribute('x2',x-10);l.setAttribute('y1',y);l.setAttribute('y2',y+44)});
+ if(sc==='end')EB.forEach(([u,x,y],i)=>{const g=ease((lt-1.8-i*.55)/.6);u.style.opacity=1-g;u.setAttribute('transform',`translate(${x+Math.sin(t+i)*8} ${y}) rotate(${i*50+g*60}) scale(${.55*(1-g*.6)})`)});
+ // tag
+ const tg=$('tag');const T2=b.tag2At!=null&&t>=b.s+b.tag2At,tx=T2?b.tag2:b.tag;if(tx){const a=ease((t-b.s-(T2?b.tag2At:(b.tagAt||0.25)))/0.3);tg.textContent=tx;tg.style.opacity=a;tg.style.transform=`translateX(-50%) scale(${0.85+0.15*a})`;tg.style.top='190px'}else tg.style.opacity=0;
+ // caption: one word
+ const w=words.findLast(w=>w.s<=t+0.05);$('cap').textContent=(w&&t<w.e+0.35)?w.w:'';
+ $('handle').style.opacity=sc==='end'?ease((t-(T.total-3.2))/0.5):0;
+}
+window.render=render;window.READY=true;
+</script></body></html>

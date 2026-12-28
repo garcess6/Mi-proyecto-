@@ -1,0 +1,66 @@
+{
+ "beats": [
+  {
+   "scene": "mix",
+   "say": "Sugar, salt and clean water. It's not what you think. This is a medicine that saves lives.",
+   "s": 0.35,
+   "e": 5.757
+  },
+  {
+   "scene": "bucket",
+   "say": "Diarrhea turns your body into a bucket with a hole. Water pours out. And salt goes with it.",
+   "s": 6.157,
+   "e": 11.424
+  },
+  {
+   "scene": "bucket",
+   "say": "When a child loses more than ten percent of their body weight in fluid, that's severe dehydration.",
+   "tag": "> 10%",
+   "s": 11.824,
+   "e": 17.192
+  },
+  {
+   "scene": "gut",
+   "say": "So why not just drink water? Look inside the small intestine. Salt needs help to get in.",
+   "s": 17.592,
+   "e": 22.709
+  },
+  {
+   "scene": "gut",
+   "say": "Sugar is the key. One sugar helps one sodium through the wall. And water follows.",
+   "tag": "1 : 1",
+   "s": 23.109,
+   "e": 28.166
+  },
+  {
+   "scene": "litre",
+   "say": "That's why the mix is exact. The same amount of sugar and sodium in every liter.",
+   "tag": "75 : 75 mmol/L",
+   "s": 28.566,
+   "e": 33.279
+  },
+  {
+   "scene": "ninety",
+   "say": "The W.H.O. says it works in over ninety percent of cases. But severe dehydration needs a drip, fast.",
+   "tag": "> 90%",
+   "s": 33.679,
+   "e": 40.478,
+   "tag2": "",
+   "tag2At": 3.9
+  },
+  {
+   "scene": "kids",
+   "say": "And still, diarrhea kills around four hundred and forty-four thousand children under five every year.",
+   "tag": "\u2248 444,000",
+   "s": 40.878,
+   "e": 46.645
+  },
+  {
+   "scene": "end",
+   "say": "Sugar is easy to find. Salt is easy to find. For too many families, the hard part is the clean water.",
+   "s": 47.045,
+   "e": 53.5
+  }
+ ],
+ "total": 54.9
+}
