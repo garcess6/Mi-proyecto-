@@ -38,7 +38,7 @@ if(fq){let cat='All';const apply=()=>{const t=fq.value.trim().toLowerCase();$$('
   $$('#faqCats button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#faqCats button').forEach(x=>x.classList.toggle('on',x===b));apply()});fq.oninput=apply}
 /* video */
 $$('.video[data-yt]').forEach(v=>v.onclick=()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="AquaCore technology video"></iframe>`;v.onclick=null});
-/* inquiry form -> FormSubmit, sent as a normal form post (arrives by email at info@aquacoreglobal.com, then /thank-you/) */
+/* inquiry form -> Web3Forms, sent as a normal form post (arrives by email at info@aquacoreglobal.com, then /thank-you/) */
 const form=$('#form');
 if(form)form.addEventListener('submit',()=>{const btn=form.querySelector('button[type=submit]');if(btn){btn.style.opacity=.6;setTimeout(()=>btn.style.opacity=1,8000)}});
 $$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
