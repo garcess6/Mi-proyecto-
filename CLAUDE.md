@@ -29,6 +29,8 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 - Edición: última toma de cada bloque · su voz más alta que la de IA · sin fundido/blur al empezar ·
   textos en la zona segura sin taparle la cara · **pocos cambios de plano** (que parezca una sola grabación,
   sin zooms ni planos prestados) · fuera los momentos en que toca el móvil o hace ruidos.
+- **Zona segura:** antes de programar, revisa capturas con `herramientas/zona-segura/zona.py` (nada en la cabecera, abajo ni
+  en los botones de la derecha; ojos de Vicente hacia el 30–35 % de la altura).
 - Color de marca de los reels: cian `#1fd3ff`. Portadas en `portadas/` (Vicente elige entre 3 opciones).
 - Avisa con PushNotification cuando los vídeos estén listos.
 
