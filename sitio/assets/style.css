@@ -482,3 +482,7 @@ footer{padding:70px 0 30px;border-top:1px solid var(--line)}
   .bigstats,.steps4,.cards3,.cards4,.cards2,.foot-cols{grid-template-columns:1fr}
   .spec div{grid-template-columns:1fr;gap:4px}
 }
+.deeper{padding:110px 0;background:var(--paper);color:var(--ink)}
+.deeper .tag{color:var(--muted-2)}
+.deeper .lede{color:#3c4447}
+.deeper-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
