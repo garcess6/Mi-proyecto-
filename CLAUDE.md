@@ -44,6 +44,13 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 - Estilo @thebesecrets (ver `ideas-ilustrados/README.md`), hecho gratis con el motor de `video-dentro-agua/`.
 - Tarea programada «AquaCore: reels ilustrados semanales» (domingos): los hace, los sube y los anota en `calendario/reels-pendientes.md`, pero **NO los programa**.
 
+## Carruseles (Instagram)
+- Unos **2 por semana**, a las 10:00, en días sin otro post. Se hacen gratis con código en `carruseles/` (1080×1350); planning en `carruseles/PLANNING.md`.
+- Tipos: noticia de la semana, mito vs realidad, lista de errores, el experto puntúa, comparativo, guía para guardar, humor de viajes.
+- Fuente en cada diapositiva. `isAiGenerated: false` (sin imágenes de IA). En el calendario van en azul (clase `car`).
+- **Vicente aprueba cada carrusel antes de programarlo.**
+- «Ocultar likes» no existe en Metricool: Vicente lo hace a mano en la app de Instagram (post → ⋯ → Hide like count).
+
 ## Aprobación (Vicente, 26 dic 2026)
 - **Todo vídeo hecho con IA lo aprueba Vicente antes de programarse o publicarse.** Que no conteste no es una aprobación. Los vídeos donde sale él y que ya están programados no necesitan otra aprobación.
 - Vicente trabaja desde el móvil y no puede abrir las conversaciones de las tareas programadas. Todo lo relevante (vídeos, guiones, dudas, fallos) se envía a su **conversación central**, `session_01C2WTza1QKeKdSJ3EgvyQKR`, con `send_message`. Allí aprueba y desde allí se programa.

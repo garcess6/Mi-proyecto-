@@ -17,17 +17,20 @@ h1{font-size:46px;font-weight:900;letter-spacing:-1px}h1 span{color:#1fd3ff}
 .star.tt{background:#9beeff;color:#0b0e0f;border:0}
 .st{background:#fff;color:#0b0e0f;font-weight:700;border:1px solid #2f80d6}
 .trial{background:transparent;border:2px solid #1fd3ff;color:#1fd3ff}
+.car{background:#2f80d6;color:#fff;font-weight:700}
 .dr{background:transparent;border:1px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.65)}
 .tag{font-weight:900;font-size:12px;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.25);height:fit-content}
 .sw{display:inline-block;width:22px;height:16px;border-radius:4px;margin-right:6px;vertical-align:middle}
 </style></head><body>
 <h1>Calendario <span>AquaCore</span> · 21 dic – 31 ene</h1>
 <div class="sub">Hora de California (PT) · IG = Instagram @aquacoreglobal (sin colab: la añades tú después) · TT = TikTok · B = con gancho · A = sin gancho</div>
-<div class="leg"><span><i class="sw" style="background:#1fd3ff"></i>Tus vídeos (IG)</span><span><i class="sw" style="background:#9beeff"></i>Tus vídeos (TikTok)</span><span><i class="sw" style="background:#fff;border:1px solid #2f80d6"></i>3 stories (IG)</span><span><i class="sw" style="background:#9333ea"></i><b>Vídeos con IA (IG)</b></span><span><i class="sw" style="background:#2c2140;border:1px solid #6b46a3"></i>Vídeos con IA (TikTok)</span></div>
+<div class="leg"><span><i class="sw" style="background:#1fd3ff"></i>Tus vídeos (IG)</span><span><i class="sw" style="background:#9beeff"></i>Tus vídeos (TikTok)</span><span><i class="sw" style="background:#fff;border:1px solid #2f80d6"></i>3 stories (IG)</span><span><i class="sw" style="background:#9333ea"></i><b>Vídeos con IA (IG)</b></span><span><i class="sw" style="background:#2c2140;border:1px solid #6b46a3"></i>Vídeos con IA (TikTok)</span><span><i class="sw" style="background:#2f80d6"></i>Carruseles (IG)</span></div>
 <div class="grid" id="g"></div>
 <script>
 const days=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
 const D={
+'2026-12-31':[['car','IG','10:00','Carrusel: noticia (Maryland)']],
+'2027-01-04':[['car','IG','10:00','Carrusel: humor de viajes']],
 '2026-12-21':[['star','IG','10:00','Ranking 10 países (B)'],['tt','TT','10:00','Del río al grifo'],['tt','TT','14:00','Laboratorio']],
 '2026-12-22':[['ig','IG','10:00','Cómo funciona AquaCore'],['tt','TT','10:00','4 formas'],['tt','TT','14:00','25 litros'],['star tt','TT','18:00','Ranking 10 países (B)']],
 '2026-12-23':[['tt','TT','10:00','Inundación']],
@@ -61,7 +64,7 @@ const g=document.getElementById('g');days.forEach(d=>g.innerHTML+=`<div class="h
 const mon=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 let t=new Date(Date.UTC(2026,11,20));
 for(let i=0;i<49;i++){const k=t.toISOString().slice(0,10);const off=k<'2026-12-21'||k>'2027-01-31';
-  const items=(D[k]||[]).map(([c,n,h,txt])=>`<div class="p ${c} ${n==='TT'&&c==='star'?'tt':''} ${c==='tt'?'tt':(c==='ig'?'ig':'')}"><span class="tag">${n}</span><span><b>${h}</b> ${txt}</span></div>`).join('');
+  const items=(D[k]||[]).map(([c,n,h,txt])=>`<div class="p ${c} ${n==='TT'&&c==='star'?'tt':''} ${c==='tt'?'tt':(c==='ig'?'ig':(c==='car'?'car':''))}"><span class="tag">${n}</span><span><b>${h}</b> ${txt}</span></div>`).join('');
   g.innerHTML+=`<div class="d ${off?'off':''} ${k==='2026-12-27'?'today':''}"><div class="n">${t.getUTCDate()}<small>${mon[t.getUTCMonth()]}</small></div>${items}</div>`;
   t.setUTCDate(t.getUTCDate()+1);}
 </script></body></html>
