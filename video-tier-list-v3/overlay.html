@@ -7,9 +7,9 @@ const E=/*EDIT*/null;
 const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
 const C={cyan:'#1fd3ff',ink:'#0b0e0f',white:'#fff',yellow:'#ffd43b'};
 const F='"Inter","DejaVu Sans",sans-serif', FE='"Noto Color Emoji"', FS='"DejaVu Serif",serif';
-const TEM={S:'🏆',A:'👍',B:'🙂',C:'😐',D:'😬',F:'☠️'};const TOP={x:625,y:250};
+const TEM={S:'🏆',A:'👍',B:'🙂',C:'😐',D:'😬',F:'☠️'};const TOP={x:625,y:290};
 const TIERS=['S','A','B','C','D','F'], TCOL={S:'#ff6b6b',A:'#ffa94d',B:'#ffd43b',C:'#c0eb75',D:'#74c0fc',F:'#4dabf7'};
-const TL=1362,LX=110,LW=860,ROW0=TL+46,RH=40,RG=4,LAB=56,CH=34;
+const TL=1190,LX=110,LW=810,ROW0=TL+46,RH=40,RG=4,LAB=56,CH=34;
 const CARD={x:242,y:540,w:250,h:270};
 const OFF=E.off||0;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
@@ -63,25 +63,25 @@ const KEYW=/^(\d|tier|river|cholera|typhoid|never|safe|expensive|plastic|well|pu
 function SI(s,px,py,size,col){x.save();x.font=`italic 700 ${size}px ${FS}`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*0.12;x.strokeStyle='rgba(0,0,0,0.8)';x.strokeText(s,px,py);x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=12;x.fillStyle=col;x.fillText(s,px,py);x.restore();}
 function captions(t){const g=groups.find(g=>t>=g.s-0.02&&t<g.e);if(!g)return;const k=easeOut(cl((t-g.s)/0.1));const fs=60;
   x.font=`italic 700 ${fs}px ${FS}`;const sp=fs*0.3;const ws=g.ws.map(w=>x.measureText(clean(w.w)).width);const tw=ws.reduce((a,b)=>a+b,0)+sp*(g.ws.length-1);
-  let px=540-tw/2;x.save();x.globalAlpha=k;g.ws.forEach((w,i)=>{SI(clean(w.w),px+ws[i]/2,1250+(1-k)*14,fs,KEYW.test(clean(w.w))?C.cyan:'#fff');px+=ws[i]+sp;});x.restore();}
+  let px=540-tw/2;x.save();x.globalAlpha=k;g.ws.forEach((w,i)=>{SI(clean(w.w),px+ws[i]/2,1080+(1-k)*14,fs,KEYW.test(clean(w.w))?C.cyan:'#fff');px+=ws[i]+sp;});x.restore();}
 function question(t){for(const q of E.qs){if(!q.text)continue;const a=t-q.t;if(a<0||a>q.d+0.3)continue;const k=easeOut(cl(a/0.15))*cl((q.d+0.3-a)/0.15);
   x.save();x.globalAlpha=k;let fs=60;x.font=`italic 900 ${fs}px ${F}`;while(x.measureText(q.text.toUpperCase()).width>760&&fs>36){fs-=2;x.font=`italic 900 ${fs}px ${F}`;}
-  const w=x.measureText(q.text.toUpperCase()).width;x.font=`44px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🎙️',540-w/2-40,1250);
-  x.font=`italic 900 ${fs}px ${F}`;x.save();x.shadowColor='rgba(0,0,0,0.85)';x.shadowBlur=14;x.lineWidth=fs*0.14;x.strokeStyle='rgba(0,0,0,0.55)';x.textAlign='left';x.strokeText(q.text.toUpperCase(),540-w/2+10,1250);x.restore();
-  x.textAlign='left';x.fillStyle=C.cyan;x.fillText(q.text.toUpperCase(),540-w/2+10,1250);x.restore();}}
+  const w=x.measureText(q.text.toUpperCase()).width;x.font=`44px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🎙️',540-w/2-40,1080);
+  x.font=`italic 900 ${fs}px ${F}`;x.save();x.shadowColor='rgba(0,0,0,0.85)';x.shadowBlur=14;x.lineWidth=fs*0.14;x.strokeStyle='rgba(0,0,0,0.55)';x.textAlign='left';x.strokeText(q.text.toUpperCase(),540-w/2+10,1080);x.restore();
+  x.textAlign='left';x.fillStyle=C.cyan;x.fillText(q.text.toUpperCase(),540-w/2+10,1080);x.restore();}}
 function hook(t){const h=E.events.find(e=>e.type==='hook');if(!h||t<h.s||t>h.e)return;const k=easeOut(cl((t-h.s)/0.35))*cl((h.e-t)/0.25);x.save();x.globalAlpha=k;
-  ST('TIER LIST',540,168,64,C.cyan,900);ST('every way to make water safe',540,236,44,'#fff',900);x.restore();}
+  ST('TIER LIST',540,215,64,C.cyan,900);ST('every way to make water safe',540,283,44,'#fff',900);x.restore();}
 function cold(t){const c=E.events.find(e=>e.type==='cold');if(!c||t>c.e+0.15)return;const k=easeOut(cl(t/0.25))*cl((c.e-t)/0.2);
-  if(k>0){x.save();x.globalAlpha=k;x.fillStyle='rgba(11,14,15,0.8)';rr(540-150,140,300,56,28);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();T('COMING UP',540,169,30,C.cyan,900);x.restore();}
+  if(k>0){x.save();x.globalAlpha=k;x.fillStyle='rgba(11,14,15,0.8)';rr(540-150,180,300,56,28);x.fill();x.strokeStyle=C.cyan;x.lineWidth=3;x.stroke();T('COMING UP',540,209,30,C.cyan,900);x.restore();}
   const f=t-c.e;if(f>-0.05&&f<0.15){x.fillStyle=`rgba(255,255,255,${0.75*(1-Math.abs(f-0.05)/0.1)})`;x.fillRect(0,0,W,H);}}
 function source(t){const it=items.find(it=>it.src&&t>=it.show&&t<it.end);if(!it)return;x.save();x.font=`600 20px ${F}`;const w=x.measureText(it.src).width+32;
-  x.fillStyle='rgba(0,0,0,0.55)';rr(540-w/2,1302,w,36,18);x.fill();T(it.src,540,1320,20,'rgba(255,255,255,0.92)',600);x.restore();}
+  x.fillStyle='rgba(0,0,0,0.55)';rr(540-w/2,1140,w,36,18);x.fill();T(it.src,540,1158,20,'rgba(255,255,255,0.92)',600);x.restore();}
 function stat(t){const it=items.find(it=>it.stat&&t>=it.stat_t-0.1&&t<it.end);if(!it)return;const a=t-it.stat_t+0.1,k=back(cl(a/0.35));
-  x.save();x.translate(540,1150);x.scale(k,k);x.fillStyle=C.cyan;x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=24;rr(-330,-44,660,88,44);x.fill();x.shadowBlur=0;
+  x.save();x.translate(540,980);x.scale(k,k);x.fillStyle=C.cyan;x.shadowColor='rgba(0,0,0,0.5)';x.shadowBlur=24;rr(-330,-44,660,88,44);x.fill();x.shadowBlur=0;
   T(it.stat.toUpperCase(),0,2,40,C.ink,900);sticker('💊',-330,-30,80,a-0.2);sticker('💧',330,-30,80,a-0.3);x.restore();}
 function endcard(t){if(!close)return;const a=t-(close.e-4.2);if(a<0)return;const k=easeOut(cl(a/0.5));x.save();x.globalAlpha=k;
   x.fillStyle='rgba(11,14,15,0.85)';rr(115,330,250,190,30);x.fill();logo(240,395,76);T('AquaCore',240,462,34,'#fff',900);T('@aquacoreglobal',240,497,21,C.cyan,700);x.restore();
-  const sk=easeOut(cl((a-0.6)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,172);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
+  const sk=easeOut(cl((a-0.6)/0.4));if(sk>0){x.save();x.globalAlpha=sk;x.translate(540,215);x.rotate(-0.02);x.scale(0.7+0.3*back(sk),0.7+0.3*back(sk));
     x.fillStyle=C.cyan;rr(-300,-40,600,80,40);x.fill();T('DEFEND YOUR METHOD',-22,2,38,C.ink,900);x.font=`36px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText('👇',250,4);x.restore();}}
 const WINS=[...items.filter(it=>it.b_s!=null).map(it=>({x:115,s:it.b_s,d:it.b_d,col:it.tier==='S'?C.cyan:'#fff'})),...E.events.filter(e=>e.type==='ctab').map(e=>({x:e.x,s:e.s,d:e.d,col:'#fff'}))];
 function brollFrame(t){for(const w of WINS){const a=t-w.s;if(a<0||a>w.d)continue;
