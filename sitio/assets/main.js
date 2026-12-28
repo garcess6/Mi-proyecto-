@@ -38,21 +38,7 @@ if(fq){let cat='All';const apply=()=>{const t=fq.value.trim().toLowerCase();$$('
   $$('#faqCats button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#faqCats button').forEach(x=>x.classList.toggle('on',x===b));apply()});fq.oninput=apply}
 /* video */
 $$('.video[data-yt]').forEach(v=>v.onclick=()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="AquaCore technology video"></iframe>`;v.onclick=null});
-/* inquiry form -> FormSubmit (arrives by email at info@aquacoreglobal.com, works on any host) */
+/* inquiry form -> FormSubmit, sent as a normal form post (arrives by email at info@aquacoreglobal.com, then /thank-you/) */
 const form=$('#form');
-if(form)form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const s=$('#sent'),btn=form.querySelector('button[type=submit]');
-  if(btn){btn.disabled=true;btn.style.opacity=.6}
-  try{
-    const fd=new FormData(form);if(fd.get('_honey'))return;
-    const r=await fetch('https://formsubmit.co/ajax/info@aquacoreglobal.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(fd))});
-    if(!r.ok)throw new Error(r.status);
-    const j=await r.json().catch(()=>({}));if(j.success===false||j.success==='false')throw new Error(j.message||'formsubmit');
-    form.reset();
-    if(s){s.textContent=L('✓ Thank you — your inquiry has been sent. Our team will reply within 2 business days.','✓ Merci — votre demande a bien été envoyée. Notre équipe vous répondra sous 2 jours ouvrés.','✓ Gracias — su solicitud ha sido enviada. Nuestro equipo le responderá en un plazo de 2 días hábiles.');s.style.display='block'}
-  }catch(err){
-    if(s){s.innerHTML=L('Sorry, something went wrong. Please email us at ','Désolé, une erreur est survenue. Écrivez-nous à ','Lo sentimos, se ha producido un error. Escríbanos a ')+'<a href="mailto:info@aquacoreglobal.com" style="text-decoration:underline">info@aquacoreglobal.com</a>.';s.style.display='block'}
-  }finally{if(btn){btn.disabled=false;btn.style.opacity=1}}
-});
+if(form)form.addEventListener('submit',()=>{const btn=form.querySelector('button[type=submit]');if(btn){btn.style.opacity=.6;setTimeout(()=>btn.style.opacity=1,8000)}});
 $$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
