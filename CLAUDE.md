@@ -70,7 +70,7 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 
 ## Dónde está cada cosa
 - `guiones/VOZ.md`: cómo escribe y habla Vicente. **Todo guion, texto de reel o caption debe sonar a él.**
-- `guiones/`: guiones por grabar (`grabar-4-videos.md` es la tanda actual) y `PENDIENTES.md`.
+- `guiones/`: guiones por grabar (`grabar-febrero.md` es la tanda actual) y `PENDIENTES.md`.
 - `guiones/noticias/`: propuestas diarias de guion a partir de noticias (tarea programada).
 - `panel/`: panel de métricas de Instagram y TikTok (`panel/index.html`, datos en `panel/datos.json`).
 - `video-*/`: un proyecto por vídeo (build + render). `stories/`, `portadas/`, `calendario/`.
