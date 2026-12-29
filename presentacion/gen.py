@@ -146,39 +146,40 @@ S['dosage']=f"""<section id="dosage" class="light foot-pad">
 {foot('dosage','AquaCore technical data')}
 <aside>Agricultural and aquaculture dosages are provided separately, adapted to each crop, species and facility.</aside>
 </section>"""
-S['aquaculture']=f"""<section id="aquaculture" class="foot-pad">
+S['aquaculture']=f"""<section id="aquaculture" style="padding:0">
+<img src="/_blob/65ddb08dc2b8f22242d9e7bf6ee694be" alt="Aerial view of fish farming ponds with walkways and fish visible in the water" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:30% 50%">
+<div style="position:absolute;left:0;top:0;width:1240px;height:1080px;padding:128px 80px 128px 128px;box-sizing:border-box">
 <p class="eyebrow">Aquaculture</p>
 <h2>Cleaner water <span class="c">from egg to harvest.</span></h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:64px">
-<div>
-<p class="lede" style="font-size:28px">Disinfect incoming water, control biofilm in recirculation lines and keep pond water consistent at every stage.</p>
-<p style="margin-top:28px"><b>Start-up:</b> disinfect ponds at 4 ppm (40 g per m³) for 15 days, or 20 ppm (200 g per m³) for 72 hours.</p>
-<p style="margin-top:20px"><b>Equipment:</b> not corrosive to pipes, dosing pumps or inline instruments.</p>
-</div>
-<table class="t">
+<p class="lede" style="font-size:28px;max-width:960px">Disinfect incoming water, control biofilm in recirculation lines and keep pond water consistent at every stage.</p>
+<p style="margin-top:24px"><b>Start-up:</b> disinfect ponds at 4 ppm (40 g per m³) for 15 days, or 20 ppm (200 g per m³) for 72 hours.</p>
+<p style="margin-top:12px"><b>Equipment:</b> not corrosive to pipes, dosing pumps or inline instruments.</p>
+<table class="t" style="margin-top:36px">
 <tr><th>Stage</th><th>Invertebrates</th><th>Vertebrates</th></tr>
 <tr><td class="b">Egg incubation</td><td>0.01 g/m³</td><td>0.02 g/m³</td></tr>
 <tr><td class="b">Breeding and fry</td><td>0.02 g/m³</td><td>0.05 g/m³</td></tr>
 <tr><td class="b">Grow-out</td><td>0.05 g/m³</td><td>0.08 g/m³</td></tr>
 </table>
+<p class="src" style="margin-top:28px">AquaCore technical data. The dose is adjusted to the species, the facility and the water supplied.</p>
 </div>
-<p class="src" style="margin-top:40px">General guideline: the dose is adjusted to the species, the facility design and the water supplied.</p>
-{foot('aquaculture','AquaCore technical data')}
-<aside>Always recommend a preliminary assessment before quoting an aquaculture program.</aside>
+<aside>Always recommend a preliminary assessment before quoting an aquaculture program. Photo: SINAL Multimédia / Pexels.</aside>
 </section>"""
-S['agriculture']=f"""<section id="agriculture" class="light foot-pad fill">
+
+S['agriculture']=f"""<section id="agriculture" class="light" style="padding:0">
+<img src="/_blob/4060ba0014849bf1fcc044fbe5331773" alt="Rows of pepper plants with drip irrigation lines inside a greenhouse" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:40% 50%">
+<div style="position:absolute;left:0;top:0;width:1240px;height:1080px;padding:128px 80px 128px 128px;box-sizing:border-box;display:flex;flex-direction:column">
 <p class="eyebrow">Agriculture</p>
 <h2>Biosecurity for <span class="c">food production.</span></h2>
-<div class="cards" style="grid-template-columns:repeat(2,1fr)">
+<div class="cards" style="grid-template-columns:repeat(2,1fr);flex:1">
 <div class="card"><p class="k">Irrigation</p><h3>Lines, filters and tanks</h3><p>Controls algae and biofilm that clog systems and carry pathogens.</p></div>
 <div class="card"><p class="k">Greenhouses</p><h3>Walls, roofs and floors</h3><p>Applied by spraying or fogging between crop cycles.</p></div>
 <div class="card"><p class="k">Post-harvest</p><h3>Produce washing</h3><p>1 tablet per 20 liters, 5 minutes, to help extend shelf life.</p></div>
 <div class="card"><p class="k">Storage</p><h3>Silos, crates and equipment</h3><p>Disinfection of storage chambers, containers and machinery.</p></div>
 </div>
-{foot('agriculture','Agricultural dosages provided separately')}
-<aside>One product for many tasks; only the dose changes. Mention it is biodegradable and doesn’t leave chlorinated by-products.</aside>
+<p class="src" style="margin-top:28px">Agricultural dosages provided separately</p>
+</div>
+<aside>One product for many tasks; only the dose changes. Mention it doesn’t leave chlorinated by-products. Photo: MiM Fathi / Pexels.</aside>
 </section>"""
-
 
 S['partner']=f"""<section id="partner" style="padding:0">
 <img src="/_blob/429c8ab6c212e3258d1387ba8c327a50" alt="A woman and a young man wade through flood water carrying yellow jerrycans past village houses" style="position:absolute;left:1100px;top:0;width:820px;height:1080px;object-fit:cover">

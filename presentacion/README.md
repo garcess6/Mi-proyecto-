@@ -5,3 +5,4 @@
 - Datos: los de la web (labs, proyectos en Níger) y los informes de AquaCore (UCV, Gamaser, Lago Agrio). Dosis: presentación antigua.
 - Quitado de la antigua por riesgo legal o sin fuente: "ingestible", "no adverse effects", "only universal disinfectant with no risk",
   heridas, H1N1, "painless death", ammonia/nitrite, "most concentrated on the market", "superior to all other biocides".
+- Fotos agricultura y acuicultura: Pexels (MiM Fathi; SINAL Multimédia), licencia gratuita. Caja/frasco y hospital: IA (vidIQ).
