@@ -1,0 +1,5 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-29T00:42:10Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"AquaCore Global – Partner presentation","cover":"cover",
+"order":["cover","problem","product","how","specs","benefits","labs","results","field","sectors","dosage","aquaculture","agriculture","partner","sdg","pilot","contact"],
+"sections":{"s1":{"description":"Who we are and the problem we solve","start":"cover"},"s2":{"description":"The product: chlorine dioxide in a tablet","start":"product"},"s3":{"description":"Proof: independent labs and field programs","start":"labs"},"s4":{"description":"Where it works and how to dose it","start":"sectors"},"s5":{"description":"Working together","start":"partner"}},
+"faces":{"archivo":{"family":"Archivo","href":"https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}},
+"designSystems":[]}

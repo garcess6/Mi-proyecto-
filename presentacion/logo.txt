@@ -1,0 +1,1 @@
+<div class="logo"><svg aria-label="AquaCore logo" viewBox="0 0 32 32" width="48" height="48"><rect width="32" height="32" rx="6" fill="#1fd3ff"/><path d="M16 5S8 14 8 19a8 8 0 0016 0c0-5-8-14-8-14z" fill="#0b0e0f"/></svg><p class="word">AquaCore Global</p></div>
