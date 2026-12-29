@@ -16,16 +16,15 @@ S['problem']=f'''<section id="problem" style="padding:0">
 </div>
 <aside>The gap is the last mile: wells take months and break, and water gets re-contaminated between the source and the cup. AquaCore reaches people now, protects water after the well, and keeps them safe when it breaks.</aside>
 </section>'''
-S['product']=f'''<section id="product" class="foot-pad" style="padding:0">
-<img src="/_blob/1fde5489e97235e0e0bce7f0e106bf33" alt="A hand drops a white effervescent tablet into a yellow jerrycan full of water" style="position:absolute;left:960px;top:0;width:960px;height:1080px;object-fit:cover">
-<div style="position:absolute;left:0;top:0;width:960px;height:1080px;padding:128px 96px 160px 128px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">
+S['product']=f'''<section id="product" class="light" style="padding:0;background:#f0e6dc">
+<img src="/_blob/9717f9120caca19a183707570901f730" alt="AquaCore Global box and tablet bottle with white tablets and a glass of bubbling water" style="position:absolute;left:600px;top:200px;width:1360px;height:765px;object-fit:cover">
+<div style="position:absolute;left:0;top:0;width:1000px;height:1080px;padding:128px 64px 128px 128px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">
 <p class="eyebrow">What is AquaCore</p>
 <h2>Chlorine dioxide.<br><span class="c">In a tablet.</span></h2>
-<p class="lede">A pre-measured, effervescent tablet that releases stabilized chlorine dioxide (ClO₂), the disinfectant used by municipal water plants and hospitals.</p>
-<p style="margin-top:32px">Our mission: safe water for families and communities where it’s needed most, without boiling and without buying bottled water.</p>
+<p class="lede" style="max-width:640px">A pre-measured, effervescent tablet that releases stabilized chlorine dioxide (ClO₂), the disinfectant used by municipal water plants and hospitals.</p>
+<p style="margin-top:32px;max-width:600px">Our mission: safe water for families and communities where it’s needed most, without boiling and without buying bottled water.</p>
 </div>
-{foot('product','')}
-<aside>Keep it simple: same chemistry big water plants use, made portable. No dosing pumps, no electricity, no technical training.</aside>
+<aside>Keep it simple: same chemistry big water plants use, made portable. No dosing pumps, no electricity, no technical training. Packaging shown is a design render.</aside>
 </section>'''
 S['how']=f'''<section id="how" class="light foot-pad fill">
 <p class="eyebrow">How it works</p>
@@ -39,11 +38,13 @@ S['how']=f'''<section id="how" class="light foot-pad fill">
 {foot('how','AquaCore technical data · LANSPEX Niger 2017')}
 <aside>This is the slide people remember. One tablet, 25 liters, 30 minutes.</aside>
 </section>'''
-S['specs']=f'''<section id="specs" class="foot-pad">
+S['specs']=f'''<section id="specs" style="padding:0">
+<img src="/_blob/a445099bf347e5be1424c80aafb739ca" alt="A nurse in blue scrubs and gloves wipes a steel examination table in a clinic" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:55% 50%">
+<div style="position:absolute;left:0;top:0;width:1240px;height:1080px;padding:128px 80px 128px 128px;box-sizing:border-box">
 <p class="eyebrow">Specifications</p>
 <h2>The numbers <span class="c">that matter.</span></h2>
 <table class="t">
-<tr><th style="width:420px">Item</th><th>Detail</th></tr>
+<tr><th style="width:290px">Item</th><th>Detail</th></tr>
 <tr><td class="b">Active agent</td><td>Stabilized chlorine dioxide (ClO₂), verified at 10.9% by LANSPEX (Niger)</td></tr>
 <tr><td class="b">Dose</td><td>1 tablet (1 g) per 20–25 liters of drinking water</td></tr>
 <tr><td class="b">Contact time</td><td>30 minutes</td></tr>
@@ -52,7 +53,8 @@ S['specs']=f'''<section id="specs" class="foot-pad">
 <tr><td class="b">Storage</td><td>Cool, dry place, away from direct sunlight, sealed until use</td></tr>
 <tr><td class="b">Supply</td><td>Bulk container supply to destination</td></tr>
 </table>
-{foot('specs','AquaCore technical data · LANSPEX Niger 2017')}
+<p class="src" style="margin-top:28px">Source: AquaCore technical data · LANSPEX Niger 2017</p>
+</div>
 <aside>Full technical sheet and safety data sheet available on request.</aside>
 </section>'''
 S['benefits']=f'''<section id="benefits" class="light foot-pad fill">
