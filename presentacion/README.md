@@ -8,3 +8,4 @@
 - Fotos agricultura y acuicultura: Pexels (MiM Fathi; SINAL Multimédia), licencia gratuita. Caja/frasco y hospital: IA (vidIQ).
 - Versión en español: `es/slides/` (generada con `tr.py` y retocada a mano). PDFs: `AquaCore-Partner-Presentation.pdf` (EN) y `AquaCore-Presentacion-Socios-ES.pdf` (ES), con `render.sh`.
 - Versión en francés: `fr/slides/` (`tr_fr.py` + `fr_pairs.py`). PDF: `AquaCore-Presentation-Partenaires-FR.pdf`.
+- Drive (enlace público de lectura, cuenta de Vicente): EN 1D1ozHiJrvaERRYuFD_RSe85ewRxWoCQA · FR 1VXvsM-uLOslWvEj_dvo_DmzMALMEEIQ9 · ES 1u5h_Pn9xVcmfGwclm0r-Wnu52Er-gIIW. Para actualizar sin cambiar el enlace: Drive → ⋯ → Gestionar versiones.
