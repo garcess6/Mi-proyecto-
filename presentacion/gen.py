@@ -147,7 +147,7 @@ S['dosage']=f"""<section id="dosage" class="light foot-pad">
 <aside>Agricultural and aquaculture dosages are provided separately, adapted to each crop, species and facility.</aside>
 </section>"""
 S['aquaculture']=f"""<section id="aquaculture" style="padding:0">
-<img src="/_blob/65ddb08dc2b8f22242d9e7bf6ee694be" alt="Aerial view of fish farming ponds with walkways and fish visible in the water" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:30% 50%">
+<img src="/_blob/65ddb08dc2b8f22242d9e7bf6ee694be" alt="Aerial view of fish farming ponds with walkways and fish visible in the water" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:100% 50%">
 <div style="position:absolute;left:0;top:0;width:1240px;height:1080px;padding:128px 80px 128px 128px;box-sizing:border-box">
 <p class="eyebrow">Aquaculture</p>
 <h2>Cleaner water <span class="c">from egg to harvest.</span></h2>
@@ -170,7 +170,7 @@ S['agriculture']=f"""<section id="agriculture" class="light" style="padding:0">
 <div style="position:absolute;left:0;top:0;width:1240px;height:1080px;padding:128px 80px 128px 128px;box-sizing:border-box;display:flex;flex-direction:column">
 <p class="eyebrow">Agriculture</p>
 <h2>Biosecurity for <span class="c">food production.</span></h2>
-<div class="cards" style="grid-template-columns:repeat(2,1fr);flex:1">
+<div class="cards" style="grid-template-columns:repeat(2,1fr)">
 <div class="card"><p class="k">Irrigation</p><h3>Lines, filters and tanks</h3><p>Controls algae and biofilm that clog systems and carry pathogens.</p></div>
 <div class="card"><p class="k">Greenhouses</p><h3>Walls, roofs and floors</h3><p>Applied by spraying or fogging between crop cycles.</p></div>
 <div class="card"><p class="k">Post-harvest</p><h3>Produce washing</h3><p>1 tablet per 20 liters, 5 minutes, to help extend shelf life.</p></div>
