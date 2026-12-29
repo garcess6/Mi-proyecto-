@@ -7,3 +7,4 @@
   heridas, H1N1, "painless death", ammonia/nitrite, "most concentrated on the market", "superior to all other biocides".
 - Fotos agricultura y acuicultura: Pexels (MiM Fathi; SINAL Multimédia), licencia gratuita. Caja/frasco y hospital: IA (vidIQ).
 - Versión en español: `es/slides/` (generada con `tr.py` y retocada a mano). PDFs: `AquaCore-Partner-Presentation.pdf` (EN) y `AquaCore-Presentacion-Socios-ES.pdf` (ES), con `render.sh`.
+- Versión en francés: `fr/slides/` (`tr_fr.py` + `fr_pairs.py`). PDF: `AquaCore-Presentation-Partenaires-FR.pdf`.
