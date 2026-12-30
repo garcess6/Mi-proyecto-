@@ -50,6 +50,11 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 - Tipos: noticia de la semana, mito vs realidad, lista de errores, el experto puntúa, comparativo, guía para guardar, humor de viajes.
 - Fuente en cada diapositiva. `isAiGenerated: false` (sin imágenes de IA). En el calendario van en azul (clase `car`).
 - **Vicente aprueba cada carrusel antes de programarlo.**
+- **«This week in water»** (`carruseles/noticias-semana/`, estilo @wealth: foto a sangre + una frase grande en amarillo, 1080×1350).
+  Desde febrero, reparto semanal: 2 vídeos IA + 2 de Vicente + 1 carrusel + 1 «This week in water» si hay 5 noticias o más con fuente
+  (de `guiones/noticias/`); si no, ese hueco es otro carrusel. Fotos reales gratis (Pexels, organismos públicos) mezcladas con
+  imágenes de IA desde el 3 ene 2027: con IA solo paisajes o escenas genéricas, nunca personas reales ni escenas que parezcan la noticia;
+  "AI image" en la foto y `isAiGenerated: true` si lleva alguna. Cada foto lleva su fuente.
 - «Ocultar likes» no existe en Metricool: Vicente lo hace a mano en la app de Instagram (post → ⋯ → Hide like count).
 
 ## Aprobación (Vicente, 26 dic 2026)
