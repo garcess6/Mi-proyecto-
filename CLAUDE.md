@@ -24,6 +24,7 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
 - Los posts de Instagram van **sin colaborador** (Vicente lo añade después). Rutas de la app de IG en inglés.
 
 ## Vídeos donde sale Vicente hablando
+- Todo guion lleva **3 ganchos para elegir** (A/B/C); Vicente graba los 3 y se elige en edición.
 - Siempre **dos versiones**: **B con gancho** (sale primero) y **A sin gancho** (unas 2 semanas después).
   Las dos a Instagram + TikTok, a las 10:00.
 - Edición: última toma de cada bloque · su voz más alta que la de IA · sin fundido/blur al empezar ·
@@ -67,6 +68,10 @@ Vicente trabaja en AquaCore Global: pastillas de **dióxido de cloro** para pota
   Instagram (clase `ig`), que es la red que más le importa ahora, y violeta apagado en TikTok (clase `tt`). Vale para cualquier calendario.
   Un vídeo de Vicente con voz de IA solo en las preguntas sigue siendo suyo (cian).
 - Después de programar o mover algo, actualiza el calendario y vuelve a renderizarlo.
+
+## Comentarios y DMs
+- Respuestas con la voz de Vicente según `comentarios/RESPUESTAS.md`. Las aprueba y publica él. Precio y envíos, siempre por DM.
+- Leer comentarios con vidIQ cuesta 5 créditos por post: decir el coste antes. Gratis si Vicente manda capturas.
 
 ## Dónde está cada cosa
 - `guiones/VOZ.md`: cómo escribe y habla Vicente. **Todo guion, texto de reel o caption debe sonar a él.**

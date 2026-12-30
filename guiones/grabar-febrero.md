@@ -20,6 +20,7 @@ de viajes ya tenemos Safari, el carrusel de humor del 4 ene y el ilustrado del h
 - **Al acabar cada frase, quédate quieto 1 segundo** antes de moverte (en Arroyo se veía el brazo yendo a la cámara).
 - No toques el móvil al empezar ni al acabar. Sin ruidos entre frases.
 - Mismo sitio y misma luz para todo: así parece una sola grabación.
+- **Graba los 3 ganchos** de cada vídeo (son 5 segundos cada uno): elegimos el mejor en edición y los otros quedan para probar más adelante.
 - Sube cada vídeo a su carpeta de Drive y avísame. Luego, carpetas en «Restringido».
 
 ⚠️ En los de bebidas: el ensayo de 2019 no fue con ninguna marca, así que no digas nunca que fue con Red Bull o Monster. Las marcas, solo con los datos de su etiqueta.
@@ -28,6 +29,14 @@ de viajes ya tenemos Safari, el carrusel de humor del 4 ene y el ilustrado del h
 ---
 
 ## 1 · ENERGY DRINK vs COFFEE — "Which one is worse?"
+
+**Elige gancho (graba los 3):**
+
+| | Lo que dices | Por qué funciona |
+|---|---|---|
+| A | "Energy drink or coffee: which one is actually worse for you?" | Pregunta directa (la del guion) |
+| B | "Same caffeine. Very different drink." | Contraste corto; levantas la taza y luego la lata |
+| C | "A small energy drink has the same caffeine as an espresso. So why is one banned for kids in England?" | Dato + misterio; la respuesta llega en la ronda 3 |
 Formato: contraste verde / rojo por rondas (como "Buen líder vs mal líder"). ~42 s.
 
 | s | Dices (EN) | Traducción | Plano / gesto | Edición |
@@ -45,6 +54,14 @@ Formato: contraste verde / rojo por rondas (como "Buen líder vs mal líder"). ~
 ---
 
 ## 2 · DRINKS RANKED BY CAFFEINE — "Number one isn't coffee"
+
+**Elige gancho (graba los 3):**
+
+| | Lo que dices | Por qué funciona |
+|---|---|---|
+| A | "Six drinks ranked by caffeine. Number one isn't coffee." | Ranking + sorpresa (la del guion) |
+| B | "Guess which drink has the most caffeine. It's not coffee." | Reto al espectador |
+| C | "One of these cans is almost two coffees." | Señalas la fila de bebidas sin decir cuál |
 Formato: ranking que se rellena **fuera de orden** (como "5 estados" de Borja). ~42 s.
 
 | s | Dices (EN) | Traducción | Plano / gesto | Edición |
@@ -65,6 +82,14 @@ Fuentes en pantalla: EFSA (2015) · redbull.com · monsterenergy.com.
 
 ## 3 · «4 water things you're paying for that don't work» (sin IA)
 
+**Elige gancho (graba los 3):**
+
+| | Lo que dices | Por qué funciona |
+|---|---|---|
+| A | "I work in water purification. Here are 4 water things people pay for that don't do what they think." | Autoridad (la del guion) |
+| B | "Stop paying for these 4 water things." | Directo, 6 palabras |
+| C | "Good-tasting water and safe water are not the same thing. And people pay for the difference." | Postura de la marca |
+
 | Toma | Lo que dices | En pantalla |
 |---|---|---|
 | 1 · Gancho | "I work in water purification. Here are 4 water things people pay for that don't do what they think." | STOP PAYING FOR THESE |
@@ -80,6 +105,14 @@ Fuentes en pantalla: EFSA (2015) · redbull.com · monsterenergy.com.
 ---
 
 ## 4 · "5 mistakes when you store water at home"
+
+**Elige gancho (graba los 3):**
+
+| | Lo que dices | Por qué funciona |
+|---|---|---|
+| A | "If you keep emergency water at home, you're probably making one of these 5 mistakes." | Lista de errores (la del guion) |
+| B | "Your emergency water might not be safe when you need it." | Miedo concreto, sin dramatizar |
+| C | "Stored water should be replaced every 6 months. When did you last change yours?" | Dato + pregunta (CDC / Ready.gov) |
 
 **Texto de portada:** `5 WATER STORAGE MISTAKES`
 **Duración:** unos 50 s. Es el formato de lista de errores (501 veces la media). Pensado para guardar y para temporada de tormentas o terremotos en California.
