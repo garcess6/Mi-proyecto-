@@ -43,7 +43,7 @@ function bare(ev,cx,cy,size,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);
   x.restore();}
 // ---- cold open: blur-in, big question + all 9 emojis ----
 function cold(t){if(t>H0+0.2)return;const out=cl((H0+0.2-t)/0.25);const k=back(cl((t-0.2)/0.4))*out;if(k<=0)return;
-  x.save();x.translate(540,300);x.scale(k,k);ST('DRINK IT',0,-62,104,'#fff');ST('OR NOT?',0,52,104,C.cyan);x.restore();
+  x.save();x.translate(540,300);x.scale(k,k);const TT=E.title||['DRINK IT','OR NOT?'];ST(TT[0],0,-62,104,'#fff');ST(TT[1],0,52,104,C.cyan);x.restore();
   items.forEach((ev,i)=>{const fk=back(cl((t-0.45-i*0.07)/0.3))*out;if(fk<=0)return;const r=i<5?0:1,c=i<5?i:i-5,n=i<5?5:4;
     x.save();x.translate(540+(c-(n-1)/2)*170,1170+r*160);x.scale(fk,fk);bare(ev,0,0,118,((i*37)%7-3)*0.04);x.restore();});}
 function headers(t){const k=easeOut(cl((t-H0+0.1)/0.45));if(k<=0)return;
