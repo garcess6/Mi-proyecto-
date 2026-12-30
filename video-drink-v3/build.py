@@ -24,6 +24,13 @@ def say(key,at,ci):
     tts.append({'key':key,'at':round(at,3)}); caps.append({'w':LINES[key],'s':round(at,3),'e':round(at+TD[key],3),'clip':ci,'q':True,'whole':True})
 if VER=='B':                                    # hook: the AI line over a still shot of him looking at the camera
     say('hook',0.12,-1); lay('IMG_3605.mov',1.1,1.1+TD['hook']+0.4); events.append({'type':'hook','s':0,'e':round(T,3)})
+if VER=='D':                                    # hook: his own answer about the village well (from later in the video)
+    a,b=3.2,8.7; fx={**FIX}
+    for w in tr['IMG_3606.mov']['words']:
+        if a<=w['s']<b-0.1:
+            ww=w['w'].strip(); core=ww.rstrip('.,?!'); ww=fx.get(core,core)+ww[len(core):]
+            caps.append({'w':ww,'s':round(w['s']-a,3),'e':round(max(w['e'],w['s']+0.08)-a,3),'clip':-1})
+    lay('IMG_3606.mov',a,b); events.append({'type':'hook','s':0,'e':round(T,3)})
 for ci,(f,a,on,b,v,label,icon,badge) in enumerate(IT):
     q='q%d'%(ci+1); room=on-a; lead=max(0.05,min(0.15,room-TD[q]-0.25))
     assert room>=TD[q]+0.25, (f,room,TD[q])
