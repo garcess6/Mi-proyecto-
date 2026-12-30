@@ -1,9 +1,50 @@
-{"slides":[
-{"img":"fotos-2026-12-30/27065146.jpg","h":"This is what happened in water this week","size":104,"tag":"THIS WEEK IN WATER","src":"Dec 24–30, 2026 · Photos: Pexels (illustrative)"},
-{"img":"fotos-2026-12-30/12673645.jpg","h":"On Christmas Day, 3,709 customers in Maryland were told to boil their water","sub":"A water main broke at 2 a.m. The advisory was lifted the next morning.","src":"Source: WSSC Water · WTOP · Illustrative photo: Pexels"},
-{"img":"fotos-2026-12-30/36898812.jpg","h":"Fiji ships bottled water worldwide. In its drought, 9,000+ people there had no water at all","size":78,"sub":"State of disaster extended to January 16.","src":"Source: Fiji NEOC (Dec 1) · Fiji government · Illustrative photo: Pexels"},
-{"img":"fotos-2026-12-30/28447770.jpg","h":"Floods killed at least 115 people in Kinshasa. Now the fear is cholera","sub":"Overflowing latrines and damaged wells. Provisional toll.","src":"Source: Reuters, Dec 27 · Illustrative photo: Pexels"},
-{"img":"fotos-2026-12-30/10553511.jpg","h":"2 years after Hurricane Helene, dozens in North Carolina still have no clean water","size":78,"sub":"A new well costs $20,000–30,000.","src":"Source: BPR News · Illustrative photo: Pexels"},
-{"img":"fotos-2026-12-30/7579012.jpg","h":"In Nigeria's capital, residents were told: don't drink the tap","sub":"21 suspected cholera cases, 3 deaths. The cause is not confirmed yet.","src":"Source: FCT Administration, Abuja · Illustrative photo: Pexels"},
-{"logo":true,"h":"Follow for the water news nobody tells you","size":96,"sub":"@aquacoreglobal","src":""}
-]}
+{
+ "slides": [
+  {
+   "img": "fotos-2026-12-30/27065146.jpg",
+   "h": "This is what happened in water this week",
+   "size": 104,
+   "tag": "THIS WEEK IN WATER",
+   "src": "Dec 24–30, 2026 · Photos: Pexels (illustrative)"
+  },
+  {
+   "img": "fotos-2026-12-30/12673645.jpg",
+   "h": "On Christmas Day, 3,709 customers in Maryland were told to boil their water",
+   "sub": "A water main broke at 2 a.m. The advisory was lifted the next morning.",
+   "src": "Source: WSSC Water · WTOP · Illustrative photo: Pexels"
+  },
+  {
+   "img": "fotos-2026-12-30/1731792.jpg",
+   "h": "Fiji ships bottled water worldwide. In its drought, 9,000+ people there had no water at all",
+   "size": 78,
+   "sub": "State of disaster extended to January 16.",
+   "src": "Source: Fiji NEOC (Dec 1) · Fiji government · Photo: a Fiji island, Pexels"
+  },
+  {
+   "img": "fotos-2026-12-30/28447770.jpg",
+   "h": "Floods killed at least 115 people in Kinshasa. Now the fear is cholera",
+   "sub": "Overflowing latrines and damaged wells. Provisional toll.",
+   "src": "Source: Reuters, Dec 27 · Illustrative photo: Pexels"
+  },
+  {
+   "img": "fotos-2026-12-30/10553511.jpg",
+   "h": "2 years after Hurricane Helene, dozens in North Carolina still have no clean water",
+   "size": 78,
+   "sub": "A new well costs $20,000–30,000.",
+   "src": "Source: BPR News · Illustrative photo: Pexels"
+  },
+  {
+   "img": "fotos-2026-12-30/31187374.jpg",
+   "h": "In Nigeria's capital, residents were told: don't drink the tap",
+   "sub": "21 suspected cholera cases, 3 deaths. The cause is not confirmed yet.",
+   "src": "Source: FCT Administration · Photo: Abuja and its National Mosque, Pexels"
+  },
+  {
+   "logo": true,
+   "h": "Follow for the water news nobody tells you",
+   "size": 96,
+   "sub": "@aquacoreglobal",
+   "src": ""
+  }
+ ]
+}
