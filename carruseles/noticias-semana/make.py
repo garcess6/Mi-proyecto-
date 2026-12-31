@@ -14,13 +14,15 @@ CSS="""@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:
 .h{position:absolute;left:44px;right:44px;bottom:150px;font-family:Anton;color:#ffd400;text-transform:uppercase;text-align:center;line-height:1.04;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.6)}
 .sub{position:absolute;left:60px;right:60px;bottom:96px;text-align:center;font:500 27px Inter;color:#fff}
 .src{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 21px Inter;color:rgba(255,255,255,.7)}
+.month{position:absolute;left:0;right:0;top:470px;text-align:center;font-family:Anton;font-size:190px;line-height:1;color:#fff;letter-spacing:4px;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.9)}
+.place{position:absolute;left:0;right:0;top:675px;text-align:center;font:700 34px Inter;color:#ffd400;letter-spacing:6px;text-transform:uppercase;text-shadow:0 3px 14px rgba(0,0,0,.9)}
 .logo{position:absolute;left:50%;top:330px;width:200px;transform:translateX(-50%);border-radius:40px}"""
 html=[]
 for i,s in enumerate(S['slides']):
     bg=f"<div class=bg style=\"background-image:url('{b64(os.path.join(BASE,s['img']))}');--pos:{s.get('pos','50% 50%')}\"></div><div class=sh></div>" if s.get('img') else "<div class=bg style='background:radial-gradient(circle at 50% 35%,#0f3a52,#03080b 70%)'></div>"
     extra=f"<img class=logo src='{logo}'>" if s.get('logo') else ''
     html.append(f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body>{bg}{extra}
-{f"<div class=tag>{s['tag']}</div>" if s.get('tag') else ''}<div class=n>{i+1}/{len(S['slides'])}</div>
+{f"<div class=tag>{s['tag']}</div>" if s.get('tag') else ''}{f"<div class=month>{s['month']}</div><div class=place>{s.get('place','')}</div>" if s.get('month') else ''}<div class=n>{i+1}/{len(S['slides'])}</div>
 <div class=h style='font-size:{s.get('size',84)}px'>{s['h']}</div>{f"<div class=sub>{s['sub']}</div>" if s.get('sub') else ''}<div class=src>{s.get('src','')}</div></body></html>""")
 for i,h in enumerate(html): open(f'{OUT}/s{i+1}.html','w').write(h)
 js="""const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});

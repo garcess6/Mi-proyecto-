@@ -10,88 +10,100 @@
   },
   {
    "img": "fotos-2026-resumen/30188151.jpg",
-   "tag": "JANUARY · MOZAMBIQUE",
    "h": "Floods hit more than 724,000 people in Mozambique",
-   "src": "Source: UNICEF · INGD (Jan 9–29) · Photo: Maputo, Mozambique, Pexels"
+   "src": "Source: UNICEF · INGD (Jan 9–29) · Photo: Maputo, Mozambique, Pexels",
+   "month": "JANUARY",
+   "place": "MOZAMBIQUE"
   },
   {
    "img": "fotos-2026-resumen/41052817.jpg",
-   "tag": "FEBRUARY · SOUTHERN AFRICA",
    "h": "Cholera cases rose more than 7 times in 6 weeks",
    "sub": "90% of them in Mozambique, after the floods.",
-   "src": "Source: WHO Africa, Feb 2026 · Illustrative photo: Pexels"
+   "src": "Source: WHO Africa, Feb 2026 · Illustrative photo: Pexels",
+   "month": "FEBRUARY",
+   "place": "SOUTHERN AFRICA"
   },
   {
    "img": "fotos-2026-resumen/30441483.jpg",
-   "tag": "MARCH · THE WORLD",
    "h": "The UN: 2.1 billion people still lack safe drinking water",
    "sub": "World Water Development Report 2026.",
-   "src": "Source: UN World Water Development Report 2026 · Illustrative photo: Pexels"
+   "src": "Source: UN World Water Development Report 2026 · Illustrative photo: Pexels",
+   "month": "MARCH",
+   "place": "THE WORLD"
   },
   {
    "img": "fotos-2026-resumen/8814613.jpg",
-   "tag": "APRIL · SOUTH ASIA",
    "h": "A heatwave near 45°C hit India, Pakistan and Bangladesh",
    "sub": "Climate change made it about 3 times more likely.",
-   "src": "Source: World Weather Attribution · Illustrative photo: Pexels"
+   "src": "Source: World Weather Attribution · Illustrative photo: Pexels",
+   "month": "APRIL",
+   "place": "SOUTH ASIA"
   },
   {
    "img": "fotos-2026-12-30/36898812.jpg",
-   "tag": "MAY · SOMALIA",
    "h": "Somalia's worst drought year on record",
    "sub": "6.5 million people facing high levels of hunger.",
-   "src": "Source: WFP · Somali government &amp; UN · Illustrative photo: Pexels"
+   "src": "Source: WFP · Somali government &amp; UN · Illustrative photo: Pexels",
+   "month": "MAY",
+   "place": "SOMALIA"
   },
   {
    "img": "fotos-2026-12-30/10553511.jpg",
-   "tag": "JUNE · SUDAN",
    "h": "Cholera came back to war-torn Sudan",
    "sub": "Outbreak declared June 27. By July 10: 1,300+ cases, 114 deaths.",
-   "src": "Source: WHO · AFP · Illustrative photo: Pexels"
+   "src": "Source: WHO · AFP · Illustrative photo: Pexels",
+   "month": "JUNE",
+   "place": "SUDAN"
   },
   {
    "img": "fotos-2026-resumen/11532060.jpg",
-   "tag": "JULY · NEPAL",
    "h": "Tests found E. coli in all drinking water samples taken in Kathmandu",
    "size": 76,
    "sub": "Old pipes laid next to sewer lines.",
-   "src": "Source: Public Health Office Kathmandu, via The Kathmandu Post · Photo: Bagmati River, Pexels"
+   "src": "Source: Public Health Office Kathmandu, via The Kathmandu Post · Photo: Bagmati River, Pexels",
+   "month": "JULY",
+   "place": "NEPAL"
   },
   {
    "img": "fotos-2026-resumen/30441497.jpg",
-   "tag": "AUGUST · NIGERIA",
    "h": "Nigeria passed 50,000 cholera cases",
    "sub": "The biggest outbreak in West and Central Africa.",
-   "src": "Source: UNICEF, Aug 11 · Illustrative photo: Pexels"
+   "src": "Source: UNICEF, Aug 11 · Illustrative photo: Pexels",
+   "month": "AUGUST",
+   "place": "NIGERIA"
   },
   {
    "img": "fotos-2026-12-30/28447770.jpg",
-   "tag": "SEPTEMBER · NEPAL",
    "h": "Floods damaged 55 drinking water projects in Nepal",
    "sub": "3,600+ survivors in shelters short of water.",
-   "src": "Source: The Kathmandu Post · Nepal water supply department · Illustrative photo: Pexels"
+   "src": "Source: The Kathmandu Post · Nepal water supply department · Illustrative photo: Pexels",
+   "month": "SEPTEMBER",
+   "place": "NEPAL"
   },
   {
    "img": "fotos-2026-resumen/30370719.jpg",
-   "tag": "OCTOBER · CONFLICT ZONES",
    "h": "Attacks damaging water systems in conflict tripled",
    "sub": "In Sudan, a water treatment plant was hit on October 14.",
-   "src": "Source: UNICEF, Water Under Fire (Oct 29) · Illustrative photo: Pexels"
+   "src": "Source: UNICEF, Water Under Fire (Oct 29) · Illustrative photo: Pexels",
+   "month": "OCTOBER",
+   "place": "CONFLICT ZONES"
   },
   {
    "img": "fotos-2026-resumen/19063331.jpg",
-   "tag": "NOVEMBER · THAILAND",
    "h": "Arsenic above the safe limit in 4 Thai rivers, the Mekong included",
    "size": 78,
    "sub": "The Sai River peaked at 28.4 times the limit.",
-   "src": "Source: The Nation Thailand · Illustrative photo: Pexels"
+   "src": "Source: The Nation Thailand · Illustrative photo: Pexels",
+   "month": "NOVEMBER",
+   "place": "THAILAND"
   },
   {
    "img": "fotos-2026-resumen/30441486.jpg",
-   "tag": "DECEMBER · AFRICA",
    "h": "160,799 cholera cases in 19 African countries this year",
    "sub": "2,466 deaths.",
-   "src": "Source: WHO, mid-December · Illustrative photo: Pexels"
+   "src": "Source: WHO, mid-December · Illustrative photo: Pexels",
+   "month": "DECEMBER",
+   "place": "AFRICA"
   },
   {
    "logo": true,
