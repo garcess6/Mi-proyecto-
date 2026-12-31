@@ -10,7 +10,7 @@ CSS="""@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:
 .bg{position:absolute;inset:0;background-size:cover;background-position:var(--pos,50% 50%)}
 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.96) 100%)}
 .n{position:absolute;top:44px;right:48px;font:700 26px Inter;color:#fff;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:30px}
-.tag{position:absolute;top:44px;left:48px;font:700 26px Inter;color:#000;background:#ffd400;padding:8px 18px;border-radius:30px}
+.tag{position:absolute;top:44px;left:48px;font:700 30px Inter;color:#000;background:#ffd400;padding:8px 18px;border-radius:30px}
 .h{position:absolute;left:44px;right:44px;bottom:150px;font-family:Anton;color:#ffd400;text-transform:uppercase;text-align:center;line-height:1.04;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.6)}
 .sub{position:absolute;left:60px;right:60px;bottom:96px;text-align:center;font:500 27px Inter;color:#fff}
 .src{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 21px Inter;color:rgba(255,255,255,.7)}
